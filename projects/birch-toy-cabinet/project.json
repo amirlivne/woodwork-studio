@@ -1,0 +1,6756 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "slug": "birch-toy-cabinet",
+    "title": "Birch Toy & Household Storage Cabinet",
+    "subtitle": "2000 × 1000 × 624 mm Carcass (642 mm Overall) · 16 mm Birch Ply + 4 mm Back",
+    "summary": "DIY-friendly 2 m birch plywood storage cabinet engineered around a 3-year-old's reachable lower toy zone (6 split drawers on existing ~600 mm rails) and an upper household/adult zone (2 full-overlay soft-close doors, 4 adjustable shelves, and a full-width top penthouse bay). Optimized for 5 sheets of 16 mm birch plywood (91.2% gross yield, strict 5 mm kerf + 5 mm edge trim, identical 620 mm primary rip on all 5 sheets) plus 1 sheet of 4 mm plywood for the back panel.",
+    "units": "mm",
+    "dimensions": {
+      "width": 1000,
+      "height": 2000,
+      "carcassDepth": 624,
+      "overallDepth": 642,
+      "sideDepth": 620,
+      "backThickness": 4,
+      "plinthHeight": 100,
+      "plinthRecess": 50
+    },
+    "stock": {
+      "sheetLength": 2400,
+      "sheetWidth": 1200,
+      "kerf": 5,
+      "edgeTrim": 5,
+      "thickness": 16,
+      "backThickness": 4,
+      "sheets16mm": 5,
+      "sheets4mm": 1,
+      "utilization16mmGrossPct": 91.2,
+      "utilization16mmUsablePct": 92.3
+    },
+    "zones": [
+      {
+        "id": "plinth",
+        "name": "Recessed Plinth / Toe-Kick",
+        "yMin": 0,
+        "yMax": 100,
+        "color": "#7C3AED",
+        "description": "100 mm tall separate leveled base, recessed 50 mm from carcass front (68 mm from drawer fronts)."
+      },
+      {
+        "id": "kid_zone",
+        "name": "3yo Toddler Toy Zone",
+        "yMin": 100,
+        "yMax": 926,
+        "color": "#D97706",
+        "description": "6 split full-extension drawers (top rim 89.6 cm) sized for blocks, board games, and puzzles."
+      },
+      {
+        "id": "upper_zone",
+        "name": "Upper Household Storage",
+        "yMin": 930,
+        "yMax": 1648,
+        "color": "#2563EB",
+        "description": "Twin 476 mm anti-sag bays behind full-overlay soft-close doors with 4 adjustable shelves."
+      },
+      {
+        "id": "penthouse",
+        "name": "Full-Width Top Penthouse Bay",
+        "yMin": 1664,
+        "yMax": 1984,
+        "color": "#1D4ED8",
+        "description": "Unobstructed 968 × 320 mm upper bay supported by D2 below for wide/oversized boxes."
+      }
+    ],
+    "docs": [
+      {
+        "id": "design",
+        "title": "01 — Design & Ergonomics",
+        "path": "projects/birch-toy-cabinet/docs/01-design-and-ergonomics.md",
+        "type": "markdown"
+      },
+      {
+        "id": "hardware",
+        "title": "02 — Hardware & Mechanisms",
+        "path": "projects/birch-toy-cabinet/docs/02-hardware-and-mechanisms.md",
+        "type": "markdown"
+      },
+      {
+        "id": "cutlist",
+        "title": "03 — Cutlist & Nesting Guide",
+        "path": "projects/birch-toy-cabinet/docs/03-cutlist-and-nesting.md",
+        "type": "markdown"
+      },
+      {
+        "id": "assembly",
+        "title": "04 — Verification & Build Guide",
+        "path": "projects/birch-toy-cabinet/docs/04-verification-and-assembly.md",
+        "type": "markdown"
+      },
+      {
+        "id": "svg_elev",
+        "title": "Technical Elevation SVG",
+        "path": "projects/birch-toy-cabinet/docs/cabinet-elevation.svg",
+        "type": "svg"
+      },
+      {
+        "id": "svg_sheets",
+        "title": "Sheet Nesting Layouts SVG",
+        "path": "projects/birch-toy-cabinet/docs/sheet-layouts.svg",
+        "type": "svg"
+      },
+      {
+        "id": "optimizer",
+        "title": "Cutlist Optimizer Script (Python)",
+        "path": "projects/birch-toy-cabinet/docs/optimize_cutlist.py",
+        "type": "code"
+      }
+    ]
+  },
+  "materials": {
+    "birch_16mm": {
+      "name": "16 mm Birch Plywood",
+      "type": "plywood",
+      "color": "#E6CFA8",
+      "edgeColor": "#C49A6C",
+      "roughness": 0.68,
+      "metalness": 0.02,
+      "thickness": 16
+    },
+    "birch_4mm": {
+      "name": "4 mm Birch Plywood (Back)",
+      "type": "plywood",
+      "color": "#D9C29C",
+      "edgeColor": "#B89064",
+      "roughness": 0.74,
+      "metalness": 0.02,
+      "thickness": 4
+    },
+    "steel_slide": {
+      "name": "Zinc-Plated Steel Drawer Slide",
+      "type": "metal",
+      "color": "#AEB6BF",
+      "edgeColor": "#64748B",
+      "roughness": 0.32,
+      "metalness": 0.85,
+      "thickness": 4
+    },
+    "hinge_steel": {
+      "name": "Nickel-Plated Concealed Hinge",
+      "type": "metal",
+      "color": "#C2C8D0",
+      "edgeColor": "#64748B",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "thickness": 12
+    },
+    "wood_pull": {
+      "name": "Solid Birch Rounded Pull",
+      "type": "wood",
+      "color": "#9A6B3F",
+      "edgeColor": "#754C24",
+      "roughness": 0.55,
+      "metalness": 0.04,
+      "thickness": 18
+    },
+    "silicone_bumper": {
+      "name": "Clear 2 mm Silicone Bumper",
+      "type": "rubber",
+      "color": "#E2E8F0",
+      "edgeColor": "#94A3B8",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "thickness": 2
+    }
+  },
+  "parts": [
+    {
+      "id": "B1",
+      "code": "B1",
+      "name": "Back Panel (4 mm Surface-Mounted)",
+      "category": "back",
+      "material": "birch_4mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        2,
+        102,
+        0,
+        996,
+        1896,
+        4
+      ],
+      "cutL": 1896,
+      "cutW": 996,
+      "thickness": 4,
+      "grainAxis": "y",
+      "sheet": 6,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0,
+        0,
+        -1.4
+      ],
+      "notes": "Separate 4 mm birch ply sheet; glued + stapled/screwed to carcass rear"
+    },
+    {
+      "id": "P1-1",
+      "code": "P1",
+      "name": "Plinth Back Rail",
+      "category": "plinth",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        0,
+        0,
+        4,
+        1000,
+        100,
+        16
+      ],
+      "cutL": 1000,
+      "cutW": 100,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0,
+        -1.0,
+        -0.4
+      ],
+      "notes": "100 mm tall plinth; front recessed 50 mm under carcass"
+    },
+    {
+      "id": "P1-2",
+      "code": "P1",
+      "name": "Plinth Front Toe-Kick Rail",
+      "category": "plinth",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        0,
+        0,
+        558,
+        1000,
+        100,
+        16
+      ],
+      "cutL": 1000,
+      "cutW": 100,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0,
+        -1.0,
+        0.4
+      ],
+      "notes": "100 mm tall plinth; front recessed 50 mm under carcass"
+    },
+    {
+      "id": "P2-1",
+      "code": "P2",
+      "name": "Plinth Left Side Stretcher",
+      "category": "plinth",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        0,
+        0,
+        20,
+        16,
+        100,
+        538
+      ],
+      "cutL": 538,
+      "cutW": 100,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        -0.5,
+        -1.0,
+        0
+      ],
+      "notes": "Hidden structural base stretchers; flush with outer sides/back"
+    },
+    {
+      "id": "P2-2",
+      "code": "P2",
+      "name": "Plinth Center Load Stretcher",
+      "category": "plinth",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        492,
+        0,
+        20,
+        16,
+        100,
+        538
+      ],
+      "cutL": 538,
+      "cutW": 100,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0,
+        -1.0,
+        0
+      ],
+      "notes": "Hidden structural base stretchers; flush with outer sides/back"
+    },
+    {
+      "id": "P2-3",
+      "code": "P2",
+      "name": "Plinth Right Side Stretcher",
+      "category": "plinth",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        984,
+        0,
+        20,
+        16,
+        100,
+        538
+      ],
+      "cutL": 538,
+      "cutW": 100,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0.5,
+        -1.0,
+        0
+      ],
+      "notes": "Hidden structural base stretchers; flush with outer sides/back"
+    },
+    {
+      "id": "C1-1",
+      "code": "C1",
+      "name": "Outer Side Panel (Left)",
+      "category": "carcass",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        0,
+        100,
+        4,
+        16,
+        1900,
+        620
+      ],
+      "cutL": 1900,
+      "cutW": 620,
+      "thickness": 16,
+      "grainAxis": "y",
+      "sheet": 1,
+      "edgeBanding": {
+        "edges": "Front (1 × 1900 mm)",
+        "lengthMm": 1900,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        -1.3,
+        0,
+        0
+      ],
+      "notes": "Vertical grain; full carcass depth (620 mm)"
+    },
+    {
+      "id": "C1-2",
+      "code": "C1",
+      "name": "Outer Side Panel (Right)",
+      "category": "carcass",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        984,
+        100,
+        4,
+        16,
+        1900,
+        620
+      ],
+      "cutL": 1900,
+      "cutW": 620,
+      "thickness": 16,
+      "grainAxis": "y",
+      "sheet": 2,
+      "edgeBanding": {
+        "edges": "Front (1 × 1900 mm)",
+        "lengthMm": 1900,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        1.3,
+        0,
+        0
+      ],
+      "notes": "Vertical grain; full carcass depth (620 mm)"
+    },
+    {
+      "id": "C2-1",
+      "code": "C2",
+      "name": "Carcass Bottom Panel",
+      "category": "carcass",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        16,
+        100,
+        4,
+        968,
+        16,
+        620
+      ],
+      "cutL": 968,
+      "cutW": 620,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 3,
+      "edgeBanding": {
+        "edges": "Front (1 × 968 mm)",
+        "lengthMm": 968,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0,
+        -0.5,
+        0
+      ],
+      "notes": "Horizontal grain; front edge exposed behind overlay"
+    },
+    {
+      "id": "C2-2",
+      "code": "C2",
+      "name": "Carcass Top Panel",
+      "category": "carcass",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        16,
+        1984,
+        4,
+        968,
+        16,
+        620
+      ],
+      "cutL": 968,
+      "cutW": 620,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 3,
+      "edgeBanding": {
+        "edges": "Front (1 × 968 mm)",
+        "lengthMm": 968,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0,
+        1.1,
+        0
+      ],
+      "notes": "Horizontal grain; front edge exposed behind overlay"
+    },
+    {
+      "id": "C3",
+      "code": "C3",
+      "name": "Fixed Mid-Shelf (Zone Divider)",
+      "category": "carcass",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        16,
+        920,
+        4,
+        968,
+        16,
+        620
+      ],
+      "cutL": 968,
+      "cutW": 620,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "Front (1 × 968 mm)",
+        "lengthMm": 968,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0,
+        0,
+        0.25
+      ],
+      "notes": "Separates kid drawers from upper doors (y=920..936)"
+    },
+    {
+      "id": "C4",
+      "code": "C4",
+      "name": "Fixed Upper-Top Shelf (Penthouse Floor)",
+      "category": "carcass",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        16,
+        1648,
+        4,
+        968,
+        16,
+        620
+      ],
+      "cutL": 968,
+      "cutW": 620,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "Front (1 × 968 mm)",
+        "lengthMm": 968,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0,
+        0.5,
+        0.25
+      ],
+      "notes": "Center-supported by D2; forms 320 mm full-width top bay"
+    },
+    {
+      "id": "D1",
+      "code": "D1",
+      "name": "Lower Center Vertical Divider",
+      "category": "divider",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        492,
+        116,
+        4,
+        16,
+        804,
+        620
+      ],
+      "cutL": 804,
+      "cutW": 620,
+      "thickness": 16,
+      "grainAxis": "y",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Front (1 × 804 mm)",
+        "lengthMm": 804,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0,
+        -0.15,
+        0.15
+      ],
+      "notes": "Splits lower zone into two 476 mm drawer bays"
+    },
+    {
+      "id": "D2",
+      "code": "D2",
+      "name": "Upper Center Vertical Divider",
+      "category": "divider",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        492,
+        936,
+        4,
+        16,
+        712,
+        620
+      ],
+      "cutL": 712,
+      "cutW": 620,
+      "thickness": 16,
+      "grainAxis": "y",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Front (1 × 712 mm)",
+        "lengthMm": 712,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0,
+        0.2,
+        0.15
+      ],
+      "notes": "Splits upper main bay; eliminates shelf sag"
+    },
+    {
+      "id": "N1",
+      "code": "N1",
+      "name": "Top Wall-Anchoring Nailer",
+      "category": "nailer",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        16,
+        1904,
+        4,
+        968,
+        80,
+        16
+      ],
+      "cutL": 968,
+      "cutW": 80,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0,
+        0.8,
+        -0.7
+      ],
+      "notes": "Flush rear under top panel (y=1904..1984); carries anti-tip wall anchors"
+    },
+    {
+      "id": "N2-1",
+      "code": "N2",
+      "name": "Mid Wall-Anchoring Nailer (Left)",
+      "category": "nailer",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        16,
+        936,
+        4,
+        476,
+        70,
+        16
+      ],
+      "cutL": 476,
+      "cutW": 70,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        -0.3,
+        0.1,
+        -0.7
+      ],
+      "notes": "Flush rear above C3 in each upper bay (y=936..1006)"
+    },
+    {
+      "id": "N2-2",
+      "code": "N2",
+      "name": "Mid Wall-Anchoring Nailer (Right)",
+      "category": "nailer",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        508,
+        936,
+        4,
+        476,
+        70,
+        16
+      ],
+      "cutL": 476,
+      "cutW": 70,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0.3,
+        0.1,
+        -0.7
+      ],
+      "notes": "Flush rear above C3 in each upper bay (y=936..1006)"
+    },
+    {
+      "id": "S1-1",
+      "code": "S1",
+      "name": "Adjustable Shelf (Left Lower)",
+      "category": "shelf",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        17,
+        1170,
+        39,
+        474,
+        16,
+        565
+      ],
+      "cutL": 474,
+      "cutW": 565,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 1,
+      "edgeBanding": {
+        "edges": "Front (1 × 474 mm)",
+        "lengthMm": 474,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        -0.4,
+        0.1,
+        0.5
+      ],
+      "notes": "Grain along 474 mm load span; 2 per upper bay on 5 mm pins"
+    },
+    {
+      "id": "S1-2",
+      "code": "S1",
+      "name": "Adjustable Shelf (Left Upper)",
+      "category": "shelf",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        17,
+        1408,
+        39,
+        474,
+        16,
+        565
+      ],
+      "cutL": 474,
+      "cutW": 565,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 2,
+      "edgeBanding": {
+        "edges": "Front (1 × 474 mm)",
+        "lengthMm": 474,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        -0.4,
+        0.3,
+        0.5
+      ],
+      "notes": "Grain along 474 mm load span; 2 per upper bay on 5 mm pins"
+    },
+    {
+      "id": "S1-3",
+      "code": "S1",
+      "name": "Adjustable Shelf (Right Lower)",
+      "category": "shelf",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        509,
+        1170,
+        39,
+        474,
+        16,
+        565
+      ],
+      "cutL": 474,
+      "cutW": 565,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 3,
+      "edgeBanding": {
+        "edges": "Front (1 × 474 mm)",
+        "lengthMm": 474,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0.4,
+        0.1,
+        0.5
+      ],
+      "notes": "Grain along 474 mm load span; 2 per upper bay on 5 mm pins"
+    },
+    {
+      "id": "S1-4",
+      "code": "S1",
+      "name": "Adjustable Shelf (Right Upper)",
+      "category": "shelf",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        509,
+        1408,
+        39,
+        474,
+        16,
+        565
+      ],
+      "cutL": 474,
+      "cutW": 565,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 3,
+      "edgeBanding": {
+        "edges": "Front (1 × 474 mm)",
+        "lengthMm": 474,
+        "optional": false
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0.4,
+        0.3,
+        0.5
+      ],
+      "notes": "Grain along 474 mm load span; 2 per upper bay on 5 mm pins"
+    },
+    {
+      "id": "DR1-1",
+      "code": "DR1",
+      "name": "Upper Door (Left, Full Overlay)",
+      "category": "door",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "front",
+      "box": [
+        2,
+        930,
+        626,
+        496,
+        1068,
+        16
+      ],
+      "cutL": 1068,
+      "cutW": 496,
+      "thickness": 16,
+      "grainAxis": "y",
+      "sheet": 1,
+      "edgeBanding": {
+        "edges": "All 4 edges",
+        "lengthMm": 3128,
+        "optional": false
+      },
+      "mechanismId": "door_L",
+      "explodeDir": [
+        -0.8,
+        0.3,
+        1.3
+      ],
+      "notes": "Vertical grain matched across pair; 3x 35mm hinges/door"
+    },
+    {
+      "id": "HW-PULL-DL",
+      "code": "HW-PULL",
+      "name": "Adult Door Pull (Left)",
+      "category": "hardware_pull",
+      "material": "wood_pull",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        456,
+        1250,
+        642,
+        18,
+        128,
+        26
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "door_L",
+      "explodeDir": [
+        -0.8,
+        0.3,
+        1.6
+      ],
+      "notes": "128 mm rounded solid birch D-pull mounted high at y=1250–1378 mm (above 3yo reach)"
+    },
+    {
+      "id": "HW-BMP-DL1",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Left Upper Door #1)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        480,
+        948,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "door_L",
+      "explodeDir": [
+        -0.8,
+        0.3,
+        1.3
+      ],
+      "notes": "2 mm clear silicone soft-stop bumper"
+    },
+    {
+      "id": "HW-BMP-DL2",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Left Upper Door #2)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        480,
+        1970,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "door_L",
+      "explodeDir": [
+        -0.8,
+        0.3,
+        1.3
+      ],
+      "notes": "2 mm clear silicone soft-stop bumper"
+    },
+    {
+      "id": "HW-HNG-L1",
+      "code": "HW-HNG",
+      "name": "35 mm Soft-Close Cup Hinge (L#1, y=1030)",
+      "category": "hardware_hinge",
+      "material": "hinge_steel",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        16,
+        1006,
+        564,
+        12,
+        48,
+        54
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        -0.6,
+        0,
+        0.2
+      ],
+      "notes": "Full-overlay 110° soft-close hinge, 0 mm plate, 37 mm setback"
+    },
+    {
+      "id": "HW-HNG-L2",
+      "code": "HW-HNG",
+      "name": "35 mm Soft-Close Cup Hinge (L#2, y=1580)",
+      "category": "hardware_hinge",
+      "material": "hinge_steel",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        16,
+        1556,
+        564,
+        12,
+        48,
+        54
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        -0.6,
+        0,
+        0.2
+      ],
+      "notes": "Full-overlay 110° soft-close hinge, 0 mm plate, 37 mm setback"
+    },
+    {
+      "id": "HW-HNG-L3",
+      "code": "HW-HNG",
+      "name": "35 mm Soft-Close Cup Hinge (L#3, y=1898)",
+      "category": "hardware_hinge",
+      "material": "hinge_steel",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        16,
+        1874,
+        564,
+        12,
+        48,
+        54
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        -0.6,
+        0,
+        0.2
+      ],
+      "notes": "Full-overlay 110° soft-close hinge, 0 mm plate, 37 mm setback"
+    },
+    {
+      "id": "DR1-2",
+      "code": "DR1",
+      "name": "Upper Door (Right, Full Overlay)",
+      "category": "door",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "front",
+      "box": [
+        502,
+        930,
+        626,
+        496,
+        1068,
+        16
+      ],
+      "cutL": 1068,
+      "cutW": 496,
+      "thickness": 16,
+      "grainAxis": "y",
+      "sheet": 1,
+      "edgeBanding": {
+        "edges": "All 4 edges",
+        "lengthMm": 3128,
+        "optional": false
+      },
+      "mechanismId": "door_R",
+      "explodeDir": [
+        0.8,
+        0.3,
+        1.3
+      ],
+      "notes": "Vertical grain matched across pair; 3x 35mm hinges/door"
+    },
+    {
+      "id": "HW-PULL-DR",
+      "code": "HW-PULL",
+      "name": "Adult Door Pull (Right)",
+      "category": "hardware_pull",
+      "material": "wood_pull",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        526,
+        1250,
+        642,
+        18,
+        128,
+        26
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "door_R",
+      "explodeDir": [
+        0.8,
+        0.3,
+        1.6
+      ],
+      "notes": "128 mm rounded solid birch D-pull mounted high at y=1250–1378 mm (above 3yo reach)"
+    },
+    {
+      "id": "HW-BMP-DR1",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Right Upper Door #1)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        510,
+        948,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "door_R",
+      "explodeDir": [
+        0.8,
+        0.3,
+        1.3
+      ],
+      "notes": "2 mm clear silicone soft-stop bumper"
+    },
+    {
+      "id": "HW-BMP-DR2",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Right Upper Door #2)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        510,
+        1970,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "door_R",
+      "explodeDir": [
+        0.8,
+        0.3,
+        1.3
+      ],
+      "notes": "2 mm clear silicone soft-stop bumper"
+    },
+    {
+      "id": "HW-HNG-R1",
+      "code": "HW-HNG",
+      "name": "35 mm Soft-Close Cup Hinge (R#1, y=1030)",
+      "category": "hardware_hinge",
+      "material": "hinge_steel",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        972,
+        1006,
+        564,
+        12,
+        48,
+        54
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        0.6,
+        0,
+        0.2
+      ],
+      "notes": "Full-overlay 110° soft-close hinge, 0 mm plate, 37 mm setback"
+    },
+    {
+      "id": "HW-HNG-R2",
+      "code": "HW-HNG",
+      "name": "35 mm Soft-Close Cup Hinge (R#2, y=1580)",
+      "category": "hardware_hinge",
+      "material": "hinge_steel",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        972,
+        1556,
+        564,
+        12,
+        48,
+        54
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        0.6,
+        0,
+        0.2
+      ],
+      "notes": "Full-overlay 110° soft-close hinge, 0 mm plate, 37 mm setback"
+    },
+    {
+      "id": "HW-HNG-R3",
+      "code": "HW-HNG",
+      "name": "35 mm Soft-Close Cup Hinge (R#3, y=1898)",
+      "category": "hardware_hinge",
+      "material": "hinge_steel",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        972,
+        1874,
+        564,
+        12,
+        48,
+        54
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        0.6,
+        0,
+        0.2
+      ],
+      "notes": "Full-overlay 110° soft-close hinge, 0 mm plate, 37 mm setback"
+    },
+    {
+      "id": "DF1-1",
+      "code": "DF1",
+      "name": "Drawer Front (Left Bottom (Blocks))",
+      "category": "drawer_front",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "front",
+      "box": [
+        2,
+        100,
+        626,
+        496,
+        320,
+        16
+      ],
+      "cutL": 496,
+      "cutW": 320,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 3,
+      "edgeBanding": {
+        "edges": "All 4 edges",
+        "lengthMm": 1632,
+        "optional": false
+      },
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        1.5
+      ],
+      "notes": "Horizontal grain; continuous across L/R pair"
+    },
+    {
+      "id": "DS1-1",
+      "code": "DS1",
+      "name": "Drawer Left Side (Left Bottom (Blocks))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        29,
+        136,
+        34,
+        16,
+        240,
+        590
+      ],
+      "cutL": 590,
+      "cutW": 240,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 590 mm)",
+        "lengthMm": 590,
+        "optional": true
+      },
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.75,
+        -0.25,
+        0.8
+      ],
+      "notes": "4 per strip along 2400 mm"
+    },
+    {
+      "id": "DS1-2",
+      "code": "DS1",
+      "name": "Drawer Right Side (Left Bottom (Blocks))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        463,
+        136,
+        34,
+        16,
+        240,
+        590
+      ],
+      "cutL": 590,
+      "cutW": 240,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 590 mm)",
+        "lengthMm": 590,
+        "optional": true
+      },
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.25,
+        -0.25,
+        0.8
+      ],
+      "notes": "4 per strip along 2400 mm"
+    },
+    {
+      "id": "DB1-1",
+      "code": "DB1",
+      "name": "Drawer Back Wall (Left Bottom (Blocks))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        45,
+        136,
+        34,
+        418,
+        240,
+        16
+      ],
+      "cutL": 418,
+      "cutW": 240,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 2,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 418 mm)",
+        "lengthMm": 418,
+        "optional": true
+      },
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        0.45
+      ],
+      "notes": "Fits between drawer sides"
+    },
+    {
+      "id": "DB1-2",
+      "code": "DB1",
+      "name": "Drawer Sub-Front (Left Bottom (Blocks))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        45,
+        136,
+        608,
+        418,
+        240,
+        16
+      ],
+      "cutL": 418,
+      "cutW": 240,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 3,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 418 mm)",
+        "lengthMm": 418,
+        "optional": true
+      },
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        1.15
+      ],
+      "notes": "Fits between drawer sides"
+    },
+    {
+      "id": "DM1-1",
+      "code": "DM1",
+      "name": "Drawer Bottom 16 mm Inset (Left Bottom (Blocks))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        45,
+        136,
+        50,
+        418,
+        16,
+        558
+      ],
+      "cutL": 558,
+      "cutW": 418,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 2,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.5,
+        -0.5,
+        0.8
+      ],
+      "notes": "Structural 16 mm ply inset inside drawer box; zero sag under toys"
+    },
+    {
+      "id": "HW-PULL-L1",
+      "code": "HW-PULL",
+      "name": "Toddler-Safe Wood Pull (Left Bottom (Blocks))",
+      "category": "hardware_pull",
+      "material": "wood_pull",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        186,
+        346,
+        642,
+        128,
+        18,
+        22
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        1.75
+      ],
+      "notes": "Rounded solid birch wood pull (zero sharp metal corners at toddler eye level)"
+    },
+    {
+      "id": "HW-BMP-L1-1",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Left Bottom (Blocks) #1)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        8,
+        112,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        1.4
+      ],
+      "notes": "2 mm clear silicone bumper"
+    },
+    {
+      "id": "HW-BMP-L1-2",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Left Bottom (Blocks) #2)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        482,
+        112,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        1.4
+      ],
+      "notes": "2 mm clear silicone bumper"
+    },
+    {
+      "id": "HW-SLIDE-L1-L-OUT",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Outer Member (Left Bottom (Blocks) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        16.5,
+        233.5,
+        22,
+        4.0,
+        45.0,
+        600.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        0.2
+      ],
+      "notes": "Stationary 600 mm outer rail mounted to carcass wall (2 mm front setback)"
+    },
+    {
+      "id": "HW-SLIDE-L1-L-MID",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Telescoping Member (Left Bottom (Blocks) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        20.75,
+        238.0,
+        42,
+        3.5,
+        36.0,
+        560.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        0.5
+      ],
+      "notes": "Ball-bearing intermediate member (travels 0.5× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-L1-L-IN",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Inner Member (Left Bottom (Blocks) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        24.5,
+        242.0,
+        40,
+        3.5,
+        28.0,
+        580.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        0.8
+      ],
+      "notes": "Drawer-mounted inner rail member (travels 1.0× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-L1-R-OUT",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Outer Member (Left Bottom (Blocks) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        487.5,
+        233.5,
+        22,
+        4.0,
+        45.0,
+        600.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        0.2
+      ],
+      "notes": "Stationary 600 mm outer rail mounted to carcass wall (2 mm front setback)"
+    },
+    {
+      "id": "HW-SLIDE-L1-R-MID",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Telescoping Member (Left Bottom (Blocks) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        483.75,
+        238.0,
+        42,
+        3.5,
+        36.0,
+        560.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        0.5
+      ],
+      "notes": "Ball-bearing intermediate member (travels 0.5× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-L1-R-IN",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Inner Member (Left Bottom (Blocks) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        480.0,
+        242.0,
+        40,
+        3.5,
+        28.0,
+        580.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L1",
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        0.8
+      ],
+      "notes": "Drawer-mounted inner rail member (travels 1.0× drawer extension)"
+    },
+    {
+      "id": "DF1-2",
+      "code": "DF1",
+      "name": "Drawer Front (Right Bottom (Blocks))",
+      "category": "drawer_front",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "front",
+      "box": [
+        502,
+        100,
+        626,
+        496,
+        320,
+        16
+      ],
+      "cutL": 496,
+      "cutW": 320,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 3,
+      "edgeBanding": {
+        "edges": "All 4 edges",
+        "lengthMm": 1632,
+        "optional": false
+      },
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.5,
+        -0.25,
+        1.5
+      ],
+      "notes": "Horizontal grain; continuous across L/R pair"
+    },
+    {
+      "id": "DS1-3",
+      "code": "DS1",
+      "name": "Drawer Left Side (Right Bottom (Blocks))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        521,
+        136,
+        34,
+        16,
+        240,
+        590
+      ],
+      "cutL": 590,
+      "cutW": 240,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 590 mm)",
+        "lengthMm": 590,
+        "optional": true
+      },
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.25,
+        -0.25,
+        0.8
+      ],
+      "notes": "4 per strip along 2400 mm"
+    },
+    {
+      "id": "DS1-4",
+      "code": "DS1",
+      "name": "Drawer Right Side (Right Bottom (Blocks))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        955,
+        136,
+        34,
+        16,
+        240,
+        590
+      ],
+      "cutL": 590,
+      "cutW": 240,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 590 mm)",
+        "lengthMm": 590,
+        "optional": true
+      },
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.75,
+        -0.25,
+        0.8
+      ],
+      "notes": "4 per strip along 2400 mm"
+    },
+    {
+      "id": "DB1-3",
+      "code": "DB1",
+      "name": "Drawer Back Wall (Right Bottom (Blocks))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        537,
+        136,
+        34,
+        418,
+        240,
+        16
+      ],
+      "cutL": 418,
+      "cutW": 240,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 3,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 418 mm)",
+        "lengthMm": 418,
+        "optional": true
+      },
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.5,
+        -0.25,
+        0.45
+      ],
+      "notes": "Fits between drawer sides"
+    },
+    {
+      "id": "DB1-4",
+      "code": "DB1",
+      "name": "Drawer Sub-Front (Right Bottom (Blocks))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        537,
+        136,
+        608,
+        418,
+        240,
+        16
+      ],
+      "cutL": 418,
+      "cutW": 240,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 3,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 418 mm)",
+        "lengthMm": 418,
+        "optional": true
+      },
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.5,
+        -0.25,
+        1.15
+      ],
+      "notes": "Fits between drawer sides"
+    },
+    {
+      "id": "DM1-2",
+      "code": "DM1",
+      "name": "Drawer Bottom 16 mm Inset (Right Bottom (Blocks))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        537,
+        136,
+        50,
+        418,
+        16,
+        558
+      ],
+      "cutL": 558,
+      "cutW": 418,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 2,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.5,
+        -0.5,
+        0.8
+      ],
+      "notes": "Structural 16 mm ply inset inside drawer box; zero sag under toys"
+    },
+    {
+      "id": "HW-PULL-R1",
+      "code": "HW-PULL",
+      "name": "Toddler-Safe Wood Pull (Right Bottom (Blocks))",
+      "category": "hardware_pull",
+      "material": "wood_pull",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        686,
+        346,
+        642,
+        128,
+        18,
+        22
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.5,
+        -0.25,
+        1.75
+      ],
+      "notes": "Rounded solid birch wood pull (zero sharp metal corners at toddler eye level)"
+    },
+    {
+      "id": "HW-BMP-R1-1",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Right Bottom (Blocks) #1)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        508,
+        112,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.5,
+        -0.25,
+        1.4
+      ],
+      "notes": "2 mm clear silicone bumper"
+    },
+    {
+      "id": "HW-BMP-R1-2",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Right Bottom (Blocks) #2)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        982,
+        112,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.5,
+        -0.25,
+        1.4
+      ],
+      "notes": "2 mm clear silicone bumper"
+    },
+    {
+      "id": "HW-SLIDE-R1-L-OUT",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Outer Member (Right Bottom (Blocks) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        508.5,
+        233.5,
+        22,
+        4.0,
+        45.0,
+        600.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        0.5,
+        -0.25,
+        0.2
+      ],
+      "notes": "Stationary 600 mm outer rail mounted to carcass wall (2 mm front setback)"
+    },
+    {
+      "id": "HW-SLIDE-R1-L-MID",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Telescoping Member (Right Bottom (Blocks) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        512.75,
+        238.0,
+        42,
+        3.5,
+        36.0,
+        560.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.5,
+        -0.25,
+        0.5
+      ],
+      "notes": "Ball-bearing intermediate member (travels 0.5× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-R1-L-IN",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Inner Member (Right Bottom (Blocks) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        516.5,
+        242.0,
+        40,
+        3.5,
+        28.0,
+        580.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.5,
+        -0.25,
+        0.8
+      ],
+      "notes": "Drawer-mounted inner rail member (travels 1.0× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-R1-R-OUT",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Outer Member (Right Bottom (Blocks) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        979.5,
+        233.5,
+        22,
+        4.0,
+        45.0,
+        600.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        0.5,
+        -0.25,
+        0.2
+      ],
+      "notes": "Stationary 600 mm outer rail mounted to carcass wall (2 mm front setback)"
+    },
+    {
+      "id": "HW-SLIDE-R1-R-MID",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Telescoping Member (Right Bottom (Blocks) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        975.75,
+        238.0,
+        42,
+        3.5,
+        36.0,
+        560.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.5,
+        -0.25,
+        0.5
+      ],
+      "notes": "Ball-bearing intermediate member (travels 0.5× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-R1-R-IN",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Inner Member (Right Bottom (Blocks) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        972.0,
+        242.0,
+        40,
+        3.5,
+        28.0,
+        580.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R1",
+      "explodeDir": [
+        0.5,
+        -0.25,
+        0.8
+      ],
+      "notes": "Drawer-mounted inner rail member (travels 1.0× drawer extension)"
+    },
+    {
+      "id": "DF2-1",
+      "code": "DF2",
+      "name": "Drawer Front (Left Middle (Board Games))",
+      "category": "drawer_front",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "front",
+      "box": [
+        2,
+        423,
+        626,
+        496,
+        270,
+        16
+      ],
+      "cutL": 496,
+      "cutW": 270,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "All 4 edges",
+        "lengthMm": 1532,
+        "optional": false
+      },
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.5,
+        0.0,
+        1.5
+      ],
+      "notes": "Horizontal grain; continuous across L/R pair"
+    },
+    {
+      "id": "DS2-1",
+      "code": "DS2",
+      "name": "Drawer Left Side (Left Middle (Board Games))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        29,
+        443,
+        34,
+        16,
+        220,
+        590
+      ],
+      "cutL": 590,
+      "cutW": 220,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 590 mm)",
+        "lengthMm": 590,
+        "optional": true
+      },
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.75,
+        0.0,
+        0.8
+      ],
+      "notes": "4 per strip along 2400 mm"
+    },
+    {
+      "id": "DS2-2",
+      "code": "DS2",
+      "name": "Drawer Right Side (Left Middle (Board Games))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        463,
+        443,
+        34,
+        16,
+        220,
+        590
+      ],
+      "cutL": 590,
+      "cutW": 220,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 590 mm)",
+        "lengthMm": 590,
+        "optional": true
+      },
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.25,
+        0.0,
+        0.8
+      ],
+      "notes": "4 per strip along 2400 mm"
+    },
+    {
+      "id": "DB2-1",
+      "code": "DB2",
+      "name": "Drawer Back Wall (Left Middle (Board Games))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        45,
+        443,
+        34,
+        418,
+        220,
+        16
+      ],
+      "cutL": 418,
+      "cutW": 220,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 1,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 418 mm)",
+        "lengthMm": 418,
+        "optional": true
+      },
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.5,
+        0.0,
+        0.45
+      ],
+      "notes": "Fits between drawer sides"
+    },
+    {
+      "id": "DB2-2",
+      "code": "DB2",
+      "name": "Drawer Sub-Front (Left Middle (Board Games))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        45,
+        443,
+        608,
+        418,
+        220,
+        16
+      ],
+      "cutL": 418,
+      "cutW": 220,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 3,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 418 mm)",
+        "lengthMm": 418,
+        "optional": true
+      },
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.5,
+        0.0,
+        1.15
+      ],
+      "notes": "Fits between drawer sides"
+    },
+    {
+      "id": "DM1-3",
+      "code": "DM1",
+      "name": "Drawer Bottom 16 mm Inset (Left Middle (Board Games))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        45,
+        443,
+        50,
+        418,
+        16,
+        558
+      ],
+      "cutL": 558,
+      "cutW": 418,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 2,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.5,
+        -0.25,
+        0.8
+      ],
+      "notes": "Structural 16 mm ply inset inside drawer box; zero sag under toys"
+    },
+    {
+      "id": "HW-PULL-L2",
+      "code": "HW-PULL",
+      "name": "Toddler-Safe Wood Pull (Left Middle (Board Games))",
+      "category": "hardware_pull",
+      "material": "wood_pull",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        186,
+        619,
+        642,
+        128,
+        18,
+        22
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.5,
+        0.0,
+        1.75
+      ],
+      "notes": "Rounded solid birch wood pull (zero sharp metal corners at toddler eye level)"
+    },
+    {
+      "id": "HW-BMP-L2-1",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Left Middle (Board Games) #1)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        8,
+        435,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.5,
+        0.0,
+        1.4
+      ],
+      "notes": "2 mm clear silicone bumper"
+    },
+    {
+      "id": "HW-BMP-L2-2",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Left Middle (Board Games) #2)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        482,
+        435,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.5,
+        0.0,
+        1.4
+      ],
+      "notes": "2 mm clear silicone bumper"
+    },
+    {
+      "id": "HW-SLIDE-L2-L-OUT",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Outer Member (Left Middle (Board Games) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        16.5,
+        530.5,
+        22,
+        4.0,
+        45.0,
+        600.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        -0.5,
+        0.0,
+        0.2
+      ],
+      "notes": "Stationary 600 mm outer rail mounted to carcass wall (2 mm front setback)"
+    },
+    {
+      "id": "HW-SLIDE-L2-L-MID",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Telescoping Member (Left Middle (Board Games) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        20.75,
+        535.0,
+        42,
+        3.5,
+        36.0,
+        560.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "notes": "Ball-bearing intermediate member (travels 0.5× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-L2-L-IN",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Inner Member (Left Middle (Board Games) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        24.5,
+        539.0,
+        40,
+        3.5,
+        28.0,
+        580.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.5,
+        0.0,
+        0.8
+      ],
+      "notes": "Drawer-mounted inner rail member (travels 1.0× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-L2-R-OUT",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Outer Member (Left Middle (Board Games) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        487.5,
+        530.5,
+        22,
+        4.0,
+        45.0,
+        600.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        -0.5,
+        0.0,
+        0.2
+      ],
+      "notes": "Stationary 600 mm outer rail mounted to carcass wall (2 mm front setback)"
+    },
+    {
+      "id": "HW-SLIDE-L2-R-MID",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Telescoping Member (Left Middle (Board Games) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        483.75,
+        535.0,
+        42,
+        3.5,
+        36.0,
+        560.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "notes": "Ball-bearing intermediate member (travels 0.5× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-L2-R-IN",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Inner Member (Left Middle (Board Games) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        480.0,
+        539.0,
+        40,
+        3.5,
+        28.0,
+        580.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L2",
+      "explodeDir": [
+        -0.5,
+        0.0,
+        0.8
+      ],
+      "notes": "Drawer-mounted inner rail member (travels 1.0× drawer extension)"
+    },
+    {
+      "id": "DF2-2",
+      "code": "DF2",
+      "name": "Drawer Front (Right Middle (Board Games))",
+      "category": "drawer_front",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "front",
+      "box": [
+        502,
+        423,
+        626,
+        496,
+        270,
+        16
+      ],
+      "cutL": 496,
+      "cutW": 270,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "All 4 edges",
+        "lengthMm": 1532,
+        "optional": false
+      },
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.5,
+        0.0,
+        1.5
+      ],
+      "notes": "Horizontal grain; continuous across L/R pair"
+    },
+    {
+      "id": "DS2-3",
+      "code": "DS2",
+      "name": "Drawer Left Side (Right Middle (Board Games))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        521,
+        443,
+        34,
+        16,
+        220,
+        590
+      ],
+      "cutL": 590,
+      "cutW": 220,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 590 mm)",
+        "lengthMm": 590,
+        "optional": true
+      },
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.25,
+        0.0,
+        0.8
+      ],
+      "notes": "4 per strip along 2400 mm"
+    },
+    {
+      "id": "DS2-4",
+      "code": "DS2",
+      "name": "Drawer Right Side (Right Middle (Board Games))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        955,
+        443,
+        34,
+        16,
+        220,
+        590
+      ],
+      "cutL": 590,
+      "cutW": 220,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 590 mm)",
+        "lengthMm": 590,
+        "optional": true
+      },
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.75,
+        0.0,
+        0.8
+      ],
+      "notes": "4 per strip along 2400 mm"
+    },
+    {
+      "id": "DB2-3",
+      "code": "DB2",
+      "name": "Drawer Back Wall (Right Middle (Board Games))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        537,
+        443,
+        34,
+        418,
+        220,
+        16
+      ],
+      "cutL": 418,
+      "cutW": 220,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 418 mm)",
+        "lengthMm": 418,
+        "optional": true
+      },
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.5,
+        0.0,
+        0.45
+      ],
+      "notes": "Fits between drawer sides"
+    },
+    {
+      "id": "DB2-4",
+      "code": "DB2",
+      "name": "Drawer Sub-Front (Right Middle (Board Games))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        537,
+        443,
+        608,
+        418,
+        220,
+        16
+      ],
+      "cutL": 418,
+      "cutW": 220,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 418 mm)",
+        "lengthMm": 418,
+        "optional": true
+      },
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.5,
+        0.0,
+        1.15
+      ],
+      "notes": "Fits between drawer sides"
+    },
+    {
+      "id": "DM1-4",
+      "code": "DM1",
+      "name": "Drawer Bottom 16 mm Inset (Right Middle (Board Games))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        537,
+        443,
+        50,
+        418,
+        16,
+        558
+      ],
+      "cutL": 558,
+      "cutW": 418,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 2,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.5,
+        -0.25,
+        0.8
+      ],
+      "notes": "Structural 16 mm ply inset inside drawer box; zero sag under toys"
+    },
+    {
+      "id": "HW-PULL-R2",
+      "code": "HW-PULL",
+      "name": "Toddler-Safe Wood Pull (Right Middle (Board Games))",
+      "category": "hardware_pull",
+      "material": "wood_pull",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        686,
+        619,
+        642,
+        128,
+        18,
+        22
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.5,
+        0.0,
+        1.75
+      ],
+      "notes": "Rounded solid birch wood pull (zero sharp metal corners at toddler eye level)"
+    },
+    {
+      "id": "HW-BMP-R2-1",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Right Middle (Board Games) #1)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        508,
+        435,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.5,
+        0.0,
+        1.4
+      ],
+      "notes": "2 mm clear silicone bumper"
+    },
+    {
+      "id": "HW-BMP-R2-2",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Right Middle (Board Games) #2)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        982,
+        435,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.5,
+        0.0,
+        1.4
+      ],
+      "notes": "2 mm clear silicone bumper"
+    },
+    {
+      "id": "HW-SLIDE-R2-L-OUT",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Outer Member (Right Middle (Board Games) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        508.5,
+        530.5,
+        22,
+        4.0,
+        45.0,
+        600.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        0.5,
+        0.0,
+        0.2
+      ],
+      "notes": "Stationary 600 mm outer rail mounted to carcass wall (2 mm front setback)"
+    },
+    {
+      "id": "HW-SLIDE-R2-L-MID",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Telescoping Member (Right Middle (Board Games) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        512.75,
+        535.0,
+        42,
+        3.5,
+        36.0,
+        560.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "notes": "Ball-bearing intermediate member (travels 0.5× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-R2-L-IN",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Inner Member (Right Middle (Board Games) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        516.5,
+        539.0,
+        40,
+        3.5,
+        28.0,
+        580.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.5,
+        0.0,
+        0.8
+      ],
+      "notes": "Drawer-mounted inner rail member (travels 1.0× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-R2-R-OUT",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Outer Member (Right Middle (Board Games) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        979.5,
+        530.5,
+        22,
+        4.0,
+        45.0,
+        600.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        0.5,
+        0.0,
+        0.2
+      ],
+      "notes": "Stationary 600 mm outer rail mounted to carcass wall (2 mm front setback)"
+    },
+    {
+      "id": "HW-SLIDE-R2-R-MID",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Telescoping Member (Right Middle (Board Games) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        975.75,
+        535.0,
+        42,
+        3.5,
+        36.0,
+        560.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "notes": "Ball-bearing intermediate member (travels 0.5× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-R2-R-IN",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Inner Member (Right Middle (Board Games) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        972.0,
+        539.0,
+        40,
+        3.5,
+        28.0,
+        580.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R2",
+      "explodeDir": [
+        0.5,
+        0.0,
+        0.8
+      ],
+      "notes": "Drawer-mounted inner rail member (travels 1.0× drawer extension)"
+    },
+    {
+      "id": "DF3-1",
+      "code": "DF3",
+      "name": "Drawer Front (Left Top (Puzzles / Art))",
+      "category": "drawer_front",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "front",
+      "box": [
+        2,
+        696,
+        626,
+        496,
+        230,
+        16
+      ],
+      "cutL": 496,
+      "cutW": 230,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "All 4 edges",
+        "lengthMm": 1452,
+        "optional": false
+      },
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.5,
+        0.25,
+        1.5
+      ],
+      "notes": "Horizontal grain; continuous across L/R pair"
+    },
+    {
+      "id": "DS3-1",
+      "code": "DS3",
+      "name": "Drawer Left Side (Left Top (Puzzles / Art))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        29,
+        716,
+        34,
+        16,
+        180,
+        590
+      ],
+      "cutL": 590,
+      "cutW": 180,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 590 mm)",
+        "lengthMm": 590,
+        "optional": true
+      },
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.75,
+        0.25,
+        0.8
+      ],
+      "notes": "4 per strip along 2400 mm"
+    },
+    {
+      "id": "DS3-2",
+      "code": "DS3",
+      "name": "Drawer Right Side (Left Top (Puzzles / Art))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        463,
+        716,
+        34,
+        16,
+        180,
+        590
+      ],
+      "cutL": 590,
+      "cutW": 180,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 590 mm)",
+        "lengthMm": 590,
+        "optional": true
+      },
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.25,
+        0.25,
+        0.8
+      ],
+      "notes": "4 per strip along 2400 mm"
+    },
+    {
+      "id": "DB3-1",
+      "code": "DB3",
+      "name": "Drawer Back Wall (Left Top (Puzzles / Art))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        45,
+        716,
+        34,
+        418,
+        180,
+        16
+      ],
+      "cutL": 418,
+      "cutW": 180,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 418 mm)",
+        "lengthMm": 418,
+        "optional": true
+      },
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.5,
+        0.25,
+        0.45
+      ],
+      "notes": "Fits between drawer sides"
+    },
+    {
+      "id": "DB3-2",
+      "code": "DB3",
+      "name": "Drawer Sub-Front (Left Top (Puzzles / Art))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        45,
+        716,
+        608,
+        418,
+        180,
+        16
+      ],
+      "cutL": 418,
+      "cutW": 180,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 418 mm)",
+        "lengthMm": 418,
+        "optional": true
+      },
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.5,
+        0.25,
+        1.15
+      ],
+      "notes": "Fits between drawer sides"
+    },
+    {
+      "id": "DM1-5",
+      "code": "DM1",
+      "name": "Drawer Bottom 16 mm Inset (Left Top (Puzzles / Art))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        45,
+        716,
+        50,
+        418,
+        16,
+        558
+      ],
+      "cutL": 558,
+      "cutW": 418,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 2,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.5,
+        0.0,
+        0.8
+      ],
+      "notes": "Structural 16 mm ply inset inside drawer box; zero sag under toys"
+    },
+    {
+      "id": "HW-PULL-L3",
+      "code": "HW-PULL",
+      "name": "Toddler-Safe Wood Pull (Left Top (Puzzles / Art))",
+      "category": "hardware_pull",
+      "material": "wood_pull",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        186,
+        852,
+        642,
+        128,
+        18,
+        22
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.5,
+        0.25,
+        1.75
+      ],
+      "notes": "Rounded solid birch wood pull (zero sharp metal corners at toddler eye level)"
+    },
+    {
+      "id": "HW-BMP-L3-1",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Left Top (Puzzles / Art) #1)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        8,
+        708,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.5,
+        0.25,
+        1.4
+      ],
+      "notes": "2 mm clear silicone bumper"
+    },
+    {
+      "id": "HW-BMP-L3-2",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Left Top (Puzzles / Art) #2)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        482,
+        708,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.5,
+        0.25,
+        1.4
+      ],
+      "notes": "2 mm clear silicone bumper"
+    },
+    {
+      "id": "HW-SLIDE-L3-L-OUT",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Outer Member (Left Top (Puzzles / Art) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        16.5,
+        783.5,
+        22,
+        4.0,
+        45.0,
+        600.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        -0.5,
+        0.25,
+        0.2
+      ],
+      "notes": "Stationary 600 mm outer rail mounted to carcass wall (2 mm front setback)"
+    },
+    {
+      "id": "HW-SLIDE-L3-L-MID",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Telescoping Member (Left Top (Puzzles / Art) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        20.75,
+        788.0,
+        42,
+        3.5,
+        36.0,
+        560.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.5,
+        0.25,
+        0.5
+      ],
+      "notes": "Ball-bearing intermediate member (travels 0.5× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-L3-L-IN",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Inner Member (Left Top (Puzzles / Art) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        24.5,
+        792.0,
+        40,
+        3.5,
+        28.0,
+        580.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.5,
+        0.25,
+        0.8
+      ],
+      "notes": "Drawer-mounted inner rail member (travels 1.0× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-L3-R-OUT",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Outer Member (Left Top (Puzzles / Art) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        487.5,
+        783.5,
+        22,
+        4.0,
+        45.0,
+        600.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        -0.5,
+        0.25,
+        0.2
+      ],
+      "notes": "Stationary 600 mm outer rail mounted to carcass wall (2 mm front setback)"
+    },
+    {
+      "id": "HW-SLIDE-L3-R-MID",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Telescoping Member (Left Top (Puzzles / Art) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        483.75,
+        788.0,
+        42,
+        3.5,
+        36.0,
+        560.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.5,
+        0.25,
+        0.5
+      ],
+      "notes": "Ball-bearing intermediate member (travels 0.5× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-L3-R-IN",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Inner Member (Left Top (Puzzles / Art) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        480.0,
+        792.0,
+        40,
+        3.5,
+        28.0,
+        580.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_L3",
+      "explodeDir": [
+        -0.5,
+        0.25,
+        0.8
+      ],
+      "notes": "Drawer-mounted inner rail member (travels 1.0× drawer extension)"
+    },
+    {
+      "id": "DF3-2",
+      "code": "DF3",
+      "name": "Drawer Front (Right Top (Puzzles / Art))",
+      "category": "drawer_front",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "front",
+      "box": [
+        502,
+        696,
+        626,
+        496,
+        230,
+        16
+      ],
+      "cutL": 496,
+      "cutW": 230,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "All 4 edges",
+        "lengthMm": 1452,
+        "optional": false
+      },
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.5,
+        0.25,
+        1.5
+      ],
+      "notes": "Horizontal grain; continuous across L/R pair"
+    },
+    {
+      "id": "DS3-3",
+      "code": "DS3",
+      "name": "Drawer Left Side (Right Top (Puzzles / Art))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        521,
+        716,
+        34,
+        16,
+        180,
+        590
+      ],
+      "cutL": 590,
+      "cutW": 180,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 590 mm)",
+        "lengthMm": 590,
+        "optional": true
+      },
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.25,
+        0.25,
+        0.8
+      ],
+      "notes": "4 per strip along 2400 mm"
+    },
+    {
+      "id": "DS3-4",
+      "code": "DS3",
+      "name": "Drawer Right Side (Right Top (Puzzles / Art))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        955,
+        716,
+        34,
+        16,
+        180,
+        590
+      ],
+      "cutL": 590,
+      "cutW": 180,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 4,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 590 mm)",
+        "lengthMm": 590,
+        "optional": true
+      },
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.75,
+        0.25,
+        0.8
+      ],
+      "notes": "4 per strip along 2400 mm"
+    },
+    {
+      "id": "DB3-3",
+      "code": "DB3",
+      "name": "Drawer Back Wall (Right Top (Puzzles / Art))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        537,
+        716,
+        34,
+        418,
+        180,
+        16
+      ],
+      "cutL": 418,
+      "cutW": 180,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 418 mm)",
+        "lengthMm": 418,
+        "optional": true
+      },
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.5,
+        0.25,
+        0.45
+      ],
+      "notes": "Fits between drawer sides"
+    },
+    {
+      "id": "DB3-4",
+      "code": "DB3",
+      "name": "Drawer Sub-Front (Right Top (Puzzles / Art))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        537,
+        716,
+        608,
+        418,
+        180,
+        16
+      ],
+      "cutL": 418,
+      "cutW": 180,
+      "thickness": 16,
+      "grainAxis": "x",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "Optional top (1 × 418 mm)",
+        "lengthMm": 418,
+        "optional": true
+      },
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.5,
+        0.25,
+        1.15
+      ],
+      "notes": "Fits between drawer sides"
+    },
+    {
+      "id": "DM1-6",
+      "code": "DM1",
+      "name": "Drawer Bottom 16 mm Inset (Right Top (Puzzles / Art))",
+      "category": "drawer_box",
+      "material": "birch_16mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        537,
+        716,
+        50,
+        418,
+        16,
+        558
+      ],
+      "cutL": 558,
+      "cutW": 418,
+      "thickness": 16,
+      "grainAxis": "z",
+      "sheet": 3,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": false
+      },
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.5,
+        0.0,
+        0.8
+      ],
+      "notes": "Structural 16 mm ply inset inside drawer box; zero sag under toys"
+    },
+    {
+      "id": "HW-PULL-R3",
+      "code": "HW-PULL",
+      "name": "Toddler-Safe Wood Pull (Right Top (Puzzles / Art))",
+      "category": "hardware_pull",
+      "material": "wood_pull",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        686,
+        852,
+        642,
+        128,
+        18,
+        22
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.5,
+        0.25,
+        1.75
+      ],
+      "notes": "Rounded solid birch wood pull (zero sharp metal corners at toddler eye level)"
+    },
+    {
+      "id": "HW-BMP-R3-1",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Right Top (Puzzles / Art) #1)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        508,
+        708,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.5,
+        0.25,
+        1.4
+      ],
+      "notes": "2 mm clear silicone bumper"
+    },
+    {
+      "id": "HW-BMP-R3-2",
+      "code": "HW-BMP",
+      "name": "Silicone Bumper (Right Top (Puzzles / Art) #2)",
+      "category": "hardware_bumper",
+      "material": "silicone_bumper",
+      "isHardware": true,
+      "opacityGroup": "front",
+      "box": [
+        982,
+        708,
+        624,
+        10,
+        10,
+        2
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.5,
+        0.25,
+        1.4
+      ],
+      "notes": "2 mm clear silicone bumper"
+    },
+    {
+      "id": "HW-SLIDE-R3-L-OUT",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Outer Member (Right Top (Puzzles / Art) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        508.5,
+        783.5,
+        22,
+        4.0,
+        45.0,
+        600.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        0.5,
+        0.25,
+        0.2
+      ],
+      "notes": "Stationary 600 mm outer rail mounted to carcass wall (2 mm front setback)"
+    },
+    {
+      "id": "HW-SLIDE-R3-L-MID",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Telescoping Member (Right Top (Puzzles / Art) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        512.75,
+        788.0,
+        42,
+        3.5,
+        36.0,
+        560.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.5,
+        0.25,
+        0.5
+      ],
+      "notes": "Ball-bearing intermediate member (travels 0.5× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-R3-L-IN",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Inner Member (Right Top (Puzzles / Art) L)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        516.5,
+        792.0,
+        40,
+        3.5,
+        28.0,
+        580.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.5,
+        0.25,
+        0.8
+      ],
+      "notes": "Drawer-mounted inner rail member (travels 1.0× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-R3-R-OUT",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Outer Member (Right Top (Puzzles / Art) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        979.5,
+        783.5,
+        22,
+        4.0,
+        45.0,
+        600.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": null,
+      "explodeDir": [
+        0.5,
+        0.25,
+        0.2
+      ],
+      "notes": "Stationary 600 mm outer rail mounted to carcass wall (2 mm front setback)"
+    },
+    {
+      "id": "HW-SLIDE-R3-R-MID",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Telescoping Member (Right Top (Puzzles / Art) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        975.75,
+        788.0,
+        42,
+        3.5,
+        36.0,
+        560.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.5,
+        0.25,
+        0.5
+      ],
+      "notes": "Ball-bearing intermediate member (travels 0.5× drawer extension)"
+    },
+    {
+      "id": "HW-SLIDE-R3-R-IN",
+      "code": "HW-SLIDE",
+      "name": "600 mm Slide Inner Member (Right Top (Puzzles / Art) R)",
+      "category": "hardware_slide",
+      "material": "steel_slide",
+      "isHardware": true,
+      "opacityGroup": "body",
+      "box": [
+        972.0,
+        792.0,
+        40,
+        3.5,
+        28.0,
+        580.0
+      ],
+      "cutL": null,
+      "cutW": null,
+      "thickness": null,
+      "grainAxis": null,
+      "sheet": null,
+      "edgeBanding": null,
+      "mechanismId": "drawer_R3",
+      "explodeDir": [
+        0.5,
+        0.25,
+        0.8
+      ],
+      "notes": "Drawer-mounted inner rail member (travels 1.0× drawer extension)"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "door_L",
+      "label": "Left Upper Door",
+      "type": "hinge",
+      "pivot": [
+        2,
+        1464.0,
+        626
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "direction": -1,
+      "maxAngleDeg": 110,
+      "partIds": [
+        "DR1-1",
+        "HW-PULL-DL",
+        "HW-BMP-DL1",
+        "HW-BMP-DL2"
+      ]
+    },
+    {
+      "id": "door_R",
+      "label": "Right Upper Door",
+      "type": "hinge",
+      "pivot": [
+        998,
+        1464.0,
+        626
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "direction": 1,
+      "maxAngleDeg": 110,
+      "partIds": [
+        "DR1-2",
+        "HW-PULL-DR",
+        "HW-BMP-DR1",
+        "HW-BMP-DR2"
+      ]
+    },
+    {
+      "id": "drawer_L1",
+      "label": "Left Bottom (Blocks)",
+      "type": "slide",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "maxTravel": 590,
+      "tier": "bottom",
+      "bay": "left",
+      "partIds": [
+        "DF1-1",
+        "DS1-1",
+        "DS1-2",
+        "DB1-1",
+        "DB1-2",
+        "DM1-1",
+        "HW-PULL-L1",
+        "HW-BMP-L1-1",
+        "HW-BMP-L1-2",
+        "HW-SLIDE-L1-L-IN",
+        "HW-SLIDE-L1-R-IN"
+      ],
+      "halfTravelPartIds": [
+        "HW-SLIDE-L1-L-MID",
+        "HW-SLIDE-L1-R-MID"
+      ]
+    },
+    {
+      "id": "drawer_R1",
+      "label": "Right Bottom (Blocks)",
+      "type": "slide",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "maxTravel": 590,
+      "tier": "bottom",
+      "bay": "right",
+      "partIds": [
+        "DF1-2",
+        "DS1-3",
+        "DS1-4",
+        "DB1-3",
+        "DB1-4",
+        "DM1-2",
+        "HW-PULL-R1",
+        "HW-BMP-R1-1",
+        "HW-BMP-R1-2",
+        "HW-SLIDE-R1-L-IN",
+        "HW-SLIDE-R1-R-IN"
+      ],
+      "halfTravelPartIds": [
+        "HW-SLIDE-R1-L-MID",
+        "HW-SLIDE-R1-R-MID"
+      ]
+    },
+    {
+      "id": "drawer_L2",
+      "label": "Left Middle (Board Games)",
+      "type": "slide",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "maxTravel": 590,
+      "tier": "middle",
+      "bay": "left",
+      "partIds": [
+        "DF2-1",
+        "DS2-1",
+        "DS2-2",
+        "DB2-1",
+        "DB2-2",
+        "DM1-3",
+        "HW-PULL-L2",
+        "HW-BMP-L2-1",
+        "HW-BMP-L2-2",
+        "HW-SLIDE-L2-L-IN",
+        "HW-SLIDE-L2-R-IN"
+      ],
+      "halfTravelPartIds": [
+        "HW-SLIDE-L2-L-MID",
+        "HW-SLIDE-L2-R-MID"
+      ]
+    },
+    {
+      "id": "drawer_R2",
+      "label": "Right Middle (Board Games)",
+      "type": "slide",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "maxTravel": 590,
+      "tier": "middle",
+      "bay": "right",
+      "partIds": [
+        "DF2-2",
+        "DS2-3",
+        "DS2-4",
+        "DB2-3",
+        "DB2-4",
+        "DM1-4",
+        "HW-PULL-R2",
+        "HW-BMP-R2-1",
+        "HW-BMP-R2-2",
+        "HW-SLIDE-R2-L-IN",
+        "HW-SLIDE-R2-R-IN"
+      ],
+      "halfTravelPartIds": [
+        "HW-SLIDE-R2-L-MID",
+        "HW-SLIDE-R2-R-MID"
+      ]
+    },
+    {
+      "id": "drawer_L3",
+      "label": "Left Top (Puzzles / Art)",
+      "type": "slide",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "maxTravel": 590,
+      "tier": "top",
+      "bay": "left",
+      "partIds": [
+        "DF3-1",
+        "DS3-1",
+        "DS3-2",
+        "DB3-1",
+        "DB3-2",
+        "DM1-5",
+        "HW-PULL-L3",
+        "HW-BMP-L3-1",
+        "HW-BMP-L3-2",
+        "HW-SLIDE-L3-L-IN",
+        "HW-SLIDE-L3-R-IN"
+      ],
+      "halfTravelPartIds": [
+        "HW-SLIDE-L3-L-MID",
+        "HW-SLIDE-L3-R-MID"
+      ]
+    },
+    {
+      "id": "drawer_R3",
+      "label": "Right Top (Puzzles / Art)",
+      "type": "slide",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "maxTravel": 590,
+      "tier": "top",
+      "bay": "right",
+      "partIds": [
+        "DF3-2",
+        "DS3-3",
+        "DS3-4",
+        "DB3-3",
+        "DB3-4",
+        "DM1-6",
+        "HW-PULL-R3",
+        "HW-BMP-R3-1",
+        "HW-BMP-R3-2",
+        "HW-SLIDE-R3-L-IN",
+        "HW-SLIDE-R3-R-IN"
+      ],
+      "halfTravelPartIds": [
+        "HW-SLIDE-R3-L-MID",
+        "HW-SLIDE-R3-R-MID"
+      ]
+    }
+  ],
+  "schematics": {
+    "svgFiles": {
+      "elevation": "projects/birch-toy-cabinet/docs/cabinet-elevation.svg",
+      "sheets": "projects/birch-toy-cabinet/docs/sheet-layouts.svg"
+    },
+    "views": {
+      "front_elevation": {
+        "title": "Front Elevation (Full Overlay)",
+        "plane": {
+          "axis": "z",
+          "offsetMm": 645,
+          "widthMm": 1000,
+          "heightMm": 2000
+        },
+        "zones": [
+          {
+            "label": "Upper Adult / Household Zone (y=930–1998 mm)",
+            "x": 0,
+            "y": 930,
+            "w": 1000,
+            "h": 1068,
+            "color": "#2563EB"
+          },
+          {
+            "label": "Lower 3yo Kid Zone (y=100–926 mm)",
+            "x": 0,
+            "y": 100,
+            "w": 1000,
+            "h": 826,
+            "color": "#D97706"
+          }
+        ],
+        "referenceLines": [
+          {
+            "y": 980,
+            "label": "3yo Height (~98 cm)",
+            "color": "#D97706",
+            "dashed": true
+          },
+          {
+            "y": 1250,
+            "label": "Adult Door Pulls (125–138 cm)",
+            "color": "#2563EB",
+            "dashed": true
+          }
+        ],
+        "dimensions": [
+          {
+            "x1": 0,
+            "y1": 0,
+            "x2": 0,
+            "y2": 2000,
+            "label": "2000 mm (200 cm) TOTAL",
+            "offset": -90
+          },
+          {
+            "x1": 0,
+            "y1": 0,
+            "x2": 0,
+            "y2": 100,
+            "label": "100",
+            "offset": -38
+          },
+          {
+            "x1": 0,
+            "y1": 100,
+            "x2": 0,
+            "y2": 926,
+            "label": "826 (Kid Zone)",
+            "offset": -38
+          },
+          {
+            "x1": 0,
+            "y1": 930,
+            "x2": 0,
+            "y2": 1998,
+            "label": "1068 (Doors)",
+            "offset": -38
+          },
+          {
+            "x1": 0,
+            "y1": 2000,
+            "x2": 1000,
+            "y2": 2000,
+            "label": "1000 mm OUTER WIDTH",
+            "offset": 46
+          },
+          {
+            "x1": 2,
+            "y1": 0,
+            "x2": 498,
+            "y2": 0,
+            "label": "496 mm",
+            "offset": -36
+          },
+          {
+            "x1": 502,
+            "y1": 0,
+            "x2": 998,
+            "y2": 0,
+            "label": "496 mm",
+            "offset": -36
+          }
+        ],
+        "callouts": [
+          {
+            "x": 250,
+            "y": 1500,
+            "text": "DR1-1 (1068×496)",
+            "color": "#1E3A8A"
+          },
+          {
+            "x": 750,
+            "y": 1500,
+            "text": "DR1-2 (1068×496)",
+            "color": "#1E3A8A"
+          },
+          {
+            "x": 250,
+            "y": 811,
+            "text": "DF3-1 (230 H)",
+            "color": "#92400E"
+          },
+          {
+            "x": 750,
+            "y": 811,
+            "text": "DF3-2 (230 H)",
+            "color": "#92400E"
+          },
+          {
+            "x": 250,
+            "y": 558,
+            "text": "DF2-1 (270 H)",
+            "color": "#92400E"
+          },
+          {
+            "x": 750,
+            "y": 558,
+            "text": "DF2-2 (270 H)",
+            "color": "#92400E"
+          },
+          {
+            "x": 250,
+            "y": 260,
+            "text": "DF1-1 (320 H)",
+            "color": "#92400E"
+          },
+          {
+            "x": 750,
+            "y": 260,
+            "text": "DF1-2 (320 H)",
+            "color": "#92400E"
+          }
+        ]
+      },
+      "internal_layout": {
+        "title": "Internal Layout (Fronts Removed)",
+        "plane": {
+          "axis": "z",
+          "offsetMm": 625,
+          "widthMm": 1000,
+          "heightMm": 2000
+        },
+        "zones": [
+          {
+            "label": "Penthouse Bay (968×320 mm)",
+            "x": 16,
+            "y": 1664,
+            "w": 968,
+            "h": 320,
+            "color": "#1D4ED8"
+          },
+          {
+            "label": "Twin 476 mm Adjustable Bays",
+            "x": 16,
+            "y": 936,
+            "w": 968,
+            "h": 712,
+            "color": "#2563EB"
+          },
+          {
+            "label": "Twin 476 mm Drawer Bays (804 H)",
+            "x": 16,
+            "y": 116,
+            "w": 968,
+            "h": 804,
+            "color": "#D97706"
+          }
+        ],
+        "referenceLines": [
+          {
+            "y": 1904,
+            "label": "N1 Nailer (968×80)",
+            "color": "#DC2626",
+            "dashed": false
+          },
+          {
+            "y": 1006,
+            "label": "N2 Nailers (476×70)",
+            "color": "#DC2626",
+            "dashed": false
+          }
+        ],
+        "dimensions": [
+          {
+            "x1": 16,
+            "y1": 2000,
+            "x2": 492,
+            "y2": 2000,
+            "label": "476 bay",
+            "offset": 46
+          },
+          {
+            "x1": 508,
+            "y1": 2000,
+            "x2": 984,
+            "y2": 2000,
+            "label": "476 bay",
+            "offset": 46
+          },
+          {
+            "x1": 1000,
+            "y1": 116,
+            "x2": 1000,
+            "y2": 920,
+            "label": "804 (Lower)",
+            "offset": 42
+          },
+          {
+            "x1": 1000,
+            "y1": 936,
+            "x2": 1000,
+            "y2": 1648,
+            "label": "712 (Upper)",
+            "offset": 42
+          },
+          {
+            "x1": 1000,
+            "y1": 1664,
+            "x2": 1000,
+            "y2": 1984,
+            "label": "320 (Penthouse)",
+            "offset": 42
+          }
+        ],
+        "callouts": [
+          {
+            "x": 500,
+            "y": 1944,
+            "text": "N1 Wall Nailer (968×80)",
+            "color": "#B91C1C"
+          },
+          {
+            "x": 500,
+            "y": 1800,
+            "text": "Full-Width Penthouse (968×320)",
+            "color": "#1E3A8A"
+          },
+          {
+            "x": 254,
+            "y": 1290,
+            "text": "S1 Shelves (474×565)",
+            "color": "#166534"
+          },
+          {
+            "x": 746,
+            "y": 1290,
+            "text": "S1 Shelves (474×565)",
+            "color": "#166534"
+          },
+          {
+            "x": 254,
+            "y": 971,
+            "text": "N2 (476×70)",
+            "color": "#B91C1C"
+          },
+          {
+            "x": 746,
+            "y": 971,
+            "text": "N2 (476×70)",
+            "color": "#B91C1C"
+          },
+          {
+            "x": 254,
+            "y": 256,
+            "text": "Box 450×240 (13 mm/side)",
+            "color": "#92400E"
+          },
+          {
+            "x": 746,
+            "y": 256,
+            "text": "Box 450×240 (13 mm/side)",
+            "color": "#92400E"
+          }
+        ]
+      },
+      "side_section": {
+        "title": "Side Section (Depth, 600 mm Rails & Anchors)",
+        "plane": {
+          "axis": "x",
+          "offsetMm": 1003,
+          "widthMm": 642,
+          "heightMm": 2000
+        },
+        "zones": [
+          {
+            "label": "30 mm Rear Rail Clearance",
+            "x": 4,
+            "y": 116,
+            "w": 30,
+            "h": 804,
+            "color": "#059669"
+          },
+          {
+            "label": "590 mm Drawer Boxes / 600 mm Slides",
+            "x": 34,
+            "y": 116,
+            "w": 590,
+            "h": 804,
+            "color": "#D97706"
+          },
+          {
+            "label": "565 mm Adj. Shelves",
+            "x": 39,
+            "y": 936,
+            "w": 565,
+            "h": 712,
+            "color": "#2563EB"
+          }
+        ],
+        "referenceLines": [
+          {
+            "y": 1944,
+            "label": "Anti-Tip Anchor N1",
+            "color": "#DC2626",
+            "dashed": false
+          },
+          {
+            "y": 971,
+            "label": "Anti-Tip Anchor N2",
+            "color": "#DC2626",
+            "dashed": false
+          }
+        ],
+        "dimensions": [
+          {
+            "x1": 0,
+            "y1": 2000,
+            "x2": 642,
+            "y2": 2000,
+            "label": "642 mm OVERALL",
+            "offset": 84
+          },
+          {
+            "x1": 0,
+            "y1": 2000,
+            "x2": 624,
+            "y2": 2000,
+            "label": "624 (4 Back + 620 Carcass)",
+            "offset": 42
+          },
+          {
+            "x1": 34,
+            "y1": 0,
+            "x2": 624,
+            "y2": 0,
+            "label": "590 Box (600 Rail)",
+            "offset": -36
+          },
+          {
+            "x1": 574,
+            "y1": 0,
+            "x2": 624,
+            "y2": 0,
+            "label": "50 Toe-Kick",
+            "offset": -74
+          }
+        ],
+        "callouts": [
+          {
+            "x": 19,
+            "y": 520,
+            "text": "30 mm gap",
+            "color": "#047857"
+          },
+          {
+            "x": 330,
+            "y": 553,
+            "text": "600 mm Slide / 590 Box",
+            "color": "#92400E"
+          },
+          {
+            "x": 320,
+            "y": 1300,
+            "text": "S1 Shelves (565 D)",
+            "color": "#1E3A8A"
+          },
+          {
+            "x": 290,
+            "y": 50,
+            "text": "Plinth 570 D × 100 H",
+            "color": "#6B21A8"
+          }
+        ]
+      }
+    }
+  },
+  "sheets": [
+    {
+      "sheetNumber": 1,
+      "title": "Sheet 1 (16 mm) — Side C1-1, Upper Doors DR1, Shelf S1-1",
+      "material": "birch_16mm",
+      "thickness": 16,
+      "length": 2400,
+      "width": 1200,
+      "kerf": 5,
+      "edgeTrim": 5,
+      "primaryRip": 620,
+      "utilizationGrossPct": 90.2,
+      "utilizationUsablePct": 91.3,
+      "partCount": 5,
+      "placements": [
+        {
+          "id": "C1-1",
+          "code": "C1",
+          "label": "C1-1",
+          "name": "Outer Side Panels (L/R)",
+          "category": "carcass",
+          "x": 5,
+          "y": 5,
+          "w": 1900,
+          "h": 620,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "S1-1",
+          "code": "S1",
+          "label": "S1-1",
+          "name": "Upper Adjustable Shelves",
+          "category": "shelf",
+          "x": 1910,
+          "y": 5,
+          "w": 474,
+          "h": 565,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DR1-1",
+          "code": "DR1",
+          "label": "DR1-1",
+          "name": "Upper Doors (Full Overlay)",
+          "category": "door",
+          "x": 5,
+          "y": 630,
+          "w": 1068,
+          "h": 496,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DR1-2",
+          "code": "DR1",
+          "label": "DR1-2",
+          "name": "Upper Doors (Full Overlay)",
+          "category": "door",
+          "x": 1078,
+          "y": 630,
+          "w": 1068,
+          "h": 496,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DB2-1",
+          "code": "DB2",
+          "label": "DB2-1",
+          "name": "Middle Drawer Front/Back (220 mm)",
+          "category": "drawer_box",
+          "x": 2151,
+          "y": 630,
+          "w": 220,
+          "h": 418,
+          "rotated": true,
+          "grainLocked": false
+        }
+      ],
+      "cuts": [
+        {
+          "orientation": "H",
+          "pos": 625,
+          "spanStart": 5,
+          "spanEnd": 2395,
+          "stage": 1,
+          "label": "Primary Rip @ 620 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1905,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 2,
+          "label": "Crosscut C1-1 @ 1900"
+        },
+        {
+          "orientation": "V",
+          "pos": 2384,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 3,
+          "label": "Trim S1-1 L @ 474"
+        },
+        {
+          "orientation": "H",
+          "pos": 570,
+          "spanStart": 1910,
+          "spanEnd": 2384,
+          "stage": 4,
+          "label": "Trim S1-1 W @ 565"
+        },
+        {
+          "orientation": "V",
+          "pos": 1073,
+          "spanStart": 630,
+          "spanEnd": 1195,
+          "stage": 2,
+          "label": "Crosscut DR1-1 @ 1068"
+        },
+        {
+          "orientation": "V",
+          "pos": 2146,
+          "spanStart": 630,
+          "spanEnd": 1195,
+          "stage": 2,
+          "label": "Crosscut DR1-2 @ 1068"
+        },
+        {
+          "orientation": "H",
+          "pos": 1126,
+          "spanStart": 5,
+          "spanEnd": 2146,
+          "stage": 3,
+          "label": "Sub-rip doors to 496 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 2371,
+          "spanStart": 630,
+          "spanEnd": 1195,
+          "stage": 3,
+          "label": "Trim DB2-1 @ 220"
+        },
+        {
+          "orientation": "H",
+          "pos": 1048,
+          "spanStart": 2151,
+          "spanEnd": 2371,
+          "stage": 4,
+          "label": "Trim DB2-1 @ 418"
+        }
+      ],
+      "offcuts": [
+        {
+          "x": 1910,
+          "y": 575,
+          "w": 474,
+          "h": 50
+        },
+        {
+          "x": 5,
+          "y": 1131,
+          "w": 2141,
+          "h": 64
+        },
+        {
+          "x": 2151,
+          "y": 1053,
+          "w": 220,
+          "h": 142
+        }
+      ],
+      "shopSteps": [
+        "Optional 5 mm factory-edge trim on all 4 edges (usable 2390 × 1190 mm).",
+        "**Primary Rip**: Rip full length at **620 mm** → Strip A (620 mm) & Strip B (565 mm).",
+        "**Strip A (620 mm)**: Crosscut **C1-1** at `1900 mm`; trim end offcut to **S1-1** (`474 × 565 mm`, grain along 474).",
+        "**Strip B (565 mm)**: Crosscut two `1068 mm` blocks (or one `2141 mm` pair), rip to `496 mm` wide → **DR1-1 & DR1-2** (vertical grain matched!); trim right block (`244 × 565 mm`) to **DB2-1** (`418 × 220 mm`)."
+      ]
+    },
+    {
+      "sheetNumber": 2,
+      "title": "Sheet 2 (16 mm) — Side C1-2, Shelf S1-2, 5× Drawer Bottoms DM1",
+      "material": "birch_16mm",
+      "thickness": 16,
+      "length": 2400,
+      "width": 1200,
+      "kerf": 5,
+      "edgeTrim": 5,
+      "primaryRip": 620,
+      "utilizationGrossPct": 94.2,
+      "utilizationUsablePct": 95.4,
+      "partCount": 8,
+      "placements": [
+        {
+          "id": "C1-2",
+          "code": "C1",
+          "label": "C1-2",
+          "name": "Outer Side Panels (L/R)",
+          "category": "carcass",
+          "x": 5,
+          "y": 5,
+          "w": 1900,
+          "h": 620,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "S1-2",
+          "code": "S1",
+          "label": "S1-2",
+          "name": "Upper Adjustable Shelves",
+          "category": "shelf",
+          "x": 1910,
+          "y": 5,
+          "w": 474,
+          "h": 565,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DM1-1",
+          "code": "DM1",
+          "label": "DM1-1",
+          "name": "Drawer Bottoms (16 mm Inset)",
+          "category": "drawer_box",
+          "x": 5,
+          "y": 630,
+          "w": 418,
+          "h": 558,
+          "rotated": true,
+          "grainLocked": false
+        },
+        {
+          "id": "DM1-2",
+          "code": "DM1",
+          "label": "DM1-2",
+          "name": "Drawer Bottoms (16 mm Inset)",
+          "category": "drawer_box",
+          "x": 428,
+          "y": 630,
+          "w": 418,
+          "h": 558,
+          "rotated": true,
+          "grainLocked": false
+        },
+        {
+          "id": "DM1-3",
+          "code": "DM1",
+          "label": "DM1-3",
+          "name": "Drawer Bottoms (16 mm Inset)",
+          "category": "drawer_box",
+          "x": 851,
+          "y": 630,
+          "w": 418,
+          "h": 558,
+          "rotated": true,
+          "grainLocked": false
+        },
+        {
+          "id": "DM1-4",
+          "code": "DM1",
+          "label": "DM1-4",
+          "name": "Drawer Bottoms (16 mm Inset)",
+          "category": "drawer_box",
+          "x": 1274,
+          "y": 630,
+          "w": 418,
+          "h": 558,
+          "rotated": true,
+          "grainLocked": false
+        },
+        {
+          "id": "DM1-5",
+          "code": "DM1",
+          "label": "DM1-5",
+          "name": "Drawer Bottoms (16 mm Inset)",
+          "category": "drawer_box",
+          "x": 1697,
+          "y": 630,
+          "w": 418,
+          "h": 558,
+          "rotated": true,
+          "grainLocked": false
+        },
+        {
+          "id": "DB1-1",
+          "code": "DB1",
+          "label": "DB1-1",
+          "name": "Bottom Drawer Front/Back (240 mm)",
+          "category": "drawer_box",
+          "x": 2120,
+          "y": 630,
+          "w": 240,
+          "h": 418,
+          "rotated": true,
+          "grainLocked": false
+        }
+      ],
+      "cuts": [
+        {
+          "orientation": "H",
+          "pos": 625,
+          "spanStart": 5,
+          "spanEnd": 2395,
+          "stage": 1,
+          "label": "Primary Rip @ 620 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1905,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 2,
+          "label": "Crosscut C1-2 @ 1900"
+        },
+        {
+          "orientation": "V",
+          "pos": 2384,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 3,
+          "label": "Trim S1-2 L @ 474"
+        },
+        {
+          "orientation": "H",
+          "pos": 570,
+          "spanStart": 1910,
+          "spanEnd": 2384,
+          "stage": 4,
+          "label": "Trim S1-2 W @ 565"
+        },
+        {
+          "orientation": "V",
+          "pos": 423,
+          "spanStart": 630,
+          "spanEnd": 1195,
+          "stage": 2,
+          "label": "Crosscut DM1-1 @ 418"
+        },
+        {
+          "orientation": "V",
+          "pos": 846,
+          "spanStart": 630,
+          "spanEnd": 1195,
+          "stage": 2,
+          "label": "Crosscut DM1-2 @ 418"
+        },
+        {
+          "orientation": "V",
+          "pos": 1269,
+          "spanStart": 630,
+          "spanEnd": 1195,
+          "stage": 2,
+          "label": "Crosscut DM1-3 @ 418"
+        },
+        {
+          "orientation": "V",
+          "pos": 1692,
+          "spanStart": 630,
+          "spanEnd": 1195,
+          "stage": 2,
+          "label": "Crosscut DM1-4 @ 418"
+        },
+        {
+          "orientation": "V",
+          "pos": 2115,
+          "spanStart": 630,
+          "spanEnd": 1195,
+          "stage": 2,
+          "label": "Crosscut DM1-5 @ 418"
+        },
+        {
+          "orientation": "H",
+          "pos": 1188,
+          "spanStart": 5,
+          "spanEnd": 2115,
+          "stage": 3,
+          "label": "Trim DM1 to 558 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 2360,
+          "spanStart": 630,
+          "spanEnd": 1195,
+          "stage": 3,
+          "label": "Trim DB1-1 @ 240"
+        },
+        {
+          "orientation": "H",
+          "pos": 1048,
+          "spanStart": 2120,
+          "spanEnd": 2360,
+          "stage": 4,
+          "label": "Trim DB1-1 @ 418"
+        }
+      ],
+      "offcuts": [
+        {
+          "x": 1910,
+          "y": 575,
+          "w": 474,
+          "h": 50
+        },
+        {
+          "x": 2120,
+          "y": 1053,
+          "w": 240,
+          "h": 142
+        }
+      ],
+      "shopSteps": [
+        "Optional 5 mm factory-edge trim on all 4 edges (usable 2390 × 1190 mm).",
+        "**Primary Rip**: Rip full length at **620 mm** → Strip A (620 mm) & Strip B (565 mm).",
+        "**Strip A (620 mm)**: Crosscut **C1-2** at `1900 mm`; trim end offcut to **S1-2** (`474 × 565 mm`).",
+        "**Strip B (565 mm)**: Crosscut five `418 mm` pieces, trim to `558 mm` → **DM1-1 through DM1-5**; trim remaining `275 × 565 mm` end block to **DB1-1** (`418 × 240 mm`)."
+      ]
+    },
+    {
+      "sheetNumber": 3,
+      "title": "Sheet 3 (16 mm) — Top/Bottom C2, Shelves S1-3/4, Bottom Fronts DF1",
+      "material": "birch_16mm",
+      "thickness": 16,
+      "length": 2400,
+      "width": 1200,
+      "kerf": 5,
+      "edgeTrim": 5,
+      "primaryRip": 620,
+      "utilizationGrossPct": 93.0,
+      "utilizationUsablePct": 94.2,
+      "partCount": 11,
+      "placements": [
+        {
+          "id": "C2-1",
+          "code": "C2",
+          "label": "C2-1",
+          "name": "Top & Bottom Carcass Panels",
+          "category": "carcass",
+          "x": 5,
+          "y": 5,
+          "w": 968,
+          "h": 620,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "C2-2",
+          "code": "C2",
+          "label": "C2-2",
+          "name": "Top & Bottom Carcass Panels",
+          "category": "carcass",
+          "x": 978,
+          "y": 5,
+          "w": 968,
+          "h": 620,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DM1-6",
+          "code": "DM1",
+          "label": "DM1-6",
+          "name": "Drawer Bottoms (16 mm Inset)",
+          "category": "drawer_box",
+          "x": 1951,
+          "y": 5,
+          "w": 418,
+          "h": 558,
+          "rotated": true,
+          "grainLocked": false
+        },
+        {
+          "id": "S1-3",
+          "code": "S1",
+          "label": "S1-3",
+          "name": "Upper Adjustable Shelves",
+          "category": "shelf",
+          "x": 5,
+          "y": 630,
+          "w": 474,
+          "h": 565,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "S1-4",
+          "code": "S1",
+          "label": "S1-4",
+          "name": "Upper Adjustable Shelves",
+          "category": "shelf",
+          "x": 484,
+          "y": 630,
+          "w": 474,
+          "h": 565,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DF1-1",
+          "code": "DF1",
+          "label": "DF1-1",
+          "name": "Bottom Drawer Fronts (320 mm)",
+          "category": "drawer_front",
+          "x": 963,
+          "y": 630,
+          "w": 496,
+          "h": 320,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DF1-2",
+          "code": "DF1",
+          "label": "DF1-2",
+          "name": "Bottom Drawer Fronts (320 mm)",
+          "category": "drawer_front",
+          "x": 1464,
+          "y": 630,
+          "w": 496,
+          "h": 320,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DB1-2",
+          "code": "DB1",
+          "label": "DB1-2",
+          "name": "Bottom Drawer Front/Back (240 mm)",
+          "category": "drawer_box",
+          "x": 1965,
+          "y": 630,
+          "w": 418,
+          "h": 240,
+          "rotated": false,
+          "grainLocked": false
+        },
+        {
+          "id": "DB1-3",
+          "code": "DB1",
+          "label": "DB1-3",
+          "name": "Bottom Drawer Front/Back (240 mm)",
+          "category": "drawer_box",
+          "x": 963,
+          "y": 955,
+          "w": 418,
+          "h": 240,
+          "rotated": false,
+          "grainLocked": false
+        },
+        {
+          "id": "DB1-4",
+          "code": "DB1",
+          "label": "DB1-4",
+          "name": "Bottom Drawer Front/Back (240 mm)",
+          "category": "drawer_box",
+          "x": 1386,
+          "y": 955,
+          "w": 418,
+          "h": 240,
+          "rotated": false,
+          "grainLocked": false
+        },
+        {
+          "id": "DB2-2",
+          "code": "DB2",
+          "label": "DB2-2",
+          "name": "Middle Drawer Front/Back (220 mm)",
+          "category": "drawer_box",
+          "x": 1809,
+          "y": 955,
+          "w": 418,
+          "h": 220,
+          "rotated": false,
+          "grainLocked": false
+        }
+      ],
+      "cuts": [
+        {
+          "orientation": "H",
+          "pos": 625,
+          "spanStart": 5,
+          "spanEnd": 2395,
+          "stage": 1,
+          "label": "Primary Rip @ 620 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 973,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 2,
+          "label": "Crosscut C2-1 @ 968"
+        },
+        {
+          "orientation": "V",
+          "pos": 1946,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 2,
+          "label": "Crosscut C2-2 @ 968"
+        },
+        {
+          "orientation": "V",
+          "pos": 2369,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 3,
+          "label": "Trim DM1-6 @ 418"
+        },
+        {
+          "orientation": "H",
+          "pos": 563,
+          "spanStart": 1951,
+          "spanEnd": 2369,
+          "stage": 4,
+          "label": "Trim DM1-6 @ 558"
+        },
+        {
+          "orientation": "V",
+          "pos": 479,
+          "spanStart": 630,
+          "spanEnd": 1195,
+          "stage": 2,
+          "label": "Crosscut S1-3 @ 474"
+        },
+        {
+          "orientation": "V",
+          "pos": 958,
+          "spanStart": 630,
+          "spanEnd": 1195,
+          "stage": 2,
+          "label": "Crosscut S1-4 @ 474"
+        },
+        {
+          "orientation": "H",
+          "pos": 950,
+          "spanStart": 963,
+          "spanEnd": 2395,
+          "stage": 3,
+          "label": "Sub-rip DF1 @ 320 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1459,
+          "spanStart": 630,
+          "spanEnd": 950,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1960,
+          "spanStart": 630,
+          "spanEnd": 950,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 870,
+          "spanStart": 1965,
+          "spanEnd": 2395,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1381,
+          "spanStart": 955,
+          "spanEnd": 1195,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1804,
+          "spanStart": 955,
+          "spanEnd": 1195,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 2227,
+          "spanStart": 955,
+          "spanEnd": 1195,
+          "stage": 4,
+          "label": ""
+        }
+      ],
+      "offcuts": [
+        {
+          "x": 1951,
+          "y": 568,
+          "w": 418,
+          "h": 57
+        },
+        {
+          "x": 1965,
+          "y": 875,
+          "w": 430,
+          "h": 75
+        },
+        {
+          "x": 2232,
+          "y": 955,
+          "w": 163,
+          "h": 240
+        }
+      ],
+      "shopSteps": [
+        "Optional 5 mm factory-edge trim on all 4 edges (usable 2390 × 1190 mm).",
+        "**Primary Rip**: Rip full length at **620 mm** → Strip A (620 mm) & Strip B (565 mm).",
+        "**Strip A (620 mm)**: Crosscut **C2-1** (`968 mm`) & **C2-2** (`968 mm`); trim right block to **DM1-6** (`418 × 558 mm`).",
+        "**Strip B (565 mm)**: Crosscut **S1-3** & **S1-4** (`474 × 565 mm`); sub-rip remaining `1432 mm` block into `320 mm` (**DF1-1, DF1-2** grain-matched + **DB1-2**) and `240 mm` (**DB1-3, DB1-4, DB2-2**)."
+      ]
+    },
+    {
+      "sheetNumber": 4,
+      "title": "Sheet 4 (16 mm) — Fixed Shelves C3/C4, Mid/Top Fronts DF2/DF3, DS3, Plinth P1",
+      "material": "birch_16mm",
+      "thickness": 16,
+      "length": 2400,
+      "width": 1200,
+      "kerf": 5,
+      "edgeTrim": 5,
+      "primaryRip": 620,
+      "utilizationGrossPct": 89.0,
+      "utilizationUsablePct": 90.1,
+      "partCount": 15,
+      "placements": [
+        {
+          "id": "C3",
+          "code": "C3",
+          "label": "C3",
+          "name": "Fixed Mid-Shelf (Zone Divider)",
+          "category": "carcass",
+          "x": 5,
+          "y": 5,
+          "w": 968,
+          "h": 620,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "C4",
+          "code": "C4",
+          "label": "C4",
+          "name": "Fixed Upper-Top Shelf (Penthouse)",
+          "category": "carcass",
+          "x": 978,
+          "y": 5,
+          "w": 968,
+          "h": 620,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DB2-3",
+          "code": "DB2",
+          "label": "DB2-3",
+          "name": "Middle Drawer Front/Back (220 mm)",
+          "category": "drawer_box",
+          "x": 1951,
+          "y": 5,
+          "w": 418,
+          "h": 220,
+          "rotated": false,
+          "grainLocked": false
+        },
+        {
+          "id": "DB3-1",
+          "code": "DB3",
+          "label": "DB3-1",
+          "name": "Top Drawer Front/Back (180 mm)",
+          "category": "drawer_box",
+          "x": 1951,
+          "y": 230,
+          "w": 418,
+          "h": 180,
+          "rotated": false,
+          "grainLocked": false
+        },
+        {
+          "id": "DB3-2",
+          "code": "DB3",
+          "label": "DB3-2",
+          "name": "Top Drawer Front/Back (180 mm)",
+          "category": "drawer_box",
+          "x": 1951,
+          "y": 415,
+          "w": 418,
+          "h": 180,
+          "rotated": false,
+          "grainLocked": false
+        },
+        {
+          "id": "DS3-1",
+          "code": "DS3",
+          "label": "DS3-1",
+          "name": "Top Drawer Sides (180 mm)",
+          "category": "drawer_box",
+          "x": 5,
+          "y": 630,
+          "w": 590,
+          "h": 180,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS3-2",
+          "code": "DS3",
+          "label": "DS3-2",
+          "name": "Top Drawer Sides (180 mm)",
+          "category": "drawer_box",
+          "x": 600,
+          "y": 630,
+          "w": 590,
+          "h": 180,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS3-3",
+          "code": "DS3",
+          "label": "DS3-3",
+          "name": "Top Drawer Sides (180 mm)",
+          "category": "drawer_box",
+          "x": 1195,
+          "y": 630,
+          "w": 590,
+          "h": 180,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS3-4",
+          "code": "DS3",
+          "label": "DS3-4",
+          "name": "Top Drawer Sides (180 mm)",
+          "category": "drawer_box",
+          "x": 1790,
+          "y": 630,
+          "w": 590,
+          "h": 180,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DF2-1",
+          "code": "DF2",
+          "label": "DF2-1",
+          "name": "Middle Drawer Fronts (270 mm)",
+          "category": "drawer_front",
+          "x": 5,
+          "y": 815,
+          "w": 496,
+          "h": 270,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DF2-2",
+          "code": "DF2",
+          "label": "DF2-2",
+          "name": "Middle Drawer Fronts (270 mm)",
+          "category": "drawer_front",
+          "x": 506,
+          "y": 815,
+          "w": 496,
+          "h": 270,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DF3-1",
+          "code": "DF3",
+          "label": "DF3-1",
+          "name": "Top Drawer Fronts (230 mm)",
+          "category": "drawer_front",
+          "x": 1007,
+          "y": 815,
+          "w": 496,
+          "h": 230,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DF3-2",
+          "code": "DF3",
+          "label": "DF3-2",
+          "name": "Top Drawer Fronts (230 mm)",
+          "category": "drawer_front",
+          "x": 1508,
+          "y": 815,
+          "w": 496,
+          "h": 230,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "P1-1",
+          "code": "P1",
+          "label": "P1-1",
+          "name": "Plinth Front & Back Rails",
+          "category": "plinth",
+          "x": 5,
+          "y": 1090,
+          "w": 1000,
+          "h": 100,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "P1-2",
+          "code": "P1",
+          "label": "P1-2",
+          "name": "Plinth Front & Back Rails",
+          "category": "plinth",
+          "x": 1010,
+          "y": 1090,
+          "w": 1000,
+          "h": 100,
+          "rotated": false,
+          "grainLocked": true
+        }
+      ],
+      "cuts": [
+        {
+          "orientation": "H",
+          "pos": 625,
+          "spanStart": 5,
+          "spanEnd": 2395,
+          "stage": 1,
+          "label": "Primary Rip @ 620 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 973,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 2,
+          "label": "Crosscut C3 @ 968"
+        },
+        {
+          "orientation": "V",
+          "pos": 1946,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 2,
+          "label": "Crosscut C4 @ 968"
+        },
+        {
+          "orientation": "H",
+          "pos": 225,
+          "spanStart": 1951,
+          "spanEnd": 2395,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 410,
+          "spanStart": 1951,
+          "spanEnd": 2395,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 2369,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 810,
+          "spanStart": 5,
+          "spanEnd": 2395,
+          "stage": 2,
+          "label": "Sub-rip DS3 @ 180 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 595,
+          "spanStart": 630,
+          "spanEnd": 810,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1190,
+          "spanStart": 630,
+          "spanEnd": 810,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1785,
+          "spanStart": 630,
+          "spanEnd": 810,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 2380,
+          "spanStart": 630,
+          "spanEnd": 810,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1085,
+          "spanStart": 5,
+          "spanEnd": 2395,
+          "stage": 2,
+          "label": "Sub-rip DF2/DF3 @ 270 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 501,
+          "spanStart": 815,
+          "spanEnd": 1085,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1002,
+          "spanStart": 815,
+          "spanEnd": 1085,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1503,
+          "spanStart": 815,
+          "spanEnd": 1085,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 2004,
+          "spanStart": 815,
+          "spanEnd": 1085,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1045,
+          "spanStart": 1007,
+          "spanEnd": 2004,
+          "stage": 4,
+          "label": "Trim DF3 to 230 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1005,
+          "spanStart": 1090,
+          "spanEnd": 1195,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 2010,
+          "spanStart": 1090,
+          "spanEnd": 1195,
+          "stage": 3,
+          "label": ""
+        }
+      ],
+      "offcuts": [
+        {
+          "x": 2009,
+          "y": 815,
+          "w": 386,
+          "h": 270
+        },
+        {
+          "x": 2015,
+          "y": 1090,
+          "w": 380,
+          "h": 105
+        }
+      ],
+      "shopSteps": [
+        "Optional 5 mm factory-edge trim on all 4 edges (usable 2390 × 1190 mm).",
+        "**Primary Rip**: Rip full length at **620 mm** → Strip A (620 mm) & Strip B (565 mm).",
+        "**Strip A (620 mm)**: Crosscut **C3** & **C4** (`968 mm` each); sub-rip remaining `444 mm` end block into **DB2-3** (`220`), **DB3-1** (`180`), and **DB3-2** (`180`), trimmed to `418 mm`.",
+        "**Strip B (565 mm)**: Sub-rip into three full-length strips: `180 mm` (**4× DS3** at `590 mm`), `270 mm` (**DF2-1, DF2-2** grain-matched + **DF3-1, DF3-2** trimmed to `230 mm`), and `105 mm` trimmed to `100 mm` (**P1-1, P1-2** at `1000 mm`)."
+      ]
+    },
+    {
+      "sheetNumber": 5,
+      "title": "Sheet 5 (16 mm) — Dividers D1/D2, DS1/DS2 Sides, Nailers N1/N2, Plinth P2",
+      "material": "birch_16mm",
+      "thickness": 16,
+      "length": 2400,
+      "width": 1200,
+      "kerf": 5,
+      "edgeTrim": 5,
+      "primaryRip": 620,
+      "utilizationGrossPct": 89.4,
+      "utilizationUsablePct": 90.5,
+      "partCount": 19,
+      "placements": [
+        {
+          "id": "D1",
+          "code": "D1",
+          "label": "D1",
+          "name": "Lower Center Vertical Divider",
+          "category": "divider",
+          "x": 5,
+          "y": 5,
+          "w": 804,
+          "h": 620,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "D2",
+          "code": "D2",
+          "label": "D2",
+          "name": "Upper Center Vertical Divider",
+          "category": "divider",
+          "x": 814,
+          "y": 5,
+          "w": 712,
+          "h": 620,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DB2-4",
+          "code": "DB2",
+          "label": "DB2-4",
+          "name": "Middle Drawer Front/Back (220 mm)",
+          "category": "drawer_box",
+          "x": 1531,
+          "y": 5,
+          "w": 418,
+          "h": 220,
+          "rotated": false,
+          "grainLocked": false
+        },
+        {
+          "id": "DB3-3",
+          "code": "DB3",
+          "label": "DB3-3",
+          "name": "Top Drawer Front/Back (180 mm)",
+          "category": "drawer_box",
+          "x": 1531,
+          "y": 230,
+          "w": 418,
+          "h": 180,
+          "rotated": false,
+          "grainLocked": false
+        },
+        {
+          "id": "DB3-4",
+          "code": "DB3",
+          "label": "DB3-4",
+          "name": "Top Drawer Front/Back (180 mm)",
+          "category": "drawer_box",
+          "x": 1531,
+          "y": 415,
+          "w": 418,
+          "h": 180,
+          "rotated": false,
+          "grainLocked": false
+        },
+        {
+          "id": "P2-1",
+          "code": "P2",
+          "label": "P2-1",
+          "name": "Plinth Side & Center Stretchers",
+          "category": "plinth",
+          "x": 1954,
+          "y": 5,
+          "w": 100,
+          "h": 538,
+          "rotated": true,
+          "grainLocked": false
+        },
+        {
+          "id": "P2-2",
+          "code": "P2",
+          "label": "P2-2",
+          "name": "Plinth Side & Center Stretchers",
+          "category": "plinth",
+          "x": 2059,
+          "y": 5,
+          "w": 100,
+          "h": 538,
+          "rotated": true,
+          "grainLocked": false
+        },
+        {
+          "id": "P2-3",
+          "code": "P2",
+          "label": "P2-3",
+          "name": "Plinth Side & Center Stretchers",
+          "category": "plinth",
+          "x": 2164,
+          "y": 5,
+          "w": 100,
+          "h": 538,
+          "rotated": true,
+          "grainLocked": false
+        },
+        {
+          "id": "DS1-1",
+          "code": "DS1",
+          "label": "DS1-1",
+          "name": "Bottom Drawer Sides (240 mm)",
+          "category": "drawer_box",
+          "x": 5,
+          "y": 630,
+          "w": 590,
+          "h": 240,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS1-2",
+          "code": "DS1",
+          "label": "DS1-2",
+          "name": "Bottom Drawer Sides (240 mm)",
+          "category": "drawer_box",
+          "x": 600,
+          "y": 630,
+          "w": 590,
+          "h": 240,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS1-3",
+          "code": "DS1",
+          "label": "DS1-3",
+          "name": "Bottom Drawer Sides (240 mm)",
+          "category": "drawer_box",
+          "x": 1195,
+          "y": 630,
+          "w": 590,
+          "h": 240,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS1-4",
+          "code": "DS1",
+          "label": "DS1-4",
+          "name": "Bottom Drawer Sides (240 mm)",
+          "category": "drawer_box",
+          "x": 1790,
+          "y": 630,
+          "w": 590,
+          "h": 240,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS2-1",
+          "code": "DS2",
+          "label": "DS2-1",
+          "name": "Middle Drawer Sides (220 mm)",
+          "category": "drawer_box",
+          "x": 5,
+          "y": 875,
+          "w": 590,
+          "h": 220,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS2-2",
+          "code": "DS2",
+          "label": "DS2-2",
+          "name": "Middle Drawer Sides (220 mm)",
+          "category": "drawer_box",
+          "x": 600,
+          "y": 875,
+          "w": 590,
+          "h": 220,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS2-3",
+          "code": "DS2",
+          "label": "DS2-3",
+          "name": "Middle Drawer Sides (220 mm)",
+          "category": "drawer_box",
+          "x": 1195,
+          "y": 875,
+          "w": 590,
+          "h": 220,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS2-4",
+          "code": "DS2",
+          "label": "DS2-4",
+          "name": "Middle Drawer Sides (220 mm)",
+          "category": "drawer_box",
+          "x": 1790,
+          "y": 875,
+          "w": 590,
+          "h": 220,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "N1",
+          "code": "N1",
+          "label": "N1",
+          "name": "Top Wall-Anchoring Nailer",
+          "category": "nailer",
+          "x": 5,
+          "y": 1100,
+          "w": 968,
+          "h": 80,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "N2-1",
+          "code": "N2",
+          "label": "N2-1",
+          "name": "Mid Wall-Anchoring Nailers",
+          "category": "nailer",
+          "x": 978,
+          "y": 1100,
+          "w": 476,
+          "h": 70,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "N2-2",
+          "code": "N2",
+          "label": "N2-2",
+          "name": "Mid Wall-Anchoring Nailers",
+          "category": "nailer",
+          "x": 1459,
+          "y": 1100,
+          "w": 476,
+          "h": 70,
+          "rotated": false,
+          "grainLocked": true
+        }
+      ],
+      "cuts": [
+        {
+          "orientation": "H",
+          "pos": 625,
+          "spanStart": 5,
+          "spanEnd": 2395,
+          "stage": 1,
+          "label": "Primary Rip @ 620 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 809,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 2,
+          "label": "Crosscut D1 @ 804"
+        },
+        {
+          "orientation": "V",
+          "pos": 1526,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 2,
+          "label": "Crosscut D2 @ 712"
+        },
+        {
+          "orientation": "V",
+          "pos": 1949,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 225,
+          "spanStart": 1531,
+          "spanEnd": 1949,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 410,
+          "spanStart": 1531,
+          "spanEnd": 1949,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 2054,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 2159,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 2264,
+          "spanStart": 5,
+          "spanEnd": 625,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 543,
+          "spanStart": 1954,
+          "spanEnd": 2264,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 870,
+          "spanStart": 5,
+          "spanEnd": 2395,
+          "stage": 2,
+          "label": "Sub-rip DS1 @ 240 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 595,
+          "spanStart": 630,
+          "spanEnd": 870,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1190,
+          "spanStart": 630,
+          "spanEnd": 870,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1785,
+          "spanStart": 630,
+          "spanEnd": 870,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 2380,
+          "spanStart": 630,
+          "spanEnd": 870,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1095,
+          "spanStart": 5,
+          "spanEnd": 2395,
+          "stage": 2,
+          "label": "Sub-rip DS2 @ 220 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 595,
+          "spanStart": 875,
+          "spanEnd": 1095,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1190,
+          "spanStart": 875,
+          "spanEnd": 1095,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1785,
+          "spanStart": 875,
+          "spanEnd": 1095,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 2380,
+          "spanStart": 875,
+          "spanEnd": 1095,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 973,
+          "spanStart": 1100,
+          "spanEnd": 1195,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1180,
+          "spanStart": 5,
+          "spanEnd": 973,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1454,
+          "spanStart": 1100,
+          "spanEnd": 1195,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1935,
+          "spanStart": 1100,
+          "spanEnd": 1195,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1170,
+          "spanStart": 978,
+          "spanEnd": 1935,
+          "stage": 4,
+          "label": ""
+        }
+      ],
+      "offcuts": [
+        {
+          "x": 2269,
+          "y": 5,
+          "w": 126,
+          "h": 620
+        },
+        {
+          "x": 1954,
+          "y": 548,
+          "w": 310,
+          "h": 77
+        },
+        {
+          "x": 1940,
+          "y": 1100,
+          "w": 455,
+          "h": 95
+        }
+      ],
+      "shopSteps": [
+        "Optional 5 mm factory-edge trim on all 4 edges (usable 2390 × 1190 mm).",
+        "**Primary Rip**: Rip full length at **620 mm** → Strip A (620 mm) & Strip B (565 mm).",
+        "**Strip A (620 mm)**: Crosscut **D1** (`804 mm`) & **D2** (`712 mm`); crosscut `418 mm` from remaining `864 mm` block and sub-rip into **DB2-4** (`220`), **DB3-3** (`180`), **DB3-4** (`180`); rip remaining `441 × 620 mm` piece into three `100 mm` strips trimmed to `538 mm` → **P2-1, P2-2, P2-3**.",
+        "**Strip B (565 mm)**: Sub-rip into `240 mm` (**4× DS1** at `590 mm`), `220 mm` (**4× DS2** at `590 mm`), and remaining `95 mm` strip → **N1** (`968 × 80 mm`) + **N2-1, N2-2** (`476 × 70 mm`)."
+      ]
+    },
+    {
+      "sheetNumber": 6,
+      "title": "Sheet 6 (4 mm Plywood) — Surface-Mounted Back Panel B1",
+      "material": "birch_4mm",
+      "thickness": 4,
+      "length": 2400,
+      "width": 1200,
+      "kerf": 5,
+      "edgeTrim": 5,
+      "primaryRip": 996,
+      "utilizationGrossPct": 65.6,
+      "utilizationUsablePct": 66.4,
+      "partCount": 1,
+      "placements": [
+        {
+          "id": "B1",
+          "code": "B1",
+          "label": "B1",
+          "name": "Back Panel (4 mm Surface-Mounted)",
+          "category": "back",
+          "x": 5,
+          "y": 5,
+          "w": 1896,
+          "h": 996,
+          "rotated": false,
+          "grainLocked": true
+        }
+      ],
+      "cuts": [
+        {
+          "orientation": "H",
+          "pos": 1001,
+          "spanStart": 5,
+          "spanEnd": 2395,
+          "stage": 1,
+          "label": "Rip B1 width @ 996 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1901,
+          "spanStart": 5,
+          "spanEnd": 1001,
+          "stage": 2,
+          "label": "Crosscut B1 length @ 1896 mm"
+        }
+      ],
+      "offcuts": [
+        {
+          "x": 5,
+          "y": 1006,
+          "w": 2390,
+          "h": 189
+        },
+        {
+          "x": 1906,
+          "y": 5,
+          "w": 489,
+          "h": 996
+        }
+      ],
+      "shopSteps": [
+        "Optional 5 mm factory-edge trim on all 4 edges (usable 2390 × 1190 mm).",
+        "**Rip**: Rip full length at **996 mm** (leaves a clean `2390 × 189 mm` offcut strip).",
+        "**Crosscut**: Crosscut at **1896 mm** → **B1** (`1896 × 996 × 4 mm`), leaving a `489 × 996 mm` spare panel."
+      ]
+    }
+  ],
+  "edgeBandingSummary": {
+    "exposedM": 26.57,
+    "optionalDrawerTopsM": 12.1,
+    "totalM": 38.67,
+    "recommendedOrderM": 44.5
+  },
+  "hardware": {
+    "bom": [
+      {
+        "category": "Slides",
+        "item": "Drawer Slides (~600 mm)",
+        "spec": "45 mm full-extension soft-close side-mount ball-bearing, 600 mm NL (12.7 mm/side, ≥35–45 kg/pair)",
+        "qty": "6 pairs (12 rails)",
+        "unit": "Existing (top up if <6)",
+        "notes": "Verify via 5-step Rail Measurement Card before cutting DB*/DM1"
+      },
+      {
+        "category": "Slides",
+        "item": "Add-On Drawer Dampers (conditional)",
+        "spec": "Universal screw/clip-on soft-close piston dampers (e.g., Blum 970A)",
+        "qty": "0 (or 6)",
+        "unit": "pcs",
+        "notes": "Required ONLY if existing rails lack soft-close (3yo finger safety)"
+      },
+      {
+        "category": "Hinges",
+        "item": "35 mm Soft-Close Cup Hinges",
+        "spec": "Full-overlay (0 mm crank), 110°, Ø35 mm cup (11.5–12.0 mm preferred: Blum 71T3550 + 973A or Salice Silentia 200)",
+        "qty": "6 (3/door)",
+        "unit": "pcs",
+        "notes": "TB=3 mm (20.5 mm center); use ≤0.8 mm low-spur carbide hinge bit!"
+      },
+      {
+        "category": "Hinges",
+        "item": "Hinge Mounting Plates",
+        "spec": "0 mm height cruciform/inline plate (37 mm setback, 32 mm pitch)",
+        "qty": "6",
+        "unit": "pcs",
+        "notes": "Match hinge brand; fasten w/ Ø3.5×13–14 mm screws"
+      },
+      {
+        "category": "Shelves",
+        "item": "Adjustable Shelf Pins",
+        "spec": "Ø5 mm metal spoon/spade pins with silicone anti-slip sleeve (8–9 mm shank)",
+        "qty": "16 (buy 20-pack)",
+        "unit": "pcs",
+        "notes": "Stagger z-columns on 16 mm D2 (60/530 vs 92/550 mm) to prevent blow-through"
+      },
+      {
+        "category": "Pulls",
+        "item": "Kid-Drawer Pulls (DF1–DF3)",
+        "spec": "Rounded solid birch/beech knobs (Ø35–40 mm) or recessed flush wood cups",
+        "qty": "6",
+        "unit": "pcs",
+        "notes": "Rounded, zero sharp metal edges at toddler eye height"
+      },
+      {
+        "category": "Pulls",
+        "item": "Upper-Door Pulls (DR1)",
+        "spec": "Matching rounded solid wood D-pulls (128 mm C-to-C)",
+        "qty": "2",
+        "unit": "pcs",
+        "notes": "Mounted high at y=1250–1378 mm (above 3yo standing reach)"
+      },
+      {
+        "category": "Safety",
+        "item": "Silicone Bumpers",
+        "spec": "Clear 2 mm thick × Ø8–10 mm self-adhesive silicone pads",
+        "qty": "16 (buy 24-pack)",
+        "unit": "pcs",
+        "notes": "2/door + 2/drawer; sets exact 2 mm front gap & prevents slam"
+      },
+      {
+        "category": "Safety",
+        "item": "Hidden Magnetic Child Locks (opt.)",
+        "spec": "Adhesive or 12 mm screw-on magnetic tot-locks + key",
+        "qty": "2 (1/door)",
+        "unit": "kit",
+        "notes": "Secures upper adult doors DR1 invisibly"
+      },
+      {
+        "category": "Anchoring",
+        "item": "Primary Anti-Tip Wall Anchors",
+        "spec": "Studs: Ø6×80 mm structural washer-head screws OR Masonry: Fischer DuoPower 8×65 + Ø6×85 screws + M6 fender washers",
+        "qty": "4+ (2 in N1, 2 in N2)",
+        "unit": "pcs",
+        "notes": "MANDATORY! Drive through 16 mm N1/N2 + 4 mm B1 into wall"
+      },
+      {
+        "category": "Anchoring",
+        "item": "Backup Top Anti-Tip Brackets",
+        "spec": "Galvanized steel L-brackets (40×40×3 mm) + fasteners",
+        "qty": "2",
+        "unit": "pcs",
+        "notes": "Hidden on top of C2 (y=2000 mm)"
+      },
+      {
+        "category": "Fasteners",
+        "item": "Carcass & Plinth Screws",
+        "spec": "Ø4.5×45–50 mm partial-thread wood screws (+ Ø4.5×35 mm for plinth)",
+        "qty": "~80 (100-pack)",
+        "unit": "pcs",
+        "notes": "Pre-drill & countersink all birch ply joints"
+      },
+      {
+        "category": "Fasteners",
+        "item": "Drawer Box Screws",
+        "spec": "Ø4×35–40 mm wood screws",
+        "qty": "~120 (150–200 pk)",
+        "unit": "pcs",
+        "notes": "Countersink 0.5 mm below outer DS* faces so slides never rub"
+      },
+      {
+        "category": "Fasteners",
+        "item": "Drawer Front Screws",
+        "spec": "Ø4×28–30 mm washer-head cabinet screws",
+        "qty": "24 (50-pack)",
+        "unit": "pcs",
+        "notes": "Through Ø6 mm adjustment holes in DB* into DF* (12–14 mm bite)"
+      },
+      {
+        "category": "Fasteners",
+        "item": "Slide Mounting Screws",
+        "spec": "Ø4×13–14 mm pan-head wood screws (MAX 14 mm!)",
+        "qty": "108–120 (150-pack)",
+        "unit": "pcs",
+        "notes": "18–20/pair; stagger 5 screws/rail on 16 mm D1"
+      },
+      {
+        "category": "Fasteners",
+        "item": "4 mm Back Fasteners (B1)",
+        "spec": "Ø3.5×20 mm washer-head screws (or 18 ga × 20 mm staples)",
+        "qty": "~80 (100-pack)",
+        "unit": "pcs",
+        "notes": "Every 120–150 mm along perimeter + C3/C4/D1/D2/N1/N2"
+      },
+      {
+        "category": "Finish",
+        "item": "Wood Glue & Child-Safe Finish",
+        "spec": "PVA D2/D3 wood glue (500 ml) + EN 71-3 waterborne matte poly / hardwax oil",
+        "qty": "1 each",
+        "unit": "set",
+        "notes": "Zero-VOC / toy-safe certified finish"
+      }
+    ],
+    "railChecklist": [
+      {
+        "step": 1,
+        "title": "Pair Count",
+        "target": "6 pairs (12 individual rails)",
+        "why": "If fewer than 6 pairs, top up matching pairs or convert Tier 3 into open toddler cubbies."
+      },
+      {
+        "step": 2,
+        "title": "Rail Family",
+        "target": "45 mm Side-Mount Ball-Bearing (default)",
+        "why": "Identifies whether side deduction is 26 mm (side-mount), 25 mm (Euro roller), or 10 mm + 13 mm recess/notch (concealed undermount)."
+      },
+      {
+        "step": 3,
+        "title": "Closed Length (NL)",
+        "target": "600 mm (fits 620 mm D_int w/ 590 mm box)",
+        "why": "550 mm → shorten DS* to 540 mm; 610 mm std fits as-is; 620–625 mm soft-close requires deeper carcass before cutting C1–C4!"
+      },
+      {
+        "step": 4,
+        "title": "Side Thickness (t_rail)",
+        "target": "12.7 mm/side (26 mm total deduction)",
+        "why": "Sets exact drawer width: W_box = 476 − (2 × t_rail rounded up); DB* = W_box − 32 mm."
+      },
+      {
+        "step": 5,
+        "title": "Soft-Close Action",
+        "target": "Integrated piston catches last 30–50 mm",
+        "why": "If non-soft-close, add 6× universal screw-on drawer dampers to protect 3-year-old fingers."
+      }
+    ],
+    "railAdjustments": [
+      {
+        "railType": "45 mm Side-Mount Ball-Bearing (600 mm — DEFAULT)",
+        "sideDeductionMm": "26 (12.7/side)",
+        "boxOuterW": "450 mm",
+        "boxInnerW": "418 mm",
+        "boxLength": "590 mm",
+        "bottomRecess": "Flush (0 mm)",
+        "sheetImpact": "Locked 5× 16 mm sheets (91.2%)"
+      },
+      {
+        "railType": "Euro Epoxy Roller (600 mm)",
+        "sideDeductionMm": "25–26 (12.5/side)",
+        "boxOuterW": "450 mm (+0.5 mm shim)",
+        "boxInnerW": "418 mm",
+        "boxLength": "590 mm",
+        "bottomRecess": "Flush (0 mm)",
+        "sheetImpact": "Zero changes — still 5× 16 mm sheets"
+      },
+      {
+        "railType": "Concealed Undermount (Blum/Hettich 600 mm)",
+        "sideDeductionMm": "10 (outer W = bay − 10)",
+        "boxOuterW": "466 mm (ply ≤16.0 mm!)",
+        "boxInnerW": "434 mm",
+        "boxLength": "590 mm (exact NL−10)",
+        "bottomRecess": "13 mm recessed up + rear notch",
+        "sheetImpact": "6× 16 mm sheets OR keep 5× 16 mm w/ separate 9–12 mm bottoms (or W=980 mm)"
+      },
+      {
+        "railType": "Shorter 550 mm Side-Mount",
+        "sideDeductionMm": "26 (12.7/side)",
+        "boxOuterW": "450 mm",
+        "boxInnerW": "418 mm",
+        "boxLength": "540 mm",
+        "bottomRecess": "Flush (0 mm)",
+        "sheetImpact": "Still 5× 16 mm sheets (extra margin)"
+      },
+      {
+        "railType": "24\" Imperial Side-Mount (610 mm std)",
+        "sideDeductionMm": "26 (12.7/side)",
+        "boxOuterW": "450 mm",
+        "boxInnerW": "418 mm",
+        "boxLength": "590 mm (or 595 mm)",
+        "bottomRecess": "Flush (0 mm)",
+        "sheetImpact": "Still 5× 16 mm sheets inside 620 mm D_int"
+      }
+    ]
+  },
+  "assembly": {
+    "phases": [
+      {
+        "phase": 1,
+        "title": "Sheet Breakdown & Labeling",
+        "summary": "Break down all 5× 16 mm sheets using one identical 620 mm primary rip, plus the 4 mm back sheet.",
+        "steps": [
+          "Measure your existing ~60 cm rails using the 5-step Rail Measurement Card before cutting DB1–DB3, DS1–DS3, and DM1 (all carcass, plinth, shelf, nailer, door, front, and back panels can be cut immediately).",
+          "Optional 5 mm clean-up trim on all 4 sheet edges (usable 2390 × 1190 mm).",
+          "Set rip fence / track saw parallel guide to 620 mm ONCE and rip all five 16 mm sheets into Strip A (620 mm) + Strip B (565 mm).",
+          "Follow the Sheet 1–6 guillotine crosscut and sub-rip sequence in the Sheet Nesting tab, labeling every panel immediately with painter's tape.",
+          "Keep DR1-1/2 and each DF* pair in cut sequence for continuous grain matching."
+        ]
+      },
+      {
+        "phase": 2,
+        "title": "Edge Prep, Shelf-Pin Grid & Hinge Boring (Pre-Assembly)",
+        "summary": "Drill all blind holes and apply optional edge banding while panels lie flat on the bench.",
+        "steps": [
+          "Ease all exposed birch edges with 180–220 grit sandpaper (R2 mm radius on toddler-zone fronts and pulls), or apply birch veneer edge banding (~26.6 m exposed / ~38.7 m incl. drawer tops).",
+          "Drill staggered Ø5 mm × 10 mm blind shelf-pin columns (32 mm pitch, 13 holes from y=1086 to y=1470 mm): Left bay at z=60 & 530 mm from front; Right bay at z=92 & 550 mm (prevents blow-through in 16 mm D2!).",
+          "Strike horizontal drawer slide centerlines on C1-1, C1-2, and both faces of D1 at Δy = 140, 437, and 690 mm above C2 top, with 2 mm front setback.",
+          "TEST-BORE one Ø35 mm cup in 16 mm scrap first! Bore 3 cups per DR1 (20.5 mm from outer edge; 100, 650, and 968 mm from bottom edge) to 11.5–12.0 mm depth (max 13.0 mm ONLY with ≤0.8 mm low-spur hinge bit + depth stop)."
+        ]
+      },
+      {
+        "phase": 3,
+        "title": "Plinth Base Assembly & Leveling",
+        "summary": "Build the 100 mm recessed plinth and level it in the cabinet's final room position.",
+        "steps": [
+          "Glue and screw P1 front/back rails (1000×100) into the ends of the three P2 stretchers (538×100) placed flush left (x=0..16), flush right (x=984..1000), and center (x=492..508 under D1).",
+          "If clearing a rear wall baseboard, notch rear bottom corners of P2 and shift rear P1 forward by baseboard thickness.",
+          "Level the plinth front-to-back and side-to-side in its final room spot using shims if needed."
+        ]
+      },
+      {
+        "phase": 4,
+        "title": "Main Carcass, Wall Nailers & Squaring with 4 mm Back (B1)",
+        "summary": "Assemble face-down, install N1/N2 nailers, and permanently square the carcass with B1.",
+        "steps": [
+          "Build the center spine first: glue and screw C2 (bottom) → D1 → C3 → D2 → C4 centered at x=492..508 mm (476 mm equal bays).",
+          "Attach outer sides C1-1 and C1-2 across C2 (bottom), C3, C4, and C2 (top) with glue + 4–5× Ø4.5×50 mm screws per joint; verify bay widths measure 476 ± 0.5 mm.",
+          "Glue and screw N1 (968×80) tight under top panel C2 and 2× N2 (476×70) tight above C3, strictly flush with the rear carcass edges.",
+          "Check rear outer diagonals (target 2147.1 mm, equal within ≤1 mm), glue rear edges, center 4 mm B1 (1896×996, 2 mm inset perimeter), and fasten every 120–150 mm around perimeter + C3/C4/D1/D2/N1/N2.",
+          "Stand carcass onto the leveled plinth (flush sides/rear, 50 mm front toe-kick) and screw down through C2 into P1/P2."
+        ]
+      },
+      {
+        "phase": 5,
+        "title": "Drawer Slides, 6 Drawer Boxes & Overlay Fronts",
+        "summary": "Install staggered rails, glue/screw zero-sag 16 mm drawer boxes, and align asymmetric fronts.",
+        "steps": [
+          "Mount outer 600 mm slide members at Δy=140 / 437 / 690 mm (2 mm front setback) with Ø4×13–14 mm screws (MAX 14 mm!). Stagger screws on opposite faces of 16 mm D1 (left: 37/165/293/421/549 mm; right: 69/197/325/453/581 mm).",
+          "Assemble all 6 drawer boxes (450×590 mm outer) with glue + countersunk Ø4×35–40 mm screws (sink heads 0.5 mm below outer DS* faces), gluing and screwing 16 mm DM1 bottoms flush inside (or 13 mm recessed up for undermounts).",
+          "Mount inner slide rails centered on DS* faces, click boxes in, and verify smooth glide.",
+          "Drill 4× Ø6 mm adjustment holes in each DB* front, stick 2 mm silicone bumpers, align DF1→DF2→DF3 from bottom up with 3 mm shims (27 mm outer / 19 mm inner overhang), and fasten with Ø4×28–30 mm washer-head screws. Mount the 6 toddler-safe wood pulls."
+        ]
+      },
+      {
+        "phase": 6,
+        "title": "Door Hanging, Mandatory Wall Anchoring & Finish",
+        "summary": "Hang soft-close doors, anchor safely to the structural wall, seat shelves, and apply child-safe finish.",
+        "steps": [
+          "Mount 0 mm hinge plates on C1 (z=37 mm; y=1030, 1580, 1898 mm), snap on DR1-1 & DR1-2, and dial 3-way cams to exact 2 mm outer/top reveals and 4 mm center & zone gaps.",
+          "Install 2 mm bumpers, adult door pulls at y=1250–1378 mm, and optional hidden magnetic child locks.",
+          "MANDATORY ANTI-TIP ANCHORING: Before loading any toys, drive ≥4 primary structural anchors through 16 mm N1 (×2) and N2 (×2) + 4 mm B1 into wall studs or masonry plugs, plus 2 hidden steel L-brackets on top of C2.",
+          "Insert 16× Ø5 mm shelf pins and drop in the four S1 adjustable shelves (474×565 mm).",
+          "Finish all exposed birch surfaces with 2–3 thin coats of EN 71-3 child-safe waterborne matte polyurethane or hardwax oil."
+        ]
+      }
+    ],
+    "safetyChecklist": [
+      "Minimum 4 primary wall anchors driven through 16 mm birch nailers N1/N2 + 4 mm B1 into wall studs or masonry (never rely on 4 mm B1 alone!).",
+      "2 backup steel L-brackets anchored on top of C2 (y=2000 mm).",
+      "Soft-close dampers active on ALL 6 drawers and BOTH upper doors to protect 3-year-old fingers.",
+      "All toddler-zone pulls (DF1–DF3) are rounded solid wood or flush recessed (no sharp metal corners).",
+      "Upper adult door pulls mounted high at y=1250–1378 mm (above 3yo standing reach), with optional hidden magnetic locks.",
+      "All exposed birch edges sanded smooth (R2 mm radius) and coated in EN 71-3 certified toy-safe finish."
+    ]
+  }
+}

@@ -1,0 +1,319 @@
+/**
+ * Interactive 2D Sheet Nesting & Shop Cut Sequence Viewer
+ * Renders exact millimeter SVG sheet layouts from `project.sheets` with trim borders,
+ * kerf spacing, primary rip lines, grain arrows, offcuts, hover info, and click-to-3D.
+ */
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatInlineMarkdown(str) {
+  return escapeHtml(str)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code class="mono" style="background:rgba(255,255,255,0.08);padding:1px 5px;border-radius:3px;font-size:11.5px;">$1</code>');
+}
+
+const CATEGORY_COLORS = [
+  '#d8b686',
+  '#c9a270',
+  '#e0c49a',
+  '#c29c6d',
+  '#d3ae7f',
+  '#b99262',
+];
+
+function colorForCode(code) {
+  let h = 0;
+  const s = String(code || '');
+  for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+  return CATEGORY_COLORS[Math.abs(h) % CATEGORY_COLORS.length];
+}
+
+export class SheetsUI {
+  constructor(callbacks = {}) {
+    this.callbacks = callbacks;
+    this.project = null;
+    this.activeIdx = 0;
+
+    this.els = {
+      pills: document.getElementById('sheet-pills'),
+      kpis: document.getElementById('sheets-summary-kpis'),
+      title: document.getElementById('sheet-active-title'),
+      meta: document.getElementById('sheet-active-meta'),
+      stage: document.getElementById('sheet-svg-stage'),
+      hoverBar: document.getElementById('sheet-hover-bar'),
+      steps: document.getElementById('sheet-cut-steps'),
+      partsList: document.getElementById('sheet-parts-list'),
+      svgBtn: document.getElementById('btn-view-sheets-svg'),
+      tabBadge: document.getElementById('tab-sheets-count'),
+    };
+
+    this.els.svgBtn?.addEventListener('click', () => {
+      const svgPath = this.project?.schematics?.svgFiles?.sheets;
+      if (svgPath && this.callbacks.onOpenSvg) {
+        this.callbacks.onOpenSvg(svgPath, 'Sheet Nesting Vector Blueprint');
+      }
+    });
+  }
+
+  setProject(project) {
+    this.project = project;
+    this.activeIdx = 0;
+    const sheets = project.sheets || [];
+
+    if (this.els.tabBadge) {
+      this.els.tabBadge.textContent = String(sheets.length);
+    }
+    if (this.els.svgBtn) {
+      this.els.svgBtn.classList.toggle('hidden', !project.schematics?.svgFiles?.sheets);
+    }
+
+    this._renderPills();
+    this._renderKpis();
+    this.renderSheet(0);
+  }
+
+  _renderPills() {
+    if (!this.els.pills) return;
+    const sheets = this.project?.sheets || [];
+    this.els.pills.innerHTML = sheets.map((s, idx) => {
+      const num = s.sheetNumber ?? idx + 1;
+      const pct = s.utilizationGrossPct ?? s.utilizationPct ?? 0;
+      return `
+        <button class="sheet-pill ${idx === this.activeIdx ? 'active' : ''}" data-sheet-idx="${idx}">
+          <span>Sheet ${escapeHtml(num)}</span>
+          <span class="sheet-pill-pct">${Number(pct).toFixed(1)}%</span>
+        </button>
+      `;
+    }).join('');
+
+    this.els.pills.querySelectorAll('.sheet-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.renderSheet(Number(btn.dataset.sheetIdx));
+      });
+    });
+  }
+
+  _renderKpis() {
+    if (!this.els.kpis) return;
+    const sheets = this.project?.sheets || [];
+    if (!sheets.length) {
+      this.els.kpis.innerHTML = '';
+      return;
+    }
+
+    const avgGross = sheets.reduce((a, s) => a + (s.utilizationGrossPct ?? s.utilizationPct ?? 0), 0) / sheets.length;
+    const totalParts = sheets.reduce((a, s) => a + (s.partCount ?? s.placements?.length ?? 0), 0);
+    const first = sheets[0];
+    const sheetL = first.length ?? first.width ?? 2400;
+    const sheetW = first.length ? first.width : first.height ?? 1200;
+
+    const kpis = [
+      { label: 'Total Sheets', value: String(sheets.length), sub: `${sheetL} × ${sheetW} mm stock` },
+      { label: 'Avg Utilization', value: `${avgGross.toFixed(1)}%`, sub: 'Gross sheet area yield' },
+      { label: 'Nested Parts', value: String(totalParts), sub: `Kerf ${first.kerf ?? 5} mm · Trim ${first.edgeTrim ?? first.trim ?? 5} mm` },
+      { label: 'Cut Strategy', value: 'Rip → Crosscut', sub: 'Guillotine panel-saw safe' },
+    ];
+
+    this.els.kpis.innerHTML = kpis.map((k) => `
+      <div class="kpi-card">
+        <div class="kpi-label">${escapeHtml(k.label)}</div>
+        <div class="kpi-value">${escapeHtml(k.value)}</div>
+        <div class="kpi-sub">${escapeHtml(k.sub)}</div>
+      </div>
+    `).join('');
+  }
+
+  renderSheet(idx) {
+    const sheets = this.project?.sheets || [];
+    const sheet = sheets[idx];
+    if (!sheet) return;
+    this.activeIdx = idx;
+
+    this.els.pills?.querySelectorAll('.sheet-pill').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.sheetIdx) === idx);
+    });
+
+    const sheetL = sheet.length ?? sheet.width ?? 2400;
+    const sheetW = sheet.length ? sheet.width : (sheet.height ?? 1200);
+    const trim = sheet.edgeTrim ?? sheet.trim ?? 5;
+    const kerf = sheet.kerf ?? 5;
+    const grossPct = sheet.utilizationGrossPct ?? sheet.utilizationPct ?? 0;
+    const usablePct = sheet.utilizationUsablePct;
+
+    if (this.els.title) {
+      this.els.title.textContent = sheet.title || `Sheet ${sheet.sheetNumber ?? idx + 1}`;
+    }
+    if (this.els.meta) {
+      const matName = this.project.materials?.[sheet.material]?.name || sheet.material || '';
+      const usableStr = typeof usablePct === 'number' ? ` · ${usablePct.toFixed(1)}% usable` : '';
+      this.els.meta.textContent = `${matName} (${sheet.thickness ?? ''} mm) · ${sheetL} × ${sheetW} mm · ${grossPct.toFixed(1)}% gross${usableStr} · ${sheet.placements?.length || 0} parts`;
+    }
+
+    // Build crisp SVG with margin for ruler ticks
+    const margin = 70;
+    const vbW = sheetL + margin * 2;
+    const vbH = sheetW + margin * 2;
+    const placements = sheet.placements || [];
+    const offcuts = sheet.offcuts || [];
+
+    const partRectsSvg = placements.map((pl, i) => {
+      const fill = colorForCode(pl.code);
+      const pw = pl.w;
+      const ph = pl.h;
+      const cx = pl.x + pw / 2;
+      const cy = pl.y + ph / 2;
+      const fontSize = Math.max(20, Math.min(44, Math.min(pw, ph) * 0.16));
+      const subFont = Math.max(15, fontSize * 0.62);
+      const showDims = pw >= 160 && ph >= 95;
+      const showGrain = pw >= 150 && ph >= 120;
+
+      // Grain arrow along sheet X (length) unless rotated/vertical
+      const grainVert = pl.grainDir === 'y';
+      const arrowLen = Math.min(pw, ph) * 0.24;
+      const grainSvg = showGrain
+        ? (grainVert
+          ? `<line x1="${cx}" y1="${cy + fontSize * 0.9}" x2="${cx}" y2="${cy + fontSize * 0.9 + arrowLen}" stroke="#4a3319" stroke-width="2.5" opacity="0.55" />`
+          : `<line x1="${cx - arrowLen}" y1="${cy + fontSize * 1.05}" x2="${cx + arrowLen}" y2="${cy + fontSize * 1.05}" stroke="#4a3319" stroke-width="2.5" opacity="0.55" />`)
+        : '';
+
+      return `
+        <g class="sheet-part-rect" data-pl-idx="${i}">
+          <rect x="${pl.x}" y="${pl.y}" width="${pw}" height="${ph}" rx="3"
+                fill="${fill}" stroke="#5b3f1e" stroke-width="3" />
+          <text x="${cx}" y="${showDims ? cy - subFont * 0.35 : cy + fontSize * 0.32}"
+                text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700"
+                font-size="${fontSize}" fill="#1b140b">${escapeHtml(pl.code)}</text>
+          ${showDims ? `<text x="${cx}" y="${cy + subFont * 0.95}" text-anchor="middle"
+                font-family="ui-monospace, monospace" font-size="${subFont}" fill="#3a2914">${Math.round(pw)}×${Math.round(ph)}</text>` : ''}
+          ${grainSvg}
+        </g>
+      `;
+    }).join('');
+
+    // Offcut zones
+    const offcutsSvg = offcuts.map((oc) => {
+      const showLabel = oc.w >= 140 && oc.h >= 70;
+      const dimsText = `${Math.round(oc.w)}×${Math.round(oc.h)}`;
+      const fullText = oc.w >= 340 ? `${oc.label || 'Offcut'} (${dimsText})` : dimsText;
+      const ocFont = Math.max(16, Math.min(24, (oc.w * 0.82) / Math.max(fullText.length * 0.62, 1), oc.h * 0.36));
+      return `
+      <g>
+        <rect x="${oc.x}" y="${oc.y}" width="${oc.w}" height="${oc.h}"
+              fill="rgba(52, 211, 153, 0.1)" stroke="#34d399" stroke-width="2.5" stroke-dasharray="14 10" />
+        ${showLabel ? `<text x="${oc.x + oc.w / 2}" y="${oc.y + oc.h / 2 + ocFont * 0.32}" text-anchor="middle"
+              font-family="ui-monospace, monospace" font-size="${ocFont.toFixed(1)}" fill="#6ee7b7" opacity="0.85">${escapeHtml(fullText)}</text>` : ''}
+      </g>
+    `;
+    }).join('');
+
+    // Primary rip line (if present)
+    let ripSvg = '';
+    const rip = sheet.primaryRip;
+    if (rip) {
+      if (typeof rip === 'number') {
+        const ripY = trim + rip + kerf / 2;
+        ripSvg = `
+          <line x1="-25" y1="${ripY}" x2="${sheetL + 25}" y2="${ripY}" stroke="#38bdf8" stroke-width="5" stroke-dasharray="22 12" />
+          <text x="${sheetL - 16}" y="${ripY - 14}" text-anchor="end" font-family="ui-monospace, monospace" font-size="24" font-weight="700" fill="#38bdf8">PRIMARY RIP @ ${rip} mm</text>
+        `;
+      } else if (typeof rip === 'object') {
+        const pos = rip.pos ?? rip.y ?? rip.x;
+        const axis = rip.axis || (rip.y !== undefined ? 'y' : 'x');
+        if (typeof pos === 'number') {
+          if (axis === 'y') {
+            ripSvg = `
+              <line x1="-25" y1="${pos}" x2="${sheetL + 25}" y2="${pos}" stroke="#38bdf8" stroke-width="5" stroke-dasharray="22 12" />
+              <text x="${sheetL - 16}" y="${pos - 14}" text-anchor="end" font-family="ui-monospace, monospace" font-size="24" font-weight="700" fill="#38bdf8">${escapeHtml(rip.label || `PRIMARY RIP @ ${pos} mm`)}</text>
+            `;
+          } else {
+            ripSvg = `
+              <line x1="${pos}" y1="-25" x2="${pos}" y2="${sheetW + 25}" stroke="#38bdf8" stroke-width="5" stroke-dasharray="22 12" />
+              <text x="${pos + 14}" y="36" text-anchor="start" font-family="ui-monospace, monospace" font-size="24" font-weight="700" fill="#38bdf8">${escapeHtml(rip.label || `PRIMARY RIP @ ${pos} mm`)}</text>
+            `;
+          }
+        }
+      }
+    }
+
+    // Ruler ticks along top & left
+    let rulersSvg = '';
+    for (let x = 0; x <= sheetL; x += 200) {
+      rulersSvg += `<line x1="${x}" y1="-16" x2="${x}" y2="0" stroke="#64748b" stroke-width="2" />`;
+      rulersSvg += `<text x="${x}" y="-24" text-anchor="middle" font-family="ui-monospace, monospace" font-size="22" fill="#94a3b8">${x}</text>`;
+    }
+    for (let y = 0; y <= sheetW; y += 200) {
+      rulersSvg += `<line x1="-16" y1="${y}" x2="0" y2="${y}" stroke="#64748b" stroke-width="2" />`;
+      rulersSvg += `<text x="-22" y="${y + 7}" text-anchor="end" font-family="ui-monospace, monospace" font-size="22" fill="#94a3b8">${y}</text>`;
+    }
+
+    this.els.stage.innerHTML = `
+      <svg viewBox="${-margin} ${-margin} ${vbW} ${vbH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheet ${sheet.sheetNumber ?? idx + 1} nesting layout">
+        <!-- Sheet outer stock -->
+        <rect x="0" y="0" width="${sheetL}" height="${sheetW}" fill="#242c38" stroke="#94a3b8" stroke-width="4" />
+        <!-- Edge trim perimeter -->
+        <rect x="${trim}" y="${trim}" width="${sheetL - trim * 2}" height="${sheetW - trim * 2}"
+              fill="#1a202a" stroke="#f87171" stroke-width="2.5" stroke-dasharray="10 8" />
+        ${offcutsSvg}
+        ${partRectsSvg}
+        ${ripSvg}
+        ${rulersSvg}
+        <text x="${sheetL / 2}" y="${sheetW + 46}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="24" fill="#94a3b8">
+          Sheet Length: ${sheetL} mm (Primary Grain Direction →) · Kerf: ${kerf} mm · Trim: ${trim} mm
+        </text>
+      </svg>
+    `;
+
+    // Hover & click handlers on SVG parts
+    const resolvePartId = (pl) => {
+      if (pl.id) return pl.id;
+      if (pl.partId) return pl.partId;
+      const found = (this.project.parts || []).find((p) => !p.isHardware && p.code === pl.code);
+      return found ? found.id : null;
+    };
+
+    this.els.stage.querySelectorAll('.sheet-part-rect').forEach((g) => {
+      const pl = placements[Number(g.dataset.plIdx)];
+      g.addEventListener('mouseenter', () => {
+        if (this.els.hoverBar) {
+          this.els.hoverBar.textContent = `${pl.code} — ${pl.label || pl.name || ''} | Cut: ${Math.round(pl.w)} × ${Math.round(pl.h)} mm | Sheet Pos: (${Math.round(pl.x)}, ${Math.round(pl.y)}) mm${pl.rotated ? ' [Rotated]' : ''}`;
+        }
+      });
+      g.addEventListener('click', () => {
+        const pid = resolvePartId(pl);
+        if (pid && this.callbacks.onFocusPart3D) this.callbacks.onFocusPart3D(pid);
+      });
+    });
+
+    // Cut steps
+    const steps = sheet.shopSteps || sheet.cutSequence || [];
+    if (this.els.steps) {
+      this.els.steps.innerHTML = steps.length
+        ? steps.map((st) => `<li>${formatInlineMarkdown(st)}</li>`).join('')
+        : '<li class="muted-meta">Rip full sheet along primary rip line first, then crosscut parts to exact length.</li>';
+    }
+
+    // Sidebar parts list
+    if (this.els.partsList) {
+      this.els.partsList.innerHTML = placements.map((pl, i) => `
+        <div class="sheet-part-row" data-pl-idx="${i}">
+          <span><span class="code-pill">${escapeHtml(pl.code)}</span> ${escapeHtml(pl.label || '')}</span>
+          <span class="mono muted-meta">${Math.round(pl.w)}×${Math.round(pl.h)}</span>
+        </div>
+      `).join('');
+
+      this.els.partsList.querySelectorAll('.sheet-part-row').forEach((row) => {
+        const pl = placements[Number(row.dataset.plIdx)];
+        row.addEventListener('click', () => {
+          const pid = resolvePartId(pl);
+          if (pid && this.callbacks.onFocusPart3D) this.callbacks.onFocusPart3D(pid);
+        });
+      });
+    }
+  }
+}

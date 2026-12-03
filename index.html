@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Woodwork Studio — Interactive 3D CAD &amp; Cutlist Visualizer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151a21'/%3E%3Cpath d='M16 5L6 10l10 5 10-5-10-5zM6 21l10 5 10-5M6 15.5l10 5 10-5' fill='none' stroke='%23eab36b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js",
+        "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Woodwork Studio</span>
+          <span id="project-subtitle" class="brand-subtitle">Loading project...</span>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Workspace Views">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="viewport">
+          <span class="tab-dot"></span>3D &amp; Schematics
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="cutlist">
+          Cutlist <span id="tab-cutlist-count" class="tab-badge">—</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="sheets">
+          Sheet Nesting <span id="tab-sheets-count" class="tab-badge">—</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="specs">
+          Hardware &amp; Docs
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div id="header-dims" class="dims-pill" title="Overall dimensions (W × H × D)">—</div>
+        <label class="project-picker" title="Switch woodworking project">
+          <span class="sr-only">Project</span>
+          <select id="project-select" aria-label="Select project"></select>
+        </label>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- TAB 1: 3D MODEL & SCHEMATICS -->
+      <section id="view-viewport" class="tab-panel active" role="tabpanel">
+        <div class="viewport-layout">
+          <div id="viewport-stage" class="viewport-stage">
+            <div id="canvas-mount" class="canvas-mount"></div>
+
+            <!-- Top-left camera bar -->
+            <div class="viewport-toolbar viewport-toolbar-left">
+              <div class="btn-group" role="group" aria-label="Camera Presets">
+                <button class="cam-btn active" data-cam="iso" title="Isometric 3/4 view">Iso</button>
+                <button class="cam-btn" data-cam="front" title="Front elevation view">Front</button>
+                <button class="cam-btn" data-cam="internal" title="Front internal view (fades fronts)">Internal</button>
+                <button class="cam-btn" data-cam="side" title="Right side section view">Side</button>
+                <button class="cam-btn" data-cam="top" title="Top plan view">Top</button>
+              </div>
+              <div class="toolbar-sep"></div>
+              <button id="btn-projection" class="tool-pill" title="Toggle Perspective / Orthographic camera">Persp</button>
+              <button id="btn-reset-cam" class="tool-pill" title="Reset camera framing">Reset</button>
+            </div>
+
+            <!-- Top-right quick toggles -->
+            <div class="viewport-toolbar viewport-toolbar-right">
+              <button id="btn-toggle-zones" class="tool-pill" title="Toggle ergonomic zone bands">Zones</button>
+              <button id="btn-toggle-dims" class="tool-pill active" title="Toggle outer 3D dimension callouts">Dims</button>
+              <button id="btn-toggle-edges" class="tool-pill active" title="Toggle panel seam outlines">Seams</button>
+              <button id="btn-toggle-grid" class="tool-pill active" title="Toggle floor millimeter grid">Grid</button>
+              <button id="btn-toggle-drawer" class="tool-pill panel-collapse-btn" title="Toggle controls sidebar">Controls</button>
+            </div>
+
+            <!-- Bottom-left hint -->
+            <div class="viewport-hint">
+              <span><strong>Click</strong> door/drawer to open</span>
+              <span>&middot;</span>
+              <span><strong>Click</strong> panel to inspect</span>
+              <span>&middot;</span>
+              <span><strong>Drag</strong> orbit &middot; <strong>Scroll</strong> zoom</span>
+            </div>
+
+            <!-- Bottom-right Part Inspector -->
+            <aside id="part-inspector" class="part-inspector hidden" aria-live="polite">
+              <div class="inspector-header">
+                <div>
+                  <span id="insp-code" class="insp-code">—</span>
+                  <span id="insp-category" class="insp-cat">—</span>
+                </div>
+                <div class="inspector-header-actions">
+                  <span id="insp-pin-badge" class="insp-pin hidden">Pinned</span>
+                  <button id="insp-close" class="icon-btn" title="Clear selection">&times;</button>
+                </div>
+              </div>
+              <h3 id="insp-name" class="insp-name">—</h3>
+              <div id="insp-grid" class="insp-grid"></div>
+              <p id="insp-notes" class="insp-notes hidden"></p>
+              <div class="inspector-footer">
+                <button id="insp-toggle-mech" class="btn-mini hidden">Toggle Open</button>
+                <button id="insp-goto-cutlist" class="btn-mini">View in Cutlist</button>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Right Controls Sidebar -->
+          <aside id="control-panel" class="control-panel">
+            <!-- Section: Kinematics -->
+            <div class="ctrl-section">
+              <div class="ctrl-section-head">
+                <h2>Doors &amp; Drawers</h2>
+                <div class="quick-pair">
+                  <button id="btn-open-all" class="btn-xs btn-accent">Open All</button>
+                  <button id="btn-close-all" class="btn-xs">Close All</button>
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>Doors Open</span>
+                  <output id="val-doors">0%</output>
+                </div>
+                <input id="slider-doors" type="range" min="0" max="100" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>Drawers Open</span>
+                  <output id="val-drawers">0%</output>
+                </div>
+                <input id="slider-drawers" type="range" min="0" max="100" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>Exploded View</span>
+                  <output id="val-explode">0%</output>
+                </div>
+                <input id="slider-explode" type="range" min="0" max="100" value="0" />
+              </div>
+
+              <div id="mechanism-chips" class="mech-chips-wrap"></div>
+            </div>
+
+            <!-- Section: Opacity -->
+            <div class="ctrl-section">
+              <div class="ctrl-section-head">
+                <h2>Layer Opacity</h2>
+                <button id="btn-reset-opacity" class="btn-xs">Reset</button>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>Cabinet Body</span>
+                  <output id="val-opacity-body">100%</output>
+                </div>
+                <input id="slider-opacity-body" type="range" min="0" max="100" value="100" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>Doors &amp; Fronts</span>
+                  <output id="val-opacity-front">100%</output>
+                </div>
+                <input id="slider-opacity-front" type="range" min="0" max="100" value="100" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>Schematics Overlay</span>
+                  <output id="val-opacity-schematics">85%</output>
+                </div>
+                <input id="slider-opacity-schematics" type="range" min="0" max="100" value="85" />
+              </div>
+
+              <label class="check-row">
+                <input id="chk-hardware" type="checkbox" checked />
+                <span>Show Hardware (rails, hinges, pulls)</span>
+              </label>
+            </div>
+
+            <!-- Section: Schematics Overlays -->
+            <div class="ctrl-section">
+              <div class="ctrl-section-head">
+                <h2>Schematics &amp; Zones</h2>
+                <button id="btn-open-svg-modal" class="btn-xs btn-cyan">2D SVG</button>
+              </div>
+
+              <div id="schematic-toggles" class="schematic-toggles">
+                <button class="schem-chip" data-schematic="front_elevation">Front Elevation</button>
+                <button class="schem-chip" data-schematic="internal_layout">Internal Layout</button>
+                <button class="schem-chip" data-schematic="side_section">Side Section</button>
+              </div>
+
+              <label class="check-row">
+                <input id="chk-zones" type="checkbox" />
+                <span>Show Ergonomic Zones</span>
+              </label>
+
+              <div id="zone-legend" class="zone-legend hidden"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: CUTLIST -->
+      <section id="view-cutlist" class="tab-panel" role="tabpanel">
+        <div class="page-scroll">
+          <div id="cutlist-kpis" class="kpi-grid"></div>
+
+          <div class="toolbar-card">
+            <div class="filter-group">
+              <input id="cutlist-search" type="search" class="text-input" placeholder="Search code, part name, notes..." />
+              <select id="cutlist-cat" class="select-input"><option value="">All categories</option></select>
+              <select id="cutlist-sheet" class="select-input"><option value="">All sheets</option></select>
+              <select id="cutlist-mat" class="select-input"><option value="">All materials</option></select>
+            </div>
+            <div class="filter-actions">
+              <span id="cutlist-result-count" class="muted-meta"></span>
+              <button id="btn-export-csv" class="btn-primary">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <table class="data-table" id="cutlist-table">
+              <thead>
+                <tr>
+                  <th data-sort="code">Code</th>
+                  <th data-sort="name">Part Name</th>
+                  <th data-sort="category">Category</th>
+                  <th data-sort="cutL">Cut Size (L × W × T mm)</th>
+                  <th data-sort="material">Material</th>
+                  <th data-sort="grainAxis">Grain</th>
+                  <th data-sort="sheet">Sheet</th>
+                  <th data-sort="edgeBanding">Edge Banding</th>
+                  <th class="col-action">3D</th>
+                </tr>
+              </thead>
+              <tbody id="cutlist-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SHEET NESTING -->
+      <section id="view-sheets" class="tab-panel" role="tabpanel">
+        <div class="page-scroll">
+          <div class="sheets-header-bar">
+            <div id="sheet-pills" class="sheet-pills"></div>
+            <div class="sheets-header-actions">
+              <button id="btn-view-sheets-svg" class="btn-secondary">View Vector Blueprint SVG</button>
+            </div>
+          </div>
+
+          <div id="sheets-summary-kpis" class="kpi-grid"></div>
+
+          <div class="sheets-grid">
+            <div class="sheet-canvas-card">
+              <div class="sheet-canvas-head">
+                <div>
+                  <h2 id="sheet-active-title">Sheet —</h2>
+                  <span id="sheet-active-meta" class="muted-meta">—</span>
+                </div>
+                <div class="sheet-legend">
+                  <span class="leg-item"><i class="leg-swatch swatch-part"></i>Part</span>
+                  <span class="leg-item"><i class="leg-swatch swatch-rip"></i>Primary Rip</span>
+                  <span class="leg-item"><i class="leg-swatch swatch-trim"></i>Edge Trim</span>
+                  <span class="leg-item"><i class="leg-swatch swatch-offcut"></i>Offcut</span>
+                </div>
+              </div>
+              <div id="sheet-svg-stage" class="sheet-svg-stage"></div>
+              <div id="sheet-hover-bar" class="sheet-hover-bar">Hover any part on the sheet for exact coordinates &amp; cut dimensions; click to inspect in 3D.</div>
+            </div>
+
+            <aside class="sheet-sidebar-card">
+              <h3>Shop Cut Sequence</h3>
+              <ol id="sheet-cut-steps" class="cut-steps-list"></ol>
+              <h3 class="mt-lg">Parts on This Sheet</h3>
+              <div id="sheet-parts-list" class="sheet-parts-list"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: HARDWARE & DOCS -->
+      <section id="view-specs" class="tab-panel" role="tabpanel">
+        <div class="page-scroll specs-layout">
+          <div id="specs-overview" class="specs-card"></div>
+          <div id="specs-docs" class="specs-card"></div>
+          <div id="specs-bom" class="specs-card specs-full"></div>
+          <div id="specs-rail-checklist" class="specs-card"></div>
+          <div id="specs-rail-table" class="specs-card"></div>
+          <div id="specs-assembly" class="specs-card specs-full"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Loading / Error Overlay -->
+    <div id="status-overlay" class="status-overlay">
+      <div class="status-box">
+        <div class="spinner" id="status-spinner"></div>
+        <p id="status-message">Loading project geometry...</p>
+      </div>
+    </div>
+
+    <!-- Blueprint SVG Modal -->
+    <div id="svg-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="svg-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="svg-modal-title">Blueprint SVG</h3>
+          <div class="modal-header-actions">
+            <a id="svg-modal-newtab" class="btn-xs" target="_blank" rel="noopener">Open in New Tab</a>
+            <button id="svg-modal-close" class="icon-btn" aria-label="Close modal">&times;</button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <object id="svg-modal-object" type="image/svg+xml" class="svg-modal-embed"></object>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

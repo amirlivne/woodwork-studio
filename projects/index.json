@@ -1,0 +1,11 @@
+{
+  "defaultProject": "birch-toy-cabinet",
+  "projects": [
+    {
+      "slug": "birch-toy-cabinet",
+      "title": "Birch Toy & Household Storage Cabinet",
+      "subtitle": "2000 × 1000 × 624 mm Carcass · 16 mm Birch Ply · 6 Split Drawers + 2 Overlay Doors",
+      "path": "projects/birch-toy-cabinet/project.json"
+    }
+  ]
+}

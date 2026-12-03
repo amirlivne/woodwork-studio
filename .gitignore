@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Node / JS tooling (project is zero-build, ignore if added locally)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files, logs & local captures
+*.log
+*.tmp
+*.bak
+tmp/
+temp/
+screenshots/
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
