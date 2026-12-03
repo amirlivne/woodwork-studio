@@ -7,7 +7,7 @@ A **100% static, offline-capable, zero-build-step** Three.js woodworking studio 
 - **Geometrically Accurate 3D Viewport (`1 unit = 1 mm`, right-handed Y-up):**
   - Procedural birch plywood face grain aligned to each panel's grain axis, multi-ply laminated edge textures, brushed steel slides, turned hardwood pulls, and crisp panel seam outlines.
   - Smooth OrbitControls, Perspective / Orthographic toggle, and instant camera presets (`Iso`, `Front`, `Internal`, `Side`, `Top`).
-  - Live-hover docked **Part Inspector** in the sidebar (hover any door, drawer, shelf, or carcass panel for instant `L × W × T mm` cut dimensions, material, sheet #, edge banding, and one-click jump to the Cutlist).
+  - Live-hover floating **Part Inspector** HUD pinned cleanly inside the 3D viewport (hover any door, drawer, shelf, or carcass panel for instant `L × W × T mm` cut dimensions, material, sheet #, edge banding, and one-click jump to the Cutlist — always visible regardless of sidebar scroll).
 - **Interactive Doors, Drawers & Exploded View:**
   - Click directly on any door or drawer in 3D to open/close it with smooth eased kinematics.
   - Accurate hinge pivots (`0–maxAngleDeg`), full-extension drawer translation with optional half-travel telescoping middle rails, group sliders (`Doors Open %`, `Drawers Open %`), `Open All / Close All`, individual toggle chips, and an **Exploded View** slider.

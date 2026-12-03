@@ -97,12 +97,9 @@
               <span>&middot;</span>
               <span><strong>Drag</strong> orbit &middot; <strong>Scroll</strong> zoom</span>
             </div>
-          </div>
 
-          <!-- Right Controls Sidebar -->
-          <aside id="control-panel" class="control-panel">
-            <!-- Section: Live Part Inspector (Docked in Sidebar) -->
-            <div id="part-inspector" class="ctrl-section inspector-card" aria-live="polite">
+            <!-- Floating Live Part Inspector (Pinned Top-Right inside 3D Viewport) -->
+            <aside id="part-inspector" class="part-inspector inspector-card" aria-live="polite">
               <div class="ctrl-section-head">
                 <h2>Part Inspector</h2>
                 <div class="inspector-header-actions">
@@ -112,7 +109,7 @@
               </div>
 
               <p id="insp-idle" class="insp-idle-msg">
-                Hover any piece to inspect its dimensions; click doors/drawers to toggle open/close.
+                Hover any piece for exact mm dimensions; click doors/drawers to open.
               </p>
 
               <div id="insp-active" class="insp-active hidden">
@@ -123,7 +120,7 @@
                 </div>
                 <h3 id="insp-name" class="insp-name">—</h3>
                 <div class="insp-dims-hero">
-                  <span id="insp-dims-label" class="insp-dims-label">Cut Size (L × W × T)</span>
+                  <span id="insp-dims-label" class="insp-dims-label">Cut Dimensions (L × W × T)</span>
                   <strong id="insp-dims-value" class="insp-dims-value">—</strong>
                 </div>
                 <div id="insp-grid" class="insp-grid"></div>
@@ -133,8 +130,11 @@
                   <button id="insp-goto-cutlist" class="btn-mini">View in Cutlist</button>
                 </div>
               </div>
-            </div>
+            </aside>
+          </div>
 
+          <!-- Right Controls Sidebar -->
+          <aside id="control-panel" class="control-panel">
             <!-- Section: Kinematics -->
             <div class="ctrl-section">
               <div class="ctrl-section-head">

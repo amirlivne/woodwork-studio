@@ -473,19 +473,35 @@ html, body {
   font-weight: 600;
 }
 
-/* Part Inspector Docked Sidebar Card */
-.inspector-card {
+/* Part Inspector Floating Frosted-Glass HUD Card (Top-Right inside 3D Viewport) */
+.part-inspector.inspector-card {
+  position: absolute;
+  top: 62px;
+  right: 14px;
+  width: 268px;
+  max-width: calc(100% - 28px);
+  display: flex;
+  flex-direction: column;
   gap: 8px;
-  border-color: var(--border);
-  transition: border-color 0.15s ease;
+  padding: 10px 12px;
+  background: rgba(19, 25, 34, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+  z-index: 11;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.inspector-card.is-hovering {
-  border-color: rgba(217, 155, 82, 0.55);
+.part-inspector.inspector-card.is-hovering {
+  background: rgba(21, 27, 36, 0.92);
+  border-color: rgba(217, 155, 82, 0.6);
 }
 
-.inspector-card.is-selected {
-  border-color: rgba(56, 189, 248, 0.6);
+.part-inspector.inspector-card.is-selected {
+  background: rgba(18, 26, 36, 0.94);
+  border-color: rgba(56, 189, 248, 0.65);
 }
 
 .inspector-header-actions {

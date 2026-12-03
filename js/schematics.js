@@ -513,9 +513,10 @@ export class SchematicsOverlayManager {
     const isSideRightView = camDir.x > 0.72;
     const isRearView = camDir.z < -0.25;
 
-    // Pre-reserve safe zones for top toolbars & bottom hint bar so pills never overlap chrome
+    // Pre-reserve safe zones for top toolbars, floating top-right Part Inspector & bottom hint bar
     const placedBoxes = [
       { left: 0, top: 0, right: viewportW, bottom: 64 },
+      { left: Math.max(0, viewportW - 290), top: 56, right: viewportW, bottom: 340 },
       { left: 0, top: viewportH - 46, right: 470, bottom: viewportH },
     ];
 
