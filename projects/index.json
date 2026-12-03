@@ -1,10 +1,16 @@
 {
-  "defaultProject": "birch-toy-cabinet",
+  "defaultProject": "birch-toy-cabinet-v2",
   "projects": [
     {
+      "slug": "birch-toy-cabinet-v2",
+      "title": "Birch Toy Cabinet v2 (4 Drawers, 6 Removable Shelves)",
+      "subtitle": "2000 × 1000 × 624 mm Carcass · 16 mm Birch Ply · 4 Split Drawers + 6 Removable Shelves + Fixed Penthouse",
+      "path": "projects/birch-toy-cabinet-v2/project.json"
+    },
+    {
       "slug": "birch-toy-cabinet",
-      "title": "Birch Toy & Household Storage Cabinet",
-      "subtitle": "2000 × 1000 × 624 mm Carcass · 16 mm Birch Ply · 6 Split Drawers + 2 Overlay Doors",
+      "title": "Birch Toy Cabinet v1 (6 Drawers, 4 Removable Shelves)",
+      "subtitle": "2000 × 1000 × 624 mm Carcass · 16 mm Birch Ply · 6 Split Drawers + 4 Removable Shelves + Fixed Penthouse",
       "path": "projects/birch-toy-cabinet/project.json"
     }
   ]

@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780">
+  <defs>
+    <style>
+      .bg { fill: #FAFAF8; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 19.5px; font-weight: 700; fill: #1F2937; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.8px; fill: #4B5563; }
+      .vtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #111827; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #1F2937; }
+      .lbl-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #111827; }
+      .lbl-sm { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9.2px; fill: #374151; }
+      .dim-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 600; fill: #1D4ED8; }
+      .dim-line { stroke: #1D4ED8; stroke-width: 1; fill: none; }
+      .ext-line { stroke: #93C5FD; stroke-width: 0.8; stroke-dasharray: 2,2; fill: none; }
+      .ply-cut { fill: #DFC092; stroke: #6B4A26; stroke-width: 1.1; }
+      .door { fill: #F4E7CE; stroke: #6B4A26; stroke-width: 1.2; }
+      .drawer-front { fill: #FCE9C8; stroke: #92400E; stroke-width: 1.2; }
+      .drawer-box { fill: #FEF3C7; fill-opacity: 0.72; stroke: #B45309; stroke-width: 1; stroke-dasharray: 3,2; }
+      .plinth { fill: #C9A97E; stroke: #6B4A26; stroke-width: 1.1; }
+      .nailer { fill: #FCA5A5; stroke: #B91C1C; stroke-width: 1.1; }
+      .back4 { fill: #9CA3AF; stroke: #4B5563; stroke-width: 0.9; }
+      .shelf-adj { fill: #CFE3C8; stroke: #2E6B3E; stroke-width: 1; stroke-dasharray: 4,2; }
+      .kid-zone { fill: #FEF3C7; fill-opacity: 0.35; }
+      .adult-zone { fill: #DBEAFE; fill-opacity: 0.30; }
+      .slide { fill: #4B5563; stroke: #1F2937; stroke-width: 0.8; }
+      .floor { stroke: #374151; stroke-width: 2; }
+    </style>
+    <marker id="arr-s" viewBox="0 0 8 8" refX="0" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M8,1 L0,4 L8,7 Z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-e" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L8,4 L0,7 Z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L8,4 L0,7 Z" fill="#B91C1C"/>
+    </marker>
+    <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#9CA3AF" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="780" class="bg"/>
+  <text x="36" y="36" class="title">Birch Toy Cabinet v2 — Technical Elevation &amp; Section (4 Drawers + 6 Removable Shelves)</text>
+  <text x="36" y="55" class="subtitle">Locked v2: 2000 mm H × 1000 mm W × 624 mm Carcass D (642 mm Overall) | 4 Split 16 mm Drawers (600 mm Rails) | Fixed C4 Penthouse | 6 Removable S1 Shelves | 4 mm Back</text>
+
+  <line x1="55" y1="655.0" x2="1225" y2="655.0" class="floor"/>
+  <text x="60" y="670.0" class="lbl-sm">FLOOR (y = 0 mm)</text>
+  <text x="255.0" y="84" text-anchor="middle" class="vtitle">1. FRONT ELEVATION (Full Overlay)</text>
+  <rect x="116.0" y="155.0" width="278.0" height="298.2" rx="4" class="adult-zone"/>
+  <rect x="116.0" y="453.2" width="278.0" height="176.8" rx="4" class="kid-zone"/>
+  <rect x="130.0" y="155.0" width="250.0" height="475.0" fill="#5C4024" stroke="#452F1A" stroke-width="1"/>
+  <rect x="130.0" y="630.0" width="250.0" height="25.0" class="plinth"/>
+  <text x="255.0" y="644.5" text-anchor="middle" class="lbl-sm">PLINTH (100 mm H, 50 mm recessed)</text>
+  <rect x="130.5" y="155.5" width="124.0" height="297.8" class="door"/>
+  <line x1="192.5" y1="235.0" x2="192.5" y2="260.0" stroke="#B48A5A" stroke-width="1"/>
+  <text x="192.5" y="285.0" text-anchor="middle" class="lbl-bold">DR1-1</text>
+  <text x="192.5" y="300.0" text-anchor="middle" class="lbl-sm">1191 × 496</text>
+  <text x="192.5" y="313.8" text-anchor="middle" class="lbl-sm">(Vert. Grain)</text>
+  <rect x="244.5" y="310.5" width="3.5" height="32.0" rx="1.5" fill="#7C5A34"/>
+  <rect x="134.5" y="425.2" width="4" height="6" fill="none" stroke="#6B7280" stroke-width="0.9"/>
+  <rect x="134.5" y="257.0" width="4" height="6" fill="none" stroke="#6B7280" stroke-width="0.9"/>
+  <rect x="134.5" y="177.5" width="4" height="6" fill="none" stroke="#6B7280" stroke-width="0.9"/>
+  <rect x="255.5" y="155.5" width="124.0" height="297.8" class="door"/>
+  <line x1="317.5" y1="235.0" x2="317.5" y2="260.0" stroke="#B48A5A" stroke-width="1"/>
+  <text x="317.5" y="285.0" text-anchor="middle" class="lbl-bold">DR1-2</text>
+  <text x="317.5" y="300.0" text-anchor="middle" class="lbl-sm">1191 × 496</text>
+  <text x="317.5" y="313.8" text-anchor="middle" class="lbl-sm">(Vert. Grain)</text>
+  <rect x="262.5" y="310.5" width="3.5" height="32.0" rx="1.5" fill="#7C5A34"/>
+  <rect x="371.5" y="425.2" width="4" height="6" fill="none" stroke="#6B7280" stroke-width="0.9"/>
+  <rect x="371.5" y="257.0" width="4" height="6" fill="none" stroke="#6B7280" stroke-width="0.9"/>
+  <rect x="371.5" y="177.5" width="4" height="6" fill="none" stroke="#6B7280" stroke-width="0.9"/>
+  <rect x="130.5" y="454.2" width="124.0" height="82.5" class="drawer-front"/>
+  <rect x="178.5" y="470.5" width="28" height="4.5" rx="2.2" fill="#92400E"/>
+  <text x="192.5" y="492.5" text-anchor="middle" class="lbl-bold">DF2-1 (330)</text>
+  <text x="192.5" y="506.0" text-anchor="middle" class="lbl-sm">Games / Puzzles</text>
+  <rect x="255.5" y="454.2" width="124.0" height="82.5" class="drawer-front"/>
+  <rect x="303.5" y="470.5" width="28" height="4.5" rx="2.2" fill="#92400E"/>
+  <text x="317.5" y="492.5" text-anchor="middle" class="lbl-bold">DF2-2 (330)</text>
+  <text x="317.5" y="506.0" text-anchor="middle" class="lbl-sm">Games / Puzzles</text>
+  <rect x="130.5" y="537.5" width="124.0" height="92.5" class="drawer-front"/>
+  <rect x="178.5" y="553.8" width="28" height="4.5" rx="2.2" fill="#92400E"/>
+  <text x="192.5" y="580.8" text-anchor="middle" class="lbl-bold">DF1-1 (370)</text>
+  <text x="192.5" y="594.2" text-anchor="middle" class="lbl-sm">Blocks / Bulky</text>
+  <rect x="255.5" y="537.5" width="124.0" height="92.5" class="drawer-front"/>
+  <rect x="303.5" y="553.8" width="28" height="4.5" rx="2.2" fill="#92400E"/>
+  <text x="317.5" y="580.8" text-anchor="middle" class="lbl-bold">DF1-2 (370)</text>
+  <text x="317.5" y="594.2" text-anchor="middle" class="lbl-sm">Blocks / Bulky</text>
+  <line x1="108.0" y1="410.0" x2="402.0" y2="410.0" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="405.0" y="413.0" class="lbl-sm" style="fill:#B45309;font-weight:700;">3yo Height (~98 cm)</text>
+  <line x1="130.0" y1="655.0" x2="72.0" y2="655.0" class="ext-line"/>
+  <line x1="130.0" y1="155.0" x2="72.0" y2="155.0" class="ext-line"/>
+  <line x1="72.0" y1="655.0" x2="72.0" y2="155.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="64.0" y="408.5" text-anchor="middle" transform="rotate(-90 64.0 405.0)" class="dim-txt">2000 mm (200 cm) TOTAL</text>
+  <line x1="130.0" y1="655.0" x2="102.0" y2="655.0" class="ext-line"/>
+  <line x1="130.0" y1="630.0" x2="102.0" y2="630.0" class="ext-line"/>
+  <line x1="102.0" y1="655.0" x2="102.0" y2="630.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="94.0" y="646.0" text-anchor="middle" transform="rotate(-90 94.0 642.5)" class="dim-txt">100</text>
+  <line x1="130.0" y1="630.0" x2="102.0" y2="630.0" class="ext-line"/>
+  <line x1="130.0" y1="454.2" x2="102.0" y2="454.2" class="ext-line"/>
+  <line x1="102.0" y1="630.0" x2="102.0" y2="454.2" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="94.0" y="545.6" text-anchor="middle" transform="rotate(-90 94.0 542.1)" class="dim-txt">703 (Kid Zone)</text>
+  <line x1="130.0" y1="453.2" x2="102.0" y2="453.2" class="ext-line"/>
+  <line x1="130.0" y1="155.5" x2="102.0" y2="155.5" class="ext-line"/>
+  <line x1="102.0" y1="453.2" x2="102.0" y2="155.5" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="94.0" y="307.9" text-anchor="middle" transform="rotate(-90 94.0 304.4)" class="dim-txt">1191 (Doors)</text>
+  <line x1="130.0" y1="155.0" x2="130.0" y2="133.0" class="ext-line"/>
+  <line x1="380.0" y1="155.0" x2="380.0" y2="133.0" class="ext-line"/>
+  <line x1="130.0" y1="133.0" x2="380.0" y2="133.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="255.0" y="127.0" text-anchor="middle" class="dim-txt">1000 mm (100 cm) OUTER WIDTH</text>
+  <line x1="130.5" y1="655.0" x2="130.5" y2="683.0" class="ext-line"/>
+  <line x1="254.5" y1="655.0" x2="254.5" y2="683.0" class="ext-line"/>
+  <line x1="130.5" y1="683.0" x2="254.5" y2="683.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="192.5" y="695.0" text-anchor="middle" class="dim-txt">496 mm</text>
+  <line x1="255.5" y1="655.0" x2="255.5" y2="683.0" class="ext-line"/>
+  <line x1="379.5" y1="655.0" x2="379.5" y2="683.0" class="ext-line"/>
+  <line x1="255.5" y1="683.0" x2="379.5" y2="683.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="317.5" y="695.0" text-anchor="middle" class="dim-txt">496 mm</text>
+  <text x="255.0" y="707.0" text-anchor="middle" class="lbl-sm">Reveals: 2 mm outer/top | 4 mm center &amp; zone | 3 mm drawer gap</text>
+  <text x="650.0" y="84" text-anchor="middle" class="vtitle">2. INTERNAL LAYOUT (Fronts Removed)</text>
+  <rect x="525.0" y="155.0" width="250.0" height="475.0" fill="#F8F5EE" stroke="#6B4A26" stroke-width="1"/>
+  <rect x="529.0" y="159.0" width="242.0" height="292.8" class="adult-zone"/>
+  <rect x="529.0" y="455.8" width="242.0" height="170.2" class="kid-zone"/>
+  <rect x="525.0" y="630.0" width="250.0" height="25.0" class="plinth"/>
+  <rect x="525.0" y="630.0" width="4.0" height="25.0" class="ply-cut"/>
+  <rect x="648.0" y="630.0" width="4.0" height="25.0" class="ply-cut"/>
+  <rect x="771.0" y="630.0" width="4.0" height="25.0" class="ply-cut"/>
+  <rect x="525.0" y="155.0" width="4.0" height="475.0" class="ply-cut"/>
+  <rect x="771.0" y="155.0" width="4.0" height="475.0" class="ply-cut"/>
+  <rect x="529.0" y="626.0" width="242.0" height="4.0" class="ply-cut"/>
+  <rect x="529.0" y="451.8" width="242.0" height="4.0" class="ply-cut"/>
+  <rect x="529.0" y="239.0" width="242.0" height="4.0" class="ply-cut"/>
+  <rect x="529.0" y="155.0" width="242.0" height="4.0" class="ply-cut"/>
+  <rect x="648.0" y="455.8" width="4.0" height="170.2" class="ply-cut"/>
+  <rect x="648.0" y="243.0" width="4.0" height="208.8" class="ply-cut"/>
+  <rect x="529.0" y="159.0" width="242.0" height="20.0" class="nailer" fill-opacity="0.55"/>
+  <text x="650.0" y="171.5" text-anchor="middle" class="lbl-sm" style="fill:#991B1B;font-weight:700;">N1 Wall Nailer (968×80)</text>
+  <rect x="529.0" y="434.2" width="119.0" height="17.5" class="nailer" fill-opacity="0.55"/>
+  <text x="588.5" y="445.0" text-anchor="middle" class="lbl-sm" style="fill:#991B1B;font-weight:700;">N2 (476×70)</text>
+  <rect x="652.0" y="434.2" width="119.0" height="17.5" class="nailer" fill-opacity="0.55"/>
+  <text x="711.5" y="445.0" text-anchor="middle" class="lbl-sm" style="fill:#991B1B;font-weight:700;">N2 (476×70)</text>
+  <text x="650.0" y="211.2" text-anchor="middle" class="lbl-bold">FIXED C4 PENTHOUSE (968 × 320 mm)</text>
+  <text x="650.0" y="226.2" text-anchor="middle" class="lbl-sm">Full-width bay for oversized boxes</text>
+  <rect x="529.2" y="398.5" width="118.5" height="4.0" class="shelf-adj"/>
+  <rect x="529.2" y="345.2" width="118.5" height="4.0" class="shelf-adj"/>
+  <rect x="529.2" y="292.0" width="118.5" height="4.0" class="shelf-adj"/>
+  <text x="588.5" y="268.8" text-anchor="middle" class="lbl-sm" style="fill:#166534;font-weight:700;">3× Removable S1</text>
+  <text x="588.5" y="323.8" text-anchor="middle" class="lbl-sm">474 × 565 mm</text>
+  <text x="588.5" y="376.2" text-anchor="middle" class="lbl-sm">(anti-tip Ø5 pins)</text>
+  <rect x="652.2" y="398.5" width="118.5" height="4.0" class="shelf-adj"/>
+  <rect x="652.2" y="345.2" width="118.5" height="4.0" class="shelf-adj"/>
+  <rect x="652.2" y="292.0" width="118.5" height="4.0" class="shelf-adj"/>
+  <text x="711.5" y="268.8" text-anchor="middle" class="lbl-sm" style="fill:#166534;font-weight:700;">3× Removable S1</text>
+  <text x="711.5" y="323.8" text-anchor="middle" class="lbl-sm">474 × 565 mm</text>
+  <text x="711.5" y="376.2" text-anchor="middle" class="lbl-sm">(anti-tip Ø5 pins)</text>
+  <rect x="532.2" y="551.0" width="112.5" height="70.0" class="drawer-box"/>
+  <rect x="529.5" y="580.5" width="2.5" height="11.0" class="slide"/>
+  <rect x="645.0" y="580.5" width="2.5" height="11.0" class="slide"/>
+  <text x="588.5" y="589.5" text-anchor="middle" class="lbl-sm">Box 450×280</text>
+  <rect x="532.2" y="469.2" width="112.5" height="62.5" class="drawer-box"/>
+  <rect x="529.5" y="495.0" width="2.5" height="11.0" class="slide"/>
+  <rect x="645.0" y="495.0" width="2.5" height="11.0" class="slide"/>
+  <text x="588.5" y="504.0" text-anchor="middle" class="lbl-sm">Box 450×250</text>
+  <rect x="655.2" y="551.0" width="112.5" height="70.0" class="drawer-box"/>
+  <rect x="652.5" y="580.5" width="2.5" height="11.0" class="slide"/>
+  <rect x="768.0" y="580.5" width="2.5" height="11.0" class="slide"/>
+  <text x="711.5" y="589.5" text-anchor="middle" class="lbl-sm">Box 450×280</text>
+  <rect x="655.2" y="469.2" width="112.5" height="62.5" class="drawer-box"/>
+  <rect x="652.5" y="495.0" width="2.5" height="11.0" class="slide"/>
+  <rect x="768.0" y="495.0" width="2.5" height="11.0" class="slide"/>
+  <text x="711.5" y="504.0" text-anchor="middle" class="lbl-sm">Box 450×250</text>
+  <line x1="775.0" y1="626.0" x2="803.0" y2="626.0" class="ext-line"/>
+  <line x1="775.0" y1="455.8" x2="803.0" y2="455.8" class="ext-line"/>
+  <line x1="803.0" y1="626.0" x2="803.0" y2="455.8" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="814.0" y="544.4" text-anchor="middle" transform="rotate(-90 814.0 540.9)" class="dim-txt">681 (Lower)</text>
+  <line x1="775.0" y1="451.8" x2="803.0" y2="451.8" class="ext-line"/>
+  <line x1="775.0" y1="243.0" x2="803.0" y2="243.0" class="ext-line"/>
+  <line x1="803.0" y1="451.8" x2="803.0" y2="243.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="814.0" y="350.9" text-anchor="middle" transform="rotate(-90 814.0 347.4)" class="dim-txt">835 (6 Remov. S1)</text>
+  <line x1="775.0" y1="239.0" x2="803.0" y2="239.0" class="ext-line"/>
+  <line x1="775.0" y1="159.0" x2="803.0" y2="159.0" class="ext-line"/>
+  <line x1="803.0" y1="239.0" x2="803.0" y2="159.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="814.0" y="202.5" text-anchor="middle" transform="rotate(-90 814.0 199.0)" class="dim-txt">320 (Top)</text>
+  <line x1="529.0" y1="155.0" x2="529.0" y2="133.0" class="ext-line"/>
+  <line x1="648.0" y1="155.0" x2="648.0" y2="133.0" class="ext-line"/>
+  <line x1="529.0" y1="133.0" x2="648.0" y2="133.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="588.5" y="127.0" text-anchor="middle" class="dim-txt">476 bay</text>
+  <line x1="652.0" y1="155.0" x2="652.0" y2="133.0" class="ext-line"/>
+  <line x1="771.0" y1="155.0" x2="771.0" y2="133.0" class="ext-line"/>
+  <line x1="652.0" y1="133.0" x2="771.0" y2="133.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="711.5" y="127.0" text-anchor="middle" class="dim-txt">476 bay</text>
+  <text x="650.0" y="683.0" text-anchor="middle" class="lbl-sm">16 + 476 + 16 (D1/D2) + 476 + 16 = 1000 mm</text>
+  <text x="650.0" y="699.0" text-anchor="middle" class="lbl-sm">4 Split 16 mm Drawers | 13 mm/side slide clearance → 450 mm outer box</text>
+  <text x="1025.2" y="84" text-anchor="middle" class="vtitle">3. SIDE SECTION (Depth &amp; Rails)</text>
+  <rect x="1105.5" y="130.0" width="24" height="525.0" fill="url(#wallHatch)" stroke="#6B7280" stroke-width="1"/>
+  <text x="1141.5" y="292.5" transform="rotate(-90 1141.5 292.5)" text-anchor="middle" class="lbl-bold" style="fill:#4B5563;">STRUCTURAL WALL</text>
+  <rect x="949.5" y="155.0" width="155.0" height="475.0" fill="#F8F5EE" stroke="#7C5A34" stroke-width="1.2"/>
+  <rect x="949.5" y="159.0" width="155.0" height="292.8" class="adult-zone"/>
+  <rect x="949.5" y="455.8" width="155.0" height="170.2" class="kid-zone"/>
+  <rect x="1104.5" y="155.5" width="1.0" height="474.0" class="back4"/>
+  <rect x="962.0" y="630.0" width="142.5" height="25.0" class="plinth"/>
+  <text x="1033.2" y="644.5" text-anchor="middle" class="lbl-sm">Plinth 570 D</text>
+  <rect x="949.5" y="626.0" width="155.0" height="4.0" class="ply-cut"/>
+  <rect x="949.5" y="451.8" width="155.0" height="4.0" class="ply-cut"/>
+  <rect x="949.5" y="239.0" width="155.0" height="4.0" class="ply-cut"/>
+  <rect x="949.5" y="155.0" width="155.0" height="4.0" class="ply-cut"/>
+  <rect x="954.5" y="398.5" width="141.2" height="4.0" class="shelf-adj"/>
+  <rect x="954.5" y="345.2" width="141.2" height="4.0" class="shelf-adj"/>
+  <rect x="954.5" y="292.0" width="141.2" height="4.0" class="shelf-adj"/>
+  <text x="1024.5" y="273.8" text-anchor="middle" class="lbl-sm" style="fill:#166534;font-weight:700;">6× Removable S1 (565 D)</text>
+  <rect x="1100.5" y="159.0" width="4.0" height="20.0" class="nailer"/>
+  <rect x="1100.5" y="434.2" width="4.0" height="17.5" class="nailer"/>
+  <line x1="1096.5" y1="169.0" x2="1123.5" y2="169.0" stroke="#B91C1C" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="1019.5" y="172.0" text-anchor="middle" class="lbl-sm" style="fill:#B91C1C;font-weight:700;">Anti-Tip Anchor (N1)</text>
+  <line x1="1096.5" y1="443.0" x2="1123.5" y2="443.0" stroke="#B91C1C" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="1019.5" y="446.0" text-anchor="middle" class="lbl-sm" style="fill:#B91C1C;font-weight:700;">Anti-Tip Anchor (N2)</text>
+  <rect x="945.0" y="155.5" width="4.0" height="297.8" class="door"/>
+  <rect x="945.0" y="537.5" width="4.0" height="92.5" class="drawer-front"/>
+  <rect x="945.0" y="454.2" width="4.0" height="82.5" class="drawer-front"/>
+  <rect x="949.5" y="551.0" width="147.5" height="70.0" class="drawer-box"/>
+  <rect x="953.5" y="617.0" width="139.5" height="4.0" fill="#D4A574" stroke="#92400E" stroke-width="0.7"/>
+  <rect x="949.5" y="580.5" width="150.0" height="11.0" class="slide" fill-opacity="0.75"/>
+  <rect x="949.5" y="469.2" width="147.5" height="62.5" class="drawer-box"/>
+  <rect x="953.5" y="527.8" width="139.5" height="4.0" fill="#D4A574" stroke="#92400E" stroke-width="0.7"/>
+  <rect x="949.5" y="495.0" width="150.0" height="11.0" class="slide" fill-opacity="0.75"/>
+  <text x="1023.2" y="501.5" text-anchor="middle" class="lbl-sm" style="fill:#FFFFFF;font-weight:700;">600 mm Slide / 590 Box</text>
+  <rect x="1097.0" y="456.8" width="7.5" height="168.2" fill="#10B981" fill-opacity="0.22"/>
+  <text x="1100.8" y="565.0" transform="rotate(-90 1100.8 565.0)" text-anchor="middle" class="lbl-sm" style="fill:#047857;font-weight:700;">30 mm rear gap</text>
+  <line x1="945.0" y1="155.0" x2="945.0" y2="113.0" class="ext-line"/>
+  <line x1="1105.5" y1="155.0" x2="1105.5" y2="113.0" class="ext-line"/>
+  <line x1="945.0" y1="113.0" x2="1105.5" y2="113.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="1025.2" y="108.0" text-anchor="middle" class="dim-txt">642 mm OVERALL</text>
+  <line x1="949.5" y1="155.0" x2="949.5" y2="135.0" class="ext-line"/>
+  <line x1="1105.5" y1="155.0" x2="1105.5" y2="135.0" class="ext-line"/>
+  <line x1="949.5" y1="135.0" x2="1105.5" y2="135.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="1027.5" y="130.0" text-anchor="middle" class="dim-txt">624 (620+4 back)</text>
+  <line x1="949.5" y1="655.0" x2="949.5" y2="679.0" class="ext-line"/>
+  <line x1="1097.0" y1="655.0" x2="1097.0" y2="679.0" class="ext-line"/>
+  <line x1="949.5" y1="679.0" x2="1097.0" y2="679.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="1023.2" y="691.0" text-anchor="middle" class="dim-txt">590 Box (600 Rail)</text>
+  <line x1="949.5" y1="655.0" x2="949.5" y2="701.0" class="ext-line"/>
+  <line x1="962.0" y1="655.0" x2="962.0" y2="701.0" class="ext-line"/>
+  <line x1="949.5" y1="701.0" x2="962.0" y2="701.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <text x="955.8" y="713.0" text-anchor="middle" class="dim-txt">50</text>
+  <text x="1025.2" y="727.0" text-anchor="middle" class="lbl-sm">4 mm Back B1 (1896×996) surface-mounted on rear</text>
+  <rect x="36.0" y="734.0" width="13" height="11" rx="2" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
+  <text x="53.0" y="743.0" class="lbl-sm">Kid Zone (y=100–803 mm, 4 split drawers)</text>
+  <rect x="271.0" y="734.0" width="13" height="11" rx="2" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="288.0" y="743.0" class="lbl-sm">Adult Zone (y=807–2000 mm, doors/C4)</text>
+  <rect x="486.0" y="734.0" width="13" height="11" rx="2" fill="#CFE3C8" stroke="#2E6B3E" stroke-width="1"/>
+  <text x="503.0" y="743.0" class="lbl-sm">6× Removable Shelves S1</text>
+  <rect x="636.0" y="734.0" width="13" height="11" rx="2" fill="#FCA5A5" stroke="#B91C1C" stroke-width="1"/>
+  <text x="653.0" y="743.0" class="lbl-sm">16 mm Wall Nailers (N1/N2)</text>
+  <rect x="801.0" y="734.0" width="13" height="11" rx="2" fill="#9CA3AF" stroke="#4B5563" stroke-width="1"/>
+  <text x="818.0" y="743.0" class="lbl-sm">4 mm Back (B1)</text>
+</svg>

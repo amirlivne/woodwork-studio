@@ -22,6 +22,7 @@ class WoodworkStudioApp {
     this.indexData = null;
     this.project = null;
     this.inspectedPart = null;
+    this._lastInspectKey = '';
     this.autoFadedFronts = false;
 
     this._cacheDom();
@@ -78,13 +79,18 @@ class WoodworkStudioApp {
       zoneLegend: document.getElementById('zone-legend'),
       btnOpenSvgModal: document.getElementById('btn-open-svg-modal'),
 
-      // Inspector
+      // Inspector (docked in sidebar)
       inspector: document.getElementById('part-inspector'),
+      inspStatePill: document.getElementById('insp-state-pill'),
+      inspIdle: document.getElementById('insp-idle'),
+      inspActive: document.getElementById('insp-active'),
       inspCode: document.getElementById('insp-code'),
       inspCat: document.getElementById('insp-category'),
-      inspPin: document.getElementById('insp-pin-badge'),
+      inspSheetPill: document.getElementById('insp-sheet-pill'),
       inspClose: document.getElementById('insp-close'),
       inspName: document.getElementById('insp-name'),
+      inspDimsLabel: document.getElementById('insp-dims-label'),
+      inspDimsValue: document.getElementById('insp-dims-value'),
       inspGrid: document.getElementById('insp-grid'),
       inspNotes: document.getElementById('insp-notes'),
       inspToggleMech: document.getElementById('insp-toggle-mech'),
@@ -101,7 +107,7 @@ class WoodworkStudioApp {
 
   _initModules() {
     this.scene = new WoodworkScene(this.dom.canvasMount, {
-      onInspect: (part, pinned) => this._renderInspector(part, pinned),
+      onInspect: (part, mode) => this._renderInspector(part, mode),
     });
 
     this.scene.mechanisms.onChange(() => this._syncMechanismControls());
@@ -130,7 +136,12 @@ class WoodworkStudioApp {
     this.dom.projectSelect.addEventListener('change', () => {
       const slug = this.dom.projectSelect.value;
       const entry = (this.indexData?.projects || []).find((p) => p.slug === slug);
-      if (entry) this.loadProject(entry.path);
+      if (entry) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('project', entry.slug);
+        window.history.replaceState({}, '', url);
+        this.loadProject(entry.path);
+      }
     });
 
     // Sidebar collapse
@@ -340,7 +351,7 @@ class WoodworkStudioApp {
       this.dom.projectSubtitle.textContent = meta.title || meta.slug || '';
       this.dom.headerDims.textContent = `${dims.width ?? '—'} × ${dims.height ?? '—'} × ${dims.overallDepth ?? dims.carcassDepth ?? '—'} mm`;
 
-      // Reset sliders & UI toggles for clean project load
+      // Reset sliders, scene state & UI toggles for clean project switching
       this.autoFadedFronts = false;
       this.dom.sliderDoors.value = '0';
       this.dom.valDoors.textContent = '0%';
@@ -361,8 +372,16 @@ class WoodworkStudioApp {
       this.dom.schemChips.forEach((c) => c.classList.remove('active'));
       this.dom.camBtns.forEach((b) => b.classList.toggle('active', b.dataset.cam === 'iso'));
 
+      this.scene.setBodyOpacity(1);
+      this.scene.setFrontOpacity(1);
+      this.scene.setSchematicsOpacity(0.85);
+      this.scene.setHardwareVisible(true);
+
       // Load into 3D Scene & all UI tabs
       this.scene.loadProject(project);
+      this.scene.setDimsVisible(this.dom.btnToggleDims.classList.contains('active'));
+      this.scene.setGridVisible(this.dom.btnToggleGrid.classList.contains('active'));
+      this.scene.setEdgesVisible(this.dom.btnToggleEdges.classList.contains('active'));
       this.cutlistUI.setProject(project);
       this.sheetsUI.setProject(project);
       this.specsUI.setProject(project);
@@ -370,7 +389,8 @@ class WoodworkStudioApp {
       this._buildMechanismChips();
       this._buildZoneLegend();
       this._updateAvailableSchematics();
-      this._renderInspector(null, false);
+      this._lastInspectKey = '';
+      this._renderInspector(null, 'idle');
 
       this._setLoading(false);
     } catch (err) {
@@ -446,37 +466,63 @@ class WoodworkStudioApp {
     this.dom.btnOpenSvgModal.classList.toggle('hidden', !hasSvg);
   }
 
-  _renderInspector(part, pinned) {
+  _renderInspector(part, mode = 'idle') {
+    const resolvedMode = !part ? 'idle' : (mode === 'selected' ? 'selected' : 'hover');
+    const key = `${resolvedMode}:${part?.id || ''}`;
+    if (key === this._lastInspectKey) return;
+    this._lastInspectKey = key;
     this.inspectedPart = part;
+
+    // Update card border state & pill
+    this.dom.inspector.classList.toggle('is-hovering', resolvedMode === 'hover');
+    this.dom.inspector.classList.toggle('is-selected', resolvedMode === 'selected');
+
+    const pill = this.dom.inspStatePill;
+    pill.classList.remove('idle', 'hover', 'selected');
+    pill.classList.add(resolvedMode);
+    pill.textContent = resolvedMode === 'hover' ? 'Hovering' : resolvedMode === 'selected' ? 'Selected' : 'Idle';
+
+    this.dom.inspClose.classList.toggle('hidden', resolvedMode !== 'selected');
+
     if (!part) {
-      this.dom.inspector.classList.add('hidden');
+      this.dom.inspIdle.classList.remove('hidden');
+      this.dom.inspActive.classList.add('hidden');
       return;
     }
 
-    this.dom.inspector.classList.remove('hidden');
+    this.dom.inspIdle.classList.add('hidden');
+    this.dom.inspActive.classList.remove('hidden');
+
     this.dom.inspCode.textContent = part.code || part.id;
     this.dom.inspCat.textContent = (part.category || (part.isHardware ? 'hardware' : 'part')).replace(/_/g, ' ');
-    this.dom.inspPin.classList.toggle('hidden', !pinned);
+    this.dom.inspSheetPill.textContent = part.sheet ? `Sheet ${part.sheet}` : (part.isHardware ? 'Hardware' : 'Custom');
     this.dom.inspName.textContent = part.name || part.id;
 
     const [, , , dx, dy, dz] = part.box;
     const matName = this.project?.materials?.[part.material]?.name || part.material || '—';
-    const cutStr = part.cutL && part.cutW
-      ? `${part.cutL} × ${part.cutW} × ${part.thickness ?? Math.round(Math.min(dx, dy, dz))} mm`
+    const hasCutDims = typeof part.cutL === 'number' && typeof part.cutW === 'number';
+    const thick = part.thickness ?? Math.round(Math.min(dx, dy, dz));
+    const dimsHeroStr = hasCutDims
+      ? `${part.cutL} × ${part.cutW} × ${thick} mm`
       : `${Math.round(dx)} × ${Math.round(dy)} × ${Math.round(dz)} mm`;
-    const sheetStr = part.sheet ? `Sheet ${part.sheet}` : (part.isHardware ? 'Hardware' : '—');
+    const boxExtentsStr = `${Math.round(dx)} × ${Math.round(dy)} × ${Math.round(dz)} mm`;
+
+    this.dom.inspDimsLabel.textContent = hasCutDims ? 'Cut Dimensions (L × W × T)' : '3D Extents (W × H × D)';
+    this.dom.inspDimsValue.textContent = dimsHeroStr;
+
     const ebStr = part.edgeBanding?.edges
       ? `${part.edgeBanding.edges} (${part.edgeBanding.lengthMm ?? 0} mm)`
       : 'None';
+    const grainStr = part.grainAxis ? `${String(part.grainAxis).toUpperCase()}-axis` : '—';
 
     const kvs = [
-      ['Dimensions', cutStr],
       ['Material', matName],
-      ['Sheet / Type', sheetStr],
       ['Edge Banding', ebStr],
+      ['Grain', grainStr],
+      ['3D Box (X×Y×Z)', boxExtentsStr],
     ];
     this.dom.inspGrid.innerHTML = kvs.map(([k, v]) => `
-      <div class="insp-kv">
+      <div class="insp-kv" title="${escapeHtml(v)}">
         <span class="insp-k">${escapeHtml(k)}</span>
         <span class="insp-v">${escapeHtml(v)}</span>
       </div>

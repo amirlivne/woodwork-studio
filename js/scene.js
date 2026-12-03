@@ -132,27 +132,41 @@ export class WoodworkScene {
 
   _initEvents() {
     const dom = this.renderer.domElement;
+    this.isPointerDown = false;
 
     this._onPointerDown = (e) => {
+      this.isPointerDown = true;
       if (e.button !== 0) return;
       this.pointerDownPos.x = e.clientX;
       this.pointerDownPos.y = e.clientY;
     };
 
     this._onPointerMove = (e) => {
+      // Avoid hover flicker while orbiting/panning with mouse button held
+      if (this.isPointerDown || e.buttons !== 0) return;
+
       this._updatePointerNDC(e);
       const hit = this._raycastVisiblePart();
       if (hit !== this.hoveredRecord) {
         this.hoveredRecord = hit;
         this._refreshHighlights();
         dom.style.cursor = hit ? 'pointer' : 'grab';
-        if (!this.pinnedRecord && this.callbacks.onInspect) {
-          this.callbacks.onInspect(hit ? hit.part : null, false);
-        }
+        this._emitInspectState();
+      }
+    };
+
+    this._onPointerLeave = () => {
+      this.isPointerDown = false;
+      if (this.hoveredRecord !== null) {
+        this.hoveredRecord = null;
+        this._refreshHighlights();
+        dom.style.cursor = 'grab';
+        this._emitInspectState();
       }
     };
 
     this._onPointerUp = (e) => {
+      this.isPointerDown = false;
       if (e.button !== 0) return;
       const dist = Math.hypot(e.clientX - this.pointerDownPos.x, e.clientY - this.pointerDownPos.y);
       if (dist > 5) return; // Was an orbit drag, not a click
@@ -170,18 +184,30 @@ export class WoodworkScene {
       }
 
       this.pinnedRecord = hit;
+      this.hoveredRecord = hit;
       this._refreshHighlights();
-      if (this.callbacks.onInspect) {
-        this.callbacks.onInspect(hit.part, true);
-      }
+      this._emitInspectState();
     };
 
     dom.addEventListener('pointerdown', this._onPointerDown);
     dom.addEventListener('pointermove', this._onPointerMove);
+    dom.addEventListener('pointerleave', this._onPointerLeave);
     dom.addEventListener('pointerup', this._onPointerUp);
 
     this._resizeObserver = new ResizeObserver(() => this.resize());
     this._resizeObserver.observe(this.container);
+  }
+
+  _emitInspectState() {
+    if (!this.callbacks.onInspect) return;
+    if (this.hoveredRecord) {
+      const mode = this.hoveredRecord === this.pinnedRecord ? 'selected' : 'hover';
+      this.callbacks.onInspect(this.hoveredRecord.part, mode);
+    } else if (this.pinnedRecord) {
+      this.callbacks.onInspect(this.pinnedRecord.part, 'selected');
+    } else {
+      this.callbacks.onInspect(null, 'idle');
+    }
   }
 
   _updatePointerNDC(event) {
@@ -438,7 +464,7 @@ export class WoodworkScene {
   clearSelection() {
     this.pinnedRecord = null;
     this._refreshHighlights();
-    if (this.callbacks.onInspect) this.callbacks.onInspect(null, false);
+    this._emitInspectState();
   }
 
   selectPartById(partId, focusCamera = false) {
@@ -446,7 +472,7 @@ export class WoodworkScene {
     if (!rec) return null;
     this.pinnedRecord = rec;
     this._refreshHighlights();
-    if (this.callbacks.onInspect) this.callbacks.onInspect(rec.part, true);
+    this._emitInspectState();
 
     if (focusCamera) {
       const worldPos = new THREE.Vector3();
@@ -592,6 +618,7 @@ export class WoodworkScene {
     const dom = this.renderer.domElement;
     dom.removeEventListener('pointerdown', this._onPointerDown);
     dom.removeEventListener('pointermove', this._onPointerMove);
+    dom.removeEventListener('pointerleave', this._onPointerLeave);
     dom.removeEventListener('pointerup', this._onPointerUp);
     this._clearProject();
     this.controls.dispose();

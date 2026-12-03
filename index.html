@@ -44,7 +44,7 @@
           Sheet Nesting <span id="tab-sheets-count" class="tab-badge">—</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="specs">
-          Hardware &amp; Docs
+          Schematics &amp; Plan
         </button>
       </nav>
 
@@ -90,37 +90,50 @@
 
             <!-- Bottom-left hint -->
             <div class="viewport-hint">
-              <span><strong>Click</strong> door/drawer to open</span>
+              <span><strong>Hover</strong> piece for mm dimensions</span>
               <span>&middot;</span>
-              <span><strong>Click</strong> panel to inspect</span>
+              <span><strong>Click</strong> door/drawer to open</span>
               <span>&middot;</span>
               <span><strong>Drag</strong> orbit &middot; <strong>Scroll</strong> zoom</span>
             </div>
-
-            <!-- Bottom-right Part Inspector -->
-            <aside id="part-inspector" class="part-inspector hidden" aria-live="polite">
-              <div class="inspector-header">
-                <div>
-                  <span id="insp-code" class="insp-code">—</span>
-                  <span id="insp-category" class="insp-cat">—</span>
-                </div>
-                <div class="inspector-header-actions">
-                  <span id="insp-pin-badge" class="insp-pin hidden">Pinned</span>
-                  <button id="insp-close" class="icon-btn" title="Clear selection">&times;</button>
-                </div>
-              </div>
-              <h3 id="insp-name" class="insp-name">—</h3>
-              <div id="insp-grid" class="insp-grid"></div>
-              <p id="insp-notes" class="insp-notes hidden"></p>
-              <div class="inspector-footer">
-                <button id="insp-toggle-mech" class="btn-mini hidden">Toggle Open</button>
-                <button id="insp-goto-cutlist" class="btn-mini">View in Cutlist</button>
-              </div>
-            </aside>
           </div>
 
           <!-- Right Controls Sidebar -->
           <aside id="control-panel" class="control-panel">
+            <!-- Section: Live Part Inspector (Docked in Sidebar) -->
+            <div id="part-inspector" class="ctrl-section inspector-card" aria-live="polite">
+              <div class="ctrl-section-head">
+                <h2>Part Inspector</h2>
+                <div class="inspector-header-actions">
+                  <span id="insp-state-pill" class="insp-state-pill idle">Idle</span>
+                  <button id="insp-close" class="icon-btn hidden" title="Clear pinned selection">&times;</button>
+                </div>
+              </div>
+
+              <p id="insp-idle" class="insp-idle-msg">
+                Hover any piece to inspect its dimensions; click doors/drawers to toggle open/close.
+              </p>
+
+              <div id="insp-active" class="insp-active hidden">
+                <div class="insp-badge-row">
+                  <span id="insp-code" class="insp-code">—</span>
+                  <span id="insp-category" class="insp-cat">—</span>
+                  <span id="insp-sheet-pill" class="insp-sheet-pill">—</span>
+                </div>
+                <h3 id="insp-name" class="insp-name">—</h3>
+                <div class="insp-dims-hero">
+                  <span id="insp-dims-label" class="insp-dims-label">Cut Size (L × W × T)</span>
+                  <strong id="insp-dims-value" class="insp-dims-value">—</strong>
+                </div>
+                <div id="insp-grid" class="insp-grid"></div>
+                <p id="insp-notes" class="insp-notes hidden"></p>
+                <div class="inspector-footer">
+                  <button id="insp-toggle-mech" class="btn-mini hidden">Toggle Open</button>
+                  <button id="insp-goto-cutlist" class="btn-mini">View in Cutlist</button>
+                </div>
+              </div>
+            </div>
+
             <!-- Section: Kinematics -->
             <div class="ctrl-section">
               <div class="ctrl-section-head">
@@ -298,15 +311,12 @@
         </div>
       </section>
 
-      <!-- TAB 4: HARDWARE & DOCS -->
+      <!-- TAB 4: SCHEMATICS & PLAN -->
       <section id="view-specs" class="tab-panel" role="tabpanel">
-        <div class="page-scroll specs-layout">
-          <div id="specs-overview" class="specs-card"></div>
-          <div id="specs-docs" class="specs-card"></div>
-          <div id="specs-bom" class="specs-card specs-full"></div>
-          <div id="specs-rail-checklist" class="specs-card"></div>
-          <div id="specs-rail-table" class="specs-card"></div>
-          <div id="specs-assembly" class="specs-card specs-full"></div>
+        <div class="page-scroll plan-layout">
+          <div id="specs-svg-hero" class="plan-card"></div>
+          <div id="specs-stages" class="plan-card"></div>
+          <div id="specs-extras" class="plan-extras-wrap"></div>
         </div>
       </section>
     </main>

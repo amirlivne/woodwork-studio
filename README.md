@@ -7,7 +7,7 @@ A **100% static, offline-capable, zero-build-step** Three.js woodworking studio 
 - **Geometrically Accurate 3D Viewport (`1 unit = 1 mm`, right-handed Y-up):**
   - Procedural birch plywood face grain aligned to each panel's grain axis, multi-ply laminated edge textures, brushed steel slides, turned hardwood pulls, and crisp panel seam outlines.
   - Smooth OrbitControls, Perspective / Orthographic toggle, and instant camera presets (`Iso`, `Front`, `Internal`, `Side`, `Top`).
-  - Interactive **Part Inspector** (hover/click any part to view exact mm dimensions, material, sheet #, edge banding, and jump directly to the Cutlist).
+  - Live-hover docked **Part Inspector** in the sidebar (hover any door, drawer, shelf, or carcass panel for instant `L × W × T mm` cut dimensions, material, sheet #, edge banding, and one-click jump to the Cutlist).
 - **Interactive Doors, Drawers & Exploded View:**
   - Click directly on any door or drawer in 3D to open/close it with smooth eased kinematics.
   - Accurate hinge pivots (`0–maxAngleDeg`), full-extension drawer translation with optional half-travel telescoping middle rails, group sliders (`Doors Open %`, `Drawers Open %`), `Open All / Close All`, individual toggle chips, and an **Exploded View** slider.
@@ -17,7 +17,7 @@ A **100% static, offline-capable, zero-build-step** Three.js woodworking studio 
 - **Multi-Tab Workshop Workspace:**
   - **Cutlist:** Search, filter by category/sheet/material, sort, export CSV, and click `3D View` on any row to highlight and focus that panel in 3D.
   - **Sheet Nesting:** Interactive vector SVG nesting layouts with exact part placements, kerf/trim visualization, primary rip guide, offcuts, hover readout, and ordered rip-then-crosscut shop sequence.
-  - **Hardware & Docs:** Full hardware BOM, pre-cut rail measurement checklist, parametric rail adjustment table, shop assembly phases, safety checklist, and links to archived plans/SVGs/scripts.
+  - **Schematics & Plan:** Inline full-width SVG elevation & section blueprint viewer (with pill switcher + full-size lightbox), interactive Working Stages workshop checklist (persisted per project in `localStorage`), and a collapsed drawer for the Hardware Shopping List (BOM), rail reference tables, and archived design docs/scripts.
 
 ## Architecture (Engine vs. Project Data)
 
@@ -37,18 +37,36 @@ woodwork-studio/
 ├── vendor/                     # Vendored Three.js r170 + OrbitControls (offline-ready)
 ├── SCHEMA.md                   # Complete project.json v1.0 & index.json specification
 └── projects/
-    ├── index.json              # Catalog of woodworking projects for the header switcher
-    └── birch-toy-cabinet/      # Default included project
-        ├── project.json        # Complete 125-part 3D/cutlist/sheet/hardware data
+    ├── index.json                  # Catalog of woodworking projects for the header switcher
+    ├── birch-toy-cabinet-v2/       # Default project (v2: 4 split drawers + 6 removable shelves)
+    │   ├── project.json            # Complete 3D/cutlist/sheet/hardware data
+    │   ├── export_project_json.py
+    │   └── docs/                   # Full v2 design plans, SVGs, and cutlist optimizer
+    └── birch-toy-cabinet/          # Original v1 snapshot (6 split drawers + 4 removable shelves)
+        ├── project.json
         ├── export_project_json.py
-        └── docs/               # Full design plans, SVGs, and cutlist optimizer
+        └── docs/                   # Full v1 design plans, SVGs, and cutlist optimizer
 ```
 
 No cabinet dimensions, part codes, or sheet layouts are hardcoded in `index.html` or `js/*.js`. See [SCHEMA.md](./SCHEMA.md) to add your own woodworking project.
 
-## Included Project: Birch Toy & Household Storage Cabinet
+## Included Projects (Switchable in the Header Dropdown)
 
-Full design documentation, vector blueprints, and Python cutlist optimizer are archived in [`projects/birch-toy-cabinet/docs/`](./projects/birch-toy-cabinet/docs/):
+Switch between snapshots anytime using the **Project Switcher** dropdown in the top-right header (or link directly via `?project=<slug>`):
+
+### Birch Toy Cabinet v2 — Default (4 Split Drawers, 6 Removable Shelves)
+
+Archived in [`projects/birch-toy-cabinet-v2/docs/`](./projects/birch-toy-cabinet-v2/docs/):
+
+- [01 — Design & Ergonomics](./projects/birch-toy-cabinet-v2/docs/01-design-and-ergonomics.md)
+- [02 — Hardware & Mechanisms](./projects/birch-toy-cabinet-v2/docs/02-hardware-and-mechanisms.md)
+- [03 — Cutlist & Nesting Guide](./projects/birch-toy-cabinet-v2/docs/03-cutlist-and-nesting.md)
+- [04 — Verification & Build Guide](./projects/birch-toy-cabinet-v2/docs/04-verification-and-assembly.md)
+- [Technical Elevation SVG](./projects/birch-toy-cabinet-v2/docs/cabinet-elevation.svg) · [Sheet Layouts SVG](./projects/birch-toy-cabinet-v2/docs/sheet-layouts.svg) · [Cutlist Optimizer (`optimize_cutlist.py`)](./projects/birch-toy-cabinet-v2/docs/optimize_cutlist.py)
+
+### Birch Toy Cabinet v1 — Original Snapshot (6 Split Drawers, 4 Removable Shelves)
+
+Archived in [`projects/birch-toy-cabinet/docs/`](./projects/birch-toy-cabinet/docs/):
 
 - [01 — Design & Ergonomics](./projects/birch-toy-cabinet/docs/01-design-and-ergonomics.md)
 - [02 — Hardware & Mechanisms](./projects/birch-toy-cabinet/docs/02-hardware-and-mechanisms.md)
