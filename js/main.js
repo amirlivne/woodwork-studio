@@ -44,6 +44,7 @@ class WoodworkStudioApp {
       tabPanels: document.querySelectorAll('.tab-panel'),
 
       canvasMount: document.getElementById('canvas-mount'),
+      overlayLabels: document.getElementById('overlay-labels'),
       controlPanel: document.getElementById('control-panel'),
       btnToggleDrawer: document.getElementById('btn-toggle-drawer'),
 
@@ -74,7 +75,9 @@ class WoodworkStudioApp {
       btnResetOpacity: document.getElementById('btn-reset-opacity'),
       chkHardware: document.getElementById('chk-hardware'),
 
-      schemChips: document.querySelectorAll('.schem-chip'),
+      btnOverlayPieces: document.getElementById('btn-overlay-pieces'),
+      btnOverlayLevels: document.getElementById('btn-overlay-levels'),
+      btnOverlayRulers: document.getElementById('btn-overlay-rulers'),
       chkZones: document.getElementById('chk-zones'),
       zoneLegend: document.getElementById('zone-legend'),
       btnOpenSvgModal: document.getElementById('btn-open-svg-modal'),
@@ -107,6 +110,7 @@ class WoodworkStudioApp {
 
   _initModules() {
     this.scene = new WoodworkScene(this.dom.canvasMount, {
+      overlayEl: this.dom.overlayLabels,
       onInspect: (part, mode) => this._renderInspector(part, mode),
     });
 
@@ -192,10 +196,30 @@ class WoodworkStudioApp {
     this.dom.btnToggleZones.addEventListener('click', () => setZones(!this.dom.chkZones.checked));
     this.dom.chkZones.addEventListener('change', () => setZones(this.dom.chkZones.checked));
 
+    const setRulers = (visible) => {
+      this.dom.btnToggleDims.classList.toggle('active', visible);
+      this.dom.btnOverlayRulers.classList.toggle('active', visible);
+      this.scene.setDimsVisible(visible);
+    };
+
     this.dom.btnToggleDims.addEventListener('click', () => {
-      const next = !this.dom.btnToggleDims.classList.contains('active');
-      this.dom.btnToggleDims.classList.toggle('active', next);
-      this.scene.setDimsVisible(next);
+      setRulers(!this.dom.btnToggleDims.classList.contains('active'));
+    });
+
+    this.dom.btnOverlayRulers.addEventListener('click', () => {
+      setRulers(!this.dom.btnOverlayRulers.classList.contains('active'));
+    });
+
+    this.dom.btnOverlayPieces.addEventListener('click', () => {
+      const next = !this.dom.btnOverlayPieces.classList.contains('active');
+      this.dom.btnOverlayPieces.classList.toggle('active', next);
+      this.scene.setPieceDimsVisible(next);
+    });
+
+    this.dom.btnOverlayLevels.addEventListener('click', () => {
+      const next = !this.dom.btnOverlayLevels.classList.contains('active');
+      this.dom.btnOverlayLevels.classList.toggle('active', next);
+      this.scene.setShelfLevelsVisible(next);
     });
 
     this.dom.btnToggleEdges.addEventListener('click', () => {
@@ -258,23 +282,13 @@ class WoodworkStudioApp {
 
       this._setFrontOpacityPct(100);
 
-      this.dom.sliderOpSchem.value = '85';
-      this.dom.valOpSchem.textContent = '85%';
-      this.scene.setSchematicsOpacity(0.85);
+      this.dom.sliderOpSchem.value = '95';
+      this.dom.valOpSchem.textContent = '95%';
+      this.scene.setSchematicsOpacity(0.95);
     });
 
     this.dom.chkHardware.addEventListener('change', () => {
       this.scene.setHardwareVisible(this.dom.chkHardware.checked);
-    });
-
-    // Schematics overlay chips
-    this.dom.schemChips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const key = chip.dataset.schematic;
-        const next = !chip.classList.contains('active');
-        chip.classList.toggle('active', next);
-        this.scene.setSchematicVisible(key, next);
-      });
     });
 
     this.dom.btnOpenSvgModal.addEventListener('click', () => {
@@ -363,23 +377,24 @@ class WoodworkStudioApp {
       this.dom.valOpBody.textContent = '100%';
       this.dom.sliderOpFront.value = '100';
       this.dom.valOpFront.textContent = '100%';
-      this.dom.sliderOpSchem.value = '85';
-      this.dom.valOpSchem.textContent = '85%';
+      this.dom.sliderOpSchem.value = '95';
+      this.dom.valOpSchem.textContent = '95%';
       this.dom.chkHardware.checked = true;
       this.dom.chkZones.checked = false;
       this.dom.btnToggleZones.classList.remove('active');
       this.dom.zoneLegend.classList.add('hidden');
-      this.dom.schemChips.forEach((c) => c.classList.remove('active'));
       this.dom.camBtns.forEach((b) => b.classList.toggle('active', b.dataset.cam === 'iso'));
 
       this.scene.setBodyOpacity(1);
       this.scene.setFrontOpacity(1);
-      this.scene.setSchematicsOpacity(0.85);
+      this.scene.setSchematicsOpacity(0.95);
       this.scene.setHardwareVisible(true);
 
       // Load into 3D Scene & all UI tabs
       this.scene.loadProject(project);
       this.scene.setDimsVisible(this.dom.btnToggleDims.classList.contains('active'));
+      this.scene.setPieceDimsVisible(this.dom.btnOverlayPieces.classList.contains('active'));
+      this.scene.setShelfLevelsVisible(this.dom.btnOverlayLevels.classList.contains('active'));
       this.scene.setGridVisible(this.dom.btnToggleGrid.classList.contains('active'));
       this.scene.setEdgesVisible(this.dom.btnToggleEdges.classList.contains('active'));
       this.cutlistUI.setProject(project);
@@ -458,10 +473,6 @@ class WoodworkStudioApp {
   }
 
   _updateAvailableSchematics() {
-    const avail = new Set(this.scene.schematics.getAvailablePlanes());
-    this.dom.schemChips.forEach((chip) => {
-      chip.classList.toggle('hidden', !avail.has(chip.dataset.schematic));
-    });
     const hasSvg = !!this.project?.schematics?.svgFiles?.elevation;
     this.dom.btnOpenSvgModal.classList.toggle('hidden', !hasSvg);
   }

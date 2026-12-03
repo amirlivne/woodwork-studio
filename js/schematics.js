@@ -1,406 +1,25 @@
 /**
- * Geometrically Registered 3D Schematic Overlays, Ergonomic Zone Bands, & Outer Dimension Callouts
- * Driven 100% by `project.schematics`, `project.parts`, and `project.meta` — zero hardcoded dimensions.
+ * 3D Overlays, Outer Dimension Rulers, Ergonomic Zones, Shelf Elevation Guides,
+ * and Projected 3D Piece Dimension Callouts (100% Project-Agnostic & Data-Driven).
  */
 
 import * as THREE from 'three';
 
 const CYAN = '#38bdf8';
-const CYAN_SOFT = 'rgba(56, 189, 248, 0.35)';
-const CYAN_LINE = 'rgba(56, 189, 248, 0.85)';
-const AMBER = '#f59e0b';
-const TEXT_LIGHT = '#e0f2fe';
+const AMBER = '#eab36b';
 
-function drawArrowhead(ctx, x, y, angle, size = 10) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(angle);
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.lineTo(-size, -size * 0.38);
-  ctx.lineTo(-size, size * 0.38);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
-
-function drawDimensionLine(ctx, x1, y1, x2, y2, label, color = CYAN) {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = Math.hypot(dx, dy);
-  if (len < 2) return;
-  const angle = Math.atan2(dy, dx);
-
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.lineWidth = 2.4;
-
-  ctx.beginPath();
-  ctx.moveTo(x1, y1);
-  ctx.lineTo(x2, y2);
-  ctx.stroke();
-
-  drawArrowhead(ctx, x2, y2, angle, 11);
-  drawArrowhead(ctx, x1, y1, angle + Math.PI, 11);
-
-  // Label pill centered on the line
-  const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2;
-  ctx.font = '700 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-  const text = String(label || '');
-  const metrics = ctx.measureText(text);
-  const padX = 10;
-  const boxW = metrics.width + padX * 2;
-  const boxH = 30;
-
-  ctx.translate(mx, my);
-  // Keep vertical dimension text readable
-  let textAngle = angle;
-  if (textAngle > Math.PI / 2) textAngle -= Math.PI;
-  if (textAngle < -Math.PI / 2) textAngle += Math.PI;
-  ctx.rotate(textAngle);
-
-  ctx.fillStyle = 'rgba(10, 16, 26, 0.88)';
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.roundRect(-boxW / 2, -boxH / 2, boxW, boxH, 6);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = TEXT_LIGHT;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(text, 0, 1);
-  ctx.restore();
-}
-
-function rectFromPts(a, b) {
-  return {
-    x: Math.min(a.x, b.x),
-    y: Math.min(a.y, b.y),
-    w: Math.abs(b.x - a.x),
-    h: Math.abs(b.y - a.y),
-  };
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 /**
- * Projects wooden parts onto the schematic 2D plane as crisp blueprint outlines.
+ * Crisp floating sprite for the 3 outer 3D overall rulers (W, H, D).
  */
-function drawProjectedParts(ctx, viewKey, parts, toCanvas) {
-  if (!Array.isArray(parts)) return;
-  ctx.save();
-
-  for (const p of parts) {
-    if (p.isHardware) continue;
-    const [x, y, z, dx, dy, dz] = p.box;
-    const cat = (p.category || '').toLowerCase();
-    const isFront = p.opacityGroup === 'front' || cat === 'door' || cat === 'drawer_front';
-
-    if (viewKey === 'front_elevation') {
-      // Draw exterior fronts, carcass frame, plinth
-      if (!isFront && !['carcass', 'plinth', 'top', 'bottom', 'side'].includes(cat)) continue;
-      const r = rectFromPts(toCanvas(x, y + dy), toCanvas(x + dx, y));
-      ctx.strokeStyle = isFront ? CYAN_LINE : CYAN_SOFT;
-      ctx.lineWidth = isFront ? 2.5 : 1.6;
-      ctx.fillStyle = isFront ? 'rgba(56, 189, 248, 0.06)' : 'transparent';
-      ctx.fillRect(r.x, r.y, r.w, r.h);
-      ctx.strokeRect(r.x, r.y, r.w, r.h);
-    } else if (viewKey === 'internal_layout') {
-      // Skip overlay doors/fronts so internal structure, dividers, shelves, and drawer boxes shine
-      if (isFront || cat === 'back') continue;
-      const r = rectFromPts(toCanvas(x, y + dy), toCanvas(x + dx, y));
-      const isDrawer = cat.includes('drawer');
-      ctx.strokeStyle = isDrawer ? 'rgba(245, 158, 11, 0.72)' : CYAN_LINE;
-      ctx.setLineDash(isDrawer ? [8, 6] : []);
-      ctx.lineWidth = isDrawer ? 2 : 2.4;
-      ctx.strokeRect(r.x, r.y, r.w, r.h);
-    } else if (viewKey === 'side_section') {
-      // Project onto (Z, Y) plane
-      const r = rectFromPts(toCanvas(z, y + dy), toCanvas(z + dz, y));
-      const isDrawer = cat.includes('drawer');
-      ctx.strokeStyle = isFront
-        ? '#7dd3fc'
-        : isDrawer
-          ? 'rgba(245, 158, 11, 0.72)'
-          : CYAN_LINE;
-      ctx.setLineDash(isDrawer ? [8, 6] : []);
-      ctx.lineWidth = isFront ? 2.6 : 2.0;
-      ctx.strokeRect(r.x, r.y, r.w, r.h);
-    }
-  }
-
-  ctx.restore();
-}
-
-/**
- * Generates a high-resolution transparent blueprint CanvasTexture for a single schematic view.
- */
-function buildSchematicPlaneMesh(viewKey, viewDef, project) {
-  const dims = project.meta?.dimensions || {};
-  const planeInfo = viewDef.plane || {};
-  const isSide = viewKey === 'side_section' || planeInfo.axis === 'x' || viewDef.plane === 'side';
-
-  const widthMm = viewDef.widthMm || planeInfo.widthMm ||
-    (isSide ? (dims.overallDepth || dims.carcassDepth || 600) : (dims.width || 1000));
-  const heightMm = viewDef.heightMm || planeInfo.heightMm || (dims.height || 2000);
-
-  // Generous padding in mm around the cabinet footprint so external dimension chains never clip!
-  const padMm = 280;
-  const totalW = widthMm + padMm * 2;
-  const totalH = heightMm + padMm * 2;
-
-  const pxPerMm = Math.min(1.0, 2048 / Math.max(totalW, totalH));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(totalW * pxPerMm);
-  canvas.height = Math.round(totalH * pxPerMm);
-  const ctx = canvas.getContext('2d');
-
-  // Map schematic mm to canvas px:
-  // - Front/Internal (+Z facing): u=0..W runs left->right (X=0..W)
-  // - Side Section (+X facing, rotation.y = +PI/2): u=widthMm (front +Z) sits left, u=0 (wall Z=0) sits right
-  //   so text reads un-mirrored from both right Side view and default Iso (+X,+Y,+Z) view!
-  const toCanvas = (u, v) => ({
-    x: (isSide ? (widthMm - u + padMm) : (u + padMm)) * pxPerMm,
-    y: (heightMm - v + padMm) * pxPerMm,
-  });
-
-  // Subtle translucent blueprint backing inside cabinet footprint
-  const footprint = rectFromPts(toCanvas(0, heightMm), toCanvas(widthMm, 0));
-  ctx.fillStyle = 'rgba(8, 22, 36, 0.24)';
-  ctx.fillRect(footprint.x, footprint.y, footprint.w, footprint.h);
-
-  // Blueprint grid (every 100 mm)
-  ctx.save();
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
-  ctx.lineWidth = 1;
-  for (let u = 0; u <= widthMm; u += 100) {
-    const p1 = toCanvas(u, 0);
-    const p2 = toCanvas(u, heightMm);
-    ctx.beginPath();
-    ctx.moveTo(p1.x, p1.y);
-    ctx.lineTo(p2.x, p2.y);
-    ctx.stroke();
-  }
-  for (let v = 0; v <= heightMm; v += 100) {
-    const p1 = toCanvas(0, v);
-    const p2 = toCanvas(widthMm, v);
-    ctx.beginPath();
-    ctx.moveTo(p1.x, p1.y);
-    ctx.lineTo(p2.x, p2.y);
-    ctx.stroke();
-  }
-  ctx.restore();
-
-  // Optional zone bands defined in the schematic view
-  if (Array.isArray(viewDef.zones)) {
-    for (const z of viewDef.zones) {
-      const yMin = z.yMin ?? z.y ?? 0;
-      const yMax = z.yMax ?? (yMin + (z.h || 0));
-      const xMin = z.x ?? 0;
-      const xMax = z.w ? xMin + z.w : widthMm;
-      const zr = rectFromPts(toCanvas(xMin, yMax), toCanvas(xMax, yMin));
-      ctx.fillStyle = z.color ? `${z.color}22` : 'rgba(56, 189, 248, 0.08)';
-      ctx.fillRect(zr.x, zr.y, zr.w, zr.h);
-    }
-  }
-
-  // Project parts from project.parts for 1:1 CAD registration
-  drawProjectedParts(ctx, viewKey, project.parts, toCanvas);
-
-  // Outer perimeter border
-  ctx.strokeStyle = CYAN;
-  ctx.lineWidth = 3;
-  ctx.strokeRect(footprint.x, footprint.y, footprint.w, footprint.h);
-
-  // Optional custom lines from viewDef
-  if (Array.isArray(viewDef.lines)) {
-    for (const ln of viewDef.lines) {
-      const p1 = toCanvas(ln.x1, ln.y1);
-      const p2 = toCanvas(ln.x2, ln.y2);
-      ctx.save();
-      ctx.strokeStyle = ln.color || CYAN;
-      ctx.lineWidth = ln.width || 2.2;
-      if (ln.dashed) ctx.setLineDash([10, 6]);
-      ctx.beginPath();
-      ctx.moveTo(p1.x, p1.y);
-      ctx.lineTo(p2.x, p2.y);
-      ctx.stroke();
-      ctx.restore();
-    }
-  }
-
-  // Reference horizontal datum lines (e.g. plinth, mid-shelf, ergonomic reach lines)
-  if (Array.isArray(viewDef.referenceLines)) {
-    for (const ref of viewDef.referenceLines) {
-      const yVal = ref.y;
-      if (typeof yVal !== 'number') continue;
-      const p1 = toCanvas(-40, yVal);
-      const p2 = toCanvas(widthMm + 40, yVal);
-      const rightX = Math.max(p1.x, p2.x);
-      ctx.save();
-      ctx.strokeStyle = ref.color || AMBER;
-      ctx.lineWidth = 2;
-      ctx.setLineDash([12, 8]);
-      ctx.beginPath();
-      ctx.moveTo(p1.x, p1.y);
-      ctx.lineTo(p2.x, p2.y);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      if (ref.label) {
-        ctx.font = '600 18px -apple-system, BlinkMacSystemFont, sans-serif';
-        const txt = ref.label;
-        const tw = ctx.measureText(txt).width;
-        const lx = rightX + 8;
-        ctx.fillStyle = 'rgba(10, 16, 26, 0.88)';
-        ctx.beginPath();
-        ctx.roundRect(lx, p2.y - 13, tw + 14, 26, 5);
-        ctx.fill();
-        ctx.strokeStyle = ref.color || AMBER;
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-        ctx.fillStyle = ref.color || AMBER;
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(txt, lx + 7, p2.y);
-      }
-      ctx.restore();
-    }
-  }
-
-  // Dimension chains from schema (supporting perpendicular `offset` + witness lines)
-  if (Array.isArray(viewDef.dimensions)) {
-    for (const d of viewDef.dimensions) {
-      const off = typeof d.offset === 'number' ? d.offset : 0;
-      const isVert = Math.abs(d.x2 - d.x1) < 1e-3;
-      const isHoriz = Math.abs(d.y2 - d.y1) < 1e-3;
-      const ax1 = isVert ? d.x1 + off : d.x1;
-      const ay1 = isHoriz ? d.y1 + off : d.y1;
-      const ax2 = isVert ? d.x2 + off : d.x2;
-      const ay2 = isHoriz ? d.y2 + off : d.y2;
-
-      const p1 = toCanvas(ax1, ay1);
-      const p2 = toCanvas(ax2, ay2);
-
-      // Draw subtle witness/extension lines if offset != 0
-      if (off !== 0) {
-        const w1 = toCanvas(d.x1, d.y1);
-        const w2 = toCanvas(d.x2, d.y2);
-        ctx.save();
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
-        ctx.lineWidth = 1.4;
-        ctx.setLineDash([5, 5]);
-        ctx.beginPath();
-        ctx.moveTo(w1.x, w1.y);
-        ctx.lineTo(p1.x, p1.y);
-        ctx.moveTo(w2.x, w2.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      drawDimensionLine(ctx, p1.x, p1.y, p2.x, p2.y, d.label, d.color || CYAN);
-    }
-  }
-
-  // Callout labels from schema
-  if (Array.isArray(viewDef.callouts)) {
-    for (const c of viewDef.callouts) {
-      const pt = toCanvas(c.x, c.y);
-      const text = String(c.text || c.label || '');
-      if (!text) continue;
-      ctx.save();
-      ctx.font = '600 19px -apple-system, BlinkMacSystemFont, sans-serif';
-      const tw = ctx.measureText(text).width;
-      const bw = tw + 18;
-      const bh = 28;
-      ctx.fillStyle = 'rgba(10, 17, 28, 0.9)';
-      ctx.strokeStyle = c.color || CYAN;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(pt.x - bw / 2, pt.y - bh / 2, bw, bh, 5);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = TEXT_LIGHT;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(text, pt.x, pt.y + 1);
-      ctx.restore();
-    }
-  }
-
-  // Schematic title badge above top edge
-  const titleText = (viewDef.title || viewKey.replace(/_/g, ' ')).toUpperCase();
-  const titlePt = toCanvas(widthMm / 2, heightMm + 165);
-  ctx.save();
-  ctx.font = '700 24px ui-monospace, SFMono-Regular, Menlo, monospace';
-  const tw = ctx.measureText(titleText).width;
-  ctx.fillStyle = 'rgba(12, 24, 38, 0.92)';
-  ctx.strokeStyle = CYAN;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.roundRect(titlePt.x - tw / 2 - 18, titlePt.y - 19, tw + 36, 38, 8);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = CYAN;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(titleText, titlePt.x, titlePt.y + 1);
-  ctx.restore();
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
-
-  const geometry = new THREE.PlaneGeometry(totalW, totalH);
-  const material = new THREE.MeshBasicMaterial({
-    map: texture,
-    transparent: true,
-    opacity: 0.85,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-  });
-
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.name = `schematic_${viewKey}`;
-  mesh.renderOrder = 10;
-  mesh.visible = false;
-
-  // Register exact 3D placement in model coordinates (0..W, 0..H, 0..D)
-  if (isSide) {
-    // Rotate +90 deg around Y so front normal faces +X (right side & Iso view!),
-    // local +X -> -Z (so front +Z sits left and wall Z=0 sits right, 1:1 matched by toCanvas!)
-    mesh.rotation.y = Math.PI / 2;
-    const rawOffset = typeof planeInfo.offsetMm === 'number'
-      ? planeInfo.offsetMm
-      : typeof viewDef.planeOffsetMm === 'number'
-        ? viewDef.planeOffsetMm
-        : (dims.width || 1000) + 16;
-    const resolvedX = Math.max(rawOffset, (dims.width || 1000) + 16);
-    mesh.position.set(resolvedX, heightMm / 2, widthMm / 2);
-  } else {
-    let zPos = typeof planeInfo.offsetMm === 'number'
-      ? planeInfo.offsetMm
-      : typeof viewDef.planeOffsetMm === 'number'
-        ? viewDef.planeOffsetMm
-        : viewKey === 'front_elevation'
-          ? (dims.overallDepth || dims.carcassDepth || 600) + 18
-          : (dims.carcassDepth || 600) + 6;
-    if (viewKey === 'front_elevation' && zPos <= (dims.overallDepth || 0)) {
-      zPos = (dims.overallDepth || 600) + 18;
-    }
-    mesh.position.set(widthMm / 2, heightMm / 2, zPos);
-  }
-
-  return { mesh, material, texture, geometry };
-}
-
-/**
- * Helper: crisp floating text sprite for 3D dimension callouts and zone labels.
- */
-function createLabelSprite(text, bgColor = 'rgba(14, 19, 27, 0.92)', borderColor = CYAN, textColor = '#eef2f6') {
+function createRulerSprite(text, bgColor = 'rgba(14, 19, 27, 0.92)', borderColor = CYAN, textColor = '#eef2f6') {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   ctx.font = '700 28px ui-monospace, SFMono-Regular, Menlo, monospace';
@@ -425,7 +44,7 @@ function createLabelSprite(text, bgColor = 'rgba(14, 19, 27, 0.92)', borderColor
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, opacity: 0.95 });
   const sprite = new THREE.Sprite(mat);
   const scaleMm = 1.12;
   sprite.scale.set(canvas.width * scaleMm, canvas.height * scaleMm, 1);
@@ -434,32 +53,27 @@ function createLabelSprite(text, bgColor = 'rgba(14, 19, 27, 0.92)', borderColor
 }
 
 /**
- * Builds outer 3D dimension lines (W, H, D) purely from `project.meta.dimensions`.
+ * Builds outer 3D dimension rulers (W, H, D) purely from `project.meta.dimensions`.
  */
-function buildOuterDimensionsGroup(dims) {
+function buildOuterRulersGroup(dims) {
   const group = new THREE.Group();
-  group.name = 'outer_dimensions';
+  group.name = 'outer_rulers';
   const W = dims.width || 1000;
   const H = dims.height || 2000;
-  const D = dims.overallDepth || dims.carcassDepth || 640;
+  const D = dims.overallDepth || dims.carcassDepth || 600;
   const cD = dims.carcassDepth || D;
 
   const lineMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.75 });
-  const tickMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 });
+  const tickMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42 });
 
   const addDim = (pA, pB, extA, extB, label, labelOffset) => {
     const geom = new THREE.BufferGeometry().setFromPoints([pA, pB]);
     group.add(new THREE.Line(geom, lineMat));
-
-    if (extA) {
-      group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([extA, pA]), tickMat));
-    }
-    if (extB) {
-      group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([extB, pB]), tickMat));
-    }
+    if (extA) group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([extA, pA]), tickMat));
+    if (extB) group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([extB, pB]), tickMat));
 
     const mid = pA.clone().add(pB).multiplyScalar(0.5).add(labelOffset);
-    const sprite = createLabelSprite(label);
+    const sprite = createRulerSprite(label);
     sprite.position.copy(mid);
     group.add(sprite);
   };
@@ -500,24 +114,23 @@ function buildOuterDimensionsGroup(dims) {
 }
 
 /**
- * Builds translucent 3D zone highlight boxes + labels from `project.meta.zones`.
+ * Builds translucent 3D ergonomic zone bands from `project.meta.zones`.
  */
 function buildZonesGroup(zones, dims) {
   const group = new THREE.Group();
   group.name = 'ergonomic_zones';
   group.visible = false;
-
   if (!Array.isArray(zones) || !zones.length) return group;
 
   const W = dims.width || 1000;
-  const D = dims.overallDepth || dims.carcassDepth || 640;
+  const D = dims.overallDepth || dims.carcassDepth || 600;
   const pad = 22;
 
   for (const z of zones) {
     const yMin = z.yMin ?? 0;
     const yMax = z.yMax ?? 1000;
     const h = Math.max(10, yMax - yMin);
-    const colHex = z.color || '#38bdf8';
+    const colHex = z.color || CYAN;
     const color = new THREE.Color(colHex);
 
     const geom = new THREE.BoxGeometry(W + pad * 2, h, D + pad * 2);
@@ -540,7 +153,7 @@ function buildZonesGroup(zones, dims) {
     group.add(wire);
 
     const label = `${z.name || z.label} (${yMin}–${yMax} mm)`;
-    const sprite = createLabelSprite(label, 'rgba(12, 17, 25, 0.92)', colHex, '#f8fafc');
+    const sprite = createRulerSprite(label, 'rgba(12, 17, 25, 0.92)', colHex, '#f8fafc');
     sprite.position.set(-185, yMin + h / 2, D / 2);
     group.add(sprite);
   }
@@ -548,76 +161,565 @@ function buildZonesGroup(zones, dims) {
   return group;
 }
 
-export class SchematicsOverlayManager {
-  constructor() {
-    this.rootGroup = new THREE.Group();
-    this.rootGroup.name = 'schematics_root';
-    this.planes = new Map();
-    this.zonesGroup = null;
-    this.dimsGroup = null;
-    this.opacity = 0.85;
+/**
+ * Automatically derives horizontal structural & shelf levels from `project.parts`
+ * (zero hardcoded elevations — works for any cabinet/bookcase/furniture project).
+ */
+function deriveHorizontalLevels(project) {
+  const parts = (project.parts || []).filter((p) => !p.isHardware && Array.isArray(p.box));
+  const buckets = [];
+
+  for (const p of parts) {
+    const [x, y, z, dx, dy, dz] = p.box;
+    const cat = (p.category || '').toLowerCase();
+    // Horizontal structural shelf or carcass deck: thin in Y, broad in X and Z
+    const isHorizontalDeck = dy <= 40 && dx >= dy * 3 && dz >= dy * 3;
+    if (!isHorizontalDeck) continue;
+    if (cat !== 'shelf' && cat !== 'carcass') continue;
+
+    let bucket = buckets.find((b) => Math.abs(b.y - y) <= 2.5);
+    if (!bucket) {
+      bucket = {
+        y: Math.round(y),
+        yTop: Math.round(y + dy),
+        code: p.code || p.id,
+        name: p.name || p.code,
+        isShelf: cat === 'shelf',
+        minX: x,
+        maxX: x + dx,
+        minZ: z,
+        maxZ: z + dz,
+        count: 1,
+      };
+      buckets.push(bucket);
+    } else {
+      bucket.minX = Math.min(bucket.minX, x);
+      bucket.maxX = Math.max(bucket.maxX, x + dx);
+      bucket.minZ = Math.min(bucket.minZ, z);
+      bucket.maxZ = Math.max(bucket.maxZ, z + dz);
+      bucket.count += 1;
+      if (cat === 'shelf') {
+        bucket.isShelf = true;
+        bucket.code = p.code || bucket.code;
+      }
+    }
   }
 
-  build(project) {
-    this.dispose();
+  buckets.sort((a, b) => a.y - b.y);
+  if (buckets.length < 2) return [];
 
-    const views = project.schematics?.views || project.schematics || {};
-    const viewKeys = ['front_elevation', 'internal_layout', 'side_section'];
+  const minY = buckets[0].y;
+  const maxY = buckets[buckets.length - 1].y;
+  const results = [];
 
-    for (const key of viewKeys) {
-      const def = views[key];
-      if (!def || typeof def !== 'object') continue;
-      const built = buildSchematicPlaneMesh(key, def, project);
-      built.material.opacity = this.opacity;
-      this.planes.set(key, built);
-      this.rootGroup.add(built.mesh);
+  for (let i = 0; i < buckets.length; i++) {
+    const lv = buckets[i];
+    // Skip very bottom floor deck and very top roof cap (already shown on outer H ruler)
+    if (lv.y <= minY + 40 || lv.y >= maxY - 40) continue;
+
+    const prev = buckets[i - 1];
+    const next = buckets[i + 1];
+    const gapBelow = prev ? Math.round(lv.y - prev.yTop) : 0;
+    const gapAbove = next ? Math.round(next.y - lv.yTop) : 0;
+
+    let gapText = '';
+    if (lv.isShelf && gapBelow > 0) {
+      gapText = `${gapBelow} gap`;
+    } else if (!lv.isShelf && next && i + 1 === buckets.length - 1 && gapAbove > 0) {
+      gapText = `${gapAbove} top`;
+    } else if (gapBelow > 0) {
+      gapText = `${gapBelow} bay`;
     }
 
-    const dims = project.meta?.dimensions || {};
-    this.zonesGroup = buildZonesGroup(project.meta?.zones || [], dims);
+    results.push({ ...lv, gapBelow, gapAbove, gapText });
+  }
+
+  return results;
+}
+
+/**
+ * Builds crisp 3D elevation guide lines (vertical left datum axis + dashed horizontal leader ticks
+ * + front-edge shelf indicator lines) for all derived horizontal levels.
+ */
+function buildShelfLevelsGroup(levels, dims) {
+  const group = new THREE.Group();
+  group.name = 'shelf_level_guides';
+  if (!levels.length) return group;
+
+  const H = dims.height || 2000;
+  const cD = dims.carcassDepth || dims.overallDepth || 600;
+  const tickX = -86;
+
+  // Vertical elevation datum rail at left side (y=0..H)
+  const railMat = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.4 });
+  const railGeom = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(tickX, 0, cD),
+    new THREE.Vector3(tickX, H, cD),
+  ]);
+  group.add(new THREE.Line(railGeom, railMat));
+
+  for (const lv of levels) {
+    const hex = lv.isShelf ? 0x38bdf8 : 0xeab36b;
+
+    // Dashed leader from vertical datum rail to cabinet left outer edge
+    const leaderGeom = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(tickX, lv.y, cD),
+      new THREE.Vector3(0, lv.y, cD),
+    ]);
+    const leaderMat = new THREE.LineDashedMaterial({
+      color: hex,
+      dashSize: 14,
+      gapSize: 8,
+      transparent: true,
+      opacity: 0.78,
+    });
+    const leaderLine = new THREE.Line(leaderGeom, leaderMat);
+    leaderLine.computeLineDistances();
+    group.add(leaderLine);
+
+    // Subtle interior front-edge line aligned directly onto the shelf surface
+    const shelfLineGeom = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(lv.minX, lv.y, lv.maxZ + 2),
+      new THREE.Vector3(lv.maxX, lv.y, lv.maxZ + 2),
+    ]);
+    const shelfLineMat = new THREE.LineBasicMaterial({
+      color: hex,
+      transparent: true,
+      opacity: 0.55,
+    });
+    group.add(new THREE.Line(shelfLineGeom, shelfLineMat));
+  }
+
+  return group;
+}
+
+/**
+ * Formats compact dimension readout for a wooden part:
+ * `L×W` for primary-thickness stock, or `L×W×T` when thickness differs (e.g. thin back panel).
+ */
+function formatPieceDimText(part, mainThickness) {
+  const [, , , dx, dy, dz] = part.box;
+  const thick = part.thickness ?? Math.round(Math.min(dx, dy, dz));
+  if (typeof part.cutL === 'number' && typeof part.cutW === 'number') {
+    const showThick = mainThickness && thick && Math.abs(thick - mainThickness) > 0.5;
+    return showThick ? `${part.cutL}×${part.cutW}×${thick}` : `${part.cutL}×${part.cutW}`;
+  }
+  const sorted = [Math.round(dx), Math.round(dy), Math.round(dz)].sort((a, b) => b - a);
+  const showThick = mainThickness && Math.abs(sorted[2] - mainThickness) > 0.5;
+  return showThick ? `${sorted[0]}×${sorted[1]}×${sorted[2]}` : `${sorted[0]}×${sorted[1]}`;
+}
+
+/**
+ * Computes the optimal local-space anchor & optional outward face normal for a part's 3D label.
+ */
+function computePartAnchor(part, dims) {
+  const [x, y, z, dx, dy, dz] = part.box;
+  const W = dims.width || 1000;
+  const H = dims.height || 2000;
+  const cat = (part.category || '').toLowerCase();
+
+  // Front-facing overlay parts: ride smoothly right on the front face
+  if (cat === 'door' || cat === 'drawer_front' || part.opacityGroup === 'front') {
+    return { localOffset: new THREE.Vector3(0, 0, dz / 2 + 2), normal: null, kind: 'front' };
+  }
+
+  // Thin back panel: rear face (only shown when viewing from behind or exploded)
+  if (cat === 'back') {
+    return { localOffset: new THREE.Vector3(0, 0, -dz / 2 - 2), normal: new THREE.Vector3(0, 0, -1), kind: 'back' };
+  }
+
+  // Shelves: front-center edge
+  if (cat === 'shelf') {
+    return { localOffset: new THREE.Vector3(0, 0, dz / 2 + 2), normal: null, kind: 'shelf' };
+  }
+
+  // Outer vertical side panels: outward side face (shifted slightly above midpoint so it never crowds the H ruler)
+  if (cat === 'carcass' && dx <= 40 && (x <= 20 || x + dx >= W - 20)) {
+    const isLeft = x < W / 2;
+    return {
+      localOffset: new THREE.Vector3(isLeft ? -dx / 2 - 2 : dx / 2 + 2, dy * 0.16, 0),
+      normal: new THREE.Vector3(isLeft ? -1 : 1, 0, 0),
+      kind: 'outer_side',
+    };
+  }
+
+  // Outer top deck: top face
+  if (cat === 'carcass' && dy <= 40 && y + dy >= H - 20) {
+    return { localOffset: new THREE.Vector3(0, dy / 2 + 2, 0), normal: new THREE.Vector3(0, 1, 0), kind: 'outer_top' };
+  }
+
+  // Plinth front rail vs internal plinth stretchers
+  if (cat === 'plinth') {
+    const isFrontRail = dz <= 40 && z > (dims.carcassDepth || 600) * 0.5;
+    return {
+      localOffset: new THREE.Vector3(0, 0, isFrontRail ? dz / 2 + 2 : 0),
+      normal: isFrontRail ? new THREE.Vector3(0, 0, 1) : null,
+      kind: isFrontRail ? 'plinth_front' : 'internal',
+    };
+  }
+
+  // Drawer box sides: outer side face so open drawers display their box length/height cleanly
+  if (cat === 'drawer_box' && dx <= 40) {
+    return { localOffset: new THREE.Vector3(0, 0, 0), normal: null, kind: 'drawer_side' };
+  }
+
+  return { localOffset: new THREE.Vector3(0, 0, 0), normal: null, kind: 'internal' };
+}
+
+function rectsOverlap(a, b, margin) {
+  return !(
+    a.right + margin < b.left ||
+    a.left - margin > b.right ||
+    a.bottom + margin < b.top ||
+    a.top - margin > b.bottom
+  );
+}
+
+export class SchematicsOverlayManager {
+  constructor(overlayDomEl = null) {
+    this.overlayDom = overlayDomEl;
+    this.rootGroup = new THREE.Group();
+    this.rootGroup.name = 'overlays_root';
+
+    this.zonesGroup = null;
+    this.rulersGroup = null;
+    this.levelsGroup = null;
+
+    this.pieceDimsVisible = true;
+    this.shelfLevelsVisible = true;
+    this.rulersVisible = true;
+    this.zonesVisible = false;
+    this.opacity = 0.95;
+
+    this.project = null;
+    this.dims = { width: 1000, height: 2000, carcassDepth: 600, overallDepth: 600 };
+    this.partEntries = [];
+    this.levelEntries = [];
+
+    // Scratch vectors to avoid per-frame allocations
+    this._vWorld = new THREE.Vector3();
+    this._vProj = new THREE.Vector3();
+    this._vCam = new THREE.Vector3();
+    this._vToCam = new THREE.Vector3();
+    this._vModelCenter = new THREE.Vector3();
+  }
+
+  build(project, partMap) {
+    this.dispose();
+    this.project = project;
+
+    const d = project.meta?.dimensions || {};
+    this.dims = {
+      width: d.width || 1000,
+      height: d.height || 2000,
+      carcassDepth: d.carcassDepth || 600,
+      overallDepth: d.overallDepth || d.carcassDepth || 600,
+    };
+    const mainThickness = project.meta?.stock?.thickness || 16;
+
+    // 1. 3D Outer Overall Rulers
+    this.rulersGroup = buildOuterRulersGroup(this.dims);
+    this.rulersGroup.visible = this.rulersVisible;
+    this.rootGroup.add(this.rulersGroup);
+
+    // 2. 3D Ergonomic Zones
+    this.zonesGroup = buildZonesGroup(project.meta?.zones || [], this.dims);
+    this.zonesGroup.visible = this.zonesVisible;
     this.rootGroup.add(this.zonesGroup);
 
-    this.dimsGroup = buildOuterDimensionsGroup(dims);
-    this.rootGroup.add(this.dimsGroup);
+    // 3. 3D Derived Shelf & Elevation Level Guides
+    const levels = deriveHorizontalLevels(project);
+    this.levelsGroup = buildShelfLevelsGroup(levels, this.dims);
+    this.levelsGroup.visible = this.shelfLevelsVisible;
+    this.rootGroup.add(this.levelsGroup);
 
+    // 4. Build pooled HTML pills for Shelf Levels + Wooden Pieces (measured once -> 0 per-frame reflow!)
+    if (this.overlayDom) {
+      this.overlayDom.innerHTML = '';
+      this.overlayDom.style.opacity = String(this.opacity);
+
+      for (const lv of levels) {
+        const el = document.createElement('div');
+        el.className = `level-tag-pill ${lv.isShelf ? '' : 'is-fixed'}`;
+        el.innerHTML = `
+          <span class="lt-code">${escapeHtml(lv.code)}</span>
+          <span class="lt-y">y=${lv.y}</span>
+          ${lv.gapText ? `<span class="lt-gap">${escapeHtml(lv.gapText)}</span>` : ''}
+        `;
+        el.style.visibility = 'hidden';
+        this.overlayDom.appendChild(el);
+        this.levelEntries.push({
+          level: lv,
+          el,
+          w: el.offsetWidth || 108,
+          h: el.offsetHeight || 20,
+        });
+      }
+
+      if (partMap) {
+        for (const rec of partMap.values()) {
+          const p = rec.part;
+          if (p.isHardware) continue;
+          const anchor = computePartAnchor(p, this.dims);
+          const dimText = formatPieceDimText(p, mainThickness);
+          const isInternal = !['front', 'outer_side', 'outer_top', 'plinth_front', 'back'].includes(anchor.kind);
+
+          const el = document.createElement('div');
+          el.className = `part-dim-pill ${isInternal ? 'is-internal' : ''}`;
+          el.dataset.partId = p.id;
+          el.innerHTML = `<span class="pdp-code">${escapeHtml(p.code)}</span><span class="pdp-sep">·</span><span class="pdp-dims">${escapeHtml(dimText)}</span>`;
+          el.style.visibility = 'hidden';
+          this.overlayDom.appendChild(el);
+
+          this.partEntries.push({
+            rec,
+            part: p,
+            anchor,
+            isInternal,
+            el,
+            w: el.offsetWidth || 92,
+            h: el.offsetHeight || 20,
+          });
+        }
+      }
+    }
+
+    this._applyGuideOpacity();
     return this.rootGroup;
   }
 
-  setPlaneVisible(key, visible) {
-    const entry = this.planes.get(key);
-    if (entry) entry.mesh.visible = !!visible;
+  /**
+   * Projects live 3D piece centers & shelf height ticks into crisp, collision-free screen pills.
+   */
+  updateProjectedLabels(camera, modelGroup, viewportW, viewportH, ctx) {
+    if (!this.overlayDom || !modelGroup || viewportW <= 0 || viewportH <= 0) return;
+
+    const showLevels = this.shelfLevelsVisible && this.opacity > 0.02;
+    const showPieces = this.pieceDimsVisible && this.opacity > 0.02;
+
+    if (!showLevels && !showPieces) {
+      for (const e of this.levelEntries) e.el.style.visibility = 'hidden';
+      for (const e of this.partEntries) e.el.style.visibility = 'hidden';
+      return;
+    }
+
+    // Ensure transforms are current for swinging doors, sliding drawers & exploded view
+    modelGroup.updateMatrixWorld(true);
+    camera.getWorldPosition(this._vCam);
+
+    // Model center in world space (cabinet is centered horizontally around X=0, Z=0)
+    this._vModelCenter.set(0, this.dims.height / 2, 0);
+    const camDir = this._vToCam.copy(this._vCam).sub(this._vModelCenter).normalize();
+    const isSideRightView = camDir.x > 0.72;
+    const isRearView = camDir.z < -0.25;
+
+    // Pre-reserve safe zones for top toolbars & bottom hint bar so pills never overlap chrome
+    const placedBoxes = [
+      { left: 0, top: 0, right: viewportW, bottom: 64 },
+      { left: 0, top: viewportH - 46, right: 470, bottom: viewportH },
+    ];
+
+    // 1. Place Shelf & Level Height Tags cleanly outside cabinet silhouette
+    const cD = this.dims.carcassDepth;
+    const oD = this.dims.overallDepth;
+    for (const entry of this.levelEntries) {
+      if (!showLevels) {
+        entry.el.style.visibility = 'hidden';
+        continue;
+      }
+
+      if (isSideRightView) {
+        this._vWorld.set(this.dims.width + 20, entry.level.y, oD + 95);
+      } else {
+        this._vWorld.set(-96, entry.level.y, cD);
+      }
+      this._vWorld.applyMatrix4(modelGroup.matrixWorld);
+      this._vProj.copy(this._vWorld).project(camera);
+
+      if (this._vProj.z < -1 || this._vProj.z > 1) {
+        entry.el.style.visibility = 'hidden';
+        continue;
+      }
+
+      const sx = (this._vProj.x * 0.5 + 0.5) * viewportW;
+      const sy = (-this._vProj.y * 0.5 + 0.5) * viewportH;
+      // Right-align pill to the left of the tick mark so it stays cleanly in the margin
+      const left = sx - entry.w - 4;
+      const top = sy - entry.h / 2;
+      const box = { left, top, right: left + entry.w, bottom: top + entry.h };
+
+      const inBounds = box.left >= 6 && box.right <= viewportW - 6 && box.top >= 6 && box.bottom <= viewportH - 6;
+      if (inBounds && !placedBoxes.some((b) => rectsOverlap(box, b, 3))) {
+        entry.el.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
+        entry.el.style.visibility = 'visible';
+        placedBoxes.push(box);
+      } else {
+        entry.el.style.visibility = 'hidden';
+      }
+    }
+
+    if (!showPieces) {
+      for (const e of this.partEntries) e.el.style.visibility = 'hidden';
+      return;
+    }
+
+    // 2. Context-aware visibility for Piece Dimensions
+    const mechList = ctx.mechanisms.getList();
+    const anyDoorOpen = mechList.some((m) => m.kind === 'door' && m.current > 0.15);
+    const anyDrawerOpen = mechList.some((m) => m.kind === 'drawer' && m.current > 0.15);
+    const frontsSeeThrough = ctx.frontOpacity < 0.65;
+    const bodySeeThrough = ctx.bodyOpacity < 0.80;
+    const isExploded = ctx.mechanisms.currentExplode > 0.05;
+    const revealUpperInternals = anyDoorOpen || frontsSeeThrough || bodySeeThrough || isExploded || isRearView;
+
+    const candidates = [];
+
+    for (const entry of this.partEntries) {
+      const { rec, part, anchor, el } = entry;
+      const isHovered = rec === ctx.hoveredRecord;
+      const isSelected = rec === ctx.pinnedRecord;
+
+      el.classList.toggle('is-hovered', isHovered);
+      el.classList.toggle('is-selected', isSelected);
+
+      if (!rec.mesh.visible || rec.currentOpacity < 0.08) {
+        el.style.visibility = 'hidden';
+        continue;
+      }
+
+      // Check mechanism openness for this specific part
+      const mech = part.mechanismId ? ctx.mechanisms.getById(part.mechanismId) : null;
+      const isPartMovingOpen = mech && mech.current > 0.15;
+
+      // Filter internal parts when cabinet is closed & opaque
+      let eligible = false;
+      let priority = 100;
+
+      if (isHovered || isSelected) {
+        eligible = true;
+        priority = isSelected ? 1050 : 1000;
+      } else if (anchor.kind === 'front') {
+        eligible = true;
+        priority = isPartMovingOpen ? 320 : 210;
+      } else if (anchor.kind === 'outer_side') {
+        // Show only the side panel facing the camera
+        const dot = anchor.normal.x * camDir.x;
+        eligible = dot > 0.08 || isExploded;
+        priority = 175;
+      } else if (anchor.kind === 'outer_top') {
+        eligible = camDir.y > 0.28 || isExploded;
+        priority = 150;
+      } else if (anchor.kind === 'plinth_front') {
+        eligible = camDir.z > 0.1 || isExploded;
+        priority = 165;
+      } else if (anchor.kind === 'back') {
+        eligible = isRearView || isExploded || bodySeeThrough;
+        priority = 160;
+      } else if (anchor.kind === 'shelf') {
+        eligible = revealUpperInternals;
+        priority = 240;
+      } else if (anchor.kind === 'drawer_side') {
+        eligible = isPartMovingOpen || frontsSeeThrough || bodySeeThrough || isExploded;
+        priority = isPartMovingOpen ? 280 : 120;
+      } else {
+        // Dividers, nailers, drawer backs/bottoms
+        eligible = revealUpperInternals || anyDrawerOpen;
+        priority = (part.category || '') === 'divider' ? 145 : 95;
+      }
+
+      if (!eligible) {
+        el.style.visibility = 'hidden';
+        continue;
+      }
+
+      // Project live world-space surface anchor
+      this._vWorld.copy(anchor.localOffset).applyMatrix4(rec.mesh.matrixWorld);
+      this._vProj.copy(this._vWorld).project(camera);
+
+      if (this._vProj.z < -1 || this._vProj.z > 1) {
+        el.style.visibility = 'hidden';
+        continue;
+      }
+
+      const sx = (this._vProj.x * 0.5 + 0.5) * viewportW;
+      const sy = (-this._vProj.y * 0.5 + 0.5) * viewportH;
+      const left = sx - entry.w / 2;
+      const top = sy - entry.h / 2;
+
+      if (left < 6 || left + entry.w > viewportW - 6 || top < 6 || top + entry.h > viewportH - 6) {
+        el.style.visibility = 'hidden';
+        continue;
+      }
+
+      candidates.push({
+        entry,
+        priority,
+        depth: this._vProj.z,
+        left,
+        top,
+        box: { left, top, right: left + entry.w, bottom: top + entry.h },
+      });
+    }
+
+    // Priority-first, nearest-to-camera tie-break
+    candidates.sort((a, b) => (b.priority - a.priority) || (a.depth - b.depth));
+
+    for (const c of candidates) {
+      const isHighlighted = c.priority >= 1000;
+      if (isHighlighted || !placedBoxes.some((b) => rectsOverlap(c.box, b, 6))) {
+        c.entry.el.style.transform = `translate3d(${Math.round(c.left)}px, ${Math.round(c.top)}px, 0)`;
+        c.entry.el.style.visibility = 'visible';
+        placedBoxes.push(c.box);
+      } else {
+        c.entry.el.style.visibility = 'hidden';
+      }
+    }
   }
 
-  isPlaneVisible(key) {
-    return !!this.planes.get(key)?.mesh.visible;
-  }
-
-  getAvailablePlanes() {
-    return Array.from(this.planes.keys());
+  _applyGuideOpacity() {
+    if (this.overlayDom) {
+      this.overlayDom.style.opacity = String(this.opacity);
+    }
+    const applyGroupOp = (grp, baseLineOp) => {
+      if (!grp) return;
+      grp.traverse((obj) => {
+        if (obj.material) {
+          obj.material.opacity = obj.isSprite ? this.opacity : baseLineOp * this.opacity;
+        }
+      });
+    };
+    applyGroupOp(this.levelsGroup, 0.72);
+    applyGroupOp(this.rulersGroup, 0.72);
   }
 
   setOpacity(value) {
     this.opacity = THREE.MathUtils.clamp(value, 0, 1);
-    for (const entry of this.planes.values()) {
-      entry.material.opacity = this.opacity;
-    }
+    this._applyGuideOpacity();
   }
 
-  setZonesVisible(visible) {
-    if (this.zonesGroup) this.zonesGroup.visible = !!visible;
+  setPieceDimsVisible(visible) {
+    this.pieceDimsVisible = !!visible;
+  }
+
+  setShelfLevelsVisible(visible) {
+    this.shelfLevelsVisible = !!visible;
+    if (this.levelsGroup) this.levelsGroup.visible = this.shelfLevelsVisible;
   }
 
   setDimsVisible(visible) {
-    if (this.dimsGroup) this.dimsGroup.visible = !!visible;
+    this.rulersVisible = !!visible;
+    if (this.rulersGroup) this.rulersGroup.visible = this.rulersVisible;
+  }
+
+  setZonesVisible(visible) {
+    this.zonesVisible = !!visible;
+    if (this.zonesGroup) this.zonesGroup.visible = this.zonesVisible;
   }
 
   dispose() {
-    for (const entry of this.planes.values()) {
-      entry.geometry.dispose();
-      entry.material.dispose();
-      entry.texture.dispose();
-    }
-    this.planes.clear();
+    if (this.overlayDom) this.overlayDom.innerHTML = '';
+    this.partEntries = [];
+    this.levelEntries = [];
 
     while (this.rootGroup.children.length > 0) {
       const child = this.rootGroup.children[0];
@@ -631,6 +733,7 @@ export class SchematicsOverlayManager {
       });
     }
     this.zonesGroup = null;
-    this.dimsGroup = null;
+    this.rulersGroup = null;
+    this.levelsGroup = null;
   }
 }

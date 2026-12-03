@@ -19,7 +19,7 @@ export class WoodworkScene {
     this.dims = { width: 1000, height: 1000, carcassDepth: 600, overallDepth: 600 };
     this.materialFactory = null;
     this.mechanisms = new MechanismController();
-    this.schematics = new SchematicsOverlayManager();
+    this.schematics = new SchematicsOverlayManager(callbacks.overlayEl || null);
 
     this.partMeshes = [];
     this.partMap = new Map(); // partId -> record
@@ -340,8 +340,8 @@ export class WoodworkScene {
       this.mechanisms.registerExplodable(mesh, localPos, part.explodeDir, this.dims);
     }
 
-    // Build 3D Schematic Planes, Zone Overlays & Outer Dimensions inside modelGroup (1:1 mm aligned!)
-    const schemGroup = this.schematics.build(project);
+    // Build 3D Rulers, Shelf Levels, Zone Overlays & Projected Piece Dimension Labels inside modelGroup
+    const schemGroup = this.schematics.build(project, this.partMap);
     this.modelGroup.add(schemGroup);
 
     // Apply current opacity/visibility settings & frame camera cleanly
@@ -457,8 +457,12 @@ export class WoodworkScene {
     this.schematics.setDimsVisible(visible);
   }
 
-  setSchematicVisible(key, visible) {
-    this.schematics.setPlaneVisible(key, visible);
+  setPieceDimsVisible(visible) {
+    this.schematics.setPieceDimsVisible(visible);
+  }
+
+  setShelfLevelsVisible(visible) {
+    this.schematics.setShelfLevelsVisible(visible);
   }
 
   clearSelection() {
@@ -610,6 +614,22 @@ export class WoodworkScene {
 
     this.controls.update();
     this.renderer.render(this.scene, this.activeCamera);
+
+    if (this.modelGroup) {
+      this.schematics.updateProjectedLabels(
+        this.activeCamera,
+        this.modelGroup,
+        this.container.clientWidth,
+        this.container.clientHeight,
+        {
+          mechanisms: this.mechanisms,
+          frontOpacity: this.frontOpacity,
+          bodyOpacity: this.bodyOpacity,
+          hoveredRecord: this.hoveredRecord,
+          pinnedRecord: this.pinnedRecord,
+        }
+      );
+    }
   }
 
   dispose() {

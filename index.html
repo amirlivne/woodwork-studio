@@ -64,6 +64,7 @@
         <div class="viewport-layout">
           <div id="viewport-stage" class="viewport-stage">
             <div id="canvas-mount" class="canvas-mount"></div>
+            <div id="overlay-labels" class="overlay-labels" aria-hidden="true"></div>
 
             <!-- Top-left camera bar -->
             <div class="viewport-toolbar viewport-toolbar-left">
@@ -82,7 +83,7 @@
             <!-- Top-right quick toggles -->
             <div class="viewport-toolbar viewport-toolbar-right">
               <button id="btn-toggle-zones" class="tool-pill" title="Toggle ergonomic zone bands">Zones</button>
-              <button id="btn-toggle-dims" class="tool-pill active" title="Toggle outer 3D dimension callouts">Dims</button>
+              <button id="btn-toggle-dims" class="tool-pill active" title="Toggle outer 3D dimension rulers">Rulers</button>
               <button id="btn-toggle-edges" class="tool-pill active" title="Toggle panel seam outlines">Seams</button>
               <button id="btn-toggle-grid" class="tool-pill active" title="Toggle floor millimeter grid">Grid</button>
               <button id="btn-toggle-drawer" class="tool-pill panel-collapse-btn" title="Toggle controls sidebar">Controls</button>
@@ -196,10 +197,10 @@
 
               <div class="slider-row">
                 <div class="slider-label">
-                  <span>Schematics Overlay</span>
-                  <output id="val-opacity-schematics">85%</output>
+                  <span>Labels &amp; Guides</span>
+                  <output id="val-opacity-schematics">95%</output>
                 </div>
-                <input id="slider-opacity-schematics" type="range" min="0" max="100" value="85" />
+                <input id="slider-opacity-schematics" type="range" min="0" max="100" value="95" />
               </div>
 
               <label class="check-row">
@@ -208,17 +209,17 @@
               </label>
             </div>
 
-            <!-- Section: Schematics Overlays -->
+            <!-- Section: 3D Overlays & Guides -->
             <div class="ctrl-section">
               <div class="ctrl-section-head">
-                <h2>Schematics &amp; Zones</h2>
+                <h2>3D Overlays &amp; Guides</h2>
                 <button id="btn-open-svg-modal" class="btn-xs btn-cyan">2D SVG</button>
               </div>
 
-              <div id="schematic-toggles" class="schematic-toggles">
-                <button class="schem-chip" data-schematic="front_elevation">Front Elevation</button>
-                <button class="schem-chip" data-schematic="internal_layout">Internal Layout</button>
-                <button class="schem-chip" data-schematic="side_section">Side Section</button>
+              <div id="overlay-toggles" class="schematic-toggles">
+                <button id="btn-overlay-pieces" class="schem-chip active" data-overlay="piece_dims">Piece Dimensions</button>
+                <button id="btn-overlay-levels" class="schem-chip active" data-overlay="shelf_levels">Shelf &amp; Level Heights</button>
+                <button id="btn-overlay-rulers" class="schem-chip active" data-overlay="overall_rulers">Overall Rulers</button>
               </div>
 
               <label class="check-row">

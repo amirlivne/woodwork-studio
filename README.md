@@ -11,9 +11,9 @@ A **100% static, offline-capable, zero-build-step** Three.js woodworking studio 
 - **Interactive Doors, Drawers & Exploded View:**
   - Click directly on any door or drawer in 3D to open/close it with smooth eased kinematics.
   - Accurate hinge pivots (`0–maxAngleDeg`), full-extension drawer translation with optional half-travel telescoping middle rails, group sliders (`Doors Open %`, `Drawers Open %`), `Open All / Close All`, individual toggle chips, and an **Exploded View** slider.
-- **Registered 3D Schematics & Layer Opacity:**
-  - Toggle **Front Elevation**, **Internal Layout**, and **Side Section** blueprint planes rendered directly from `project.json` and registered 1:1 onto the 3D geometry, plus **Ergonomic Zone** bands, **3D Dimension Callouts**, and an in-app 2D vector SVG lightbox.
-  - Independent opacity sliders for **Cabinet Body**, **Doors & Fronts** (peek straight through fronts into internal dividers & drawer rails), and **Schematics Overlay**.
+- **3D Piece Dimensions, Shelf Elevation Callouts & Layer Opacity:**
+  - Directly projected, collision-avoiding **Piece Dimensions** (`CODE · L×W`, tracking swinging doors, sliding drawers & exploded view) and data-driven **Shelf & Level Heights** (`y = <mm>` + clear gap heights derived automatically from `project.json`), plus **Overall Rulers**, **Ergonomic Zone** bands, and an in-app 2D vector SVG lightbox.
+  - Independent opacity sliders for **Cabinet Body**, **Doors & Fronts** (peek straight through fronts into internal shelves, dividers & drawer rails), and **Labels & Guides**.
 - **Multi-Tab Workshop Workspace:**
   - **Cutlist:** Search, filter by category/sheet/material, sort, export CSV, and click `3D View` on any row to highlight and focus that panel in 3D.
   - **Sheet Nesting:** Interactive vector SVG nesting layouts with exact part placements, kerf/trim visualization, primary rip guide, offcuts, hover readout, and ordered rip-then-crosscut shop sequence.
