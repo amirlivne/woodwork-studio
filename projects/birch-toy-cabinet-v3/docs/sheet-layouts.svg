@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1433 1335" width="1433" height="1335">
+  <defs>
+    <style>
+      .bg { fill: #FAFAF8; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 20.5px; font-weight: 700; fill: #111827; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.8px; fill: #4B5563; }
+      .sh-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12.2px; font-weight: 700; fill: #111827; }
+      .sh-meta { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.2px; fill: #374151; }
+      .p-code { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 700; fill: #111827; }
+      .p-dim { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #374151; }
+      .off-lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 8.4px; fill: #6B7280; }
+      .sheet-bg { fill: #F3F4F6; stroke: #374151; stroke-width: 1.5; }
+      .kerf-band { fill: #EF4444; fill-opacity: 0.45; }
+      .offcut { fill: url(#offHatch); stroke: #9CA3AF; stroke-width: 0.7; stroke-dasharray: 2,2; }
+    </style>
+    <pattern id="offHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#D1D5DB" stroke-width="1"/>
+    </pattern>
+    <marker id="grainArr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L8,4 L0,7 Z" fill="#6B7280"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1433" height="1335" class="bg"/>
+  <text x="46" y="36" class="title">Cabinet v3 Sheet Nesting Layouts — 4× 16 mm Birch Ply + 1× 4 mm Back (2440 × 1220 mm)</text>
+  <text x="46" y="56" class="sub">Strict 5 mm Saw Kerf (red bands) | Square Factory Edges (0 mm trim on 1220 mm width: 605+5+605 = 1215 ≤ 1220 mm) | Sheets 1–3 Share 605 mm Half-Sheet Rip | 46×16 mm + 1×4 mm = 47 Parts</text>
+
+  <text x="46.0" y="74.0" class="sh-title">Sheet 1 (16 mm) — Both Sides C1-1/2, Shelves S1-1/2, Plinth P2-1/2</text>
+  <text x="692.6" y="90.0" text-anchor="end" class="sh-meta">6 pcs | 92.3% gross (2440×1220)</text>
+  <line x1="46.0" y1="87.0" x2="118.0" y2="87.0" stroke="#6B7280" stroke-width="1.1" marker-end="url(#grainArr)"/>
+  <text x="124.0" y="90.0" class="off-lbl">Face Grain (2440 mm →)</text>
+  <rect x="46.0" y="96.0" width="646.6" height="323.3" class="sheet-bg"/>
+  <rect x="524.3" y="259.0" width="112.4" height="13.2" class="offcut"/>
+  <rect x="638.0" y="259.0" width="26.5" height="20.4" class="offcut"/>
+  <rect x="665.8" y="259.0" width="26.8" height="160.3" class="offcut"/>
+  <rect x="524.3" y="97.3" width="112.4" height="13.2" class="offcut"/>
+  <rect x="638.0" y="97.3" width="26.5" height="20.4" class="offcut"/>
+  <rect x="665.8" y="97.3" width="26.8" height="160.3" class="offcut"/>
+  <rect x="46.0" y="257.6" width="646.6" height="1.3" class="kerf-band"/>
+  <rect x="523.0" y="259.0" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="636.7" y="259.0" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="524.3" y="272.2" width="112.4" height="1.3" class="kerf-band"/>
+  <rect x="664.5" y="259.0" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="638.0" y="279.4" width="26.5" height="1.3" class="kerf-band"/>
+  <rect x="46.0" y="96.0" width="646.6" height="1.3" class="kerf-band"/>
+  <rect x="523.0" y="97.3" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="636.7" y="97.3" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="524.3" y="110.6" width="112.4" height="1.3" class="kerf-band"/>
+  <rect x="664.5" y="97.3" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="638.0" y="117.7" width="26.5" height="1.3" class="kerf-band"/>
+  <rect x="46.0" y="259.0" width="477.0" height="160.3" fill="#E7D2B0" stroke="#6B4A26" stroke-width="1"/>
+  <text x="284.5" y="337.6" text-anchor="middle" class="p-code" style="font-size:10.2px;">C1-1</text>
+  <text x="284.5" y="349.4" text-anchor="middle" class="p-dim" style="font-size:8.8px;">1800×605</text>
+  <line x1="266.5" y1="356.9" x2="302.5" y2="356.9" stroke="#6B4A26" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="524.3" y="273.6" width="112.4" height="145.8" fill="#D9E8D4" stroke="#2E6B3E" stroke-width="1"/>
+  <text x="580.5" y="344.9" text-anchor="middle" class="p-code" style="font-size:10.2px;">S1-1</text>
+  <text x="580.5" y="356.7" text-anchor="middle" class="p-dim" style="font-size:8.8px;">424×550</text>
+  <rect x="638.0" y="280.7" width="26.5" height="138.6" fill="#E2D6E9" stroke="#6B21A8" stroke-width="1"/>
+  <text x="650.3" y="353.0" text-anchor="middle" transform="rotate(-90 651.3 350.0)" class="p-code" style="font-size:8.2px;">P2-1 (R) 100×523</text>
+  <rect x="46.0" y="97.3" width="477.0" height="160.3" fill="#E7D2B0" stroke="#6B4A26" stroke-width="1"/>
+  <text x="284.5" y="176.0" text-anchor="middle" class="p-code" style="font-size:10.2px;">C1-2</text>
+  <text x="284.5" y="187.8" text-anchor="middle" class="p-dim" style="font-size:8.8px;">1800×605</text>
+  <line x1="266.5" y1="195.3" x2="302.5" y2="195.3" stroke="#6B4A26" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="524.3" y="111.9" width="112.4" height="145.8" fill="#D9E8D4" stroke="#2E6B3E" stroke-width="1"/>
+  <text x="580.5" y="183.3" text-anchor="middle" class="p-code" style="font-size:10.2px;">S1-2</text>
+  <text x="580.5" y="195.1" text-anchor="middle" class="p-dim" style="font-size:8.8px;">424×550</text>
+  <rect x="638.0" y="119.1" width="26.5" height="138.6" fill="#E2D6E9" stroke="#6B21A8" stroke-width="1"/>
+  <text x="650.3" y="191.4" text-anchor="middle" transform="rotate(-90 651.3 188.4)" class="p-code" style="font-size:8.2px;">P2-2 (R) 100×523</text>
+  <text x="46.0" y="432.3" class="off-lbl">0</text>
+  <text x="369.3" y="432.3" text-anchor="middle" class="off-lbl">2440 mm (X / Grain Axis)</text>
+  <text x="692.6" y="432.3" text-anchor="end" class="off-lbl">2440</text>
+  <text x="40.0" y="419.3" text-anchor="end" class="off-lbl">0</text>
+  <text x="40.0" y="262.0" text-anchor="end" class="off-lbl" style="fill:#B91C1C;font-weight:700;">605</text>
+  <text x="40.0" y="104.0" text-anchor="end" class="off-lbl">1220</text>
+  <text x="740.6" y="74.0" class="sh-title">Sheet 2 (16 mm) — All Fixed Shelves C2/C3/C4, Shelves S1-3/4, DB2-1/2</text>
+  <text x="1387.2" y="90.0" text-anchor="end" class="sh-meta">8 pcs | 91.2% gross (2440×1220)</text>
+  <line x1="740.6" y1="87.0" x2="812.6" y2="87.0" stroke="#6B7280" stroke-width="1.1" marker-end="url(#grainArr)"/>
+  <text x="818.6" y="90.0" class="off-lbl">Face Grain (2440 mm →)</text>
+  <rect x="740.6" y="96.0" width="646.6" height="323.3" class="sheet-bg"/>
+  <rect x="1203.3" y="259.0" width="112.4" height="13.2" class="offcut"/>
+  <rect x="1317.0" y="259.0" width="53.0" height="61.5" class="offcut"/>
+  <text x="1343.5" y="287.7" text-anchor="middle" class="off-lbl" style="font-size:7.3px;">Offcut</text>
+  <text x="1343.5" y="296.7" text-anchor="middle" class="off-lbl" style="font-size:7.3px;">200×232</text>
+  <rect x="1371.3" y="259.0" width="15.9" height="160.3" class="offcut"/>
+  <rect x="1203.3" y="97.3" width="112.4" height="13.2" class="offcut"/>
+  <rect x="1317.0" y="97.3" width="53.0" height="61.5" class="offcut"/>
+  <text x="1343.5" y="126.1" text-anchor="middle" class="off-lbl" style="font-size:7.3px;">Offcut</text>
+  <text x="1343.5" y="135.1" text-anchor="middle" class="off-lbl" style="font-size:7.3px;">200×232</text>
+  <rect x="1371.3" y="97.3" width="15.9" height="160.3" class="offcut"/>
+  <rect x="740.6" y="257.6" width="646.6" height="1.3" class="kerf-band"/>
+  <rect x="970.6" y="259.0" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="1202.0" y="259.0" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="1315.7" y="259.0" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="1203.3" y="272.2" width="112.4" height="1.3" class="kerf-band"/>
+  <rect x="1370.0" y="259.0" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="1317.0" y="320.5" width="53.0" height="1.3" class="kerf-band"/>
+  <rect x="740.6" y="96.0" width="646.6" height="1.3" class="kerf-band"/>
+  <rect x="970.6" y="97.3" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="1202.0" y="97.3" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="1315.7" y="97.3" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="1203.3" y="110.6" width="112.4" height="1.3" class="kerf-band"/>
+  <rect x="1370.0" y="97.3" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="1317.0" y="158.8" width="53.0" height="1.3" class="kerf-band"/>
+  <rect x="740.6" y="259.0" width="230.0" height="160.3" fill="#E7D2B0" stroke="#6B4A26" stroke-width="1"/>
+  <text x="855.6" y="337.6" text-anchor="middle" class="p-code" style="font-size:10.2px;">C2-1</text>
+  <text x="855.6" y="349.4" text-anchor="middle" class="p-dim" style="font-size:8.8px;">868×605</text>
+  <line x1="837.6" y1="356.9" x2="873.6" y2="356.9" stroke="#6B4A26" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="971.9" y="259.0" width="230.0" height="160.3" fill="#E7D2B0" stroke="#6B4A26" stroke-width="1"/>
+  <text x="1087.0" y="337.6" text-anchor="middle" class="p-code" style="font-size:10.2px;">C2-2</text>
+  <text x="1087.0" y="349.4" text-anchor="middle" class="p-dim" style="font-size:8.8px;">868×605</text>
+  <line x1="1069.0" y1="356.9" x2="1105.0" y2="356.9" stroke="#6B4A26" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="1203.3" y="273.6" width="112.4" height="145.8" fill="#D9E8D4" stroke="#2E6B3E" stroke-width="1"/>
+  <text x="1259.5" y="344.9" text-anchor="middle" class="p-code" style="font-size:10.2px;">S1-3</text>
+  <text x="1259.5" y="356.7" text-anchor="middle" class="p-dim" style="font-size:8.8px;">424×550</text>
+  <rect x="1317.0" y="321.8" width="53.0" height="97.5" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="1343.5" y="369.0" text-anchor="middle" class="p-code" style="font-size:7.4px;">DB2-1 (R)</text>
+  <text x="1343.5" y="378.6" text-anchor="middle" class="p-dim" style="font-size:6.6px;">200×368</text>
+  <rect x="740.6" y="97.3" width="230.0" height="160.3" fill="#E7D2B0" stroke="#6B4A26" stroke-width="1"/>
+  <text x="855.6" y="176.0" text-anchor="middle" class="p-code" style="font-size:10.2px;">C3</text>
+  <text x="855.6" y="187.8" text-anchor="middle" class="p-dim" style="font-size:8.8px;">868×605</text>
+  <line x1="837.6" y1="195.3" x2="873.6" y2="195.3" stroke="#6B4A26" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="971.9" y="97.3" width="230.0" height="160.3" fill="#E7D2B0" stroke="#6B4A26" stroke-width="1"/>
+  <text x="1087.0" y="176.0" text-anchor="middle" class="p-code" style="font-size:10.2px;">C4</text>
+  <text x="1087.0" y="187.8" text-anchor="middle" class="p-dim" style="font-size:8.8px;">868×605</text>
+  <line x1="1069.0" y1="195.3" x2="1105.0" y2="195.3" stroke="#6B4A26" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="1203.3" y="111.9" width="112.4" height="145.8" fill="#D9E8D4" stroke="#2E6B3E" stroke-width="1"/>
+  <text x="1259.5" y="183.3" text-anchor="middle" class="p-code" style="font-size:10.2px;">S1-4</text>
+  <text x="1259.5" y="195.1" text-anchor="middle" class="p-dim" style="font-size:8.8px;">424×550</text>
+  <rect x="1317.0" y="160.1" width="53.0" height="97.5" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="1343.5" y="207.4" text-anchor="middle" class="p-code" style="font-size:7.4px;">DB2-2 (R)</text>
+  <text x="1343.5" y="217.0" text-anchor="middle" class="p-dim" style="font-size:6.6px;">200×368</text>
+  <text x="740.6" y="432.3" class="off-lbl">0</text>
+  <text x="1063.9" y="432.3" text-anchor="middle" class="off-lbl">2440 mm (X / Grain Axis)</text>
+  <text x="1387.2" y="432.3" text-anchor="end" class="off-lbl">2440</text>
+  <text x="734.6" y="419.3" text-anchor="end" class="off-lbl">0</text>
+  <text x="734.6" y="262.0" text-anchor="end" class="off-lbl" style="fill:#B91C1C;font-weight:700;">605</text>
+  <text x="734.6" y="104.0" text-anchor="end" class="off-lbl">1220</text>
+  <text x="46.0" y="465.3" class="sh-title">Sheet 3 (16 mm) — Dividers D1/D2, Matched Doors DR1-1/2, DM1-1/2, Nailers</text>
+  <text x="692.6" y="481.3" text-anchor="end" class="sh-meta">11 pcs | 87.1% gross (2440×1220)</text>
+  <line x1="46.0" y1="478.3" x2="118.0" y2="478.3" stroke="#6B7280" stroke-width="1.1" marker-end="url(#grainArr)"/>
+  <text x="124.0" y="481.3" class="off-lbl">Face Grain (2440 mm →)</text>
+  <rect x="46.0" y="487.3" width="646.6" height="323.3" class="sheet-bg"/>
+  <rect x="423.9" y="650.3" width="196.4" height="11.1" class="offcut"/>
+  <rect x="621.6" y="650.3" width="58.3" height="61.5" class="offcut"/>
+  <text x="650.7" y="679.0" text-anchor="middle" class="off-lbl" style="font-size:7.3px;">Offcut</text>
+  <text x="650.7" y="688.0" text-anchor="middle" class="off-lbl" style="font-size:7.3px;">220×232</text>
+  <rect x="681.2" y="650.3" width="11.4" height="160.3" class="offcut"/>
+  <rect x="679.9" y="530.8" width="12.7" height="118.2" class="offcut"/>
+  <rect x="645.7" y="487.3" width="46.9" height="42.1" class="offcut"/>
+  <text x="669.1" y="506.4" text-anchor="middle" class="off-lbl" style="font-size:7.3px;">Offcut</text>
+  <text x="669.1" y="515.4" text-anchor="middle" class="off-lbl" style="font-size:7.3px;">177×159</text>
+  <rect x="46.0" y="487.3" width="230.0" height="19.6" class="offcut"/>
+  <text x="161.0" y="500.1" text-anchor="middle" class="off-lbl">Offcut 868×74</text>
+  <rect x="277.3" y="487.3" width="227.1" height="22.3" class="offcut"/>
+  <text x="390.9" y="501.4" text-anchor="middle" class="off-lbl">Offcut 857×84</text>
+  <rect x="46.0" y="649.0" width="646.6" height="1.3" class="kerf-band"/>
+  <rect x="200.0" y="650.3" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="422.6" y="650.3" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="521.4" y="650.3" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="620.3" y="650.3" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="423.9" y="661.4" width="196.4" height="1.3" class="kerf-band"/>
+  <rect x="679.9" y="650.3" width="1.3" height="160.3" class="kerf-band"/>
+  <rect x="621.6" y="711.8" width="58.3" height="1.3" class="kerf-band"/>
+  <rect x="46.0" y="529.4" width="646.6" height="1.3" class="kerf-band"/>
+  <rect x="361.6" y="530.8" width="1.3" height="118.2" class="kerf-band"/>
+  <rect x="678.6" y="530.8" width="1.3" height="118.2" class="kerf-band"/>
+  <rect x="276.0" y="487.3" width="1.3" height="42.1" class="kerf-band"/>
+  <rect x="46.0" y="506.9" width="230.0" height="1.3" class="kerf-band"/>
+  <rect x="390.2" y="487.3" width="1.3" height="42.1" class="kerf-band"/>
+  <rect x="504.5" y="487.3" width="1.3" height="42.1" class="kerf-band"/>
+  <rect x="277.3" y="509.6" width="227.1" height="1.3" class="kerf-band"/>
+  <rect x="644.4" y="487.3" width="1.3" height="42.1" class="kerf-band"/>
+  <rect x="505.8" y="501.6" width="138.6" height="1.3" class="kerf-band"/>
+  <rect x="46.0" y="650.3" width="154.0" height="160.3" fill="#DFC196" stroke="#5C3D1E" stroke-width="1"/>
+  <text x="123.0" y="728.9" text-anchor="middle" class="p-code" style="font-size:10.2px;">D1</text>
+  <text x="123.0" y="740.7" text-anchor="middle" class="p-dim" style="font-size:8.8px;">581×605</text>
+  <line x1="105.0" y1="748.2" x2="141.0" y2="748.2" stroke="#5C3D1E" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="201.3" y="650.3" width="221.3" height="160.3" fill="#DFC196" stroke="#5C3D1E" stroke-width="1"/>
+  <text x="311.9" y="728.9" text-anchor="middle" class="p-code" style="font-size:10.2px;">D2</text>
+  <text x="311.9" y="740.7" text-anchor="middle" class="p-dim" style="font-size:8.8px;">835×605</text>
+  <line x1="293.9" y1="748.2" x2="329.9" y2="748.2" stroke="#5C3D1E" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="423.9" y="662.7" width="97.5" height="147.9" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="472.7" y="735.2" text-anchor="middle" class="p-code" style="font-size:10.2px;">DM1-1 (R)</text>
+  <text x="472.7" y="747.0" text-anchor="middle" class="p-dim" style="font-size:8.8px;">368×558</text>
+  <rect x="522.7" y="662.7" width="97.5" height="147.9" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="571.5" y="735.2" text-anchor="middle" class="p-code" style="font-size:10.2px;">DM1-2 (R)</text>
+  <text x="571.5" y="747.0" text-anchor="middle" class="p-dim" style="font-size:8.8px;">368×558</text>
+  <rect x="621.6" y="713.1" width="58.3" height="97.5" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="650.7" y="760.3" text-anchor="middle" class="p-code" style="font-size:8.6px;">DB1-1 (R)</text>
+  <text x="650.7" y="770.7" text-anchor="middle" class="p-dim" style="font-size:7.4px;">220×368</text>
+  <rect x="46.0" y="530.8" width="315.6" height="118.2" fill="#D6E4F7" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="203.8" y="588.4" text-anchor="middle" class="p-code" style="font-size:10.2px;">DR1-1</text>
+  <text x="203.8" y="600.2" text-anchor="middle" class="p-dim" style="font-size:8.8px;">1191×446</text>
+  <line x1="185.8" y1="607.7" x2="221.8" y2="607.7" stroke="#1D4ED8" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="362.9" y="530.8" width="315.6" height="118.2" fill="#D6E4F7" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="520.7" y="588.4" text-anchor="middle" class="p-code" style="font-size:10.2px;">DR1-2</text>
+  <text x="520.7" y="600.2" text-anchor="middle" class="p-dim" style="font-size:8.8px;">1191×446</text>
+  <line x1="502.7" y1="607.7" x2="538.7" y2="607.7" stroke="#1D4ED8" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="46.0" y="508.2" width="230.0" height="21.2" fill="#FECACA" stroke="#B91C1C" stroke-width="1"/>
+  <text x="161.0" y="521.8" text-anchor="middle" class="p-code" style="font-size:8.2px;">N1 (868×80)</text>
+  <rect x="277.3" y="510.9" width="112.9" height="18.6" fill="#FECACA" stroke="#B91C1C" stroke-width="1"/>
+  <text x="333.8" y="523.2" text-anchor="middle" class="p-code" style="font-size:8.2px;">N2-1 (426×70)</text>
+  <rect x="391.6" y="510.9" width="112.9" height="18.6" fill="#FECACA" stroke="#B91C1C" stroke-width="1"/>
+  <text x="448.0" y="523.2" text-anchor="middle" class="p-code" style="font-size:8.2px;">N2-2 (426×70)</text>
+  <rect x="505.8" y="502.9" width="138.6" height="26.5" fill="#E2D6E9" stroke="#6B21A8" stroke-width="1"/>
+  <text x="575.1" y="514.7" text-anchor="middle" class="p-code" style="font-size:8.6px;">P2-3</text>
+  <text x="575.1" y="525.1" text-anchor="middle" class="p-dim" style="font-size:7.4px;">523×100</text>
+  <text x="46.0" y="823.6" class="off-lbl">0</text>
+  <text x="369.3" y="823.6" text-anchor="middle" class="off-lbl">2440 mm (X / Grain Axis)</text>
+  <text x="692.6" y="823.6" text-anchor="end" class="off-lbl">2440</text>
+  <text x="40.0" y="810.6" text-anchor="end" class="off-lbl">0</text>
+  <text x="40.0" y="653.3" text-anchor="end" class="off-lbl" style="fill:#B91C1C;font-weight:700;">605</text>
+  <text x="40.0" y="495.3" text-anchor="end" class="off-lbl">1220</text>
+  <text x="740.6" y="465.3" class="sh-title">Sheet 4 (16 mm) — Drawer Fronts DF1/DF2, Drawer Boxes DS/DB/DM1, Plinth P1</text>
+  <text x="1387.2" y="481.3" text-anchor="end" class="sh-meta">21 pcs | 84.2% gross (2440×1220)</text>
+  <line x1="740.6" y1="478.3" x2="812.6" y2="478.3" stroke="#6B7280" stroke-width="1.1" marker-end="url(#grainArr)"/>
+  <text x="818.6" y="481.3" class="off-lbl">Face Grain (2440 mm →)</text>
+  <rect x="740.6" y="487.3" width="646.6" height="323.3" class="sheet-bg"/>
+  <rect x="1278.0" y="713.1" width="97.5" height="37.9" class="offcut"/>
+  <text x="1326.8" y="735.0" text-anchor="middle" class="off-lbl">Offcut 368×143</text>
+  <rect x="1039.0" y="713.1" width="237.7" height="14.0" class="offcut"/>
+  <rect x="979.6" y="634.9" width="196.4" height="17.2" class="offcut"/>
+  <rect x="1177.3" y="634.9" width="196.4" height="22.5" class="offcut"/>
+  <text x="1275.5" y="649.2" text-anchor="middle" class="off-lbl">Offcut 741×85</text>
+  <rect x="1371.3" y="575.3" width="15.9" height="58.3" class="offcut"/>
+  <rect x="1371.3" y="521.0" width="15.9" height="53.0" class="offcut"/>
+  <rect x="1220.2" y="493.1" width="167.0" height="26.5" class="offcut"/>
+  <text x="1303.7" y="509.4" text-anchor="middle" class="off-lbl">Offcut 630×100</text>
+  <rect x="740.6" y="711.8" width="646.6" height="1.3" class="kerf-band"/>
+  <rect x="888.5" y="713.1" width="1.3" height="97.5" class="kerf-band"/>
+  <rect x="1037.7" y="713.1" width="1.3" height="97.5" class="kerf-band"/>
+  <rect x="1157.2" y="713.1" width="1.3" height="97.5" class="kerf-band"/>
+  <rect x="1276.7" y="713.1" width="1.3" height="97.5" class="kerf-band"/>
+  <rect x="1039.0" y="727.1" width="237.7" height="1.3" class="kerf-band"/>
+  <rect x="1375.5" y="713.1" width="1.3" height="97.5" class="kerf-band"/>
+  <rect x="1278.0" y="751.0" width="97.5" height="1.3" class="kerf-band"/>
+  <rect x="740.6" y="633.6" width="646.6" height="1.3" class="kerf-band"/>
+  <rect x="858.8" y="634.9" width="1.3" height="76.9" class="kerf-band"/>
+  <rect x="978.3" y="634.9" width="1.3" height="76.9" class="kerf-band"/>
+  <rect x="1077.2" y="634.9" width="1.3" height="76.9" class="kerf-band"/>
+  <rect x="1176.0" y="634.9" width="1.3" height="76.9" class="kerf-band"/>
+  <rect x="1274.8" y="634.9" width="1.3" height="76.9" class="kerf-band"/>
+  <rect x="1373.7" y="634.9" width="1.3" height="76.9" class="kerf-band"/>
+  <rect x="979.6" y="652.1" width="196.4" height="1.3" class="kerf-band"/>
+  <rect x="1177.3" y="657.4" width="196.4" height="1.3" class="kerf-band"/>
+  <rect x="740.6" y="574.0" width="646.6" height="1.3" class="kerf-band"/>
+  <rect x="897.0" y="575.3" width="1.3" height="58.3" class="kerf-band"/>
+  <rect x="1054.6" y="575.3" width="1.3" height="58.3" class="kerf-band"/>
+  <rect x="1212.3" y="575.3" width="1.3" height="58.3" class="kerf-band"/>
+  <rect x="1370.0" y="575.3" width="1.3" height="58.3" class="kerf-band"/>
+  <rect x="740.6" y="519.6" width="646.6" height="1.3" class="kerf-band"/>
+  <rect x="897.0" y="521.0" width="1.3" height="53.0" class="kerf-band"/>
+  <rect x="1054.6" y="521.0" width="1.3" height="53.0" class="kerf-band"/>
+  <rect x="1212.3" y="521.0" width="1.3" height="53.0" class="kerf-band"/>
+  <rect x="1370.0" y="521.0" width="1.3" height="53.0" class="kerf-band"/>
+  <rect x="740.6" y="491.8" width="646.6" height="1.3" class="kerf-band"/>
+  <rect x="979.1" y="493.1" width="1.3" height="26.5" class="kerf-band"/>
+  <rect x="1218.9" y="493.1" width="1.3" height="26.5" class="kerf-band"/>
+  <rect x="740.6" y="713.1" width="147.9" height="97.5" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="814.5" y="760.3" text-anchor="middle" class="p-code" style="font-size:10.2px;">DM1-3</text>
+  <text x="814.5" y="772.1" text-anchor="middle" class="p-dim" style="font-size:8.8px;">558×368</text>
+  <rect x="889.8" y="713.1" width="147.9" height="97.5" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="963.7" y="760.3" text-anchor="middle" class="p-code" style="font-size:10.2px;">DM1-4</text>
+  <text x="963.7" y="772.1" text-anchor="middle" class="p-dim" style="font-size:8.8px;">558×368</text>
+  <rect x="1039.0" y="728.5" width="118.2" height="82.2" fill="#FDE4C4" stroke="#B45309" stroke-width="1"/>
+  <text x="1098.1" y="768.0" text-anchor="middle" class="p-code" style="font-size:10.2px;">DF1-1</text>
+  <text x="1098.1" y="779.8" text-anchor="middle" class="p-dim" style="font-size:8.8px;">446×310</text>
+  <line x1="1080.1" y1="787.3" x2="1116.1" y2="787.3" stroke="#B45309" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="1158.5" y="728.5" width="118.2" height="82.2" fill="#FDE4C4" stroke="#B45309" stroke-width="1"/>
+  <text x="1217.6" y="768.0" text-anchor="middle" class="p-code" style="font-size:10.2px;">DF1-2</text>
+  <text x="1217.6" y="779.8" text-anchor="middle" class="p-dim" style="font-size:8.8px;">446×310</text>
+  <line x1="1199.6" y1="787.3" x2="1235.6" y2="787.3" stroke="#B45309" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="1278.0" y="752.3" width="97.5" height="58.3" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="1326.8" y="780.0" text-anchor="middle" class="p-code" style="font-size:10.2px;">DB1-2</text>
+  <text x="1326.8" y="791.8" text-anchor="middle" class="p-dim" style="font-size:8.8px;">368×220</text>
+  <rect x="740.6" y="634.9" width="118.2" height="76.9" fill="#FDE4C4" stroke="#B45309" stroke-width="1"/>
+  <text x="799.7" y="671.8" text-anchor="middle" class="p-code" style="font-size:10.2px;">DF2-1</text>
+  <text x="799.7" y="683.6" text-anchor="middle" class="p-dim" style="font-size:8.8px;">446×290</text>
+  <line x1="781.7" y1="691.1" x2="817.7" y2="691.1" stroke="#B45309" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="860.1" y="634.9" width="118.2" height="76.9" fill="#FDE4C4" stroke="#B45309" stroke-width="1"/>
+  <text x="919.2" y="671.8" text-anchor="middle" class="p-code" style="font-size:10.2px;">DF2-2</text>
+  <text x="919.2" y="683.6" text-anchor="middle" class="p-dim" style="font-size:8.8px;">446×290</text>
+  <line x1="901.2" y1="691.1" x2="937.2" y2="691.1" stroke="#B45309" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <rect x="979.6" y="653.5" width="97.5" height="58.3" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="1028.4" y="681.1" text-anchor="middle" class="p-code" style="font-size:10.2px;">DB1-3</text>
+  <text x="1028.4" y="692.9" text-anchor="middle" class="p-dim" style="font-size:8.8px;">368×220</text>
+  <rect x="1078.5" y="653.5" width="97.5" height="58.3" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="1127.2" y="681.1" text-anchor="middle" class="p-code" style="font-size:10.2px;">DB1-4</text>
+  <text x="1127.2" y="692.9" text-anchor="middle" class="p-dim" style="font-size:8.8px;">368×220</text>
+  <rect x="1177.3" y="658.8" width="97.5" height="53.0" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="1226.1" y="683.8" text-anchor="middle" class="p-code" style="font-size:10.2px;">DB2-3</text>
+  <text x="1226.1" y="695.6" text-anchor="middle" class="p-dim" style="font-size:8.8px;">368×200</text>
+  <rect x="1276.2" y="658.8" width="97.5" height="53.0" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="1324.9" y="683.8" text-anchor="middle" class="p-code" style="font-size:10.2px;">DB2-4</text>
+  <text x="1324.9" y="695.6" text-anchor="middle" class="p-dim" style="font-size:8.8px;">368×200</text>
+  <rect x="740.6" y="575.3" width="156.3" height="58.3" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="818.8" y="602.9" text-anchor="middle" class="p-code" style="font-size:10.2px;">DS1-1</text>
+  <text x="818.8" y="614.7" text-anchor="middle" class="p-dim" style="font-size:8.8px;">590×220</text>
+  <rect x="898.3" y="575.3" width="156.3" height="58.3" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="976.5" y="602.9" text-anchor="middle" class="p-code" style="font-size:10.2px;">DS1-2</text>
+  <text x="976.5" y="614.7" text-anchor="middle" class="p-dim" style="font-size:8.8px;">590×220</text>
+  <rect x="1056.0" y="575.3" width="156.3" height="58.3" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="1134.1" y="602.9" text-anchor="middle" class="p-code" style="font-size:10.2px;">DS1-3</text>
+  <text x="1134.1" y="614.7" text-anchor="middle" class="p-dim" style="font-size:8.8px;">590×220</text>
+  <rect x="1213.6" y="575.3" width="156.3" height="58.3" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="1291.8" y="602.9" text-anchor="middle" class="p-code" style="font-size:10.2px;">DS1-4</text>
+  <text x="1291.8" y="614.7" text-anchor="middle" class="p-dim" style="font-size:8.8px;">590×220</text>
+  <rect x="740.6" y="521.0" width="156.3" height="53.0" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="818.8" y="546.0" text-anchor="middle" class="p-code" style="font-size:10.2px;">DS2-1</text>
+  <text x="818.8" y="557.8" text-anchor="middle" class="p-dim" style="font-size:8.8px;">590×200</text>
+  <rect x="898.3" y="521.0" width="156.3" height="53.0" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="976.5" y="546.0" text-anchor="middle" class="p-code" style="font-size:10.2px;">DS2-2</text>
+  <text x="976.5" y="557.8" text-anchor="middle" class="p-dim" style="font-size:8.8px;">590×200</text>
+  <rect x="1056.0" y="521.0" width="156.3" height="53.0" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="1134.1" y="546.0" text-anchor="middle" class="p-code" style="font-size:10.2px;">DS2-3</text>
+  <text x="1134.1" y="557.8" text-anchor="middle" class="p-dim" style="font-size:8.8px;">590×200</text>
+  <rect x="1213.6" y="521.0" width="156.3" height="53.0" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="1291.8" y="546.0" text-anchor="middle" class="p-code" style="font-size:10.2px;">DS2-4</text>
+  <text x="1291.8" y="557.8" text-anchor="middle" class="p-dim" style="font-size:8.8px;">590×200</text>
+  <rect x="740.6" y="493.1" width="238.5" height="26.5" fill="#E2D6E9" stroke="#6B21A8" stroke-width="1"/>
+  <text x="859.9" y="504.9" text-anchor="middle" class="p-code" style="font-size:8.6px;">P1-1</text>
+  <text x="859.9" y="515.3" text-anchor="middle" class="p-dim" style="font-size:7.4px;">900×100</text>
+  <rect x="980.4" y="493.1" width="238.5" height="26.5" fill="#E2D6E9" stroke="#6B21A8" stroke-width="1"/>
+  <text x="1099.7" y="504.9" text-anchor="middle" class="p-code" style="font-size:8.6px;">P1-2</text>
+  <text x="1099.7" y="515.3" text-anchor="middle" class="p-dim" style="font-size:7.4px;">900×100</text>
+  <text x="740.6" y="823.6" class="off-lbl">0</text>
+  <text x="1063.9" y="823.6" text-anchor="middle" class="off-lbl">2440 mm (X / Grain Axis)</text>
+  <text x="1387.2" y="823.6" text-anchor="end" class="off-lbl">2440</text>
+  <text x="734.6" y="810.6" text-anchor="end" class="off-lbl">0</text>
+  <text x="734.6" y="716.1" text-anchor="end" class="off-lbl" style="fill:#B91C1C;font-weight:700;">368</text>
+  <text x="734.6" y="495.3" text-anchor="end" class="off-lbl">1220</text>
+  <text x="46.0" y="856.6" class="sh-title">Sheet 5 (4 mm Plywood) — Surface-Mounted Back Panel B1</text>
+  <text x="692.6" y="872.6" text-anchor="end" class="sh-meta">1 pcs | 54.1% gross (2440×1220)</text>
+  <line x1="46.0" y1="869.6" x2="118.0" y2="869.6" stroke="#6B7280" stroke-width="1.1" marker-end="url(#grainArr)"/>
+  <text x="124.0" y="872.6" class="off-lbl">Face Grain (2440 mm →)</text>
+  <rect x="46.0" y="878.6" width="646.6" height="323.3" class="sheet-bg"/>
+  <rect x="46.0" y="878.6" width="646.6" height="84.5" class="offcut"/>
+  <text x="369.3" y="923.9" text-anchor="middle" class="off-lbl">Offcut 2440×319</text>
+  <rect x="523.3" y="964.5" width="169.3" height="237.4" class="offcut"/>
+  <text x="607.9" y="1086.2" text-anchor="middle" class="off-lbl">Offcut 639×896</text>
+  <rect x="46.0" y="963.1" width="646.6" height="1.3" class="kerf-band"/>
+  <rect x="521.9" y="964.5" width="1.3" height="237.4" class="kerf-band"/>
+  <rect x="46.0" y="964.5" width="475.9" height="237.4" fill="#E5E7EB" stroke="#374151" stroke-width="1"/>
+  <text x="284.0" y="1081.7" text-anchor="middle" class="p-code" style="font-size:10.2px;">B1</text>
+  <text x="284.0" y="1093.5" text-anchor="middle" class="p-dim" style="font-size:8.8px;">1796×896</text>
+  <line x1="266.0" y1="1101.0" x2="302.0" y2="1101.0" stroke="#374151" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>
+  <text x="46.0" y="1214.9" class="off-lbl">0</text>
+  <text x="369.3" y="1214.9" text-anchor="middle" class="off-lbl">2440 mm (X / Grain Axis)</text>
+  <text x="692.6" y="1214.9" text-anchor="end" class="off-lbl">2440</text>
+  <text x="40.0" y="1201.9" text-anchor="end" class="off-lbl">0</text>
+  <text x="40.0" y="967.5" text-anchor="end" class="off-lbl" style="fill:#B91C1C;font-weight:700;">896</text>
+  <text x="40.0" y="886.6" text-anchor="end" class="off-lbl">1220</text>
+  <rect x="46.0" y="1301.0" width="13" height="11" rx="2" fill="#E7D2B0" stroke="#6B4A26" stroke-width="1"/>
+  <text x="63.0" y="1310.0" class="sh-meta" style="font-size:10px;">Carcass (C1–C4)</text>
+  <rect x="165.0" y="1301.0" width="13" height="11" rx="2" fill="#DFC196" stroke="#5C3D1E" stroke-width="1"/>
+  <text x="182.0" y="1310.0" class="sh-meta" style="font-size:10px;">Dividers (D1–D2)</text>
+  <rect x="289.6" y="1301.0" width="13" height="11" rx="2" fill="#D9E8D4" stroke="#2E6B3E" stroke-width="1"/>
+  <text x="306.6" y="1310.0" class="sh-meta" style="font-size:10px;">4× Removable S1</text>
+  <rect x="408.6" y="1301.0" width="13" height="11" rx="2" fill="#D6E4F7" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="425.6" y="1310.0" class="sh-meta" style="font-size:10px;">Doors (DR1)</text>
+  <rect x="505.2" y="1301.0" width="13" height="11" rx="2" fill="#FDE4C4" stroke="#B45309" stroke-width="1"/>
+  <text x="522.2" y="1310.0" class="sh-meta" style="font-size:10px;">Drawer Fronts (DF1–DF2)</text>
+  <rect x="669.0" y="1301.0" width="13" height="11" rx="2" fill="#F9F1DC" stroke="#8C6239" stroke-width="1"/>
+  <text x="686.0" y="1310.0" class="sh-meta" style="font-size:10px;">Drawer Boxes &amp; Bottoms</text>
+  <rect x="827.2" y="1301.0" width="13" height="11" rx="2" fill="#E2D6E9" stroke="#6B21A8" stroke-width="1"/>
+  <text x="844.2" y="1310.0" class="sh-meta" style="font-size:10px;">Plinth (P1–P2)</text>
+  <rect x="940.6" y="1301.0" width="13" height="11" rx="2" fill="#FECACA" stroke="#B91C1C" stroke-width="1"/>
+  <text x="957.6" y="1310.0" class="sh-meta" style="font-size:10px;">Wall Nailers (N1–N2)</text>
+  <rect x="1087.6" y="1301.0" width="13" height="11" rx="2" fill="#E5E7EB" stroke="#374151" stroke-width="1"/>
+  <text x="1104.6" y="1310.0" class="sh-meta" style="font-size:10px;">4 mm Back (B1)</text>
+</svg>

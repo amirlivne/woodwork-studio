@@ -1,6 +1,12 @@
 {
-  "defaultProject": "birch-toy-cabinet-v2",
+  "defaultProject": "birch-toy-cabinet-v3",
   "projects": [
+    {
+      "slug": "birch-toy-cabinet-v3",
+      "title": "Birch Toy Cabinet v3 (4-Sheet Economy, 190×90×61 cm)",
+      "subtitle": "1900 × 900 × 609 mm Carcass · 4×16 mm + 1×4 mm (2440×1220) · 4 Split Drawers + 4 Removable Shelves",
+      "path": "projects/birch-toy-cabinet-v3/project.json"
+    },
     {
       "slug": "birch-toy-cabinet-v2",
       "title": "Birch Toy Cabinet v2 (4 Drawers, 6 Removable Shelves)",
