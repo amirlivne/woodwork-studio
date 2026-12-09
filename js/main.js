@@ -6,7 +6,7 @@
 
 import { WoodworkScene } from './scene.js';
 import { CutlistUI } from './cutlist-ui.js';
-import { SheetsUI } from './sheets-ui.js';
+import { SheetsUI, summarizeSheets } from './sheets-ui.js';
 import { SpecsUI } from './specs-ui.js';
 
 function escapeHtml(str) {
@@ -361,8 +361,13 @@ class WoodworkStudioApp {
       // Update header metadata dynamically
       const meta = project.meta || {};
       const dims = meta.dimensions || {};
+      const sheetSummary = summarizeSheets(project);
       document.title = `${meta.title || 'Project'} — Woodwork Studio`;
-      this.dom.projectSubtitle.textContent = meta.title || meta.slug || '';
+      const subtitleText = sheetSummary.total > 0
+        ? `${sheetSummary.compact} (${sheetSummary.total} sheets)`
+        : (meta.title || meta.slug || '');
+      this.dom.projectSubtitle.textContent = subtitleText;
+      this.dom.projectSubtitle.title = `${meta.title || ''} — ${sheetSummary.spaced} (${sheetSummary.total} sheets total)`;
       this.dom.headerDims.textContent = `${dims.width ?? '—'} × ${dims.height ?? '—'} × ${dims.overallDepth ?? dims.carcassDepth ?? '—'} mm`;
 
       // Reset sliders, scene state & UI toggles for clean project switching

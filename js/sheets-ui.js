@@ -34,6 +34,87 @@ function colorForCode(code) {
   return CATEGORY_COLORS[Math.abs(h) % CATEGORY_COLORS.length];
 }
 
+/**
+ * Summarizes `project.sheets` grouped by thickness (thickest -> thinnest).
+ * 100% project-agnostic: works for single- or multi-thickness woodworking projects.
+ */
+export function summarizeSheets(project) {
+  const sheets = project?.sheets || [];
+  const mats = project?.materials || {};
+  const byThick = new Map();
+
+  for (const s of sheets) {
+    const rawThick = s.thickness ?? mats[s.material]?.thickness ?? 0;
+    const thick = Number(rawThick) || 0;
+    if (!byThick.has(thick)) {
+      byThick.set(thick, { thickness: thick, count: 0, sheets: [], grossSum: 0, isBack: true });
+    }
+    const g = byThick.get(thick);
+    g.count += 1;
+    g.sheets.push(s);
+    g.grossSum += Number(s.utilizationGrossPct ?? s.utilizationPct ?? 0);
+
+    const placements = s.placements || [];
+    const titleLower = String(s.title || '').toLowerCase();
+    const matLower = String(s.material || '').toLowerCase();
+    const sheetIsBack =
+      (placements.length > 0 && placements.every((pl) => String(pl.category || '').toLowerCase() === 'back')) ||
+      titleLower.includes('back') ||
+      matLower.includes('back');
+    if (!sheetIsBack) g.isBack = false;
+  }
+
+  const groups = Array.from(byThick.values())
+    .sort((a, b) => b.thickness - a.thickness)
+    .map((g) => ({
+      ...g,
+      avgGrossPct: g.count ? g.grossSum / g.count : 0,
+    }));
+
+  // Only tag a group as "Back" if there are multiple thicknesses and it's thinner than primary
+  const maxThick = groups[0]?.thickness || 0;
+  for (const g of groups) {
+    if (g.thickness === maxThick) g.isBack = false;
+  }
+
+  const spaced = groups.length
+    ? groups.map((g) => (g.thickness ? `${g.count} × ${g.thickness}mm` : `${g.count}`)).join(' + ')
+    : '—';
+  const compact = groups.length
+    ? groups.map((g) => (g.thickness ? `${g.count}×${g.thickness}mm` : `${g.count}`)).join(' + ')
+    : '—';
+  const badge = groups.length > 1
+    ? groups.map((g) => (g.thickness ? `${g.count}×${g.thickness}` : `${g.count}`)).join('+')
+    : String(sheets.length || '—');
+
+  return {
+    total: sheets.length,
+    groups,
+    primary: groups[0] || null,
+    secondary: groups.slice(1),
+    spaced,
+    compact,
+    badge,
+  };
+}
+
+export function formatSheetThicknessTag(sheet, project, summary) {
+  const mats = project?.materials || {};
+  const thick = Number(sheet.thickness ?? mats[sheet.material]?.thickness ?? 0);
+  if (!thick) return { text: '', isThin: false };
+  const primaryThick = summary?.primary?.thickness || thick;
+  const isThin = summary && summary.groups.length > 1 && thick < primaryThick;
+  const placements = sheet.placements || [];
+  const isBack = isThin && (
+    (placements.length > 0 && placements.every((pl) => String(pl.category || '').toLowerCase() === 'back')) ||
+    String(sheet.title || '').toLowerCase().includes('back')
+  );
+  return {
+    text: isBack ? `${thick}mm Back` : `${thick}mm`,
+    isThin,
+  };
+}
+
 export class SheetsUI {
   constructor(callbacks = {}) {
     this.callbacks = callbacks;
@@ -64,10 +145,11 @@ export class SheetsUI {
   setProject(project) {
     this.project = project;
     this.activeIdx = 0;
-    const sheets = project.sheets || [];
+    this.sheetSummary = summarizeSheets(project);
 
     if (this.els.tabBadge) {
-      this.els.tabBadge.textContent = String(sheets.length);
+      this.els.tabBadge.textContent = this.sheetSummary.badge;
+      this.els.tabBadge.title = `${this.sheetSummary.spaced} (${this.sheetSummary.total} sheets total)`;
     }
     if (this.els.svgBtn) {
       this.els.svgBtn.classList.toggle('hidden', !project.schematics?.svgFiles?.sheets);
@@ -81,12 +163,16 @@ export class SheetsUI {
   _renderPills() {
     if (!this.els.pills) return;
     const sheets = this.project?.sheets || [];
+    const summary = this.sheetSummary || summarizeSheets(this.project);
+
     this.els.pills.innerHTML = sheets.map((s, idx) => {
       const num = s.sheetNumber ?? idx + 1;
       const pct = s.utilizationGrossPct ?? s.utilizationPct ?? 0;
+      const tag = formatSheetThicknessTag(s, this.project, summary);
       return `
         <button class="sheet-pill ${idx === this.activeIdx ? 'active' : ''}" data-sheet-idx="${idx}">
           <span>Sheet ${escapeHtml(num)}</span>
+          ${tag.text ? `<span class="sheet-pill-thick ${tag.isThin ? 'is-thin' : ''}">${escapeHtml(tag.text)}</span>` : ''}
           <span class="sheet-pill-pct">${Number(pct).toFixed(1)}%</span>
         </button>
       `;
@@ -107,23 +193,51 @@ export class SheetsUI {
       return;
     }
 
-    const avgGross = sheets.reduce((a, s) => a + (s.utilizationGrossPct ?? s.utilizationPct ?? 0), 0) / sheets.length;
+    const summary = this.sheetSummary || summarizeSheets(this.project);
     const totalParts = sheets.reduce((a, s) => a + (s.partCount ?? s.placements?.length ?? 0), 0);
     const first = sheets[0];
     const sheetL = first.length ?? first.width ?? 2400;
     const sheetW = first.length ? first.width : first.height ?? 1200;
 
+    // Show primary thickness structural yield clearly, with secondary (e.g. thin back) noted in sublabel
+    const primary = summary.primary;
+    const yieldValue = primary ? `${primary.avgGrossPct.toFixed(1)}%` : '—';
+    let yieldSub = 'Gross sheet area yield';
+    if (summary.groups.length > 1 && primary) {
+      const secText = summary.secondary
+        .map((g) => `${g.thickness}mm${g.isBack ? ' back' : ''}: ${g.avgGrossPct.toFixed(1)}%`)
+        .join(' · ');
+      yieldSub = `${primary.thickness}mm sheets (${primary.count}) · ${secText}`;
+    }
+
     const kpis = [
-      { label: 'Total Sheets', value: String(sheets.length), sub: `${sheetL} × ${sheetW} mm stock` },
-      { label: 'Avg Utilization', value: `${avgGross.toFixed(1)}%`, sub: 'Gross sheet area yield' },
-      { label: 'Nested Parts', value: String(totalParts), sub: `Kerf ${first.kerf ?? 5} mm · Trim ${first.edgeTrim ?? first.trim ?? 5} mm` },
-      { label: 'Cut Strategy', value: 'Rip → Crosscut', sub: 'Guillotine panel-saw safe' },
+      {
+        label: 'Plywood Sheets',
+        value: summary.spaced,
+        sub: `${summary.total} sheets total · ${sheetL} × ${sheetW} mm`,
+        compact: summary.groups.length > 1,
+      },
+      {
+        label: primary && summary.groups.length > 1 ? `${primary.thickness}mm Avg Yield` : 'Avg Utilization',
+        value: yieldValue,
+        sub: yieldSub,
+      },
+      {
+        label: 'Nested Parts',
+        value: String(totalParts),
+        sub: `Kerf ${first.kerf ?? 5} mm · Trim ${first.edgeTrim ?? first.trim ?? 5} mm`,
+      },
+      {
+        label: 'Cut Strategy',
+        value: 'Rip → Crosscut',
+        sub: 'Guillotine panel-saw safe',
+      },
     ];
 
     this.els.kpis.innerHTML = kpis.map((k) => `
       <div class="kpi-card">
         <div class="kpi-label">${escapeHtml(k.label)}</div>
-        <div class="kpi-value">${escapeHtml(k.value)}</div>
+        <div class="kpi-value ${k.compact ? 'kpi-value-compact' : ''}">${escapeHtml(k.value)}</div>
         <div class="kpi-sub">${escapeHtml(k.sub)}</div>
       </div>
     `).join('');

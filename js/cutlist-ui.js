@@ -4,6 +4,8 @@
  * search/category/sheet/material filtering, sorting, CSV export, and "Inspect in 3D" links.
  */
 
+import { summarizeSheets, formatSheetThicknessTag } from './sheets-ui.js';
+
 function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -113,16 +115,22 @@ export class CutlistUI {
       .sort((a, b) => Number(a) - Number(b));
     const mats = [...new Set(this.woodParts.map((p) => p.material).filter(Boolean))].sort();
     const matDefs = this.project.materials || {};
+    const summary = summarizeSheets(this.project);
+    const sheetByNum = new Map((this.project.sheets || []).map((s, idx) => [String(s.sheetNumber ?? idx + 1), s]));
 
     fillSelect(this.els.cat, cats, 'All categories', (c) => c.replace(/_/g, ' '));
-    fillSelect(this.els.sheet, sheets, 'All sheets', (s) => `Sheet ${s}`);
+    fillSelect(this.els.sheet, sheets, 'All sheets', (s) => {
+      const sh = sheetByNum.get(String(s));
+      const tag = sh ? formatSheetThicknessTag(sh, this.project, summary).text : '';
+      return tag ? `Sheet ${s} (${tag})` : `Sheet ${s}`;
+    });
     fillSelect(this.els.mat, mats, 'All materials', (m) => matDefs[m]?.name || m);
   }
 
   _renderKpis() {
     if (!this.els.kpis) return;
     const stock = this.project.meta?.stock || {};
-    const sheets = this.project.sheets || [];
+    const summary = summarizeSheets(this.project);
     const eb = this.project.edgeBandingSummary || {};
 
     // Compute total wood area in m²
@@ -143,8 +151,11 @@ export class CutlistUI {
         ? `${eb.totalLinearMeters.toFixed(1)} m`
         : `${(totalEdgeMm / 1000).toFixed(1)} m`;
 
-    const edgeSub = typeof eb.recommendedOrderM === 'number'
-      ? `Exposed ${eb.exposedM?.toFixed(1) ?? '—'} m · Order ${eb.recommendedOrderM} m roll`
+    const orderM = typeof eb.recommendedOrderM === 'number' && eb.recommendedOrderM > 0
+      ? eb.recommendedOrderM
+      : (typeof eb.totalM === 'number' && eb.totalM > 0 ? Math.ceil(eb.totalM * 1.15) : 0);
+    const edgeSub = orderM > 0
+      ? `Exposed ${eb.exposedM?.toFixed(1) ?? '—'} m · Order ~${orderM} m roll`
       : eb.recommendedPurchase || eb.notes || `Measured ${(totalEdgeMm / 1000).toFixed(2)} m`;
     const stockDims = stock.sheetLength && stock.sheetWidth
       ? `${stock.sheetLength} × ${stock.sheetWidth} mm`
@@ -159,8 +170,9 @@ export class CutlistUI {
       },
       {
         label: 'Plywood Sheets',
-        value: String(sheets.length || '—'),
-        sub: stockDims,
+        value: summary.spaced,
+        sub: `${summary.total} sheets total · ${stockDims}`,
+        compact: summary.groups.length > 1,
       },
       {
         label: 'Edge Banding',
@@ -177,7 +189,7 @@ export class CutlistUI {
     this.els.kpis.innerHTML = kpis.map((k) => `
       <div class="kpi-card">
         <div class="kpi-label">${escapeHtml(k.label)}</div>
-        <div class="kpi-value">${escapeHtml(k.value)}</div>
+        <div class="kpi-value ${k.compact ? 'kpi-value-compact' : ''}">${escapeHtml(k.value)}</div>
         <div class="kpi-sub">${escapeHtml(k.sub)}</div>
       </div>
     `).join('');
