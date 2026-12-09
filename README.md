@@ -38,8 +38,12 @@ woodwork-studio/
 ├── SCHEMA.md                   # Complete project.json v1.0 & index.json specification
 └── projects/
     ├── index.json                  # Catalog of woodworking projects for the header switcher
-    ├── birch-toy-cabinet-v3/       # Default project (v3: 4-sheet 2440×1220 economy build, 190×90×61 cm)
+    ├── birch-toy-cabinet-v4/       # Default project (v4: full-size 200×100×52 cm, 500 mm rails, 4-sheet 2440×1220)
     │   ├── project.json            # Complete 3D/cutlist/sheet/hardware data
+    │   ├── export_project_json.py
+    │   └── docs/                   # Full v4 design plans, SVGs, and cutlist optimizer
+    ├── birch-toy-cabinet-v3/       # v3 snapshot (4-sheet 2440×1220 economy build, 190×90×61 cm, 600 mm rails)
+    │   ├── project.json
     │   ├── export_project_json.py
     │   └── docs/                   # Full v3 design plans, SVGs, and cutlist optimizer
     ├── birch-toy-cabinet-v2/       # v2 snapshot (5-sheet 200×100×62 cm, 4 split drawers + 6 removable shelves)
@@ -58,7 +62,17 @@ No cabinet dimensions, part codes, or sheet layouts are hardcoded in `index.html
 
 Switch between snapshots anytime using the **Project Switcher** dropdown in the top-right header (or link directly via `?project=<slug>`):
 
-### Birch Toy Cabinet v3 — Default (4-Sheet Economy, 190 × 90 × 61 cm, 4 Drawers, 4 Removable Shelves)
+### Birch Toy Cabinet v4 — Default (Full-Size 200 × 100 × 52 cm, 500 mm Rails, 4-Sheet Build, 4 Drawers, 4 Removable Shelves)
+
+Archived in [`projects/birch-toy-cabinet-v4/docs/`](./projects/birch-toy-cabinet-v4/docs/):
+
+- [01 — Design & Ergonomics](./projects/birch-toy-cabinet-v4/docs/01-design-and-ergonomics.md)
+- [02 — Hardware & Mechanisms](./projects/birch-toy-cabinet-v4/docs/02-hardware-and-mechanisms.md)
+- [03 — Cutlist & Nesting Guide](./projects/birch-toy-cabinet-v4/docs/03-cutlist-and-nesting.md)
+- [04 — Verification & Build Guide](./projects/birch-toy-cabinet-v4/docs/04-verification-and-assembly.md)
+- [Technical Elevation SVG](./projects/birch-toy-cabinet-v4/docs/cabinet-elevation.svg) · [Sheet Layouts SVG](./projects/birch-toy-cabinet-v4/docs/sheet-layouts.svg) · [Cutlist Optimizer (`optimize_cutlist.py`)](./projects/birch-toy-cabinet-v4/docs/optimize_cutlist.py)
+
+### Birch Toy Cabinet v3 — Snapshot (4-Sheet Economy, 190 × 90 × 61 cm, 600 mm Rails, 4 Drawers, 4 Removable Shelves)
 
 Archived in [`projects/birch-toy-cabinet-v3/docs/`](./projects/birch-toy-cabinet-v3/docs/):
 
