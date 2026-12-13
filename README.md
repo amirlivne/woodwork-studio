@@ -32,6 +32,7 @@ woodwork-studio/
 │   ├── mechanisms.js           # Eased door hinges, telescoping drawer slides & explode
 │   ├── schematics.js           # Projected 3D piece dims, shelf level guides & rulers
 │   ├── scale-figure.js         # Toggleable 96 cm 3YO toddler scale figure
+│   ├── part-labels.js          # Project-agnostic human-readable part name formatter
 │   ├── cutlist-ui.js           # Filterable/sortable cutlist + CSV export
 │   ├── sheets-ui.js            # Interactive 2D SVG sheet nesting viewer
 │   └── specs-ui.js             # Hardware BOM, rail specs, assembly & doc links

@@ -201,11 +201,11 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
              [0, 0, z_carc0, W, y_plinth, t], grain_axis="x", explode_dir=[0, -1.0, -0.4])
     add_wood("P1-2", "P1", "Plinth Front Toe-Kick Rail",
              [0, 0, z_plinth_front, W, y_plinth, t], grain_axis="x", explode_dir=[0, -1.0, 0.4])
-    add_wood("P2-1", "P2", "Plinth Left Side Stretcher",
+    add_wood("P2-1", "P2", "Plinth Side Brace (Left)",
              [0, 0, z_carc0 + t, t, y_plinth, plinth_brace_l], grain_axis="z", explode_dir=[-0.5, -1.0, 0])
-    add_wood("P2-2", "P2", "Plinth Center Load Stretcher",
+    add_wood("P2-2", "P2", "Plinth Center Brace",
              [x_div, 0, z_carc0 + t, t, y_plinth, plinth_brace_l], grain_axis="z", explode_dir=[0, -1.0, 0])
-    add_wood("P2-3", "P2", "Plinth Right Side Stretcher",
+    add_wood("P2-3", "P2", "Plinth Side Brace (Right)",
              [W - t, 0, z_carc0 + t, t, y_plinth, plinth_brace_l], grain_axis="z", explode_dir=[0.5, -1.0, 0])
 
     # --- 3. Carcass Fixed Panels & Center Dividers ---
@@ -213,27 +213,27 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
              [0, y_plinth, z_carc0, t, p.carcass_height, p.side_depth], grain_axis="y", explode_dir=[-1.3, 0, 0])
     add_wood("C1-2", "C1", "Outer Side Panel (Right)",
              [W - t, y_plinth, z_carc0, t, p.carcass_height, p.side_depth], grain_axis="y", explode_dir=[1.3, 0, 0])
-    add_wood("C2-1", "C2", "Carcass Bottom Panel (Fixed)",
+    add_wood("C2-1", "C2", "Bottom Carcass Panel (Fixed)",
              [t, y_plinth, z_carc0, W_int, t, p.side_depth], grain_axis="x", explode_dir=[0, -0.5, 0])
-    add_wood("C2-2", "C2", "Carcass Top Panel (Fixed)",
+    add_wood("C2-2", "C2", "Top Carcass Panel (Fixed)",
              [t, y_top0, z_carc0, W_int, t, p.side_depth], grain_axis="x", explode_dir=[0, 1.1, 0])
-    add_wood("C3", "C3", "Fixed Mid-Shelf (Zone Divider)",
+    add_wood("C3", "C3", "Fixed Mid Shelf (Zone Divider)",
              [t, y_mid0, z_carc0, W_int, t, p.side_depth], grain_axis="x", explode_dir=[0, 0, 0.25])
-    add_wood("C4", "C4", "Fixed Upper-Top Shelf (Penthouse Floor)",
+    add_wood("C4", "C4", "Fixed Top Shelf (Penthouse Floor)",
              [t, y_up0, z_carc0, W_int, t, p.side_depth], grain_axis="x", explode_dir=[0, 0.5, 0.25])
-    add_wood("D1", "D1", "Lower Center Vertical Divider",
+    add_wood("D1", "D1", "Lower Center Divider",
              [x_div, y_bot1, z_carc0, t, p.lower_clear_h, p.side_depth], grain_axis="y", explode_dir=[0, -0.15, 0.15])
-    add_wood("D2", "D2", "Upper Center Vertical Divider",
+    add_wood("D2", "D2", "Upper Center Divider",
              [x_div, y_mid1, z_carc0, t, p.upper_div_height, p.side_depth], grain_axis="y", explode_dir=[0, 0.2, 0.15])
 
     # --- 4. Anti-Tip Wall-Anchoring Nailers (z=4..20) ---
-    add_wood("N1", "N1", "Top Wall-Anchoring Nailer",
+    add_wood("N1", "N1", "Top Wall Nailer",
              [t, y_top0 - p.top_nailer_h, z_carc0, W_int, p.top_nailer_h, t],
              grain_axis="x", explode_dir=[0, 0.8, -0.7])
-    add_wood("N2-1", "N2", "Mid Wall-Anchoring Nailer (Left)",
+    add_wood("N2-1", "N2", "Mid Wall Nailer (Left)",
              [t, y_mid1, z_carc0, bay_w, p.mid_nailer_h, t],
              grain_axis="x", explode_dir=[-0.3, 0.1, -0.7])
-    add_wood("N2-2", "N2", "Mid Wall-Anchoring Nailer (Right)",
+    add_wood("N2-2", "N2", "Mid Wall Nailer (Right)",
              [x_bayR, y_mid1, z_carc0, bay_w, p.mid_nailer_h, t],
              grain_axis="x", explode_dir=[0.3, 0.1, -0.7])
 
@@ -346,27 +346,28 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
             dm_cnt += 1
             dm_uid = f"DM1-{dm_cnt}"
 
-            add_wood(df_uid, df_c, f"Drawer Front ({mech_label})",
+            tier_word = "Bottom" if t_idx == 1 else "Upper"
+            add_wood(df_uid, df_c, f"{tier_word} Drawer Front ({b_label})",
                      [front_x0, df_y0, z_front0, fw, df_h, t],
                      grain_axis="x", opacity_group="front", mechanism_id=mech_id,
                      explode_dir=[exp_x, exp_y, 1.5])
-            add_wood(ds_l_uid, ds_c, f"Drawer Left Side ({mech_label})",
+            add_wood(ds_l_uid, ds_c, f"{tier_word} Drawer Side ({b_label} — Left)",
                      [bx0, box_y0, z_box0, t, box_h, box_l],
                      grain_axis="z", opacity_group="body", mechanism_id=mech_id,
                      explode_dir=[exp_x - 0.25, exp_y, 0.8])
-            add_wood(ds_r_uid, ds_c, f"Drawer Right Side ({mech_label})",
+            add_wood(ds_r_uid, ds_c, f"{tier_word} Drawer Side ({b_label} — Right)",
                      [bx_r, box_y0, z_box0, t, box_h, box_l],
                      grain_axis="z", opacity_group="body", mechanism_id=mech_id,
                      explode_dir=[exp_x + 0.25, exp_y, 0.8])
-            add_wood(db_bk_uid, db_c, f"Drawer Back Wall ({mech_label})",
+            add_wood(db_bk_uid, db_c, f"{tier_word} Drawer Back ({b_label})",
                      [bx_in0, box_y0, z_box0, in_w, box_h, t],
                      grain_axis="x", opacity_group="body", mechanism_id=mech_id,
                      explode_dir=[exp_x, exp_y, 0.45])
-            add_wood(db_fr_uid, db_c, f"Drawer Sub-Front ({mech_label})",
+            add_wood(db_fr_uid, db_c, f"{tier_word} Drawer Sub-Front ({b_label})",
                      [bx_in0, box_y0, z_carc1 - t, in_w, box_h, t],
                      grain_axis="x", opacity_group="body", mechanism_id=mech_id,
                      explode_dir=[exp_x, exp_y, 1.15])
-            add_wood(dm_uid, "DM1", f"Drawer Bottom 16 mm Inset ({mech_label})",
+            add_wood(dm_uid, "DM1", f"Drawer Bottom ({b_label} {tier_word})",
                      [bx_in0, box_y0, z_box0 + t, in_w, t, in_l],
                      grain_axis="z", opacity_group="body", mechanism_id=mech_id,
                      explode_dir=[exp_x, exp_y - 0.25, 0.8])
@@ -553,12 +554,12 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                     {"x1": 502, "y1": 0, "x2": 998, "y2": 0, "label": "496 mm", "offset": -36},
                 ],
                 "callouts": [
-                    {"x": 250, "y": 1450, "text": "DR1-1 (1191×496)", "color": "#1E3A8A"},
-                    {"x": 750, "y": 1450, "text": "DR1-2 (1191×496)", "color": "#1E3A8A"},
-                    {"x": 250, "y": 638, "text": "DF2-1 (330 H)", "color": "#92400E"},
-                    {"x": 750, "y": 638, "text": "DF2-2 (330 H)", "color": "#92400E"},
-                    {"x": 250, "y": 285, "text": "DF1-1 (370 H)", "color": "#92400E"},
-                    {"x": 750, "y": 285, "text": "DF1-2 (370 H)", "color": "#92400E"},
+                    {"x": 250, "y": 1450, "text": "Upper Door L (DR1-1 · 1191×496)", "color": "#1E3A8A"},
+                    {"x": 750, "y": 1450, "text": "Upper Door R (DR1-2 · 1191×496)", "color": "#1E3A8A"},
+                    {"x": 250, "y": 638, "text": "Upper Drawer Front L (DF2-1 · 330 H)", "color": "#92400E"},
+                    {"x": 750, "y": 638, "text": "Upper Drawer Front R (DF2-2 · 330 H)", "color": "#92400E"},
+                    {"x": 250, "y": 285, "text": "Bottom Drawer Front L (DF1-1 · 370 H)", "color": "#92400E"},
+                    {"x": 750, "y": 285, "text": "Bottom Drawer Front R (DF1-2 · 370 H)", "color": "#92400E"},
                 ],
             },
             "internal_layout": {
@@ -581,14 +582,14 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                     {"x1": 1000, "y1": 1664, "x2": 1000, "y2": 1984, "label": "320 (Penthouse)", "offset": 42},
                 ],
                 "callouts": [
-                    {"x": 500, "y": 1944, "text": "N1 Wall Nailer (968×80)", "color": "#B91C1C"},
-                    {"x": 500, "y": 1800, "text": "Fixed C4 Penthouse (968×320)", "color": "#1E3A8A"},
-                    {"x": 254, "y": 1235, "text": "2× Removable S1 (474×465)", "color": "#166534"},
-                    {"x": 746, "y": 1235, "text": "2× Removable S1 (474×465)", "color": "#166534"},
-                    {"x": 254, "y": 848, "text": "N2 (476×70)", "color": "#B91C1C"},
-                    {"x": 746, "y": 848, "text": "N2 (476×70)", "color": "#B91C1C"},
-                    {"x": 254, "y": 276, "text": "Box 450×280 (50.5 L)", "color": "#92400E"},
-                    {"x": 746, "y": 276, "text": "Box 450×280 (50.5 L)", "color": "#92400E"},
+                    {"x": 500, "y": 1944, "text": "Top Wall Nailer (N1 · 968×80)", "color": "#B91C1C"},
+                    {"x": 500, "y": 1800, "text": "Fixed Top Shelf Penthouse (C4 · 968×320)", "color": "#1E3A8A"},
+                    {"x": 254, "y": 1235, "text": "2× Removable Shelves (S1 · 474×465)", "color": "#166534"},
+                    {"x": 746, "y": 1235, "text": "2× Removable Shelves (S1 · 474×465)", "color": "#166534"},
+                    {"x": 254, "y": 848, "text": "Mid Wall Nailer (N2 · 476×70)", "color": "#B91C1C"},
+                    {"x": 746, "y": 848, "text": "Mid Wall Nailer (N2 · 476×70)", "color": "#B91C1C"},
+                    {"x": 254, "y": 276, "text": "Bottom Drawer Box 450×280 (50.5 L)", "color": "#92400E"},
+                    {"x": 746, "y": 276, "text": "Bottom Drawer Box 450×280 (50.5 L)", "color": "#92400E"},
                 ],
             },
             "side_section": {
@@ -610,9 +611,9 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                     {"x1": 474, "y1": 0, "x2": 524, "y2": 0, "label": "50 Toe-Kick", "offset": -74},
                 ],
                 "callouts": [
-                    {"x": 279, "y": 618, "text": "500 mm Slide / 490 Box (30 mm rear gap)", "color": "#92400E"},
-                    {"x": 272, "y": 1235, "text": "4× Removable S1 (465 D)", "color": "#166534"},
-                    {"x": 239, "y": 50, "text": "Plinth 470 D × 100 H", "color": "#6B21A8"},
+                    {"x": 279, "y": 618, "text": "500 mm Slide / 490 Drawer Box (30 mm gap)", "color": "#92400E"},
+                    {"x": 272, "y": 1235, "text": "4× Removable Shelves (S1 · 465 D)", "color": "#166534"},
+                    {"x": 239, "y": 50, "text": "Plinth Base 470 D × 100 H", "color": "#6B21A8"},
                 ],
             },
         },

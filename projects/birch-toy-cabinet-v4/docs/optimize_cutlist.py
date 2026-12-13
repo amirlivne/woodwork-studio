@@ -230,48 +230,48 @@ def generate_locked_parts(p: CabinetParams) -> Tuple[List[Part], List[Part]]:
     ds1_h, ds2_h = p.drawer_box_heights
 
     parts_16mm: List[Part] = [
-        Part("C1", "Outer Side Panels (L/R)", p.carcass_height, p.side_depth, 2, 16, True, "carcass",
+        Part("C1", "Outer Side Panel", p.carcass_height, p.side_depth, 2, 16, True, "carcass",
              edge_band_long=1, notes="Vertical grain; 520 mm depth (both fit side-by-side on Sheet 1 w/ 5 mm trim!)"),
-        Part("C2", "Top & Bottom Carcass Panels", W_int, p.side_depth, 2, 16, True, "carcass",
+        Part("C2", "Top / Bottom Panel", W_int, p.side_depth, 2, 16, True, "carcass",
              edge_band_long=1, notes="Horizontal grain; fixed top/bottom diaphragms"),
-        Part("C3", "Fixed Mid-Shelf (Zone Divider)", W_int, p.side_depth, 1, 16, True, "carcass",
+        Part("C3", "Fixed Mid Shelf", W_int, p.side_depth, 1, 16, True, "carcass",
              edge_band_long=1, notes="Fixed shelf separating kid drawers & upper doors (y=797..813)"),
-        Part("C4", "Fixed Upper-Top Shelf (Penthouse)", W_int, p.side_depth, 1, 16, True, "carcass",
+        Part("C4", "Fixed Top Shelf", W_int, p.side_depth, 1, 16, True, "carcass",
              edge_band_long=1, notes="Fixed shelf center-supported by D2; forms 968×320 mm full-width penthouse"),
-        Part("D1", "Lower Center Vertical Divider", p.lower_clear_h, p.side_depth, 1, 16, True, "divider",
+        Part("D1", "Lower Center Divider", p.lower_clear_h, p.side_depth, 1, 16, True, "divider",
              edge_band_long=1, notes="Splits lower zone into two 476 mm drawer bays (y=116..797)"),
-        Part("D2", "Upper Center Vertical Divider", p.upper_div_height, p.side_depth, 1, 16, True, "divider",
+        Part("D2", "Upper Center Divider", p.upper_div_height, p.side_depth, 1, 16, True, "divider",
              edge_band_long=1, notes="Splits upper shelving zone (y=813..1648); supports C4 & prevents shelf sag"),
 
-        Part("S1", "Removable Upper Shelves", shelf_w, p.adj_shelf_depth, 2 * p.adj_shelves_per_bay, 16, True, "shelf",
+        Part("S1", "Removable Shelf", shelf_w, p.adj_shelf_depth, 2 * p.adj_shelves_per_bay, 16, True, "shelf",
              edge_band_long=1, notes="Grain along 474 mm load span; 2 removable shelves per bay on Ø5 mm anti-tip pins"),
 
-        Part("N1", "Top Wall-Anchoring Nailer", W_int, p.top_nailer_h, 1, 16, True, "nailer",
+        Part("N1", "Top Wall Nailer", W_int, p.top_nailer_h, 1, 16, True, "nailer",
              notes="Flush rear under top panel (y=1904..1984); carries anti-tip wall anchors"),
-        Part("N2", "Mid Wall-Anchoring Nailers", bay_w, p.mid_nailer_h, 2, 16, True, "nailer",
+        Part("N2", "Mid Wall Nailer", bay_w, p.mid_nailer_h, 2, 16, True, "nailer",
              notes="Flush rear above C3 in each upper bay (y=813..883)"),
 
-        Part("P1", "Plinth Front & Back Rails", p.width, p.plinth_height, 2, 16, True, "plinth",
+        Part("P1", "Plinth Front / Back Rail", p.width, p.plinth_height, 2, 16, True, "plinth",
              notes="100 mm tall plinth; front recessed 50 mm under carcass"),
-        Part("P2", "Plinth Side & Center Stretchers", plinth_brace_l, p.plinth_height, 3, 16, False, "plinth",
+        Part("P2", "Plinth Side / Center Brace", plinth_brace_l, p.plinth_height, 3, 16, False, "plinth",
              notes="Flush with C1 outer sides & centered under D1 (470 - 32 = 438 mm)"),
 
-        Part("DR1", "Upper Doors (Full Overlay)", dh, fw, 2, 16, True, "door",
+        Part("DR1", "Upper Door (Full Overlay)", dh, fw, 2, 16, True, "door",
              edge_band_long=2, edge_band_short=2, notes="1191×496 mm matched vertical grain pair cut from one strip; 3 hinges/door"),
-        Part("DF1", f"Bottom Drawer Fronts ({df1_h} mm)", fw, df1_h, 2, 16, True, "drawer_front",
+        Part("DF1", f"Bottom Drawer Front ({df1_h} mm)", fw, df1_h, 2, 16, True, "drawer_front",
              edge_band_long=2, edge_band_short=2, notes="Horizontal grain matched across L/R pair (y=100..470)"),
-        Part("DF2", f"Upper Kid Drawer Fronts ({df2_h} mm)", fw, df2_h, 2, 16, True, "drawer_front",
+        Part("DF2", f"Upper Drawer Front ({df2_h} mm)", fw, df2_h, 2, 16, True, "drawer_front",
              edge_band_long=2, edge_band_short=2, notes="Horizontal grain matched across L/R pair (y=473..803)"),
 
-        Part("DS1", f"Bottom Drawer Sides ({ds1_h} mm)", p.drawer_box_length, ds1_h, 4, 16, True, "drawer_box",
+        Part("DS1", f"Bottom Drawer Side ({ds1_h} mm)", p.drawer_box_length, ds1_h, 4, 16, True, "drawer_box",
              edge_band_long=1, edge_band_optional=True, notes="490 mm box length for 500 mm rails; all 4 + DB1-1 on Sheet 2"),
-        Part("DB1", f"Bottom Drawer Sub-Front/Back ({ds1_h} mm)", drw_in_w, ds1_h, 4, 16, False, "drawer_box",
+        Part("DB1", f"Bottom Drawer End ({ds1_h} mm)", drw_in_w, ds1_h, 4, 16, False, "drawer_box",
              edge_band_long=1, edge_band_optional=True, notes="Fits between DS1 sides (450 - 32 = 418 mm)"),
-        Part("DS2", f"Upper Kid Drawer Sides ({ds2_h} mm)", p.drawer_box_length, ds2_h, 4, 16, True, "drawer_box",
+        Part("DS2", f"Upper Drawer Side ({ds2_h} mm)", p.drawer_box_length, ds2_h, 4, 16, True, "drawer_box",
              edge_band_long=1, edge_band_optional=True, notes="490 mm box length for 500 mm rails; all 4 + DB2-4 on Sheet 4"),
-        Part("DB2", f"Upper Kid Drawer Sub-Front/Back ({ds2_h} mm)", drw_in_w, ds2_h, 4, 16, False, "drawer_box",
+        Part("DB2", f"Upper Drawer End ({ds2_h} mm)", drw_in_w, ds2_h, 4, 16, False, "drawer_box",
              edge_band_long=1, edge_band_optional=True, notes="Fits between DS2 sides (450 - 32 = 418 mm)"),
-        Part("DM1", "Drawer Bottoms (16 mm Inset)", drw_in_l, drw_in_w, 4, 16, False, "drawer_box",
+        Part("DM1", "Drawer Bottom (16 mm Inset)", drw_in_l, drw_in_w, 4, 16, False, "drawer_box",
              notes="Structural 16 mm ply flush inset inside drawer box (458×418 mm); zero sag"),
     ]
 
@@ -351,7 +351,7 @@ def build_uniform_rip_plan(
     # -------------------------------------------------------------------------
     # SHEET 1: BOTH Sides C1-1/2, Shelves S1-1/2, Plinth Front/Back P1-1/2
     # -------------------------------------------------------------------------
-    s1 = make_sheet(0, "Sheet 1 (16 mm) — Both Sides C1-1/2, Shelves S1-1/2, Plinth P1-1/2")
+    s1 = make_sheet(0, "Sheet 1 (16 mm) — Outer Sides (C1), Removable Shelves (S1), Plinth Rails (P1)")
     add_cut(s1, "H", D, 0, uL, 1, f"Primary Rip 1 @ {D} mm")
     add_cut(s1, "H", stripB_y + D, 0, uL, 1, f"Primary Rip 2 @ {D} mm")
     for base_y in (0, stripB_y):
@@ -383,7 +383,7 @@ def build_uniform_rip_plan(
     # -------------------------------------------------------------------------
     # SHEET 2: Top/Bottom C2-1/2, Shelf S1-3, 4x DS1 (280), DF1/DF2, DB1-1/2
     # -------------------------------------------------------------------------
-    s2 = make_sheet(1, "Sheet 2 (16 mm) — Top/Bottom C2, Shelf S1-3, Tier 1 Sides DS1, Fronts DF1/DF2")
+    s2 = make_sheet(1, "Sheet 2 (16 mm) — Top/Bot (C2), Shelf (S1), Drawer Sides (DS1) & Fronts (DF)")
     add_cut(s2, "H", D, 0, uL, 1, f"Primary Rip @ {D} mm")
     place(s2, "C2", 0, 0)
     add_cut(s2, "V", c2_l, 0, D, 2)
@@ -431,7 +431,7 @@ def build_uniform_rip_plan(
     # -------------------------------------------------------------------------
     # SHEET 3: Fixed Shelves C3/C4, Shelf S1-4, Matched Doors DR1-1/2, Nailers N1/N2, P2-1
     # -------------------------------------------------------------------------
-    s3 = make_sheet(2, "Sheet 3 (16 mm) — Fixed C3/C4, Shelf S1-4, Matched Doors DR1-1/2, Nailers")
+    s3 = make_sheet(2, "Sheet 3 (16 mm) — Mid/Top Shelves (C3/C4), Doors (DR1), Nailers (N1/N2)")
     add_cut(s3, "H", D, 0, uL, 1, f"Primary Rip @ {D} mm")
     place(s3, "C3", 0, 0)
     add_cut(s3, "V", c2_l, 0, D, 2)
@@ -479,7 +479,7 @@ def build_uniform_rip_plan(
     # -------------------------------------------------------------------------
     # SHEET 4: Dividers D1/D2, DB2-1..4, P2-2/3, 4x DS2, 4x DM1, DB1-3/4
     # -------------------------------------------------------------------------
-    s4 = make_sheet(3, "Sheet 4 (16 mm) — Dividers D1/D2, Tier 2 Sides DS2, All 4 Bottoms DM1, DB1/DB2")
+    s4 = make_sheet(3, "Sheet 4 (16 mm) — Dividers (D1/D2), Drawer Sides (DS2), Bottoms (DM1) & Ends")
     add_cut(s4, "H", D, 0, uL, 1, f"Primary Rip @ {D} mm")
     d1_l = pmap["D1"].length  # 681
     d2_l = pmap["D2"].length  # 835
@@ -537,7 +537,7 @@ def build_uniform_rip_plan(
     # -------------------------------------------------------------------------
     # SHEET 5 (4 mm Birch Plywood): Back Panel B1 (1896 x 996 mm on 2440 x 1220 mm)
     # -------------------------------------------------------------------------
-    s5 = make_sheet(4, "Sheet 5 (4 mm Plywood) — Surface-Mounted Back Panel B1", thickness=4)
+    s5 = make_sheet(4, "Sheet 5 (4 mm Plywood) — Surface-Mounted Back Panel (B1)", thickness=4)
     bmap = {pt.code: pt for pt in parts_4mm}
     b1 = bmap["B1"]
     place(s5, "B1", 0, 0, rot=False, src=bmap)
@@ -791,7 +791,7 @@ def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
 
   <rect x="0" y="0" width="{W_svg}" height="{H_svg}" class="bg"/>
   <text x="36" y="36" class="title">Birch Toy Cabinet v4 — Technical Elevation &amp; Section (500 mm Rails · 4-Sheet Full 200×100 cm)</text>
-  <text x="36" y="55" class="subtitle">Locked v4: 2000 mm H × 1000 mm W × 524 mm Carcass D (542 mm Overall) | 4×16 mm + 1×4 mm (2440×1220, 5 mm trim) | 4 Split Drawers (490 Box / 500 Rails) | 4 Removable S1 + Fixed C4</text>
+  <text x="36" y="55" class="subtitle">Locked v4: 2000 mm H × 1000 mm W × 524 mm Carcass D (542 mm Overall) | 4×16 mm + 1×4 mm (2440×1220, 5 mm trim) | 4 Split Drawers (500 mm Rails) | 4 Removable Shelves (S1) + Fixed Top Shelf (C4)</text>
 ''')
 
     def dim_v(x: float, y_mm1: float, y_mm2: float, text: str, offset_x: float = 0, ext_to_x: Optional[float] = None):
@@ -829,23 +829,26 @@ def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
         parts.append(f'  <rect x="{cx:.1f}" y="{sy(1998):.1f}" width="{fw_front_px:.1f}" height="{1191*S:.1f}" class="door"/>')
         gx = cx + fw_front_px / 2
         parts.append(f'  <line x1="{gx:.1f}" y1="{sy(1680):.1f}" x2="{gx:.1f}" y2="{sy(1580):.1f}" stroke="#B48A5A" stroke-width="1"/>')
-        parts.append(f'  <text x="{gx:.1f}" y="{sy(1480):.1f}" text-anchor="middle" class="lbl-bold">DR1-{idx+1}</text>')
-        parts.append(f'  <text x="{gx:.1f}" y="{sy(1420):.1f}" text-anchor="middle" class="lbl-sm">1191 × 496</text>')
-        parts.append(f'  <text x="{gx:.1f}" y="{sy(1365):.1f}" text-anchor="middle" class="lbl-sm">(Vert. Grain)</text>')
+        parts.append(f'  <text x="{gx:.1f}" y="{sy(1485):.1f}" text-anchor="middle" class="lbl-bold">Upper Door ({idx+1})</text>')
+        parts.append(f'  <text x="{gx:.1f}" y="{sy(1425):.1f}" text-anchor="middle" class="lbl-sm">DR1-{idx+1} · 1191×496</text>')
+        parts.append(f'  <text x="{gx:.1f}" y="{sy(1370):.1f}" text-anchor="middle" class="lbl-sm">(Vert. Grain)</text>')
         hx = (cx + fw_front_px - 10) if idx == 0 else (cx + 7)
         parts.append(f'  <rect x="{hx:.1f}" y="{sy(1378):.1f}" width="3.5" height="{128*S:.1f}" rx="1.5" fill="#7C5A34"/>')
         hinge_x = (cx + 4) if idx == 0 else (cx + fw_front_px - 8)
         for hy_mm in p.hinge_ys:
             parts.append(f'  <rect x="{hinge_x:.1f}" y="{sy(hy_mm) - 3:.1f}" width="4" height="6" fill="none" stroke="#6B7280" stroke-width="0.9"/>')
 
-    for code, y0, h_mm, desc in [("DF2", 473, 330, "Games / Puzzles"), ("DF1", 100, 370, "Blocks / Bulky")]:
+    for code, y0, h_mm, label_hdr, desc in [
+        ("DF2", 473, 330, "Top Drawer Front", "330 H · Games"),
+        ("DF1", 100, 370, "Bot Drawer Front", "370 H · Blocks"),
+    ]:
         for idx, cx in enumerate(col_xs):
             parts.append(f'  <rect x="{cx:.1f}" y="{sy(y0 + h_mm):.1f}" width="{fw_front_px:.1f}" height="{h_mm*S:.1f}" class="drawer-front"/>')
             px = cx + fw_front_px / 2 - 14
             py = sy(y0 + h_mm - 65)
             parts.append(f'  <rect x="{px:.1f}" y="{py:.1f}" width="28" height="4.5" rx="2.2" fill="#92400E"/>')
-            parts.append(f'  <text x="{cx + fw_front_px/2:.1f}" y="{sy(y0 + h_mm/2 + 12):.1f}" text-anchor="middle" class="lbl-bold">{code}-{idx+1} ({h_mm})</text>')
-            parts.append(f'  <text x="{cx + fw_front_px/2:.1f}" y="{sy(y0 + h_mm/2 - 42):.1f}" text-anchor="middle" class="lbl-sm">{desc}</text>')
+            parts.append(f'  <text x="{cx + fw_front_px/2:.1f}" y="{sy(y0 + h_mm/2 + 18):.1f}" text-anchor="middle" class="lbl-bold">{label_hdr}</text>')
+            parts.append(f'  <text x="{cx + fw_front_px/2:.1f}" y="{sy(y0 + h_mm/2 - 36):.1f}" text-anchor="middle" class="lbl-sm">{code}-{idx+1} · {desc}</text>')
 
     parts.append(f'  <line x1="{x_front - 22:.1f}" y1="{sy(980):.1f}" x2="{x_front + fw_px + 22:.1f}" y2="{sy(980):.1f}" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5,3"/>')
     parts.append(f'  <text x="{x_front + fw_px + 25:.1f}" y="{sy(980) + 3:.1f}" class="lbl-sm" style="fill:#B45309;font-weight:700;">3yo Height (~98 cm)</text>')
@@ -878,35 +881,39 @@ def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
     parts.append(f'  <rect x="{x_cut + 492*S:.1f}" y="{sy(1648):.1f}" width="{16*S:.1f}" height="{835*S:.1f}" class="ply-cut"/>')
 
     parts.append(f'  <rect x="{x_cut + 16*S:.1f}" y="{sy(1984):.1f}" width="{968*S:.1f}" height="{80*S:.1f}" class="nailer" fill-opacity="0.55"/>')
-    parts.append(f'  <text x="{x_cut + 500*S:.1f}" y="{sy(1934):.1f}" text-anchor="middle" class="lbl-sm" style="fill:#991B1B;font-weight:700;">N1 Wall Nailer (968×80)</text>')
+    parts.append(f'  <text x="{x_cut + 500*S:.1f}" y="{sy(1934):.1f}" text-anchor="middle" class="lbl-sm" style="fill:#991B1B;font-weight:700;">Top Wall Nailer (N1 · 968×80)</text>')
     for bx_mm in (16, 508):
         parts.append(f'  <rect x="{x_cut + bx_mm*S:.1f}" y="{sy(883):.1f}" width="{476*S:.1f}" height="{70*S:.1f}" class="nailer" fill-opacity="0.55"/>')
-        parts.append(f'  <text x="{x_cut + (bx_mm + 238)*S:.1f}" y="{sy(840):.1f}" text-anchor="middle" class="lbl-sm" style="fill:#991B1B;font-weight:700;">N2 (476×70)</text>')
+        parts.append(f'  <text x="{x_cut + (bx_mm + 238)*S:.1f}" y="{sy(840):.1f}" text-anchor="middle" class="lbl-sm" style="fill:#991B1B;font-weight:700;">Wall Nailer (N2)</text>')
 
-    parts.append(f'  <text x="{x_cut + 500*S:.1f}" y="{sy(1775):.1f}" text-anchor="middle" class="lbl-bold">FIXED C4 PENTHOUSE (968 × 320 mm)</text>')
-    parts.append(f'  <text x="{x_cut + 500*S:.1f}" y="{sy(1715):.1f}" text-anchor="middle" class="lbl-sm">Full-width bay for oversized boxes</text>')
+    parts.append(f'  <text x="{x_cut + 500*S:.1f}" y="{sy(1775):.1f}" text-anchor="middle" class="lbl-bold">FIXED TOP SHELF (C4) · 968×320</text>')
+    parts.append(f'  <text x="{x_cut + 500*S:.1f}" y="{sy(1715):.1f}" text-anchor="middle" class="lbl-sm">Full-width penthouse bay for oversized boxes</text>')
 
     # 4 Removable shelves S1 at y=1081 & y=1365
     for bx_mm in (17, 509):
         for sh_y in p.adj_shelf_ys:
             parts.append(f'  <rect x="{x_cut + bx_mm*S:.1f}" y="{sy(sh_y + 16):.1f}" width="{474*S:.1f}" height="{16*S:.1f}" class="shelf-adj"/>')
-        parts.append(f'  <text x="{x_cut + (bx_mm + 237)*S:.1f}" y="{sy(1515):.1f}" text-anchor="middle" class="lbl-sm" style="fill:#166534;font-weight:700;">2× Removable S1</text>')
-        parts.append(f'  <text x="{x_cut + (bx_mm + 237)*S:.1f}" y="{sy(1235):.1f}" text-anchor="middle" class="lbl-sm">474 × 465 mm</text>')
-        parts.append(f'  <text x="{x_cut + (bx_mm + 237)*S:.1f}" y="{sy(980):.1f}" text-anchor="middle" class="lbl-sm">(anti-tip Ø5 pins)</text>')
+        parts.append(f'  <text x="{x_cut + (bx_mm + 237)*S:.1f}" y="{sy(1515):.1f}" text-anchor="middle" class="lbl-sm" style="fill:#166534;font-weight:700;">Removable Shelves</text>')
+        parts.append(f'  <text x="{x_cut + (bx_mm + 237)*S:.1f}" y="{sy(1235):.1f}" text-anchor="middle" class="lbl-sm">2× S1 (474×465)</text>')
+        parts.append(f'  <text x="{x_cut + (bx_mm + 237)*S:.1f}" y="{sy(980):.1f}" text-anchor="middle" class="lbl-sm">(Ø5 anti-tip pins)</text>')
 
     for bx_mm in (16, 508):
-        for y0, bh, blbl in [(136, 280, "Box 450×280"), (493, 250, "Box 450×250")]:
+        for y0, bh, blbl1, blbl2 in [
+            (136, 280, "Bot Drawer Box", "450×280 (DS1/DB1)"),
+            (493, 250, "Top Drawer Box", "450×250 (DS2/DB2)"),
+        ]:
             parts.append(f'  <rect x="{x_cut + (bx_mm + 13)*S:.1f}" y="{sy(y0 + bh):.1f}" width="{450*S:.1f}" height="{bh*S:.1f}" class="drawer-box"/>')
             parts.append(f'  <rect x="{x_cut + (bx_mm + 2)*S:.1f}" y="{sy(y0 + bh/2 + 22):.1f}" width="{10*S:.1f}" height="{44*S:.1f}" class="slide"/>')
             parts.append(f'  <rect x="{x_cut + (bx_mm + 464)*S:.1f}" y="{sy(y0 + bh/2 + 22):.1f}" width="{10*S:.1f}" height="{44*S:.1f}" class="slide"/>')
-            parts.append(f'  <text x="{x_cut + (bx_mm + 238)*S:.1f}" y="{sy(y0 + bh/2 - 14):.1f}" text-anchor="middle" class="lbl-sm">{blbl}</text>')
+            parts.append(f'  <text x="{x_cut + (bx_mm + 238)*S:.1f}" y="{sy(y0 + bh/2 + 12):.1f}" text-anchor="middle" class="lbl-sm" style="font-weight:700;">{blbl1}</text>')
+            parts.append(f'  <text x="{x_cut + (bx_mm + 238)*S:.1f}" y="{sy(y0 + bh/2 - 36):.1f}" text-anchor="middle" class="lbl-sm">{blbl2}</text>')
 
     dim_v(x_cut + fw_px + 28, 116, 797, "681 (Lower)", offset_x=11, ext_to_x=x_cut + fw_px)
-    dim_v(x_cut + fw_px + 28, 813, 1648, "835 (4 Remov. S1)", offset_x=11, ext_to_x=x_cut + fw_px)
+    dim_v(x_cut + fw_px + 28, 813, 1648, "835 (Remov. Shelves)", offset_x=11, ext_to_x=x_cut + fw_px)
     dim_v(x_cut + fw_px + 28, 1664, 1984, "320 (Top)", offset_x=11, ext_to_x=x_cut + fw_px)
     dim_h(x_cut + 16*S, x_cut + 492*S, sy(2000) - 22, "476 bay", text_dy=-6, ext_to_y=sy(2000))
     dim_h(x_cut + 508*S, x_cut + 984*S, sy(2000) - 22, "476 bay", text_dy=-6, ext_to_y=sy(2000))
-    parts.append(f'  <text x="{x_cut + fw_px/2:.1f}" y="{floor_y + 28:.1f}" text-anchor="middle" class="lbl-sm">16 + 476 + 16 (D1/D2) + 476 + 16 = 1000 mm</text>')
+    parts.append(f'  <text x="{x_cut + fw_px/2:.1f}" y="{floor_y + 28:.1f}" text-anchor="middle" class="lbl-sm">16 + 476 + 16 (Dividers D1/D2) + 476 + 16 = 1000 mm</text>')
     parts.append(f'  <text x="{x_cut + fw_px/2:.1f}" y="{floor_y + 44:.1f}" text-anchor="middle" class="lbl-sm">4 Split 16 mm Drawers | 450×490 Box on 500 mm Rails</text>')
 
     # VIEW 3: SIDE SECTION (524 mm carcass / 542 mm overall!)
@@ -930,12 +937,12 @@ def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
         parts.append(f'  <rect x="{carc_front_x:.1f}" y="{sy(y0 + 16):.1f}" width="{p.side_depth*S:.1f}" height="{16*S:.1f}" class="ply-cut"/>')
     for sh_y in p.adj_shelf_ys:
         parts.append(f'  <rect x="{carc_front_x + 20*S:.1f}" y="{sy(sh_y + 16):.1f}" width="{465*S:.1f}" height="{16*S:.1f}" class="shelf-adj"/>')
-    parts.append(f'  <text x="{carc_front_x + 250*S:.1f}" y="{sy(1515):.1f}" text-anchor="middle" class="lbl-sm" style="fill:#166534;font-weight:700;">4× S1 (465 D)</text>')
+    parts.append(f'  <text x="{carc_front_x + 250*S:.1f}" y="{sy(1515):.1f}" text-anchor="middle" class="lbl-sm" style="fill:#166534;font-weight:700;">Removable Shelves (S1)</text>')
 
     nailer_x = carc_rear_x - 16 * S
     parts.append(f'  <rect x="{nailer_x:.1f}" y="{sy(1984):.1f}" width="{16*S:.1f}" height="{80*S:.1f}" class="nailer"/>')
     parts.append(f'  <rect x="{nailer_x:.1f}" y="{sy(883):.1f}" width="{16*S:.1f}" height="{70*S:.1f}" class="nailer"/>')
-    for ay_mm, albl in [(1944, "Anchor (N1)"), (848, "Anchor (N2)")]:
+    for ay_mm, albl in [(1944, "Top Nailer (N1)"), (848, "Mid Nailer (N2)")]:
         parts.append(f'  <line x1="{nailer_x - 4:.1f}" y1="{sy(ay_mm):.1f}" x2="{wall_x + 18:.1f}" y2="{sy(ay_mm):.1f}" stroke="#B91C1C" stroke-width="2" marker-end="url(#arr-red)"/>')
         parts.append(f'  <text x="{carc_front_x + 225*S:.1f}" y="{sy(ay_mm) + 3:.1f}" text-anchor="middle" class="lbl-sm" style="fill:#B91C1C;font-weight:700;">{albl}</text>')
 
@@ -955,15 +962,15 @@ def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
     dim_h(carc_front_x, wall_x, sy(2000) - 20, "524 (520+4 back)", text_dy=-5, ext_to_y=sy(2000))
     dim_h(carc_front_x, carc_front_x + 490*S, floor_y + 24, "490 Box (500 Rail)", text_dy=12, ext_to_y=floor_y)
     dim_h(carc_front_x, plinth_x, floor_y + 46, "50", text_dy=12, ext_to_y=floor_y)
-    parts.append(f'  <text x="{x_side + p.overall_depth*S/2:.1f}" y="{floor_y + 72:.1f}" text-anchor="middle" class="lbl-sm">4 mm Back B1 (1896×996) surface-mounted</text>')
+    parts.append(f'  <text x="{x_side + p.overall_depth*S/2:.1f}" y="{floor_y + 72:.1f}" text-anchor="middle" class="lbl-sm">4 mm Back Panel (B1 · 1896×996) surface-mounted</text>')
 
     ly = 744
     legend = [
         ("#FEF3C7", "#B45309", "Kid Zone (y=100–803 mm, 4 split drawers)"),
-        ("#DBEAFE", "#1D4ED8", "Adult Zone (y=807–2000 mm, doors/C4)"),
-        ("#CFE3C8", "#2E6B3E", "4× Removable Shelves S1"),
+        ("#DBEAFE", "#1D4ED8", "Adult Zone (y=807–2000 mm, Doors / Top Shelf C4)"),
+        ("#CFE3C8", "#2E6B3E", "4× Removable Shelves (S1)"),
         ("#FCA5A5", "#B91C1C", "16 mm Wall Nailers (N1/N2)"),
-        ("#9CA3AF", "#4B5563", "4 mm Back (B1)"),
+        ("#9CA3AF", "#4B5563", "4 mm Back Panel (B1)"),
     ]
     lx = 36.0
     for fill, stroke, txt in legend:
@@ -993,6 +1000,35 @@ CATEGORY_COLORS: Dict[str, Tuple[str, str]] = {
     "nailer":       ("#FECACA", "#B91C1C"),
     "back":         ("#E5E7EB", "#374151"),
 }
+
+
+SHORT_PART_LABELS: Dict[str, str] = {
+    "C1":  "Outer Side",
+    "C2":  "Top/Bot Panel",
+    "C3":  "Fixed Mid Shelf",
+    "C4":  "Fixed Top Shelf",
+    "D1":  "Lower Divider",
+    "D2":  "Upper Divider",
+    "S1":  "Removable Shelf",
+    "N1":  "Top Wall Nailer",
+    "N2":  "Wall Nailer",
+    "P1":  "Plinth Rail",
+    "P2":  "Plinth Brace",
+    "DR1": "Upper Door",
+    "DF1": "Bot Drawer Front",
+    "DF2": "Top Drawer Front",
+    "DS1": "Bot Drawer Side",
+    "DB1": "Bot Drawer End",
+    "DS2": "Top Drawer Side",
+    "DB2": "Top Drawer End",
+    "DM1": "Drawer Bottom",
+    "B1":  "Back Panel (4 mm)",
+}
+
+
+def fit_font_size(text: str, max_px: float, max_fs: float, min_fs: float = 6.2) -> float:
+    est_width_per_px = max(len(text), 1) * 0.56
+    return max(min_fs, min(max_fs, max_px / est_width_per_px))
 
 
 def generate_sheet_layouts_svg(
@@ -1106,19 +1142,59 @@ def generate_sheet_layouts_svg(
             rot_tag = " (R)" if pp.rotated else ""
             dim_txt = f"{pp.w}×{pp.h}"
             code_txt = f"{pp.uid}{rot_tag}"
+            human_lbl = SHORT_PART_LABELS.get(pp.part.code, pp.part.name)
 
             if rh < 24:
-                fs = 8.2 if rw >= 110 else 7.2
-                out.append(f'  <text x="{cx:.1f}" y="{cy + 3:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs}px;">{html.escape(code_txt)} ({dim_txt})</text>')
+                # Narrow strip (e.g. N1 80 mm, N2 70 mm): crisp single line strictly fitted inside rect
+                single_txt = f"{human_lbl} ({pp.uid}) · {dim_txt}"
+                fs = fit_font_size(single_txt, rw - 6.0, 8.4, 6.2)
+                out.append(f'  <text x="{cx:.1f}" y="{cy + fs * 0.35:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs:.2f}px;">{html.escape(single_txt)}</text>')
+            elif rh < 38:
+                # Medium strip (e.g. Plinth P1 100 mm, P2 100 mm)
+                if rw >= 190:
+                    single_txt = f"{human_lbl} ({pp.uid}) · {dim_txt}"
+                    fs = fit_font_size(single_txt, rw - 8.0, 9.0, 6.8)
+                    out.append(f'  <text x="{cx:.1f}" y="{cy + fs * 0.35:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs:.2f}px;">{html.escape(single_txt)}</text>')
+                else:
+                    sub_txt = f"{code_txt} · {dim_txt}"
+                    fs_name = fit_font_size(human_lbl, rw - 6.0, 8.0, 6.2)
+                    fs_sub = fit_font_size(sub_txt, rw - 6.0, 6.9, 6.0)
+                    out.append(f'  <text x="{cx:.1f}" y="{cy - 1.5:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs_name:.2f}px;">{html.escape(human_lbl)}</text>')
+                    out.append(f'  <text x="{cx:.1f}" y="{cy + fs_sub + 1.2:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_sub:.2f}px;">{html.escape(sub_txt)}</text>')
+            elif rw < 90 and rh >= 75:
+                # Tall narrow rotated piece (e.g. DB1-3/4 rotated 280x418 -> 74x111 px): clean 3-line stack
+                words = human_lbl.split()
+                if len(words) >= 3:
+                    line1 = " ".join(words[:2])
+                    line2 = " ".join(words[2:])
+                else:
+                    line1, line2 = human_lbl, ""
+                fs_name = fit_font_size(max([line1, line2], key=len), rw - 8.0, 8.6, 6.5)
+                fs_sub = fit_font_size(code_txt, rw - 8.0, 7.2, 6.2)
+                fs_dim = fit_font_size(dim_txt, rw - 8.0, 7.2, 6.2)
+                if line2:
+                    out.append(f'  <text x="{cx:.1f}" y="{cy - 13.5:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs_name:.2f}px;">{html.escape(line1)}</text>')
+                    out.append(f'  <text x="{cx:.1f}" y="{cy - 3.0:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs_name:.2f}px;">{html.escape(line2)}</text>')
+                    out.append(f'  <text x="{cx:.1f}" y="{cy + 7.5:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_sub:.2f}px;">{html.escape(code_txt)}</text>')
+                    out.append(f'  <text x="{cx:.1f}" y="{cy + 17.5:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_dim:.2f}px;">{dim_txt}</text>')
+                else:
+                    out.append(f'  <text x="{cx:.1f}" y="{cy - 7.0:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs_name:.2f}px;">{html.escape(line1)}</text>')
+                    out.append(f'  <text x="{cx:.1f}" y="{cy + 4.0:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_sub:.2f}px;">{html.escape(code_txt)}</text>')
+                    out.append(f'  <text x="{cx:.1f}" y="{cy + 14.0:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_dim:.2f}px;">{dim_txt}</text>')
             else:
-                fs_code = 10.2 if (rw >= 95 and rh >= 50) else (8.6 if rw >= 58 else 7.4)
-                fs_dim = 8.8 if (rw >= 95 and rh >= 50) else (7.4 if rw >= 58 else 6.6)
-                out.append(f'  <text x="{cx:.1f}" y="{cy - 1.5:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs_code}px;">{html.escape(code_txt)}</text>')
-                out.append(f'  <text x="{cx:.1f}" y="{cy + fs_dim + 1.5:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_dim}px;">{dim_txt}</text>')
-                if pp.part.grain_locked and rw >= 115 and rh >= 65:
+                # Standard / large panel: bold human name + muted code & dims + optional grain arrow
+                sub_txt = f"{code_txt} · {dim_txt}"
+                max_name_fs = 11.2 if (rw >= 180 and rh >= 95) else (9.6 if (rw >= 115 and rh >= 58) else 8.4)
+                max_sub_fs = 9.0 if (rw >= 180 and rh >= 95) else (7.8 if (rw >= 115 and rh >= 58) else 7.0)
+                fs_name = fit_font_size(human_lbl, rw - 8.0, max_name_fs, 6.4)
+                fs_sub = fit_font_size(sub_txt, rw - 8.0, max_sub_fs, 6.2)
+                y_shift = -3.0 if (pp.part.grain_locked and rw >= 115 and rh >= 68) else 0.0
+                out.append(f'  <text x="{cx:.1f}" y="{cy - 2.0 + y_shift:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs_name:.2f}px;">{html.escape(human_lbl)}</text>')
+                out.append(f'  <text x="{cx:.1f}" y="{cy + fs_sub + 2.2 + y_shift:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_sub:.2f}px;">{html.escape(sub_txt)}</text>')
+                if pp.part.grain_locked and rw >= 115 and rh >= 68:
                     out.append(
-                        f'  <line x1="{cx - 18:.1f}" y1="{cy + fs_dim + 9:.1f}" '
-                        f'x2="{cx + 18:.1f}" y2="{cy + fs_dim + 9:.1f}" '
+                        f'  <line x1="{cx - 18:.1f}" y1="{cy + fs_sub + 10.0 + y_shift:.1f}" '
+                        f'x2="{cx + 18:.1f}" y2="{cy + fs_sub + 10.0 + y_shift:.1f}" '
                         f'stroke="{stroke}" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>'
                     )
 

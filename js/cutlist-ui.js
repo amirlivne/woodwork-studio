@@ -245,11 +245,11 @@ export class CutlistUI {
 
       return `
         <tr data-part-id="${escapeHtml(p.id)}" class="${isHl ? 'row-highlighted' : ''}">
-          <td><span class="code-pill">${escapeHtml(p.code)}</span></td>
           <td>
             <strong>${escapeHtml(p.name)}</strong>
             ${p.notes ? `<div class="muted-meta">${escapeHtml(p.notes)}</div>` : ''}
           </td>
+          <td><span class="code-pill">${escapeHtml(p.code)}</span></td>
           <td><span class="cat-badge">${escapeHtml((p.category || '').replace(/_/g, ' '))}</span></td>
           <td class="mono">${escapeHtml(sizeStr)}</td>
           <td>${escapeHtml(matName)}</td>

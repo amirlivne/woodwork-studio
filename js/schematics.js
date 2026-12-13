@@ -4,6 +4,7 @@
  */
 
 import * as THREE from 'three';
+import { shortPartLabel } from './part-labels.js';
 
 const CYAN = '#38bdf8';
 const AMBER = '#eab36b';
@@ -333,11 +334,11 @@ function computePartAnchor(part, dims) {
     return { localOffset: new THREE.Vector3(0, 0, dz / 2 + 2), normal: null, kind: 'shelf' };
   }
 
-  // Outer vertical side panels: outward side face (shifted slightly above midpoint so it never crowds the H ruler)
+  // Outer vertical side panels: outward side face (upper-third so it stays clear of both Upper Door & H ruler)
   if (cat === 'carcass' && dx <= 40 && (x <= 20 || x + dx >= W - 20)) {
     const isLeft = x < W / 2;
     return {
-      localOffset: new THREE.Vector3(isLeft ? -dx / 2 - 2 : dx / 2 + 2, dy * 0.16, 0),
+      localOffset: new THREE.Vector3(isLeft ? -dx / 2 - 2 : dx / 2 + 2, dy * 0.26, 0),
       normal: new THREE.Vector3(isLeft ? -1 : 1, 0, 0),
       kind: 'outer_side',
     };
@@ -444,8 +445,9 @@ export class SchematicsOverlayManager {
       for (const lv of levels) {
         const el = document.createElement('div');
         el.className = `level-tag-pill ${lv.isShelf ? '' : 'is-fixed'}`;
+        const lvLabel = shortPartLabel(lv.name || lv.code);
         el.innerHTML = `
-          <span class="lt-code">${escapeHtml(lv.code)}</span>
+          <span class="lt-code">${escapeHtml(lvLabel)}</span>
           <span class="lt-y">y=${lv.y}</span>
           ${lv.gapText ? `<span class="lt-gap">${escapeHtml(lv.gapText)}</span>` : ''}
         `;
@@ -454,7 +456,7 @@ export class SchematicsOverlayManager {
         this.levelEntries.push({
           level: lv,
           el,
-          w: el.offsetWidth || 108,
+          w: el.offsetWidth || 148,
           h: el.offsetHeight || 20,
         });
       }
@@ -465,12 +467,13 @@ export class SchematicsOverlayManager {
           if (p.isHardware) continue;
           const anchor = computePartAnchor(p, this.dims);
           const dimText = formatPieceDimText(p, mainThickness);
+          const explicitName = shortPartLabel(p.name || p.code);
           const isInternal = !['front', 'outer_side', 'outer_top', 'plinth_front', 'back'].includes(anchor.kind);
 
           const el = document.createElement('div');
           el.className = `part-dim-pill ${isInternal ? 'is-internal' : ''}`;
           el.dataset.partId = p.id;
-          el.innerHTML = `<span class="pdp-code">${escapeHtml(p.code)}</span><span class="pdp-sep">·</span><span class="pdp-dims">${escapeHtml(dimText)}</span>`;
+          el.innerHTML = `<span class="pdp-code">${escapeHtml(explicitName)}</span><span class="pdp-sep">·</span><span class="pdp-dims">${escapeHtml(dimText)}</span>`;
           el.style.visibility = 'hidden';
           this.overlayDom.appendChild(el);
 
@@ -480,7 +483,7 @@ export class SchematicsOverlayManager {
             anchor,
             isInternal,
             el,
-            w: el.offsetWidth || 92,
+            w: el.offsetWidth || 120,
             h: el.offsetHeight || 20,
           });
         }
