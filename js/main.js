@@ -78,6 +78,7 @@ class WoodworkStudioApp {
       btnOverlayPieces: document.getElementById('btn-overlay-pieces'),
       btnOverlayLevels: document.getElementById('btn-overlay-levels'),
       btnOverlayRulers: document.getElementById('btn-overlay-rulers'),
+      btnOverlayToddler: document.getElementById('btn-overlay-toddler'),
       chkZones: document.getElementById('chk-zones'),
       zoneLegend: document.getElementById('zone-legend'),
       btnOpenSvgModal: document.getElementById('btn-open-svg-modal'),
@@ -220,6 +221,12 @@ class WoodworkStudioApp {
       const next = !this.dom.btnOverlayLevels.classList.contains('active');
       this.dom.btnOverlayLevels.classList.toggle('active', next);
       this.scene.setShelfLevelsVisible(next);
+    });
+
+    this.dom.btnOverlayToddler?.addEventListener('click', () => {
+      const next = !this.dom.btnOverlayToddler.classList.contains('active');
+      this.dom.btnOverlayToddler.classList.toggle('active', next);
+      this.scene.setScaleFigureVisible(next);
     });
 
     this.dom.btnToggleEdges.addEventListener('click', () => {
@@ -400,6 +407,9 @@ class WoodworkStudioApp {
       this.scene.setDimsVisible(this.dom.btnToggleDims.classList.contains('active'));
       this.scene.setPieceDimsVisible(this.dom.btnOverlayPieces.classList.contains('active'));
       this.scene.setShelfLevelsVisible(this.dom.btnOverlayLevels.classList.contains('active'));
+      if (this.dom.btnOverlayToddler) {
+        this.scene.setScaleFigureVisible(this.dom.btnOverlayToddler.classList.contains('active'));
+      }
       this.scene.setGridVisible(this.dom.btnToggleGrid.classList.contains('active'));
       this.scene.setEdgesVisible(this.dom.btnToggleEdges.classList.contains('active'));
       this.cutlistUI.setProject(project);

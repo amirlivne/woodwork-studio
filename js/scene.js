@@ -9,6 +9,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MaterialFactory } from './textures.js';
 import { MechanismController } from './mechanisms.js';
 import { SchematicsOverlayManager } from './schematics.js';
+import { createToddlerScaleFigure, computeScaleFigurePosition } from './scale-figure.js';
 
 export class WoodworkScene {
   constructor(containerEl, callbacks = {}) {
@@ -25,6 +26,8 @@ export class WoodworkScene {
     this.partMap = new Map(); // partId -> record
     this.edgesVisible = true;
     this.hardwareVisible = true;
+    this.scaleFigureVisible = true;
+    this.scaleFigure = null;
     this.bodyOpacity = 1.0;
     this.frontOpacity = 1.0;
 
@@ -344,6 +347,16 @@ export class WoodworkScene {
     const schemGroup = this.schematics.build(project, this.partMap);
     this.modelGroup.add(schemGroup);
 
+    // Mount 3YO toddler scale figure (960 mm tall) collision-free on right side (non-raycasted!)
+    this.scaleFigure = createToddlerScaleFigure();
+    const sfPos = computeScaleFigurePosition(this.dims);
+    this.scaleFigure.group.position.set(sfPos.x, sfPos.y, sfPos.z);
+    this.scaleFigure.group.rotation.y = sfPos.rotationY;
+    this.scaleFigure.group.visible = this.scaleFigureVisible;
+    this.modelGroup.add(this.scaleFigure.group);
+    this.schematics.setScaleFigureAnchor(sfPos.x, this.scaleFigure.heightMm, sfPos.z, '3YO · 96 cm');
+    this.schematics.setScaleFigureVisible(this.scaleFigureVisible);
+
     // Apply current opacity/visibility settings & frame camera cleanly
     this._applyOpacityAndVisibility();
     this.setCameraPreset('iso', false);
@@ -367,6 +380,11 @@ export class WoodworkScene {
     if (this.materialFactory) {
       this.materialFactory.dispose();
       this.materialFactory = null;
+    }
+
+    if (this.scaleFigure) {
+      this.scaleFigure.dispose();
+      this.scaleFigure = null;
     }
 
     while (this.projectRoot.children.length > 0) {
@@ -465,6 +483,12 @@ export class WoodworkScene {
     this.schematics.setShelfLevelsVisible(visible);
   }
 
+  setScaleFigureVisible(visible) {
+    this.scaleFigureVisible = !!visible;
+    if (this.scaleFigure) this.scaleFigure.group.visible = this.scaleFigureVisible;
+    this.schematics.setScaleFigureVisible(this.scaleFigureVisible);
+  }
+
   clearSelection() {
     this.pinnedRecord = null;
     this._refreshHighlights();
@@ -525,14 +549,15 @@ export class WoodworkScene {
     const H = this.dims.height;
     const D = this.dims.overallDepth;
     const maxDim = Math.max(W, H, D);
-    const target = new THREE.Vector3(0, H * 0.48, 0);
-    const dist = maxDim * 1.95;
+    const target = new THREE.Vector3(preset === 'iso' ? 110 : 0, H * 0.48, 0);
+    const dist = maxDim * 2.0;
 
     let pos;
     switch (preset) {
       case 'front':
       case 'internal':
-        pos = new THREE.Vector3(0, H * 0.49, dist);
+        pos = new THREE.Vector3(preset === 'front' ? 90 : 0, H * 0.49, dist);
+        if (preset === 'front') target.x = 90;
         break;
       case 'side':
         // Right side (+X) looking toward -X so front (+Z) is left and back/wall (Z=0) is right (matching architectural side section & Iso +X view)
@@ -543,7 +568,7 @@ export class WoodworkScene {
         break;
       case 'iso':
       default:
-        pos = new THREE.Vector3(maxDim * 1.18, H * 0.62, maxDim * 1.72);
+        pos = new THREE.Vector3(maxDim * 1.18, H * 0.60, maxDim * 1.84);
         break;
     }
 

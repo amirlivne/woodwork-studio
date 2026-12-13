@@ -90,24 +90,24 @@ function buildOuterRulersGroup(dims) {
     new THREE.Vector3(0, 26, 36)
   );
 
-  // Overall Height along right front edge
+  // Overall Height along right front edge (label placed near upper-right corner, well clear of C1 pill & 96 cm scale figure)
   addDim(
     new THREE.Vector3(W + gap, 0, D),
     new THREE.Vector3(W + gap, H, D),
     new THREE.Vector3(W + 10, 0, D),
     new THREE.Vector3(W + 10, H, D),
     `H ${H} mm`,
-    new THREE.Vector3(145, 0, 0)
+    new THREE.Vector3(128, H * 0.34, 0)
   );
 
-  // Overall Depth along right floor edge
+  // Overall Depth along left floor edge (completely clear of right-side scale figure & front W ruler)
   addDim(
-    new THREE.Vector3(W + gap, 0, 0),
-    new THREE.Vector3(W + gap, 0, D),
-    new THREE.Vector3(W + 10, 0, 0),
-    new THREE.Vector3(W + 10, 0, D),
+    new THREE.Vector3(-gap, 0, 0),
+    new THREE.Vector3(-gap, 0, D),
+    new THREE.Vector3(-10, 0, 0),
+    new THREE.Vector3(-10, 0, D),
     cD !== D ? `D ${D} mm (carcass ${cD})` : `D ${D} mm`,
-    new THREE.Vector3(175, 22, 0)
+    new THREE.Vector3(-185, 22, 0)
   );
 
   return group;
@@ -389,12 +389,15 @@ export class SchematicsOverlayManager {
     this.shelfLevelsVisible = true;
     this.rulersVisible = true;
     this.zonesVisible = false;
+    this.scaleFigureVisible = true;
     this.opacity = 0.95;
 
     this.project = null;
     this.dims = { width: 1000, height: 2000, carcassDepth: 600, overallDepth: 600 };
     this.partEntries = [];
     this.levelEntries = [];
+    this.scaleFigureTag = null;
+    this.scaleFigureAnchor = null;
 
     // Scratch vectors to avoid per-frame allocations
     this._vWorld = new THREE.Vector3();
@@ -482,10 +485,35 @@ export class SchematicsOverlayManager {
           });
         }
       }
+
+      // Scale figure height tag (`3YO · 96 cm`) positioned above toddler's head
+      const sfEl = document.createElement('div');
+      sfEl.className = 'scale-figure-pill';
+      sfEl.textContent = '3YO · 96 cm';
+      sfEl.style.visibility = 'hidden';
+      this.overlayDom.appendChild(sfEl);
+      this.scaleFigureTag = {
+        el: sfEl,
+        w: sfEl.offsetWidth || 86,
+        h: sfEl.offsetHeight || 20,
+      };
     }
 
     this._applyGuideOpacity();
     return this.rootGroup;
+  }
+
+  setScaleFigureAnchor(x, topY, z, label = '3YO · 96 cm') {
+    this.scaleFigureAnchor = new THREE.Vector3(x, topY + 58, z);
+    if (this.scaleFigureTag) {
+      this.scaleFigureTag.el.textContent = label;
+      this.scaleFigureTag.w = this.scaleFigureTag.el.offsetWidth || 86;
+      this.scaleFigureTag.h = this.scaleFigureTag.el.offsetHeight || 20;
+    }
+  }
+
+  setScaleFigureVisible(visible) {
+    this.scaleFigureVisible = !!visible;
   }
 
   /**
@@ -500,6 +528,7 @@ export class SchematicsOverlayManager {
     if (!showLevels && !showPieces) {
       for (const e of this.levelEntries) e.el.style.visibility = 'hidden';
       for (const e of this.partEntries) e.el.style.visibility = 'hidden';
+      if (this.scaleFigureTag) this.scaleFigureTag.el.style.visibility = 'hidden';
       return;
     }
 
@@ -556,6 +585,34 @@ export class SchematicsOverlayManager {
         placedBoxes.push(box);
       } else {
         entry.el.style.visibility = 'hidden';
+      }
+    }
+
+    // 1b. Place Scale Figure height tag (`3YO · 96 cm`) above toddler's head when visible
+    if (this.scaleFigureTag) {
+      const showSfTag = this.scaleFigureVisible && this.scaleFigureAnchor && (showLevels || showPieces);
+      if (!showSfTag) {
+        this.scaleFigureTag.el.style.visibility = 'hidden';
+      } else {
+        this._vWorld.copy(this.scaleFigureAnchor).applyMatrix4(modelGroup.matrixWorld);
+        this._vProj.copy(this._vWorld).project(camera);
+        if (this._vProj.z >= -1 && this._vProj.z <= 1) {
+          const sx = (this._vProj.x * 0.5 + 0.5) * viewportW;
+          const sy = (-this._vProj.y * 0.5 + 0.5) * viewportH;
+          const left = sx - this.scaleFigureTag.w / 2;
+          const top = sy - this.scaleFigureTag.h / 2;
+          const box = { left, top, right: left + this.scaleFigureTag.w, bottom: top + this.scaleFigureTag.h };
+          const inBounds = box.left >= 6 && box.right <= viewportW - 6 && box.top >= 6 && box.bottom <= viewportH - 6;
+          if (inBounds && !placedBoxes.some((b) => rectsOverlap(box, b, 5))) {
+            this.scaleFigureTag.el.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
+            this.scaleFigureTag.el.style.visibility = 'visible';
+            placedBoxes.push(box);
+          } else {
+            this.scaleFigureTag.el.style.visibility = 'hidden';
+          }
+        } else {
+          this.scaleFigureTag.el.style.visibility = 'hidden';
+        }
       }
     }
 
@@ -721,6 +778,8 @@ export class SchematicsOverlayManager {
     if (this.overlayDom) this.overlayDom.innerHTML = '';
     this.partEntries = [];
     this.levelEntries = [];
+    this.scaleFigureTag = null;
+    this.scaleFigureAnchor = null;
 
     while (this.rootGroup.children.length > 0) {
       const child = this.rootGroup.children[0];

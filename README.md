@@ -11,8 +11,8 @@ A **100% static, offline-capable, zero-build-step** Three.js woodworking studio 
 - **Interactive Doors, Drawers & Exploded View:**
   - Click directly on any door or drawer in 3D to open/close it with smooth eased kinematics.
   - Accurate hinge pivots (`0–maxAngleDeg`), full-extension drawer translation with optional half-travel telescoping middle rails, group sliders (`Doors Open %`, `Drawers Open %`), `Open All / Close All`, individual toggle chips, and an **Exploded View** slider.
-- **3D Piece Dimensions, Shelf Elevation Callouts & Layer Opacity:**
-  - Directly projected, collision-avoiding **Piece Dimensions** (`CODE · L×W`, tracking swinging doors, sliding drawers & exploded view) and data-driven **Shelf & Level Heights** (`y = <mm>` + clear gap heights derived automatically from `project.json`), plus **Overall Rulers**, **Ergonomic Zone** bands, and an in-app 2D vector SVG lightbox.
+- **3D Piece Dimensions, Shelf Elevation Callouts, Scale Figure & Layer Opacity:**
+  - Directly projected, collision-avoiding **Piece Dimensions** (`CODE · L×W`, tracking swinging doors, sliding drawers & exploded view), data-driven **Shelf & Level Heights** (`y = <mm>` + clear gap heights derived automatically from `project.json`), toggleable **96 cm 3YO Toddler** real-world scale figure (`js/scale-figure.js`), **Overall Rulers**, **Ergonomic Zone** bands, and an in-app 2D vector SVG lightbox.
   - Independent opacity sliders for **Cabinet Body**, **Doors & Fronts** (peek straight through fronts into internal shelves, dividers & drawer rails), and **Labels & Guides**.
 - **Multi-Tab Workshop Workspace:**
   - **Cutlist:** Search, filter by category/sheet/material, sort, export CSV, and click `3D View` on any row to highlight and focus that panel in 3D.
@@ -30,7 +30,8 @@ woodwork-studio/
 │   ├── scene.js                # Three.js renderer, cameras, raycasting & opacity
 │   ├── textures.js             # Procedural plywood face/edge & brushed metal textures
 │   ├── mechanisms.js           # Eased door hinges, telescoping drawer slides & explode
-│   ├── schematics.js           # Geometrically registered 3D schematic planes & zones
+│   ├── schematics.js           # Projected 3D piece dims, shelf level guides & rulers
+│   ├── scale-figure.js         # Toggleable 96 cm 3YO toddler scale figure
 │   ├── cutlist-ui.js           # Filterable/sortable cutlist + CSV export
 │   ├── sheets-ui.js            # Interactive 2D SVG sheet nesting viewer
 │   └── specs-ui.js             # Hardware BOM, rail specs, assembly & doc links

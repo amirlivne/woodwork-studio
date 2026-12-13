@@ -385,6 +385,28 @@ html, body {
   font-size: 9.5px;
 }
 
+.scale-figure-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(24, 21, 13, 0.9);
+  border: 1px solid rgba(232, 194, 82, 0.65);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+  will-change: transform;
+  color: #f6df8c;
+  z-index: 14;
+}
+
 /* Floating Viewport Toolbars */
 .viewport-toolbar {
   position: absolute;
