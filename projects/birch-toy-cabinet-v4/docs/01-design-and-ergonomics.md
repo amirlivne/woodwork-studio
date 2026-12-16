@@ -3,7 +3,7 @@
 **Project:** Family & Toddler Storage Cabinet — **v4** (`2000 × 1000 × 524 mm` Carcass / `542 mm` Overall excl. pulls)  
 **Configuration:** **4 Split Drawers (2 per side, for existing 500 × 13 mm side-mount rails)** + **2 Full-Overlay Doors (`1191 mm`)** + **4 Removable Upper Shelves (`S1`)** + **Fixed Upper-Top Penthouse (`C4`)**  
 **Primary Material:** 16 mm Birch Plywood (real thickness typically `15.5–15.8 mm`; **actual `2440 × 1220 mm` sheets — 4 sheets**, budgeted for **`6.0 mm` per cut on ALL cuts** [`3 mm` blade + `3 mm` safety] + `5 mm` factory-edge trim → `2430 × 1210 mm` usable; `180 ₪` ex-VAT / `212.4 ₪` incl. 18% VAT per sheet)  
-**Back Panel Material:** 4 mm Birch Plywood (**`2440 × 1220 mm` sheet — 1 sheet**, 2-piece horizontal split `B1a`/`B1b` meeting at `C3` top face `y = 813 mm` for flat car transport; `100 ₪` ex-VAT / `118 ₪` incl. 18% VAT)  
+**Back Panel Material:** 4 mm Birch Plywood (**`2440 × 1220 mm` sheet — 1 sheet**, 2-piece horizontal split `B1a`/`B1b` meeting at `C3` top face `y = 813 mm` for effortless handling & assembly — or optional 1-piece `1896 × 996 mm` with delivery; `100 ₪` ex-VAT / `118 ₪` incl. 18% VAT)  
 **Total Wood Budget:** **5 sheets total** (`820 ₪` ex-VAT / **`968 ₪`** incl. 18% VAT — full `200 × 100 cm` footprint on 4 sheets of 16 mm ply + 1 sheet of 4 mm back, **`0 ₪`** for new slides!)  
 **Status:** LOCKED FINAL SPECIFICATION v4 (Pre-Build Audit Revision; stored independently in `birch-cabinet-plan-v4/` alongside untouched v1, v2 & v3; synced with `02-hardware-and-mechanisms.md`, `03-cutlist-and-nesting.md`, `04-verification-and-assembly.md`, and `woodwork-studio/projects/birch-toy-cabinet-v4/`)
 
@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary & Locked Master Dimensions (v4)
 
-Built around the user's **existing `500 mm` × `13 mm/side` side-mount drawer rails** (4 pairs), version 4 delivers the **full `200 × 100 cm` cabinet footprint** on **4 sheets of `16 mm` birch plywood + 1 sheet of `4 mm` back plywood (5 sheets total)** with generous `6.0 mm` kerf+safety cut allowance and Kia Sportage 2021 rough-cut transportability:
+Built around the user's **existing `500 mm` × `13 mm/side` side-mount drawer rails** (4 pairs), version 4 delivers the **full `200 × 100 cm` cabinet footprint** on **4 sheets of `16 mm` birch plywood + 1 sheet of `4 mm` back plywood (5 sheets total)** with generous `6.0 mm` kerf+safety cut allowance and an **Egoz Wood 32-cut (`8 cuts/sheet` × 4) panel-saw + `100 ₪` delivery plan** that delivers **17 critical panels 100% finished** and leaves **zero long rips for home**:
 
 1. **Full `2000 × 1000 mm` Size on 4 Sheets of `16 mm` Ply:** At `D_int = 520 mm`, **two `520 mm` carcass strips fit side-by-side** on `2440 × 1220 mm` sheets with `5 mm` factory-edge trim on all 4 edges (`520 + 6 + 520 = 1046 mm ≤ 1210 mm` usable, leaving a companion strip for wall nailers and plinth stretchers). Net 16 mm wood area is **`10.696 m²`** (`89.8%` gross / `90.9%` usable across 4 sheets).
 2. **Classic Kids'-Room / Living-Room Depth (`54.2 cm` excl. pulls):** Projects **10 cm less** into the room than 60 cm-rail versions, keeps upper shelves bright and accessible (`465 mm` deep), and trims drawer empty weight to **`9.05–9.88 kg`**.
@@ -26,13 +26,13 @@ Built around the user's **existing `500 mm` × `13 mm/side` side-mount drawer ra
 | **Carcass Box Depth (`D_carcass`)** | **524 mm** | 52.4 cm | 520 mm carcass sides + 4 mm surface-mounted 2-piece plywood back (`B1a` + `B1b`) |
 | **Overall Depth (`D_total`)** | **542 mm** *(excl. pulls)* | 54.2 cm | 524 mm carcass + 16 mm overlay fronts + 2 mm front setback/bumper clearance (pulls add `~22–26 mm` projection) |
 | **Plinth Dimensions (`H × W × D`)** | **100 × 1000 × 470 mm** | 10 × 100 × 47.0 cm | Separate leveled base; 50 mm front toe-kick recess from carcass (68 mm behind fronts) |
-| **Sheet Material (Body & Drawers)** | **16 mm Birch Ply** | 1.6 cm | **4 sheets** of `2440 × 1220 mm` (`10.696 m²`, `89.8%` gross / `90.9%` usable; **`6.0 mm` allowance on ALL cuts** + `5 mm` edge trim; **14 total lumberyard rough cuts** across all 5 sheets) |
-| **Sheet Material (Back Panel)** | **4 mm Birch Ply** | 0.4 cm | **1 sheet** of `2440 × 1220 mm`, split horizontally at `C3` top face (`y = 813 mm`) into **`B1a = 711 × 996 mm`** + **`B1b = 1185 × 996 mm`** (**2 rough cuts**), backed by 16 mm anti-tip wall nailers (`N1`, `N2`) |
+| **Sheet Material (Body & Drawers)** | **16 mm Birch Ply** | 1.6 cm | **4 sheets** of `2440 × 1220 mm` (`10.696 m²`, `89.8%` gross / `90.9%` usable; **`6.0 mm` allowance on ALL cuts** + `5 mm` edge trim; **Egoz Wood 32-cut plan**: `8 cuts/sheet` × 4 @ `80 ₪/sheet` + `100 ₪` delivery → **17 parts finished**, `0` long rips at home!) |
+| **Sheet Material (Back Panel)** | **4 mm Birch Ply** | 0.4 cm | **1 sheet** of `2440 × 1220 mm`, split horizontally at `C3` top face (`y = 813 mm`) into **`B1a = 711 × 996 mm`** + **`B1b = 1185 × 996 mm`** (**2 cuts**; with delivery, 1-piece `1896 × 996 mm` also works), backed by 16 mm anti-tip wall nailers (`N1`, `N2`) |
 | **Total Wooden Parts** | **48 parts** | — | 46 parts in 16 mm birch ply + 2 parts (`B1a`, `B1b`) in 4 mm ply (21 unique part codes) |
 
 ### Why 2-Piece 4 mm Plywood Back (`B1a` + `B1b` Seam at `y = 813 mm`) + 16 mm Wall Nailers?
 - **Strong bearing with zero edge-splitting:** Placing the horizontal back seam squarely on the **top face of fixed mid-shelf `C3` (`y = 813 mm`)** gives `B1a` (`711 × 996 mm`, `y = 102..813`) the **full `16 mm` rear edge of `C3`** to screw into cleanly along `C3`'s centerline (`y ≈ 805 mm`), while `B1b` (`1185 × 996 mm`, `y = 813..1998`) fastens directly into the **`70 mm` tall `N2` mid wall nailers (`y ≈ 845 mm`)** and `D2` right above `C3`! Neither panel ever risks splitting a 4 mm edge or `C3`'s laminate. *(Cut `B1a` to the measured height `C3_top − 102` on the assembled carcass to account for real `15.5–15.8 mm` plywood.)*
-- **Flat car transport & weight savings:** Saves a full 16 mm sheet and ~20 kg dead weight while letting both 4 mm back halves lie completely flat in a 2021 Kia Sportage trunk.
+- **Easy solo handling & weight savings:** Saves a full 16 mm sheet and ~20 kg dead weight; the two smaller halves (`B1a` + `B1b`) are much easier for one person to square and fasten than a floppy 1.9 m sheet *(and with Egoz Wood delivery, keeping a single `1896 × 996 mm` back panel is also an option if preferred)*.
 - **Anti-tip wall anchoring:** Because 4 mm ply alone cannot carry wall-anchor tension, three **16 mm birch ply wall-anchoring nailer rails** (`N1` under top `C2`, `2 × N2` above `C3`) sit inside the upper door zone (`z = 504..520 mm`), leaving the lower `520 mm` drawer depth 100% unobstructed.
 
 ---
@@ -244,11 +244,11 @@ Each `496 mm` drawer front overhangs its `449 mm` nominal drawer box (`417 + 32`
 
 **Part Count Audit (v4):** `15 (A) + 5 (B) + 6 (C) + 20 (D)` = **46 parts in 16 mm birch ply** (`10.696 m²`) + `2 (E)` = **48 total wooden parts** (`21` unique part codes).
 
-### 6.1 Transport & Lumberyard 14-Cut Rough-Breakdown Summary (2021 Kia Sportage)
-To haul all 5 `244 × 122 cm` sheets in a **2021 Kia Sportage (rear seats folded)** using only **2–3 straight cuts per sheet at the lumberyard** (then finishing precision cuts at home with `6.0 mm` kerf+safety allowance — using lumberyard edges as clean reference edges!):
-- **14 straight rough cuts total** (`3` cuts each on `16 mm` Sheets 1–4 + `2` cuts on `4 mm` Sheet 5; exact coordinates and chunk sizes in `03-cutlist-and-nesting.md` and `sheet-layouts.svg`).
-- **100% flat behind front seats:** `13 × 16 mm` chunks + `2 × 4 mm` back halves (`B1a`/`B1b`, each `≤ 123 × 101 cm`) are all strictly **`≤ 155 × 101 cm`** (single-stack height **`~21.6 cm`** vs. `73 cm` tailgate height).
-- **Passenger side only (`4.8 cm` thick stack):** Just **3 narrow strips** from Sheet 1 (two `~53.5 cm`-wide strips for `C1` outer sides + one narrow companion strip for `N1/N2/P2`) slide cleanly forward on the passenger side with zero driver interference.
+### 6.1 Egoz Wood 32-Cut Panel-Saw & Delivery Summary (`8 Cuts/Sheet` × 4 + `100 ₪` Delivery)
+With Egoz Wood's **`80 ₪ / sheet` cutting service (up to 8 straight panel-saw cuts per sheet)** and **`100 ₪` flat delivery**, all long rips and critical structural dimensions happen on their industrial panel saw (strict `6.0 mm` kerf verified; kerf-independent `52.0 cm` direct rips on Sheet 1):
+- **17 / 46 `16 mm` parts arrive 100% FINISHED off the truck:** **ALL 8 carcass panels** (`C1-1/2`, `C2-1/2`, `C3`, `C4`, `D1`, `D2`, dead-on `520 mm` depth), **BOTH matched-grain doors** (`DR1-1/2`), **BOTH bottom drawer fronts** (`DF1-1/2`), plinth rails (`P1-1/2`, `P2-2/3`), and top wall nailer (`N1`).
+- **ZERO `244 cm` long rips left for home:** The remaining **29 `16 mm` parts** (`16` of which are **Cut-Last** parts that *should* be trimmed after carcass assembly anyway!) arrive as pre-ripped strips needing only **short home cuts (`≤ 53.4 cm` on `S1-2`, `≤ 49.2 cm` on all other strips)** — exact 32-cut order table and cost summary in `03-cutlist-and-nesting.md` and `sheet-layouts.svg`.
+- **`4 mm` Back Sheet (Sheet 5):** Keeps our verified 2-piece `B1a (711 × 996)` + `B1b (1185 × 996)` (2 cuts — or optionally kept as a single `1896 × 996 mm` piece since delivery eliminates trunk limits).
 
 ---
 
@@ -268,7 +268,7 @@ Because v4 uses `D_int = 520 mm`, `DS = 490 mm`, and `20 mm` bottom / `54–77 m
 
 | Snapshot | Outer `H × W × D_carc` (`D_int`) | Rails | Drawers | Remov. `S1` | Sheet Stock (`16 mm + 4 mm`) | Wood Cost (incl. 18% VAT) | Best For |
 |---|---|---|---|---|---|---:|---|
-| **v4 (Default)** | **`2000 × 1000 × 524`** (`520`) | **500 × 13 mm** *(owned)* | **4 split** (`280/250`) | **4** (`278/272/253 mm` cubbies) | **4 + 1 = 5 sheets** (`2440×1220`, `6 mm` cut allowance + `5 mm` trim, 14 Kia Sportage rough cuts) | **`968 ₪`** | **Best overall match:** full `200 × 100 cm` size, lowest wood cost (`4+1` sheets), generous `6 mm` cut safety, `500 mm` rails, sleek `54.2 cm` depth! |
+| **v4 (Default)** | **`2000 × 1000 × 524`** (`520`) | **500 × 13 mm** *(owned)* | **4 split** (`280/250`) | **4** (`278/272/253 mm` cubbies) | **4 + 1 = 5 sheets** (`2440×1220`, `6 mm` cut allowance + `5 mm` trim, Egoz Wood 32-cut plan + delivery) | **`968 ₪`** | **Best overall match:** full `200 × 100 cm` size, lowest wood cost (`4+1` sheets), 17 parts finished off truck, `0` long home rips, `500 mm` rails! |
 | **v3** | `1900 × 900 × 609` (`605`) | 600 mm | 4 split (`220/200`) | 4 (`268 mm` cubbies) | 4 + 1 = 5 sheets (`2440×1220`, `0 mm` width trim) | `968 ₪` | Compact 4-sheet build if rails were 600 mm. |
 | **v2** | `2000 × 1000 × 624` (`620`) | 600 mm | 4 split (`280/250`) | **6** (`197 mm` cubbies) | 5 + 1 = 6 sheets (`2400×1200`, `5 mm` trim) | `1,180 ₪` | Full 2×1 m + extra 10 cm depth & 6 shelves if rails were 600 mm. |
 | **v1** | `2000 × 1000 × 624` (`620`) | 600 mm | **6 split** (`240/220/180`) | 4 (`226 mm` cubbies) | 5 + 1 = 6 sheets (`2400×1200`, `5 mm` trim) | `1,180 ₪` | 6 categorized toddler drawers if 6 pairs of 600 mm rails were owned. |

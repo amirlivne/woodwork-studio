@@ -6,8 +6,9 @@ Locked Cabinet Specification (v4 — 500 mm Rails, Full 2000 x 1000 x 524 mm on 
   - Overall outer dimensions : 2000 mm H x 1000 mm W x 524 mm carcass D (542 mm incl. fronts + bumpers)
   - Carcass material         : 16 mm birch plywood in 2440 x 1220 mm sheets (face grain along 2440 mm)
   - Back panel material      : 4 mm birch plywood (1 separate 2440 x 1220 mm sheet; 2-piece split B1a 711x996 + B1b 1185x996 at C3 top y=813)
-  - Cut kerf allowance       : 6 mm on EVERY cut (3 mm saw blade + 3 mm safety allowance), both lumberyard rough cuts and home cuts
-  - Factory edge trim        : 5 mm on all 4 outer edges (usable sheet area = 2430 x 1210 mm; lumberyard rough edges are reference edges)
+  - Cut kerf allowance       : 6 mm on EVERY cut (3 mm saw blade + 3 mm safety allowance), both Egoz Wood panel-saw cuts and home cuts
+  - Factory edge trim        : 0 mm (Egoz Wood panel saw cuts directly off square 2440 x 1220 edges; every sheet still retains +15..538 mm X and +6..224 mm Y spare so even a free 3–5 mm squaring shave on x=0/y=0 fits!)
+  - Egoz Wood Panel-Saw Plan : 32 cuts on 16 mm (8 cuts/sheet x 4 sheets) + 2 cuts on 4 mm back = 34 cuts total; 17/46 (18/48 incl. B1b) parts arrive 100% FINISHED off the delivery truck; ZERO long home rips (max home cut 53.4 cm on S1-2, <=49.2 cm elsewhere)
 
 Outputs generated when run directly:
   - Verified 4-sheet (16 mm) + 1-sheet (4 mm) guillotine nesting report & sensitivity study
@@ -69,11 +70,11 @@ class CabinetParams:
     # Hinges (3x 35 mm 110 deg soft-close per 1191 x 496 mm door; anti-clash mid hinge below C4)
     hinge_ys: Tuple[int, int, int] = (907, 1580, 1898)
 
-    # Actual sheet stock & saw parameters (2440 x 1220 mm, 6 mm kerf budget on ALL cuts + 5 mm outer factory trim!)
+    # Actual sheet stock & saw parameters (2440 x 1220 mm, 6 mm kerf budget on ALL cuts; Egoz Wood cuts directly off square factory edges!)
     sheet_length: int = 2440       # X axis (plywood face grain direction)
     sheet_width: int = 1220        # Y axis (cross-grain direction)
-    kerf: int = 6                  # 6 mm per cut (3 mm blade + 3 mm safety allowance) on ALL cuts (lumberyard + home)
-    edge_trim: int = 5             # 5 mm factory trim on all 4 outer sides (usable = 2430 x 1210 mm!)
+    kerf: int = 6                  # 6 mm per cut (3 mm blade + 3 mm safety allowance) on ALL cuts (Egoz Wood + home)
+    edge_trim: int = 0             # 0 mm (Egoz Wood direct fence cuts from x=0/y=0; every sheet has >=6 mm spare Y & >=15 mm spare X!)
 
     @property
     def carcass_depth(self) -> int:
@@ -195,7 +196,7 @@ class RoughCut:
 class TransportChunk:
     id: str
     size_cm: str
-    fit: str       # "flat" or "passenger"
+    fit: str       # "finished", "strip", "flat", or "passenger"
     contents: str
 
 
@@ -208,6 +209,7 @@ class SheetLayout:
     kerf: int
     edge_trim: int
     title: str = ""
+    lumberyard_title: str = ""
     placements: List[PlacedPart] = field(default_factory=list)
     cuts: List[CutLine] = field(default_factory=list)
     offcuts: List[Offcut] = field(default_factory=list)
@@ -252,7 +254,7 @@ def generate_locked_parts(p: CabinetParams) -> Tuple[List[Part], List[Part]]:
 
     parts_16mm: List[Part] = [
         Part("C1", "Outer Side Panel", p.carcass_height, p.side_depth, 2, 16, True, "carcass",
-             edge_band_long=1, notes="Vertical grain; 520 mm depth (both fit side-by-side on Sheet 1 w/ 5 mm trim!)"),
+             edge_band_long=1, notes="Vertical grain; 520 mm depth (both arrive 100% FINISHED off Sheet 1 via kerf-independent 52.0 cm direct rips!)"),
         Part("C2", "Top / Bottom Panel", W_int, p.side_depth, 2, 16, True, "carcass",
              edge_band_long=1, notes="Horizontal grain; fixed top/bottom diaphragms"),
         Part("C3", "Fixed Mid Shelf", W_int, p.side_depth, 1, 16, True, "carcass",
@@ -310,7 +312,7 @@ def generate_locked_parts(p: CabinetParams) -> Tuple[List[Part], List[Part]]:
 
 
 # =============================================================================
-# 3. Strict Guillotine Uniform-520mm-Rip 4-Sheet Planner (v4)
+# 3. Strict Guillotine Egoz Wood 32-Cut (+2 Back) Panel-Saw Planner (v4)
 # =============================================================================
 
 def build_uniform_rip_plan(
@@ -319,29 +321,34 @@ def build_uniform_rip_plan(
     parts_4mm: List[Part],
 ) -> Tuple[List[SheetLayout], SheetLayout]:
     """
-    Build the exact, Kia Sportage 2021 rough-cut-ready v4 4-sheet (16 mm) + 1-sheet (4 mm) guillotine plan
-    on actual 2440 x 1220 mm sheets with strict 5 mm kerf + 5 mm outer factory-edge trim (usable 2430 x 1210 mm).
-    Every sheet breaks down at the lumberyard with ONLY 2–3 straight cuts (14 cuts total across all 5 sheets!):
-      - Uniform 530 mm rough rip on ALL 4 x 16 mm sheets (+5..10 mm home trim margin over 520 mm carcass depth,
-        OR ask the lumberyard panel saw for an exact 520 mm finish rip!)
-      - Every resulting chunk fits inside a 2021 Kia Sportage (15 flat chunks <= 154.5 x 100.5 cm + only 3 narrow
-        193 x 53/15 cm passenger-side strips = 4.8 cm thick).
-      - 4 mm back is split horizontally behind fixed mid-shelf C3 centerline (y=805 mm) into B1a (703x996) + B1b (1193x996).
+    Build the exact, Egoz Wood 32-cut (+2 on 4 mm back = 34 cuts total) panel-saw finish-cut v4 layout
+    on actual 2440 x 1220 mm sheets with strict 6 mm kerf budget on ALL cuts (Egoz Wood + home) and
+    0 mm outer trim (Egoz Wood cuts directly off square factory edges; every sheet STILL leaves
+    +15..538 mm X and +6..224 mm Y spare so even a free 3-5 mm squaring shave on x=0/y=0 fits!).
+
+    Highlights:
+      - 8 panel-saw cuts per 16 mm sheet (32 cuts total) + 2 optional cuts on 4 mm Sheet 5 = 34 cuts total.
+      - 17 / 46 16 mm parts (18 / 48 incl. B1b) arrive 100% FINISHED off the Egoz Wood delivery truck:
+        all 8 carcass/divider panels (C1x2, C2x2, C3, C4, D1, D2), both matched doors (DR1x2),
+        both bottom drawer fronts (DF1x2), P1-1/2, P2-2/3, N1, and B1b!
+      - Sheet 1 uses TWO direct 52.0 cm rips (100% kerf-independent!) with P2-1 moved to Sheet 3's
+        2440 x 106 mm top strip.
+      - ZERO long home rips: the single longest home cut is 53.4 cm (S1-2); every other strip is <= 49.2 cm!
     """
     K = p.kerf
     T = p.edge_trim
     L = p.sheet_length
     W = p.sheet_width
-    uL = L - 2 * T   # 2430
-    uW = W - 2 * T   # 1210
+    uL = L - 2 * T
 
     pmap: Dict[str, Part] = {pt.code: pt for pt in parts_16mm}
     counts: Dict[str, int] = {}
 
-    def make_sheet(idx: int, title: str, thickness: int = 16) -> SheetLayout:
+    def make_sheet(idx: int, title: str, lumberyard_title: str, thickness: int = 16) -> SheetLayout:
         return SheetLayout(
             sheet_idx=idx, sheet_length=L, sheet_width=W,
-            thickness=thickness, kerf=K, edge_trim=T, title=title,
+            thickness=thickness, kerf=K, edge_trim=T,
+            title=title, lumberyard_title=lumberyard_title,
         )
 
     def place_abs(sheet: SheetLayout, code: str, x: int, y: int, rot: bool = False, src: Optional[Dict[str, Part]] = None) -> PlacedPart:
@@ -362,17 +369,15 @@ def build_uniform_rip_plan(
             sheet.offcuts.append(Offcut(x, y, rw, rh))
 
     D = p.side_depth       # 520
-    # Rough rip at 530 mm (gives +5 mm home trim over 520 mm after 5 mm factory bottom trim, AND keeps Strip B = 685 mm!)
-    # When dm_w > 418 (e.g. concealed undermount sensitivity test with T=0), use tighter 520 rip so Strip B fits 250+5+434=689!
     c1_l = pmap["C1"].length  # 1900
     c2_l = pmap["C2"].length  # 968
-    s1_l, s1_w = pmap["S1"].length, pmap["S1"].width  # 474 x 465
-    dm_l, dm_w = pmap["DM1"].length, pmap["DM1"].width  # 458 x 418
+    s1_l, s1_w = pmap["S1"].length, pmap["S1"].width  # 473 x 465
+    dm_l, dm_w = pmap["DM1"].length, pmap["DM1"].width  # 458 x 417
     dr_l, dr_w = pmap["DR1"].length, pmap["DR1"].width  # 1191 x 496
     ds1_l, ds1_h = pmap["DS1"].length, pmap["DS1"].width  # 490 x 280
     ds2_l, ds2_h = pmap["DS2"].length, pmap["DS2"].width  # 490 x 250
-    db1_l, db1_h = pmap["DB1"].length, pmap["DB1"].width  # 418 x 280
-    db2_l, db2_h = pmap["DB2"].length, pmap["DB2"].width  # 418 x 250
+    db1_l, db1_h = pmap["DB1"].length, pmap["DB1"].width  # 417 x 280
+    db2_l, db2_h = pmap["DB2"].length, pmap["DB2"].width  # 417 x 250
     df1_l, df1_h = pmap["DF1"].length, pmap["DF1"].width  # 496 x 370
     df2_l, df2_h = pmap["DF2"].length, pmap["DF2"].width  # 496 x 330
     p1_l, p1_h = pmap["P1"].length, pmap["P1"].width      # 1000 x 100
@@ -382,314 +387,314 @@ def build_uniform_rip_plan(
     d1_l = pmap["D1"].length  # 681
     d2_l = pmap["D2"].length  # 835
 
-    rip_y_123 = 535 if (W - T - (535 + K) >= ds1_h + K + df1_h and W - T - (535 + K + 535 + K) >= p2_h) else (T + D)
-    rip_y_4 = 530 if (W - T - (530 + K) >= ds2_h + K + dm_w) else (T + D)
-    y_b0_23 = rip_y_123 + K   # 541 (Strip B = 679 mm on Sheets 2 & 3!)
-    y_b0_4 = rip_y_4 + K      # 536 (Strip B = 684 mm on Sheet 4!)
-
     # -------------------------------------------------------------------------
-    # SHEET 1 (16 mm): 3 Rough Cuts — Outer Sides C1-1/2, Shelves S1-1/2, Nailers N1/N2, Plinth Brace P2-1
-    #   Cut 1 (X): x = 1930 (full height 0..1220) -> Right 504x1220 (FLAT!) + Left 1930x1220
-    #   Cut 2 (Y): y = 535  (x = 0..1930)         -> 1A (1930x535, C1-1)
-    #   Cut 3 (Y): y = 1076 (x = 0..1930)         -> 1B (1930x535, C1-2) + 1C (1930x138, N1+N2-1+P2-1)
+    # SHEET 1 (16 mm): 8 Egoz Wood Cuts (100% Kerf-Independent!)
+    #   Finished off truck: C1-1, C1-2 (1900x520), P1-1, P1-2 (1000x100) [4 pcs]
+    #   Short home cuts:    S1-1 (53.4x46.5 -> 1 crosscut), S1-2 (53.4x52.0 -> 53.4 cm rip + crosscut)
     # -------------------------------------------------------------------------
-    s1 = make_sheet(0, "Sheet 1 (16 mm) — Outer Sides (C1), Shelves (S1), Wall Nailers (N1/N2), Brace (P2)")
-    x1_cut = 1930
-    y1_cut2 = rip_y_123                    # 535
-    y1_cut3 = rip_y_123 + K + rip_y_123    # 1076 (two equal 53.5 cm strips at 6 mm kerf!)
+    s1 = make_sheet(
+        0,
+        "Sheet 1 (16 mm) — Outer Sides (C1), Plinth Rails (P1) & Shelves (S1-1/2)",
+        "Egoz Wood Panel-Saw Cuts (8 Cuts)",
+    )
+    y1_1 = T + D                    # 520
+    y1_2 = y1_1 + K + D             # 1046
+    y1_3 = y1_2 + K + p1_h          # 1152
+    x1_c1 = T + c1_l                # 1900
+    x1_p1a = T + p1_l               # 1000
+    x1_p1b = x1_p1a + K + p1_l      # 2006
+    y1_s1 = T + s1_w                # 465
     s1.rough_cuts = [
-        RoughCut(1, "x", x1_cut,  0, W,      f"Cut 1 · {x1_cut/10:.1f} cm"),
-        RoughCut(2, "y", y1_cut2, 0, x1_cut, f"Cut 2 · {y1_cut2/10:.1f} cm"),
-        RoughCut(3, "y", y1_cut3, 0, x1_cut, f"Cut 3 · {y1_cut3/10:.1f} cm"),
+        RoughCut(1, "y", y1_1,   0, L,         f"Cut 1 · {D/10:.1f} cm"),
+        RoughCut(2, "y", y1_2,   0, L,         f"Cut 2 · {D/10:.1f} cm"),
+        RoughCut(3, "x", x1_c1,  0, y1_1,      f"Cut 3 · {c1_l/10:.1f} cm"),
+        RoughCut(4, "x", x1_c1,  y1_1 + K, y1_2, f"Cut 4 · {c1_l/10:.1f} cm"),
+        RoughCut(5, "y", y1_3,   0, L,         f"Cut 5 · {p1_h/10:.1f} cm"),
+        RoughCut(6, "x", x1_p1a, y1_2 + K, y1_3, f"Cut 6 · {p1_l/10:.1f} cm"),
+        RoughCut(7, "x", x1_p1b, y1_2 + K, y1_3, f"Cut 7 · {p1_l/10:.1f} cm"),
+        RoughCut(8, "y", y1_s1,  x1_c1 + K, L, f"Cut 8 · {s1_w/10:.1f} cm"),
     ]
-    s1.transport_summary = "3 narrow strips (193×53.5/13.8 cm, 4.8 cm stack) on passenger side; 1D (122×50.4 cm) flat in trunk."
+    s1.transport_summary = "4/6 parts 100% FINISHED off truck (C1-1/2, P1-1/2); 100% kerf-independent direct 52.0 cm rips; max home cut 53.4 cm."
     s1.transport_chunks = [
-        TransportChunk("1A", f"{x1_cut/10:.1f} × {y1_cut2/10:.1f} cm", "passenger", "Outer Side Left (C1-1)"),
-        TransportChunk("1B", f"{x1_cut/10:.1f} × {y1_cut2/10:.1f} cm", "passenger", "Outer Side Right (C1-2)"),
-        TransportChunk("1C", f"{x1_cut/10:.1f} × {(W - y1_cut3 - K)/10:.1f} cm", "passenger", "Top/Mid Wall Nailers (N1, N2-1) & Plinth Brace (P2-1)"),
-        TransportChunk("1D", f"{W/10:.1f} × {(L - x1_cut - K)/10:.1f} cm", "flat", "Removable Shelves (S1-1, S1-2 — CUT LAST!) & Mid Nailer (N2-2)"),
+        TransportChunk("1A", f"{c1_l/10:.1f} × {D/10:.1f} cm", "finished", "Outer Side Left (C1-1) — ready for assembly"),
+        TransportChunk("1B", f"{c1_l/10:.1f} × {D/10:.1f} cm", "finished", "Outer Side Right (C1-2) — ready for assembly"),
+        TransportChunk("1C", f"{p1_l/10:.1f} × {p1_h/10:.1f} cm (×2)", "finished", "Plinth Front & Back Rails (P1-1, P1-2) + 42.8×10 cm hinge test scrap"),
+        TransportChunk("1D", f"{(L - x1_c1 - K)/10:.1f} × {s1_w/10:.1f} cm", "strip", "Removable Shelf (S1-1 — CUT LAST: 1 short crosscut)"),
+        TransportChunk("1E", f"{(L - x1_c1 - K)/10:.1f} × {D/10:.1f} cm", "strip", "Removable Shelf (S1-2 — CUT LAST: 1 short 53.4 cm rip + crosscut)"),
     ]
-    # Primary guillotine rough-cut kerf bands
-    add_cut_abs(s1, "V", x1_cut,  0, W,      1, f"Rough Cut 1 @ {x1_cut} mm")
-    add_cut_abs(s1, "H", y1_cut2, 0, x1_cut, 2, f"Rough Cut 2 @ {y1_cut2} mm")
-    add_cut_abs(s1, "H", y1_cut3, 0, x1_cut, 2, f"Rough Cut 3 @ {y1_cut3} mm")
-    # Chunk 1A (C1-1): x=T..T+1900, y=T..T+520
+    for rc in s1.rough_cuts:
+        add_cut_abs(s1, "H" if rc.axis == "y" else "V", rc.pos_mm, rc.from_mm, rc.to_mm, 1, rc.label)
     place_abs(s1, "C1", T, T)
-    add_cut_abs(s1, "V", T + c1_l, T, y1_cut2, 3)
-    # Chunk 1B (C1-2): x=T..T+1900, y=y1_cut2+K..+520
-    place_abs(s1, "C1", T, y1_cut2 + K)
-    add_cut_abs(s1, "V", T + c1_l, y1_cut2 + K, y1_cut3, 3)
-    # Chunk 1C (N1, N2-1, P2-1): y = y1_cut3 + K = 1082
-    y1c = y1_cut3 + K
-    place_abs(s1, "N1", T, y1c)
-    add_cut_abs(s1, "V", T + n1_l, y1c, W - T, 3)
-    add_cut_abs(s1, "H", y1c + n1_h, T, T + n1_l, 4)
-    x_n21 = T + n1_l + K
-    place_abs(s1, "N2", x_n21, y1c)
-    add_cut_abs(s1, "V", x_n21 + n2_l, y1c, W - T, 3)
-    add_cut_abs(s1, "H", y1c + n2_h, x_n21, x_n21 + n2_l, 4)
-    x_p21 = x_n21 + n2_l + K
-    place_abs(s1, "P2", x_p21, y1c)
-    add_cut_abs(s1, "V", x_p21 + p2_l, y1c, W - T, 3)
-    add_cut_abs(s1, "H", y1c + p2_h, x_p21, x_p21 + p2_l, 4)
-    add_offcut_abs(s1, T, y1c + n1_h + K, n1_l, (W - T) - (y1c + n1_h + K))
-    add_offcut_abs(s1, x_n21, y1c + n2_h + K, n2_l, (W - T) - (y1c + n2_h + K))
-    # Chunk 1D (S1-1, S1-2, N2-2): x = x1_cut + K = 1936
-    x1d = x1_cut + K
-    place_abs(s1, "S1", x1d, T)
-    add_cut_abs(s1, "H", T + s1_w, x1d, L - T, 3)
-    place_abs(s1, "S1", x1d, T + s1_w + K)
-    y_s12_end = T + 2 * s1_w + K
-    add_cut_abs(s1, "H", y_s12_end, x1d, L - T, 3)
-    y_n22 = y_s12_end + K
-    place_abs(s1, "N2", x1d, y_n22)
-    add_cut_abs(s1, "H", y_n22 + n2_h, x1d, L - T, 3)
-    add_offcut_abs(s1, x1d, y_n22 + n2_h + K, (L - T) - x1d, (W - T) - (y_n22 + n2_h + K))
+    place_abs(s1, "S1", x1_c1 + K, T)
+    add_cut_abs(s1, "V", x1_c1 + K + s1_l, T, y1_s1, 3)
+    add_offcut_abs(s1, x1_c1 + K + s1_l + K, T, (L - T) - (x1_c1 + K + s1_l + K), s1_w)
+    add_offcut_abs(s1, x1_c1 + K, y1_s1 + K, (L - T) - (x1_c1 + K), y1_1 - (y1_s1 + K))
+    place_abs(s1, "C1", T, y1_1 + K)
+    place_abs(s1, "S1", x1_c1 + K, y1_1 + K)
+    add_cut_abs(s1, "H", y1_1 + K + s1_w, x1_c1 + K, L - T, 3)
+    add_cut_abs(s1, "V", x1_c1 + K + s1_l, y1_1 + K, y1_1 + K + s1_w, 4)
+    add_offcut_abs(s1, x1_c1 + K + s1_l + K, y1_1 + K, (L - T) - (x1_c1 + K + s1_l + K), s1_w)
+    add_offcut_abs(s1, x1_c1 + K, y1_1 + K + s1_w + K, (L - T) - (x1_c1 + K), y1_2 - (y1_1 + K + s1_w + K))
+    place_abs(s1, "P1", T, y1_2 + K)
+    place_abs(s1, "P1", x1_p1a + K, y1_2 + K)
+    add_offcut_abs(s1, x1_p1b + K, y1_2 + K, (L - T) - (x1_p1b + K), p1_h)
+    add_offcut_abs(s1, T, y1_3 + K, uL, (W - T) - (y1_3 + K))
     s1.shop_steps = [
-        f"**Lumberyard Rough Cuts (3 cuts @ 6 mm budget):** Cut 1 full crosscut at **`{x1_cut/10:.1f} cm`** → Chunk `1D` (`122.0 × 50.4 cm`, flat). Cut 2 & Cut 3 rip the `193.0 cm` block at **`{y1_cut2/10:.1f} cm`** and **`{y1_cut3/10:.1f} cm`** → `1A`, `1B` (`193.0 × 53.5 cm`), `1C` (`193.0 × 13.8 cm`).",
-        f"**Home Finish — Chunks `1A` & `1B` (`193.0 × 53.5 cm`):** Use the clean lumberyard rip edge as reference, trim `5 mm` factory edge, and finish-cut **C1-1 & C1-2** (`{c1_l} × {D} mm`, `+25 mm L / +10..15 mm W` spare!).",
-        f"**Home Finish — Chunk `1C` (`193.0 × 13.8 cm`):** Crosscut & rip **N1** (`{n1_l}×{n1_h}`), **N2-1** (`{n2_l}×{n2_h}`), and **P2-1** (`{p2_l}×{p2_h}`).",
-        f"**Home Finish — Chunk `1D` (`50.4 × 122.0 cm`):** Cut **N2-2** (`{n2_l}×{n2_h}`) now; **hold `S1-1` & `S1-2` to CUT LAST** after carcass assembly (`W_bay_min − 3 ≈ {s1_l} × {s1_w} mm`, matching your bought shelf pins!).",
+        f"**Egoz Wood Panel Saw (8 cuts — 100% kerf-independent!):** Direct rip **`{D/10:.1f} cm`** (Cut 1) + direct rip **`{D/10:.1f} cm`** (Cut 2) → crosscut both at **`{c1_l/10:.1f} cm`** (Cuts 3 & 4 → **`C1-1` & `C1-2` FINISHED**). Rip **`{p1_h/10:.1f} cm`** (Cut 5) → crosscut **`{p1_l/10:.1f} cm`** twice (Cuts 6 & 7 → **`P1-1` & `P1-2` FINISHED** + `42.8×10 cm` hinge-test scrap!). Rip one `53.4×52.0 cm` offcut to **`{s1_w/10:.1f} cm`** (Cut 8 → **`S1-1`** width finished).",
+        f"**Home Cuts (CUT LAST after carcass assembly):** **`S1-1`** (`53.4 × 46.5 cm`) needs **1 short crosscut** to `W_bay − 3` (`~{s1_l} mm`). **`S1-2`** (`53.4 × 52.0 cm`) needs **1 short 53.4 cm rip** to `{s1_w} mm` (longest home cut in the whole build!) + **1 crosscut** to `~{s1_l} mm`.",
     ]
 
     # -------------------------------------------------------------------------
-    # SHEET 2 (16 mm): 3 Rough Cuts — Top/Bot C2-1/2, Shelf S1-3, 4x DS1, Matched DF1/DF2, DB1-1/2
-    #   Cut 1 (Y): y = 535  (full length 0..2440) -> Strip A (2440x535) + Strip B (2440x679)
-    #   Cut 2 (X): x = 978  (y = 0..535)          -> 2A (978x535, +5L/+10W) + 2B (1456x535, +4L/+10W)
-    #   Cut 3 (X): x = 1006 (y = 541..1220)       -> 2C (1006x679, +3L/+18W) + 2D (1428x679, +2L/+18W)
+    # SHEET 2 (16 mm): 8 Egoz Wood Cuts
+    #   Finished off truck: C2-1, C2-2 (968x520), DF1-1, DF1-2 (496x370) [4 pcs]
+    #   Exact-width strips: 2440x280 (4x DS1 + DB1-1), 1436x330 (DF2-1/2 + DB1-2), 492x520 (S1-3)
     # -------------------------------------------------------------------------
-    s2 = make_sheet(1, "Sheet 2 (16 mm) — Top/Bot (C2), Shelf (S1), Drawer Sides (DS1) & Fronts (DF)")
-    x2a_cut = 978 if (T + c2_l <= 978 and (L - T) - (978 + K) >= c2_l + K + s1_l) else (T + c2_l + 2)
-    x2b_cut = 1006 if (T + 2 * df1_l + K <= 1006 and (L - T) - (1006 + K) >= 2 * df2_l + db1_l + 2 * K) else (T + 2 * df1_l + K)
+    s2 = make_sheet(
+        1,
+        "Sheet 2 (16 mm) — Top/Bot (C2), Shelf (S1-3), Drawer Sides (DS1) & Fronts (DF1/DF2)",
+        "Egoz Wood Panel-Saw Cuts (8 Cuts)",
+    )
+    y2_1 = T + D                    # 520
+    x2_1 = T + c2_l                 # 968
+    x2_2 = x2_1 + K + c2_l          # 1942
+    y2_2 = y2_1 + K + ds1_h         # 806
+    y2_3 = y2_2 + K + df1_h         # 1182
+    x2_3 = T + df1_l                # 496
+    x2_4 = x2_3 + K + df1_l         # 998
+    y2_4 = y2_2 + K + df2_h         # 1142
     s2.rough_cuts = [
-        RoughCut(1, "y", rip_y_123, 0, L,         f"Cut 1 · {rip_y_123/10:.1f} cm"),
-        RoughCut(2, "x", x2a_cut,   0, rip_y_123, f"Cut 2 · {x2a_cut/10:.1f} cm"),
-        RoughCut(3, "x", x2b_cut,   y_b0_23, W,   f"Cut 3 · {x2b_cut/10:.1f} cm"),
+        RoughCut(1, "y", y2_1, 0, L,          f"Cut 1 · {D/10:.1f} cm"),
+        RoughCut(2, "x", x2_1, 0, y2_1,       f"Cut 2 · {c2_l/10:.1f} cm"),
+        RoughCut(3, "x", x2_2, 0, y2_1,       f"Cut 3 · {c2_l/10:.1f} cm"),
+        RoughCut(4, "y", y2_2, 0, L,          f"Cut 4 · {ds1_h/10:.1f} cm"),
+        RoughCut(5, "y", y2_3, 0, L,          f"Cut 5 · {df1_h/10:.1f} cm"),
+        RoughCut(6, "x", x2_3, y2_2 + K, y2_3, f"Cut 6 · {df1_l/10:.1f} cm"),
+        RoughCut(7, "x", x2_4, y2_2 + K, y2_3, f"Cut 7 · {df1_l/10:.1f} cm"),
+        RoughCut(8, "y", y2_4, x2_4 + K, L,   f"Cut 8 · {df2_h/10:.1f} cm"),
     ]
-    s2.transport_summary = "All 4 chunks <= 145.6 × 67.9 cm — 100% FLAT in Sportage trunk (all margins >= 2 mm @ 6 mm/cut)."
+    s2.transport_summary = "4/13 parts 100% FINISHED off truck (C2-1/2, DF1-1/2); exact 28.0 cm & 33.0 cm drawer strips -> short crosscuts only!"
     s2.transport_chunks = [
-        TransportChunk("2A", f"{x2a_cut/10:.1f} × {rip_y_123/10:.1f} cm", "flat", "Bottom Carcass Panel (C2-1)"),
-        TransportChunk("2B", f"{(L - x2a_cut - K)/10:.1f} × {rip_y_123/10:.1f} cm", "flat", "Top Carcass Panel (C2-2) & Shelf (S1-3 — CUT LAST!)"),
-        TransportChunk("2C", f"{x2b_cut/10:.1f} × {(W - y_b0_23)/10:.1f} cm", "flat", "Bot Drawer Sides (DS1-1/2) & Matched Fronts (DF1-1/2)"),
-        TransportChunk("2D", f"{(L - x2b_cut - K)/10:.1f} × {(W - y_b0_23)/10:.1f} cm", "flat", "Bot Sides (DS1-3/4), Fronts (DF2-1/2) & Ends (DB1-1/2 — CUT LAST!)"),
+        TransportChunk("2A", f"{c2_l/10:.1f} × {D/10:.1f} cm (×2)", "finished", "Top & Bottom Carcass Panels (C2-1, C2-2) — ready for assembly"),
+        TransportChunk("2B", f"{df1_l/10:.1f} × {df1_h/10:.1f} cm (×2)", "finished", "Bottom Drawer Fronts (DF1-1, DF1-2) — grain-matched & finished"),
+        TransportChunk("2C", f"{L/10:.1f} × {ds1_h/10:.1f} cm", "strip", "4× Bot Drawer Sides (DS1) + DB1-1 (CUT LAST) — short 28 cm crosscuts only"),
+        TransportChunk("2D", f"{(L - x2_4 - K)/10:.1f} × {df2_h/10:.1f} cm", "strip", "Upper Fronts (DF2-1/2) + DB1-2 (CUT LAST) — short 33 cm crosscuts"),
+        TransportChunk("2E", f"{(L - x2_2 - K)/10:.1f} × {D/10:.1f} cm", "strip", "Removable Shelf (S1-3 — CUT LAST: short 49.2 cm rip + crosscut)"),
     ]
-    add_cut_abs(s2, "H", rip_y_123, 0, L,         1, f"Rough Cut 1 @ {rip_y_123} mm")
-    add_cut_abs(s2, "V", x2a_cut,   0, rip_y_123, 2, f"Rough Cut 2 @ {x2a_cut} mm")
-    add_cut_abs(s2, "V", x2b_cut,   y_b0_23, W,   2, f"Rough Cut 3 @ {x2b_cut} mm")
-    # Chunk 2A: C2-1
+    for rc in s2.rough_cuts:
+        add_cut_abs(s2, "H" if rc.axis == "y" else "V", rc.pos_mm, rc.from_mm, rc.to_mm, 1, rc.label)
     place_abs(s2, "C2", T, T)
-    # Chunk 2B: C2-2 + S1-3
-    x2b = x2a_cut + K
-    place_abs(s2, "C2", x2b, T)
-    add_cut_abs(s2, "V", x2b + c2_l, T, rip_y_123, 3)
-    x_s13 = x2b + c2_l + K
+    place_abs(s2, "C2", x2_1 + K, T)
+    x_s13 = x2_2 + K
     place_abs(s2, "S1", x_s13, T)
-    add_cut_abs(s2, "H", T + s1_w, x_s13, L - T, 4)
-    add_offcut_abs(s2, x_s13, T + s1_w + K, (L - T) - x_s13, rip_y_123 - (T + s1_w + K))
-    # Chunk 2C (x = T..x2b_cut, y = y_b0_23..W-T): DS1-1/2 + DF1-1/2 (grain-matched!)
-    y_df2 = y_b0_23 + ds1_h + K  # 827
-    add_cut_abs(s2, "H", y_b0_23 + ds1_h, T, x2b_cut, 3, f"Sub-rip DS1 @ {ds1_h} mm")
-    place_abs(s2, "DS1", T, y_b0_23)
-    add_cut_abs(s2, "V", T + ds1_l, y_b0_23, y_b0_23 + ds1_h, 4)
-    place_abs(s2, "DS1", T + ds1_l + K, y_b0_23)
-    add_cut_abs(s2, "V", T + 2 * ds1_l + K, y_b0_23, y_b0_23 + ds1_h, 4)
-    add_cut_abs(s2, "H", y_df2 + df1_h, T, x2b_cut, 3)
-    place_abs(s2, "DF1", T, y_df2)
-    add_cut_abs(s2, "V", T + df1_l, y_df2, y_df2 + df1_h, 4)
-    place_abs(s2, "DF1", T + df1_l + K, y_df2)
-    # Chunk 2D (x = x2b_cut+K..L-T, y = y_b0_23..W-T): DS1-3/4 + DB1-1, DF2-1/2 (grain-matched!) + DB1-2
-    x2d = x2b_cut + K
-    add_cut_abs(s2, "H", y_b0_23 + ds1_h, x2d, L - T, 3, f"Sub-rip DS1 @ {ds1_h} mm")
-    place_abs(s2, "DS1", x2d, y_b0_23)
-    add_cut_abs(s2, "V", x2d + ds1_l, y_b0_23, y_b0_23 + ds1_h, 4)
-    place_abs(s2, "DS1", x2d + ds1_l + K, y_b0_23)
-    add_cut_abs(s2, "V", x2d + 2 * ds1_l + K, y_b0_23, y_b0_23 + ds1_h, 4)
-    x_db11 = x2d + 2 * (ds1_l + K)
-    place_abs(s2, "DB1", x_db11, y_b0_23)
-    add_cut_abs(s2, "H", y_df2 + df2_h, x2d, L - T, 3)
-    place_abs(s2, "DF2", x2d, y_df2)
-    add_cut_abs(s2, "V", x2d + df2_l, y_df2, y_df2 + df2_h, 4)
-    place_abs(s2, "DF2", x2d + df2_l + K, y_df2)
-    add_cut_abs(s2, "V", x2d + 2 * df2_l + K, y_df2, y_df2 + df2_h, 4)
-    x_db12 = x2d + 2 * (df2_l + K)
-    place_abs(s2, "DB1", x_db12, y_df2)
-    add_cut_abs(s2, "H", y_df2 + db1_h, x_db12, L - T, 4)
-    add_offcut_abs(s2, x_db12, y_df2 + db1_h + K, (L - T) - x_db12, (W - T) - (y_df2 + db1_h + K))
-    add_offcut_abs(s2, x2d, y_df2 + df2_h + K, 2 * df2_l + K, (W - T) - (y_df2 + df2_h + K))
+    add_cut_abs(s2, "H", T + s1_w, x_s13, L - T, 3)
+    add_offcut_abs(s2, x_s13, T + s1_w + K, (L - T) - x_s13, y2_1 - (T + s1_w + K))
+    # Strip 2 (exact 280 mm wide): 4x DS1 + DB1-1
+    y_ds1 = y2_1 + K
+    for i in range(4):
+        xp = T + i * (ds1_l + K)
+        place_abs(s2, "DS1", xp, y_ds1)
+        add_cut_abs(s2, "V", xp + ds1_l, y_ds1, y2_2, 3)
+    x_db11 = T + 4 * (ds1_l + K)
+    place_abs(s2, "DB1", x_db11, y_ds1)
+    # Strip 3: DF1-1/2 (370 mm finished) + DF2-1/2 & DB1-2 (in 330 mm strip!)
+    y_df = y2_2 + K
+    place_abs(s2, "DF1", T, y_df)
+    place_abs(s2, "DF1", x2_3 + K, y_df)
+    x_df21 = x2_4 + K
+    place_abs(s2, "DF2", x_df21, y_df)
+    add_cut_abs(s2, "V", x_df21 + df2_l, y_df, y2_4, 3)
+    x_df22 = x_df21 + df2_l + K
+    place_abs(s2, "DF2", x_df22, y_df)
+    add_cut_abs(s2, "V", x_df22 + df2_l, y_df, y2_4, 3)
+    x_db12 = x_df22 + df2_l + K
+    place_abs(s2, "DB1", x_db12, y_df)
+    add_cut_abs(s2, "H", y_df + db1_h, x_db12, L - T, 4)
+    add_offcut_abs(s2, x_db12, y_df + db1_h + K, (L - T) - x_db12, y2_4 - (y_df + db1_h + K))
     s2.shop_steps = [
-        f"**Lumberyard Rough Cuts (3 cuts @ 6 mm budget):** Cut 1 full rip at **`{rip_y_123/10:.1f} cm`**. Cut 2 crosscut Strip A at **`{x2a_cut/10:.1f} cm`** → `2A`, `2B`. Cut 3 crosscut Strip B at **`{x2b_cut/10:.1f} cm`** → `2C`, `2D` (use lumberyard rough edges as reference edges!).",
-        f"**Home Finish — Chunks `2A` & `2B` (`53.5 cm` wide):** Trim to `{D} mm` wide and crosscut **C2-1 & C2-2** (`{c2_l} mm`); hold **S1-3** (`~{s1_l} × {s1_w} mm`) to **CUT LAST** after carcass assembly!",
-        f"**Home Finish — Chunk `2C` (`{x2b_cut/10:.1f} × 67.9 cm`):** Sub-rip `{ds1_h} mm` (**DS1-1 & DS1-2**) and `{df1_h} mm` (**DF1-1 & DF1-2** grain-matched horizontal pair; `+3 mm` L margin @ 6 mm/cut — keep Cut 3 edge as reference!).",
-        f"**Home Finish — Chunk `2D` (`{(L - x2b_cut - K)/10:.1f} × 67.9 cm`):** Sub-rip `{ds1_h} mm` (**DS1-3, DS1-4**) and `{df2_h} mm` (**DF2-1 & DF2-2** grain-matched pair); hold **DB1-1 & DB1-2** (`~{db1_l}×{db1_h}`) to **CUT LAST** to measured bay width!",
+        f"**Egoz Wood Panel Saw (8 cuts):** Rip **`{D/10:.1f} cm`** (Cut 1) → crosscut **`{c2_l/10:.1f} cm`** twice (Cuts 2 & 3 → **`C2-1` & `C2-2` FINISHED** + `49.2×52 cm` `S1-3` blank). Rip **`{ds1_h/10:.1f} cm`** (Cut 4 → exact `244×28 cm` `DS1/DB1` strip). Rip **`{df1_h/10:.1f} cm`** (Cut 5) → crosscut **`{df1_l/10:.1f} cm`** twice (Cuts 6 & 7 → **`DF1-1` & `DF1-2` FINISHED**). Rip remaining `143.6 cm` piece down to **`{df2_h/10:.1f} cm`** (Cut 8 → exact `143.6×33 cm` `DF2/DB1-2` strip).",
+        f"**Home Cuts (zero long rips!):** **`2C`** (`244×28 cm`): 4 short 28 cm crosscuts at `{ds1_l} mm` (`DS1-1..4`), hold remainder for **CUT LAST `DB1-1`**. **`2D`** (`143.6×33 cm`): 2 short 33 cm crosscuts at `{df2_l} mm` (`DF2-1/2` grain-matched!), trim remainder to **CUT LAST `DB1-2`** (`~{db1_l}×{db1_h}`). **`2E`** (`49.2×52 cm`): hold for **CUT LAST `S1-3`** (`~{s1_l}×{s1_w}`).",
     ]
 
     # -------------------------------------------------------------------------
-    # SHEET 3 (16 mm): 3 Rough Cuts — Fixed C3/C4, Shelf S1-4, Matched Doors DR1-1/2, Plinth Rails P1-1/2
-    #   Cut 1 (Y): y = 535  (full length 0..2440) -> Strip A (2440x535) + Strip B (2440x679)
-    #   Cut 2 (X): x = 978  (y = 0..535)          -> 3A (978x535, +5L/+10W) + 3B (1456x535, +4L/+10W)
-    #   Cut 3 (X): x = 1217 (y = 541..1220)       -> 3C (1217x679, +21L/+72W) + 3D (1217x679, +21L/+72W)
+    # SHEET 3 (16 mm): 8 Egoz Wood Cuts (P2-1 on top 2440x106 strip!)
+    #   Finished off truck: C3, C4 (968x520), DR1-1, DR1-2 (1191x496), N1 (968x80) [5 pcs]
+    #   Short home cuts:    N2-1/2 (1466x80 strip), P2-1 (2440x106 strip), S1-4 (492x520 blank)
     # -------------------------------------------------------------------------
-    s3 = make_sheet(2, "Sheet 3 (16 mm) — Fixed Shelves (C3/C4), Shelf (S1), Doors (DR1) & Plinth Rails (P1)")
-    x3a_cut = x2a_cut        # 978
-    x3b_cut = (L - K) // 2   # 1217 -> 1217 left, 1217 right!
+    s3 = make_sheet(
+        2,
+        "Sheet 3 (16 mm) — Fixed Shelves (C3/C4), Doors (DR1), Nailers (N1/N2) & Brace (P2-1)",
+        "Egoz Wood Panel-Saw Cuts (8 Cuts)",
+    )
+    y3_1 = T + D                    # 520
+    x3_1 = T + c2_l                 # 968
+    x3_2 = x3_1 + K + c2_l          # 1942
+    y3_2 = y3_1 + K + dr_w          # 1022
+    x3_3 = T + dr_l                 # 1191
+    x3_4 = x3_3 + K + dr_l          # 2388
+    y3_3 = y3_2 + K + n1_h          # 1108
+    x3_5 = T + n1_l                 # 968
     s3.rough_cuts = [
-        RoughCut(1, "y", rip_y_123, 0, L,         f"Cut 1 · {rip_y_123/10:.1f} cm"),
-        RoughCut(2, "x", x3a_cut,   0, rip_y_123, f"Cut 2 · {x3a_cut/10:.1f} cm"),
-        RoughCut(3, "x", x3b_cut,   y_b0_23, W,   f"Cut 3 · {x3b_cut/10:.1f} cm"),
+        RoughCut(1, "y", y3_1, 0, L,          f"Cut 1 · {D/10:.1f} cm"),
+        RoughCut(2, "x", x3_1, 0, y3_1,       f"Cut 2 · {c2_l/10:.1f} cm"),
+        RoughCut(3, "x", x3_2, 0, y3_1,       f"Cut 3 · {c2_l/10:.1f} cm"),
+        RoughCut(4, "y", y3_2, 0, L,          f"Cut 4 · {dr_w/10:.1f} cm"),
+        RoughCut(5, "x", x3_3, y3_1 + K, y3_2, f"Cut 5 · {dr_l/10:.1f} cm"),
+        RoughCut(6, "x", x3_4, y3_1 + K, y3_2, f"Cut 6 · {dr_l/10:.1f} cm"),
+        RoughCut(7, "y", y3_3, 0, L,          f"Cut 7 · {n1_h/10:.1f} cm"),
+        RoughCut(8, "x", x3_5, y3_2 + K, y3_3, f"Cut 8 · {n1_l/10:.1f} cm"),
     ]
-    s3.transport_summary = "All 4 chunks <= 145.6 × 67.9 cm — 100% FLAT in Sportage trunk (+21 mm door margin!)."
+    s3.transport_summary = "5/9 parts 100% FINISHED off truck (C3, C4, matched doors DR1-1/2, N1); P2-1 sits on top 244×10.6 cm strip!"
     s3.transport_chunks = [
-        TransportChunk("3A", f"{x3a_cut/10:.1f} × {rip_y_123/10:.1f} cm", "flat", "Fixed Mid Shelf (C3)"),
-        TransportChunk("3B", f"{(L - x3a_cut - K)/10:.1f} × {rip_y_123/10:.1f} cm", "flat", "Fixed Top Shelf (C4) & Shelf (S1-4 — CUT LAST!)"),
-        TransportChunk("3C", f"{x3b_cut/10:.1f} × {(W - y_b0_23)/10:.1f} cm", "flat", "Upper Door Left (DR1-1) & Plinth Rail (P1-1)"),
-        TransportChunk("3D", f"{(L - x3b_cut - K)/10:.1f} × {(W - y_b0_23)/10:.1f} cm", "flat", "Upper Door Right (DR1-2) & Plinth Rail (P1-2)"),
+        TransportChunk("3A", f"{c2_l/10:.1f} × {D/10:.1f} cm (×2)", "finished", "Fixed Mid & Top Shelves (C3, C4) — ready for assembly"),
+        TransportChunk("3B", f"{dr_l/10:.1f} × {dr_w/10:.1f} cm (×2)", "finished", "Upper Doors (DR1-1, DR1-2) — matched vertical grain & finished"),
+        TransportChunk("3C", f"{n1_l/10:.1f} × {n1_h/10:.1f} cm", "finished", "Top Wall Nailer (N1) — ready for wall anchoring"),
+        TransportChunk("3D", f"{(L - x3_5 - K)/10:.1f} × {n1_h/10:.1f} cm", "strip", "Mid Wall Nailers (N2-1, N2-2) — 2 short crosscuts + 10 mm shave"),
+        TransportChunk("3E", f"{L/10:.1f}×{(W - y3_3 - K)/10:.1f} & {(L - x3_2 - K)/10:.1f}×{D/10:.1f} cm", "strip", "Plinth Brace (P2-1, 43.8 cm shave) & Shelf (S1-4 — CUT LAST)"),
     ]
-    add_cut_abs(s3, "H", rip_y_123, 0, L,         1, f"Rough Cut 1 @ {rip_y_123} mm")
-    add_cut_abs(s3, "V", x3a_cut,   0, rip_y_123, 2, f"Rough Cut 2 @ {x3a_cut} mm")
-    add_cut_abs(s3, "V", x3b_cut,   y_b0_23, W,   2, f"Rough Cut 3 @ {x3b_cut} mm")
-    # Chunk 3A: C3
+    for rc in s3.rough_cuts:
+        add_cut_abs(s3, "H" if rc.axis == "y" else "V", rc.pos_mm, rc.from_mm, rc.to_mm, 1, rc.label)
     place_abs(s3, "C3", T, T)
-    # Chunk 3B: C4 + S1-4
-    x3b = x3a_cut + K
-    place_abs(s3, "C4", x3b, T)
-    add_cut_abs(s3, "V", x3b + c2_l, T, rip_y_123, 3)
-    x_s14 = x3b + c2_l + K
+    place_abs(s3, "C4", x3_1 + K, T)
+    x_s14 = x3_2 + K
     place_abs(s3, "S1", x_s14, T)
-    add_cut_abs(s3, "H", T + s1_w, x_s14, L - T, 4)
-    add_offcut_abs(s3, x_s14, T + s1_w + K, (L - T) - x_s14, rip_y_123 - (T + s1_w + K))
-    # Chunk 3C (x = T..1217, y = y_b0_23..W-T): DR1-1 + P1-1
-    y_p1 = y_b0_23 + dr_w + K  # 1043
-    add_cut_abs(s3, "H", y_b0_23 + dr_w, T, x3b_cut, 3, f"Sub-rip DR1 @ {dr_w} mm")
-    place_abs(s3, "DR1", T, y_b0_23)
-    add_cut_abs(s3, "V", T + dr_l, y_b0_23, y_b0_23 + dr_w, 4)
-    place_abs(s3, "P1", T, y_p1)
-    add_cut_abs(s3, "V", T + p1_l, y_p1, W - T, 4)
-    add_cut_abs(s3, "H", y_p1 + p1_h, T, T + p1_l, 4)
-    add_offcut_abs(s3, T + p1_l + K, y_p1, x3b_cut - (T + p1_l + K), (W - T) - y_p1)
-    add_offcut_abs(s3, T, y_p1 + p1_h + K, p1_l, (W - T) - (y_p1 + p1_h + K))
-    # Chunk 3D (x = 1223..L-T, y = y_b0_23..W-T): DR1-2 + P1-2
-    x3d = x3b_cut + K
-    add_cut_abs(s3, "H", y_b0_23 + dr_w, x3d, L - T, 3, f"Sub-rip DR1 @ {dr_w} mm")
-    place_abs(s3, "DR1", x3d, y_b0_23)
-    add_cut_abs(s3, "V", x3d + dr_l, y_b0_23, y_b0_23 + dr_w, 4)
-    place_abs(s3, "P1", x3d, y_p1)
-    add_cut_abs(s3, "V", x3d + p1_l, y_p1, W - T, 4)
-    add_cut_abs(s3, "H", y_p1 + p1_h, x3d, x3d + p1_l, 4)
-    add_offcut_abs(s3, x3d + p1_l + K, y_p1, (L - T) - (x3d + p1_l + K), (W - T) - y_p1)
-    add_offcut_abs(s3, x3d, y_p1 + p1_h + K, p1_l, (W - T) - (y_p1 + p1_h + K))
+    add_cut_abs(s3, "H", T + s1_w, x_s14, L - T, 3)
+    add_offcut_abs(s3, x_s14, T + s1_w + K, (L - T) - x_s14, y3_1 - (T + s1_w + K))
+    # Strip 2: DR1-1 & DR1-2 (matched vertical grain!)
+    y_dr = y3_1 + K
+    place_abs(s3, "DR1", T, y_dr)
+    place_abs(s3, "DR1", x3_3 + K, y_dr)
+    add_offcut_abs(s3, x3_4 + K, y_dr, (L - T) - (x3_4 + K), dr_w)
+    # Strip 3: N1 (finished) + N2-1/2
+    y_n = y3_2 + K
+    place_abs(s3, "N1", T, y_n)
+    x_n21 = x3_5 + K
+    place_abs(s3, "N2", x_n21, y_n)
+    add_cut_abs(s3, "V", x_n21 + n2_l, y_n, y3_3, 3)
+    x_n22 = x_n21 + n2_l + K
+    place_abs(s3, "N2", x_n22, y_n)
+    add_cut_abs(s3, "V", x_n22 + n2_l, y_n, y3_3, 3)
+    add_offcut_abs(s3, x_n22 + n2_l + K, y_n, (L - T) - (x_n22 + n2_l + K), n1_h)
+    # Strip 4 (top 2440 x 106 mm strip): P2-1 + massive 1996 x 106 mm spare offcut!
+    y_p21 = y3_3 + K
+    place_abs(s3, "P2", T, y_p21)
+    add_cut_abs(s3, "V", T + p2_l, y_p21, W - T, 3)
+    add_offcut_abs(s3, T + p2_l + K, y_p21, (L - T) - (T + p2_l + K), (W - T) - y_p21)
     s3.shop_steps = [
-        f"**Lumberyard Rough Cuts (3 cuts @ 6 mm budget):** Cut 1 full rip at **`{rip_y_123/10:.1f} cm`**. Cut 2 crosscut Strip A at **`{x3a_cut/10:.1f} cm`** → `3A`, `3B`. Cut 3 crosscut Strip B right in half at **`{x3b_cut/10:.1f} cm`** → `3C`, `3D` (vertical grain stays matched across the center seam!).",
-        f"**Home Finish — Chunks `3A` & `3B` (`53.5 cm` wide):** Trim to `{D} mm` wide and crosscut **C3 & C4** (`{c2_l} mm`); hold **S1-4** (`~{s1_l} × {s1_w} mm`) to **CUT LAST** after carcass assembly!",
-        f"**Home Finish — Chunks `3C` & `3D` (`121.7 × 67.9 cm` each):** Sub-rip `{dr_w} mm` → **DR1-1 & DR1-2** (`{dr_l} × {dr_w} mm`, `+21 mm` L margin!) and rip `{p1_h} mm` from the top strip → **P1-1 & P1-2** (`{p1_l} × {p1_h} mm`).",
+        f"**Egoz Wood Panel Saw (8 cuts):** Rip **`{D/10:.1f} cm`** (Cut 1) → crosscut **`{c2_l/10:.1f} cm`** twice (Cuts 2 & 3 → **`C3` & `C4` FINISHED** + `49.2×52 cm` `S1-4` blank). Rip **`{dr_w/10:.1f} cm`** (Cut 4) → crosscut **`{dr_l/10:.1f} cm`** twice (Cuts 5 & 6 → **`DR1-1` & `DR1-2` FINISHED**, matched vertical grain!). Rip **`{n1_h/10:.1f} cm`** (Cut 7 → leaves `244×10.6 cm` top strip for `P2-1`!) → crosscut **`{n1_l/10:.1f} cm`** (Cut 8 → **`N1` FINISHED** + `146.6×8 cm` `N2` strip).",
+        f"**Home Cuts:** **`3D`** (`146.6×8 cm`): crosscut 2× **`N2`** (`{n2_l} mm`) and shave `10 mm` off width (`80 → 70 mm`, or leave `80 mm` — clears `S1`!). **`3E`** (`244×10.6 cm`): crosscut **`P2-1`** (`{p2_l} mm`) and shave `6 mm` to `{p2_h} mm` (bonus `199×10.6 cm` scrap!). Hold `49.2×52 cm` for **CUT LAST `S1-4`** (`~{s1_l}×{s1_w}`).",
     ]
 
     # -------------------------------------------------------------------------
-    # SHEET 4 (16 mm): 3 Rough Cuts — Dividers D1/D2, DB2-1..4, P2-2/3, 4x DS2, 4x DM1, DB1-3/4
-    #   Cut 1 (Y): y = 530  (full length 0..2440) -> Strip A (2440x530, +5W) + Strip B (2440x684, +6W)
-    #   Cut 2 (X): x = 1545 (y = 0..530)          -> 4A (1545x530, +18L/+5W) + 4B (889x530, +23L/+19W)
-    #   Cut 3 (X): x = 931  (y = 536..1220)       -> 4C (931x684, +4L/+6W) + 4D (1503x684, +4L/+6W)
+    # SHEET 4 (16 mm): 8 Egoz Wood Cuts
+    #   Finished off truck: D1 (681x520), D2 (835x520), P2-2, P2-3 (438x100) [4 pcs]
+    #   Exact-width strips: 2440x250 (4x DS2 + DB2-4), 2440x438 (4x DM1 + DB1-3/4 CUT LAST),
+    #                       912x250 (DB2-1/2), 468x264 (DB2-3)
     # -------------------------------------------------------------------------
-    s4 = make_sheet(3, "Sheet 4 (16 mm) — Dividers (D1/D2), Drawer Sides (DS2), Bottoms (DM1) & Ends")
-    x4a_cut = 1545 if (1545 + K + max(2 * db2_l + K, db2_l + K + p2_l) <= L - T) else (T + d1_l + K + d2_l + K)
-    x4b_cut = 931 if (T + ds2_l + K + db2_l <= 931 and T + 2 * dm_l + K <= 931) else (T + max(ds2_l + K + db2_l, 2 * dm_l + K))
+    s4 = make_sheet(
+        3,
+        "Sheet 4 (16 mm) — Dividers (D1/D2), Plinth Braces (P2-2/3), Upper Drawers & Bottoms (DM1)",
+        "Egoz Wood Panel-Saw Cuts (8 Cuts)",
+    )
+    y4_1 = T + D                    # 520
+    x4_1 = T + d1_l                 # 681
+    x4_2 = x4_1 + K + d2_l          # 1522
+    y4_2 = y4_1 + K + ds2_h         # 776
+    x4_blk = x4_2 + K               # 1528
+    y4_5 = T + db2_h                # 250
+    x4_6 = x4_blk + p2_l            # 1966
+    y4_7 = y4_5 + K + p2_h          # 356
+    y4_8 = y4_7 + K + p2_h          # 462
     s4.rough_cuts = [
-        RoughCut(1, "y", rip_y_4, 0, L,       f"Cut 1 · {rip_y_4/10:.1f} cm"),
-        RoughCut(2, "x", x4a_cut, 0, rip_y_4, f"Cut 2 · {x4a_cut/10:.1f} cm"),
-        RoughCut(3, "x", x4b_cut, y_b0_4, W,  f"Cut 3 · {x4b_cut/10:.1f} cm"),
+        RoughCut(1, "y", y4_1, 0, L,            f"Cut 1 · {D/10:.1f} cm"),
+        RoughCut(2, "x", x4_1, 0, y4_1,         f"Cut 2 · {d1_l/10:.1f} cm"),
+        RoughCut(3, "x", x4_2, 0, y4_1,         f"Cut 3 · {d2_l/10:.1f} cm"),
+        RoughCut(4, "y", y4_2, 0, L,            f"Cut 4 · {ds2_h/10:.1f} cm"),
+        RoughCut(5, "y", y4_5, x4_blk, L,       f"Cut 5 · {db2_h/10:.1f} cm"),
+        RoughCut(6, "x", x4_6, y4_5 + K, y4_1,  f"Cut 6 · {p2_l/10:.1f} cm"),
+        RoughCut(7, "y", y4_7, x4_blk, x4_6,    f"Cut 7 · {p2_h/10:.1f} cm"),
+        RoughCut(8, "y", y4_8, x4_blk, x4_6,    f"Cut 8 · {p2_h/10:.1f} cm"),
     ]
-    s4.transport_summary = "All 4 chunks <= 154.5 × 68.4 cm — 100% FLAT in Sportage trunk (all margins >= 4 mm @ 6 mm/cut)."
+    s4.transport_summary = "4/18 parts 100% FINISHED off truck (D1, D2, P2-2/3); exact 25.0 cm DS2 strip & 43.8 cm Cut-Last DM1/DB1 strip!"
     s4.transport_chunks = [
-        TransportChunk("4A", f"{x4a_cut/10:.1f} × {rip_y_4/10:.1f} cm", "flat", "Lower & Upper Center Dividers (D1, D2)"),
-        TransportChunk("4B", f"{(L - x4a_cut - K)/10:.1f} × {rip_y_4/10:.1f} cm", "flat", "Plinth Braces (P2-2/3) & Upper Ends (DB2-1..3 — CUT LAST!)"),
-        TransportChunk("4C", f"{x4b_cut/10:.1f} × {(W - y_b0_4)/10:.1f} cm", "flat", "Upper Side (DS2-1), End (DB2-4) & Bottoms (DM1-1/2 — CUT LAST!)"),
-        TransportChunk("4D", f"{(L - x4b_cut - K)/10:.1f} × {(W - y_b0_4)/10:.1f} cm", "flat", "Upper Sides (DS2-2..4), Bottoms (DM1-3/4) & Bot Ends (DB1-3/4 — CUT LAST!)"),
+        TransportChunk("4A", f"{d1_l/10:.1f}×{D/10:.1f} & {d2_l/10:.1f}×{D/10:.1f} cm", "finished", "Lower & Upper Center Dividers (D1, D2) — ready for assembly"),
+        TransportChunk("4B", f"{p2_l/10:.1f} × {p2_h/10:.1f} cm (×2)", "finished", "Plinth Center & Right Braces (P2-2, P2-3) — ready for assembly"),
+        TransportChunk("4C", f"{L/10:.1f} × {ds2_h/10:.1f} cm", "strip", "4× Upper Drawer Sides (DS2) + DB2-4 (CUT LAST) — short 25 cm crosscuts only"),
+        TransportChunk("4D", f"{L/10:.1f} × {(W - y4_2 - K)/10:.1f} cm", "strip", "4× Bottoms (DM1) + DB1-3/4 (CUT LAST) — crosscut first, then short 41.7 cm trims"),
+        TransportChunk("4E", f"{(L - x4_blk)/10:.1f}×{db2_h/10:.1f} & {(L - x4_6 - K)/10:.1f}×{(y4_1 - y4_5 - K)/10:.1f} cm", "strip", "Upper Drawer Ends (DB2-1, DB2-2, DB2-3 — CUT LAST)"),
     ]
-    add_cut_abs(s4, "H", rip_y_4, 0, L,       1, f"Rough Cut 1 @ {rip_y_4} mm")
-    add_cut_abs(s4, "V", x4a_cut, 0, rip_y_4, 2, f"Rough Cut 2 @ {x4a_cut} mm")
-    add_cut_abs(s4, "V", x4b_cut, y_b0_4, W,  2, f"Rough Cut 3 @ {x4b_cut} mm")
-    # Chunk 4A: D1 + D2
+    for rc in s4.rough_cuts:
+        add_cut_abs(s4, "H" if rc.axis == "y" else "V", rc.pos_mm, rc.from_mm, rc.to_mm, 1, rc.label)
     place_abs(s4, "D1", T, T)
-    add_cut_abs(s4, "V", T + d1_l, T, rip_y_4, 3)
-    place_abs(s4, "D2", T + d1_l + K, T)
-    # Chunk 4B: DB2-1, DB2-2, DB2-3, P2-2, P2-3
-    x4b = x4a_cut + K
-    add_cut_abs(s4, "H", T + db2_h, x4b, L - T, 3)
-    place_abs(s4, "DB2", x4b, T)
-    add_cut_abs(s4, "V", x4b + db2_l, T, T + db2_h, 4)
-    place_abs(s4, "DB2", x4b + db2_l + K, T)
-    add_cut_abs(s4, "V", x4b + 2 * db2_l + K, T, T + db2_h, 4)
-    yt4 = T + db2_h + K
-    place_abs(s4, "DB2", x4b, yt4)
-    add_cut_abs(s4, "V", x4b + db2_l, yt4, rip_y_4, 4)
-    px4 = x4b + db2_l + K
-    place_abs(s4, "P2", px4, yt4)
-    add_cut_abs(s4, "H", yt4 + p2_h, px4, L - T, 4)
-    place_abs(s4, "P2", px4, yt4 + p2_h + K)
-    add_cut_abs(s4, "H", yt4 + 2 * p2_h + K, px4, L - T, 4)
-    add_offcut_abs(s4, px4, yt4 + 2 * p2_h + 2 * K, (L - T) - px4, rip_y_4 - (yt4 + 2 * p2_h + 2 * K))
-    # Chunk 4C (x = T..x4b_cut, y = y_b0_4..W-T): DS2-1 + DB2-4 (left of upper sub-strip), DM1-1 + DM1-2
-    y_dm4 = y_b0_4 + ds2_h + K  # 792
-    add_cut_abs(s4, "H", y_b0_4 + ds2_h, T, x4b_cut, 3, f"Sub-rip DS2 @ {ds2_h} mm")
-    place_abs(s4, "DS2", T, y_b0_4)
-    add_cut_abs(s4, "V", T + ds2_l, y_b0_4, y_b0_4 + ds2_h, 4)
-    place_abs(s4, "DB2", T + ds2_l + K, y_b0_4)
-    place_abs(s4, "DM1", T, y_dm4)
-    add_cut_abs(s4, "V", T + dm_l, y_dm4, y_dm4 + dm_w, 4)
-    place_abs(s4, "DM1", T + dm_l + K, y_dm4)
-    # Chunk 4D (x = x4b_cut+K..L-T, y = y_b0_4..W-T): DS2-2/3/4, DM1-3/4 + DB1-3/4 (rotated)
-    x4d = x4b_cut + K
-    add_cut_abs(s4, "H", y_b0_4 + ds2_h, x4d, L - T, 3, f"Sub-rip DS2 @ {ds2_h} mm")
-    for i in range(3):
-        place_abs(s4, "DS2", x4d + i * (ds2_l + K), y_b0_4)
-        if i < 2:
-            add_cut_abs(s4, "V", x4d + i * (ds2_l + K) + ds2_l, y_b0_4, y_b0_4 + ds2_h, 4)
-    place_abs(s4, "DM1", x4d, y_dm4)
-    add_cut_abs(s4, "V", x4d + dm_l, y_dm4, y_dm4 + dm_w, 4)
-    place_abs(s4, "DM1", x4d + dm_l + K, y_dm4)
-    x_db13 = x4d + 2 * (dm_l + K)
-    add_cut_abs(s4, "V", x_db13 - K, y_dm4, y_dm4 + dm_w, 4)
-    place_abs(s4, "DB1", x_db13, y_dm4, rot=True)
-    add_cut_abs(s4, "V", x_db13 + db1_h, y_dm4, y_dm4 + dm_w, 4)
-    place_abs(s4, "DB1", x_db13 + db1_h + K, y_dm4, rot=True)
+    place_abs(s4, "D2", x4_1 + K, T)
+    # Right block (912 x 520): DB2-1/2 (lower 250 mm strip), P2-2/3 (finished), DB2-3 (upper-right blank)
+    place_abs(s4, "DB2", x4_blk, T)
+    add_cut_abs(s4, "V", x4_blk + db2_l, T, y4_5, 3)
+    place_abs(s4, "DB2", x4_blk + db2_l + K, T)
+    add_cut_abs(s4, "V", x4_blk + 2 * db2_l + K, T, y4_5, 3)
+    add_offcut_abs(s4, x4_blk + 2 * db2_l + 2 * K, T, (L - T) - (x4_blk + 2 * db2_l + 2 * K), y4_5 - T)
+    place_abs(s4, "P2", x4_blk, y4_5 + K)
+    place_abs(s4, "P2", x4_blk, y4_7 + K)
+    add_offcut_abs(s4, x4_blk, y4_8 + K, p2_l, y4_1 - (y4_8 + K))
+    x_db23 = x4_6 + K
+    place_abs(s4, "DB2", x_db23, y4_5 + K)
+    add_cut_abs(s4, "V", x_db23 + db2_l, y4_5 + K, y4_1, 3)
+    add_offcut_abs(s4, x_db23 + db2_l + K, y4_5 + K, (L - T) - (x_db23 + db2_l + K), y4_1 - (y4_5 + K))
+    # Strip 2 (exact 250 mm wide): 4x DS2 + DB2-4
+    y_ds2 = y4_1 + K
+    for i in range(4):
+        xp = T + i * (ds2_l + K)
+        place_abs(s4, "DS2", xp, y_ds2)
+        add_cut_abs(s4, "V", xp + ds2_l, y_ds2, y4_2, 3)
+    place_abs(s4, "DB2", T + 4 * (ds2_l + K), y_ds2)
+    # Strip 3 (438 mm tall Cut-Last strip): 4x DM1 + DB1-3/4 (rotated)
+    y_dm = y4_2 + K
+    for i in range(4):
+        xp = T + i * (dm_l + K)
+        place_abs(s4, "DM1", xp, y_dm)
+        add_cut_abs(s4, "V", xp + dm_l, y_dm, W - T, 3)
+    x_db13 = T + 4 * (dm_l + K)
+    place_abs(s4, "DB1", x_db13, y_dm, rot=True)
+    add_cut_abs(s4, "V", x_db13 + db1_h, y_dm, W - T, 3)
+    place_abs(s4, "DB1", x_db13 + db1_h + K, y_dm, rot=True)
     s4.shop_steps = [
-        f"**Lumberyard Rough Cuts (3 cuts @ 6 mm budget):** Cut 1 full rip at **`{rip_y_4/10:.1f} cm`**. Cut 2 crosscut Strip A at **`{x4a_cut/10:.1f} cm`** → `4A`, `4B`. Cut 3 crosscut Strip B at **`{x4b_cut/10:.1f} cm`** → `4C`, `4D` (balanced `+4 mm` L margin on BOTH 4C & 4D!).",
-        f"**Home Finish — Chunk `4A` (`{x4a_cut/10:.1f} × 53.0 cm`):** Trim to `{D} mm` wide and crosscut **D1** (`{d1_l}`) & **D2** (`{d2_l}`, `+18 mm` spare!).",
-        f"**Home Finish — Chunk `4B` (`{(L - x4a_cut - K)/10:.1f} × 53.0 cm`):** Cut **P2-2 & P2-3** (`{p2_l}×{p2_h}`) now; **hold `DB2-1..3` (`~{db2_l}×{db2_h}`) to CUT LAST** after carcass assembly!",
-        f"**Home Finish — Chunks `4C` & `4D` (`68.4 cm` wide):** Sub-rip `{ds2_h} mm` (**4× DS2** `{ds2_l}×{ds2_h}`); **hold `DB2-4`, `DB1-3/4`, and all `4× DM1` to CUT LAST** to measured bay width (`W_bay_min − 26.5 − 2×t_measured`)!",
+        f"**Egoz Wood Panel Saw (8 cuts):** Rip **`{D/10:.1f} cm`** (Cut 1) → crosscut **`{d1_l/10:.1f} cm`** & **`{d2_l/10:.1f} cm`** (Cuts 2 & 3 → **`D1` & `D2` FINISHED** + `91.2×52 cm` block). Rip **`{ds2_h/10:.1f} cm`** (Cut 4 → exact `244×25 cm` `DS2` strip + `244×43.8 cm` Cut-Last `DM1/DB1` strip!). Split the `91.2×52 cm` block at **`{db2_h/10:.1f} cm`** (Cut 5 → `91.2×25 cm` `DB2-1/2`), crosscut **`{p2_l/10:.1f} cm`** (Cut 6), and rip **`{p2_h/10:.1f} cm`** twice (Cuts 7 & 8 → **`P2-2` & `P2-3` FINISHED** + `46.8×26.4 cm` `DB2-3` blank!).",
+        f"**Home Cuts (zero long rips!):** **`4C`** (`244×25 cm`): 4 short 25 cm crosscuts (`DS2-1..4`), hold remainder for **CUT LAST `DB2-4`**. **`4D`** (`244×43.8 cm`, **CUT LAST**): crosscut 4× `{dm_l} mm` (`DM1`) & 2× `{db1_h} mm` (`DB1-3/4`) FIRST, then trim each short piece (`≤ 45.8 cm`) to your exact measured `W_bay − 26.5 − 2×t` (`~{dm_w} mm`)! **`4E`**: hold for **CUT LAST `DB2-1..3`**.",
     ]
 
     # -------------------------------------------------------------------------
-    # SHEET 5 (4 mm Birch Plywood): 2 Rough Cuts — 2-Piece Split Back B1b (1185x996) + B1a (711x996)
-    #   Meets cleanly at fixed mid-shelf C3 top face (y=813 mm): B1a screws into C3 center (y~805), B1b into N2 (y~845) + D2!
-    #   Cut 1 (Y): y = 1010 (full length 0..2440) -> 2440x1010 strip (+9 mm W margin over 996 mm!)
-    #   Cut 2 (X): x = 1210 (y = 0..1010)         -> 5A (1210x1010, B1b +20L/+9W) + 5B (1224x1010, B1a +508L/+9W)
+    # SHEET 5 (4 mm Birch Plywood): 2 Optional Egoz Wood Cuts — 2-Piece Split Back
+    #   B1b (1185x996) FINISHED off truck + B1a (1249x996 Cut-Last blank; nominal 711x996)
     # -------------------------------------------------------------------------
-    s5 = make_sheet(4, "Sheet 5 (4 mm Plywood) — 2-Piece Split Back Panel (B1b Upper + B1a Lower)", thickness=4)
+    s5 = make_sheet(
+        4,
+        "Sheet 5 (4 mm Plywood) — 2-Piece Split Back Panel (B1b Upper + B1a Lower)",
+        "Egoz Wood Panel-Saw Cuts (2 Cuts)",
+        thickness=4,
+    )
     bmap = {pt.code: pt for pt in parts_4mm}
     b1a = bmap["B1a"]  # 711 x 996
     b1b = bmap["B1b"]  # 1185 x 996
-    y5_cut = 1010      # 996 + 5 trim + 9 margin (<= 1020 mm Sportage flat trunk width!)
-    x5_cut = 1210      # 1185 + 5 trim + 20 margin (both halves <= 122.4 x 101.0 cm!)
+    y5_cut = T + b1b.width   # 996
+    x5_cut = T + b1b.length  # 1185
     s5.rough_cuts = [
         RoughCut(1, "y", y5_cut, 0, L,      f"Cut 1 · {y5_cut/10:.1f} cm"),
         RoughCut(2, "x", x5_cut, 0, y5_cut, f"Cut 2 · {x5_cut/10:.1f} cm"),
     ]
-    s5.transport_summary = "Both 4 mm back halves <= 122.4 × 101.0 cm — 100% FLAT in Sportage trunk (seam at C3 top y=813!)."
+    s5.transport_summary = "B1b (118.5×99.6 cm) 100% FINISHED; B1a arrives as 124.9×99.6 cm Cut-Last blank (optional 1-piece 189.6×99.6 cm also possible with delivery!)."
     s5.transport_chunks = [
-        TransportChunk("5A", f"{x5_cut/10:.1f} × {y5_cut/10:.1f} cm", "flat", f"Upper Back Panel (B1b · {b1b.length}×{b1b.width} mm, screws into N2 & D2)"),
-        TransportChunk("5B", f"{(L - x5_cut - K)/10:.1f} × {y5_cut/10:.1f} cm", "flat", f"Lower Back Panel (B1a · {b1a.length}×{b1a.width} mm, cut to C3 top − 102)"),
+        TransportChunk("5A", f"{b1b.length/10:.1f} × {b1b.width/10:.1f} cm", "finished", f"Upper Back Panel (B1b, y=813–1998, screws into N2 & D2) — finished"),
+        TransportChunk("5B", f"{(L - x5_cut - K)/10:.1f} × {b1a.width/10:.1f} cm", "strip", f"Lower Back Panel (B1a ~{b1a.length}×{b1a.width} mm — CUT LAST to C3 top − 102)"),
     ]
-    add_cut_abs(s5, "H", y5_cut, 0, L,      1, f"Rough Cut 1 @ {y5_cut} mm")
-    add_cut_abs(s5, "V", x5_cut, 0, y5_cut, 2, f"Rough Cut 2 @ {x5_cut} mm")
+    for rc in s5.rough_cuts:
+        add_cut_abs(s5, "H" if rc.axis == "y" else "V", rc.pos_mm, rc.from_mm, rc.to_mm, 1, rc.label)
     place_abs(s5, "B1b", T, T, rot=False, src=bmap)
     place_abs(s5, "B1a", x5_cut + K, T, rot=False, src=bmap)
     add_cut_abs(s5, "V", x5_cut + K + b1a.length, T, y5_cut, 3)
     add_offcut_abs(s5, T, y5_cut + K, uL, (W - T) - (y5_cut + K))
     add_offcut_abs(s5, x5_cut + K + b1a.length + K, T, (L - T) - (x5_cut + K + b1a.length + K), y5_cut - T)
     s5.shop_steps = [
-        f"**Lumberyard Rough Cuts (2 cuts @ 6 mm budget):** Cut 1 full rip at **`{y5_cut/10:.1f} cm`** (`+9 mm` W margin; discard/snap the `20.4 cm` scrap strip). Cut 2 crosscut at **`{x5_cut/10:.1f} cm`** → `5A` (`121.0 × 101.0 cm`) & `5B` (`122.4 × 101.0 cm`, both 100% flat in trunk!).",
-        f"**Home Finish — Chunk `5A`:** Trim to **B1b Upper Back** (`{b1b.length} × {b1b.width} × 4 mm`, covers `y = 813..1998 mm`; screws into `N2` at `y ≈ 845 mm` + `D2` + perimeter!).",
-        f"**Home Finish — Chunk `5B`:** Measure actual `C3` top height minus `102 mm` (`~{b1a.length} mm` nominal) and cut **B1a Lower Back** (`{b1a.length} × {b1a.width} × 4 mm`, screws into `C3` center `y ≈ 805 mm` — zero edge splitting!).",
+        f"**Egoz Wood Panel Saw (2 optional cuts on 4 mm sheet):** Cut 1 full rip at **`{y5_cut/10:.1f} cm`** (`+21.8 cm` scrap). Cut 2 crosscut at **`{x5_cut/10:.1f} cm`** → **`B1b` (`{b1b.length} × {b1b.width} mm`) 100% FINISHED** + **`5B`** (`124.9 × 99.6 cm`) Cut-Last blank for **`B1a`** *(or with truck delivery, ask for a single `189.6 × 99.6 cm` 1-piece back if preferred — keep 2-piece `B1a/B1b` if easier to carry & square solo!)*. ",
+        f"**Home Cut (`5B` — CUT LAST):** After dry-fitting carcass, measure actual `C3` top height minus `102 mm` (`~{b1a.length} mm`) and make 1 straight crosscut for **`B1a`** (`~{b1a.length} × {b1a.width} × 4 mm`; screws cleanly into `C3` center `y ≈ 805 mm`, `B1b` into `N2` at `y ≈ 845 mm` + `D2`).",
     ]
 
     return [s1, s2, s3, s4], s5
@@ -941,7 +946,7 @@ def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
 
   <rect x="0" y="0" width="{W_svg}" height="{H_svg}" class="bg"/>
   <text x="36" y="36" class="title">Birch Toy Cabinet v4 — Technical Elevation &amp; Section (500 mm Rails · 4-Sheet Full 200×100 cm)</text>
-  <text x="36" y="55" class="subtitle">Locked v4: 2000 mm H × 1000 mm W × 524 mm Carcass D (542 mm Overall) | 4×16 mm + 1×4 mm (2440×1220, 5 mm trim) | 4 Split Drawers (500 mm Rails) | 4 Removable Shelves (S1) + Fixed Top Shelf (C4)</text>
+  <text x="36" y="55" class="subtitle">Locked v4: 2000×1000×524 mm Carcass (542 Overall) | 4×16 mm + 1×4 mm (2440×1220, Egoz Wood 32+2 Cuts) | 4 Drawers (500 mm Rails) | 4 Shelves (S1) + Fixed C4</text>
 ''')
 
     def dim_v(x: float, y_mm1: float, y_mm2: float, text: str, offset_x: float = 0, ext_to_x: Optional[float] = None):
@@ -1219,9 +1224,9 @@ def generate_sheet_layouts_svg(
       .sheet-bg {{ fill: #F3F4F6; stroke: #374151; stroke-width: 1.5; }}
       .trim-zone {{ fill: none; stroke: #9CA3AF; stroke-width: 0.8; stroke-dasharray: 3,2; }}
       .kerf-band {{ fill: #EF4444; fill-opacity: 0.45; }}
-      .rough-line {{ stroke: #D97706; stroke-width: 2.3; stroke-dasharray: 6,3; fill: none; }}
-      .rough-pill {{ fill: #FEF3C7; stroke: #B45309; stroke-width: 1.0; }}
-      .rough-txt {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 7.4px; font-weight: 700; fill: #92400E; }}
+      .rough-line {{ stroke: #D97706; stroke-width: 2.0; stroke-dasharray: 5,2.5; fill: none; }}
+      .rough-pill {{ fill: #FEF3C7; stroke: #B45309; stroke-width: 0.9; }}
+      .rough-txt {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 6.6px; font-weight: 700; fill: #92400E; }}
       .offcut {{ fill: url(#offHatch); stroke: #9CA3AF; stroke-width: 0.7; stroke-dasharray: 2,2; }}
     </style>
     <pattern id="offHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -1234,7 +1239,7 @@ def generate_sheet_layouts_svg(
 
   <rect x="0" y="0" width="{W_svg}" height="{H_svg}" class="bg"/>
   <text x="{pad_x:.0f}" y="36" class="title">Cabinet v4 Sheet Nesting Layouts — 4× 16 mm Birch Ply + 1× 4 mm Back (2440 × 1220 mm)</text>
-  <text x="{pad_x:.0f}" y="56" class="sub">6 mm Cut Budget (3 mm blade + 3 mm safety) | 5 mm Outer Trim | Dashed Amber = 14 Lumberyard Rough Cuts (Kia Sportage 2021) | 46×16 mm + 2×4 mm = 48 Parts</text>
+  <text x="{pad_x:.0f}" y="56" class="sub">Egoz Wood 32+2 Panel-Saw Cuts (8/sheet on 16 mm + 2 on 4 mm) | 6 mm Cut Budget | 18/48 Parts FINISHED Off Truck | Zero Long Home Rips</text>
 ''')
 
     for idx, sh in enumerate(all_sheets):
@@ -1246,9 +1251,12 @@ def generate_sheet_layouts_svg(
         ug = sh.utilization_gross() * 100.0
         uu = sh.utilization_usable() * 100.0
         out.append(f'  <text x="{ox:.1f}" y="{oy - 22:.1f}" class="sh-title">{html.escape(sh.title)}</text>')
+        meta_str = f'{len(sh.placements)} pcs | {len(sh.rough_cuts)} Egoz Wood cuts | {ug:.1f}% gross'
+        if sh.edge_trim > 0:
+            meta_str += f' ({uu:.1f}% usable)'
         out.append(
             f'  <text x="{ox + sw_px:.1f}" y="{oy - 6:.1f}" text-anchor="end" class="sh-meta">'
-            f'{len(sh.placements)} pcs | {ug:.1f}% gross ({uu:.1f}% usable)</text>'
+            f'{meta_str}</text>'
         )
         out.append(
             f'  <line x1="{ox:.1f}" y1="{oy - 9:.1f}" x2="{ox + 72:.1f}" y2="{oy - 9:.1f}" '
@@ -1271,17 +1279,29 @@ def generate_sheet_layouts_svg(
             ry = oy + sh_px - (y_mm + h_mm) * S
             return rx, ry, rw, rh
 
+        # Track text bounding boxes on this sheet so 8-cut badges NEVER overlap part/offcut labels or each other!
+        text_boxes: List[Tuple[float, float, float, float]] = []
+
+        def rec_text(xc: float, y_base: float, txt: str, fs: float) -> None:
+            tw = len(txt) * fs * 0.56
+            text_boxes.append((xc - tw / 2.0, y_base - fs * 0.85, xc + tw / 2.0, y_base + fs * 0.25))
+
         for oc in sh.offcuts:
             rx, ry, rw, rh = rect_svg(oc.x, oc.y, oc.w, oc.h)
             out.append(f'  <rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" class="offcut"/>')
             if rw >= 76 and rh >= 18:
+                otxt = f'Offcut {oc.w}×{oc.h}'
                 out.append(
                     f'  <text x="{rx + rw/2:.1f}" y="{ry + rh/2 + 3:.1f}" text-anchor="middle" class="off-lbl">'
-                    f'Offcut {oc.w}×{oc.h}</text>'
+                    f'{otxt}</text>'
                 )
+                rec_text(rx + rw / 2, ry + rh / 2 + 3, otxt, 8.4)
             elif rw >= 46 and rh >= 26:
+                otxt2 = f'{oc.w}×{oc.h}'
                 out.append(f'  <text x="{rx + rw/2:.1f}" y="{ry + rh/2 - 2:.1f}" text-anchor="middle" class="off-lbl" style="font-size:7.3px;">Offcut</text>')
-                out.append(f'  <text x="{rx + rw/2:.1f}" y="{ry + rh/2 + 7:.1f}" text-anchor="middle" class="off-lbl" style="font-size:7.3px;">{oc.w}×{oc.h}</text>')
+                out.append(f'  <text x="{rx + rw/2:.1f}" y="{ry + rh/2 + 7:.1f}" text-anchor="middle" class="off-lbl" style="font-size:7.3px;">{otxt2}</text>')
+                rec_text(rx + rw / 2, ry + rh / 2 - 2, 'Offcut', 7.3)
+                rec_text(rx + rw / 2, ry + rh / 2 + 7, otxt2, 7.3)
 
         for c in sh.cuts:
             if c.orientation == "H":
@@ -1302,24 +1322,28 @@ def generate_sheet_layouts_svg(
             human_lbl = SHORT_PART_LABELS.get(pp.part.code, pp.part.name)
 
             if rh < 24:
-                # Narrow strip (e.g. N1 80 mm, N2 70 mm): crisp single line strictly fitted inside rect
                 single_txt = f"{human_lbl} ({pp.uid}) · {dim_txt}"
                 fs = fit_font_size(single_txt, rw - 6.0, 8.4, 6.2)
-                out.append(f'  <text x="{cx:.1f}" y="{cy + fs * 0.35:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs:.2f}px;">{html.escape(single_txt)}</text>')
+                yb = cy + fs * 0.35
+                out.append(f'  <text x="{cx:.1f}" y="{yb:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs:.2f}px;">{html.escape(single_txt)}</text>')
+                rec_text(cx, yb, single_txt, fs)
             elif rh < 38:
-                # Medium strip (e.g. Plinth P1 100 mm, P2 100 mm)
                 if rw >= 190:
                     single_txt = f"{human_lbl} ({pp.uid}) · {dim_txt}"
                     fs = fit_font_size(single_txt, rw - 8.0, 9.0, 6.8)
-                    out.append(f'  <text x="{cx:.1f}" y="{cy + fs * 0.35:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs:.2f}px;">{html.escape(single_txt)}</text>')
+                    yb = cy + fs * 0.35
+                    out.append(f'  <text x="{cx:.1f}" y="{yb:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs:.2f}px;">{html.escape(single_txt)}</text>')
+                    rec_text(cx, yb, single_txt, fs)
                 else:
                     sub_txt = f"{code_txt} · {dim_txt}"
                     fs_name = fit_font_size(human_lbl, rw - 6.0, 8.0, 6.2)
                     fs_sub = fit_font_size(sub_txt, rw - 6.0, 6.9, 6.0)
-                    out.append(f'  <text x="{cx:.1f}" y="{cy - 1.5:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs_name:.2f}px;">{html.escape(human_lbl)}</text>')
-                    out.append(f'  <text x="{cx:.1f}" y="{cy + fs_sub + 1.2:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_sub:.2f}px;">{html.escape(sub_txt)}</text>')
+                    y1b, y2b = cy - 1.5, cy + fs_sub + 1.2
+                    out.append(f'  <text x="{cx:.1f}" y="{y1b:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs_name:.2f}px;">{html.escape(human_lbl)}</text>')
+                    out.append(f'  <text x="{cx:.1f}" y="{y2b:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_sub:.2f}px;">{html.escape(sub_txt)}</text>')
+                    rec_text(cx, y1b, human_lbl, fs_name)
+                    rec_text(cx, y2b, sub_txt, fs_sub)
             elif rw < 90 and rh >= 75:
-                # Tall narrow rotated piece (e.g. DB1-3/4 rotated 280x418 -> 74x111 px): clean 3-line stack
                 words = human_lbl.split()
                 if len(words) >= 3:
                     line1 = " ".join(words[:2])
@@ -1334,20 +1358,29 @@ def generate_sheet_layouts_svg(
                     out.append(f'  <text x="{cx:.1f}" y="{cy - 3.0:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs_name:.2f}px;">{html.escape(line2)}</text>')
                     out.append(f'  <text x="{cx:.1f}" y="{cy + 7.5:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_sub:.2f}px;">{html.escape(code_txt)}</text>')
                     out.append(f'  <text x="{cx:.1f}" y="{cy + 17.5:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_dim:.2f}px;">{dim_txt}</text>')
+                    rec_text(cx, cy - 13.5, line1, fs_name)
+                    rec_text(cx, cy - 3.0, line2, fs_name)
+                    rec_text(cx, cy + 7.5, code_txt, fs_sub)
+                    rec_text(cx, cy + 17.5, dim_txt, fs_dim)
                 else:
                     out.append(f'  <text x="{cx:.1f}" y="{cy - 7.0:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs_name:.2f}px;">{html.escape(line1)}</text>')
                     out.append(f'  <text x="{cx:.1f}" y="{cy + 4.0:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_sub:.2f}px;">{html.escape(code_txt)}</text>')
                     out.append(f'  <text x="{cx:.1f}" y="{cy + 14.0:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_dim:.2f}px;">{dim_txt}</text>')
+                    rec_text(cx, cy - 7.0, line1, fs_name)
+                    rec_text(cx, cy + 4.0, code_txt, fs_sub)
+                    rec_text(cx, cy + 14.0, dim_txt, fs_dim)
             else:
-                # Standard / large panel: bold human name + muted code & dims + optional grain arrow
                 sub_txt = f"{code_txt} · {dim_txt}"
                 max_name_fs = 11.2 if (rw >= 180 and rh >= 95) else (9.6 if (rw >= 115 and rh >= 58) else 8.4)
                 max_sub_fs = 9.0 if (rw >= 180 and rh >= 95) else (7.8 if (rw >= 115 and rh >= 58) else 7.0)
                 fs_name = fit_font_size(human_lbl, rw - 8.0, max_name_fs, 6.4)
                 fs_sub = fit_font_size(sub_txt, rw - 8.0, max_sub_fs, 6.2)
                 y_shift = -3.0 if (pp.part.grain_locked and rw >= 115 and rh >= 68) else 0.0
-                out.append(f'  <text x="{cx:.1f}" y="{cy - 2.0 + y_shift:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs_name:.2f}px;">{html.escape(human_lbl)}</text>')
-                out.append(f'  <text x="{cx:.1f}" y="{cy + fs_sub + 2.2 + y_shift:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_sub:.2f}px;">{html.escape(sub_txt)}</text>')
+                y1b, y2b = cy - 2.0 + y_shift, cy + fs_sub + 2.2 + y_shift
+                out.append(f'  <text x="{cx:.1f}" y="{y1b:.1f}" text-anchor="middle" class="p-code" style="font-size:{fs_name:.2f}px;">{html.escape(human_lbl)}</text>')
+                out.append(f'  <text x="{cx:.1f}" y="{y2b:.1f}" text-anchor="middle" class="p-dim" style="font-size:{fs_sub:.2f}px;">{html.escape(sub_txt)}</text>')
+                rec_text(cx, y1b, human_lbl, fs_name)
+                rec_text(cx, y2b, sub_txt, fs_sub)
                 if pp.part.grain_locked and rw >= 115 and rh >= 68:
                     out.append(
                         f'  <line x1="{cx - 18:.1f}" y1="{cy + fs_sub + 10.0 + y_shift:.1f}" '
@@ -1355,42 +1388,82 @@ def generate_sheet_layouts_svg(
                         f'stroke="{stroke}" stroke-opacity="0.55" stroke-width="0.9" marker-end="url(#grainArr)"/>'
                     )
 
-        # Render bold dashed amber lumberyard rough-cut lines (2-3 straight cuts/sheet for Kia Sportage 2021!)
+        # Render bold dashed amber Egoz Wood panel-saw lines first, then place collision-free pills!
         for rc in sh.rough_cuts:
-            lbl = rc.label
-            pw_pill = len(lbl) * 4.6 + 10.0
-            ph_pill = 12.0
             if rc.axis == "y":
                 y_svg = oy + sh_px - (rc.pos_mm + sh.kerf / 2.0) * S
                 x0_svg = ox + rc.from_mm * S
                 x1_svg = ox + rc.to_mm * S
-                out.append(f'  <line x1="{x0_svg:.1f}" y1="{y_svg:.1f}" x2="{x1_svg:.1f}" y2="{y_svg:.1f}" stroke="#FFFFFF" stroke-width="3.6" stroke-opacity="0.85"/>')
+                out.append(f'  <line x1="{x0_svg:.1f}" y1="{y_svg:.1f}" x2="{x1_svg:.1f}" y2="{y_svg:.1f}" stroke="#FFFFFF" stroke-width="3.2" stroke-opacity="0.85"/>')
                 out.append(f'  <line x1="{x0_svg:.1f}" y1="{y_svg:.1f}" x2="{x1_svg:.1f}" y2="{y_svg:.1f}" class="rough-line"/>')
-                # Place pill cleanly near left end of horizontal cut line (clear of piece center labels!)
-                px_pill = x0_svg + 6.0
-                py_pill = y_svg - ph_pill / 2.0
-                out.append(f'  <rect x="{px_pill:.1f}" y="{py_pill:.1f}" width="{pw_pill:.1f}" height="{ph_pill:.1f}" rx="3" class="rough-pill"/>')
-                out.append(f'  <text x="{px_pill + pw_pill/2:.1f}" y="{y_svg + 2.6:.1f}" text-anchor="middle" class="rough-txt">{html.escape(lbl)}</text>')
             else:
                 x_svg = ox + (rc.pos_mm + sh.kerf / 2.0) * S
                 y_bot = oy + sh_px - rc.from_mm * S
                 y_top = oy + sh_px - rc.to_mm * S
-                out.append(f'  <line x1="{x_svg:.1f}" y1="{y_top:.1f}" x2="{x_svg:.1f}" y2="{y_bot:.1f}" stroke="#FFFFFF" stroke-width="3.6" stroke-opacity="0.85"/>')
+                out.append(f'  <line x1="{x_svg:.1f}" y1="{y_top:.1f}" x2="{x_svg:.1f}" y2="{y_bot:.1f}" stroke="#FFFFFF" stroke-width="3.2" stroke-opacity="0.85"/>')
                 out.append(f'  <line x1="{x_svg:.1f}" y1="{y_top:.1f}" x2="{x_svg:.1f}" y2="{y_bot:.1f}" class="rough-line"/>')
-                # Place pill cleanly near top (for upper/full cuts) or bottom (for lower cuts) — 100% clear of part centers!
-                if rc.from_mm == 0 and rc.to_mm < sh.sheet_width:
-                    py_c = y_bot - 9.0
-                else:
-                    py_c = y_top + 9.0
-                px_pill = max(ox + 4.0, min(ox + sw_px - pw_pill - 4.0, x_svg - pw_pill / 2.0))
-                out.append(f'  <rect x="{px_pill:.1f}" y="{py_c - ph_pill/2:.1f}" width="{pw_pill:.1f}" height="{ph_pill:.1f}" rx="3" class="rough-pill"/>')
-                out.append(f'  <text x="{px_pill + pw_pill/2:.1f}" y="{py_c + 2.6:.1f}" text-anchor="middle" class="rough-txt">{html.escape(lbl)}</text>')
+
+        def box_conflict(cand: Tuple[float, float, float, float], pad: float = 2.0) -> float:
+            ax0, ay0, ax1, ay1 = cand
+            ov = 0.0
+            for bx0, by0, bx1, by1 in text_boxes:
+                ox_i = min(ax1 + pad, bx1) - max(ax0 - pad, bx0)
+                oy_i = min(ay1 + pad, by1) - max(ay0 - pad, by0)
+                if ox_i > 0 and oy_i > 0:
+                    ov += ox_i * oy_i
+            return ov
+
+        for rc in sh.rough_cuts:
+            # Compact badge text ("C1 · 52.0") keeps 8 cuts/sheet crisp and collision-free
+            short_val = rc.label.replace("Cut ", "C").replace(" cm", "")
+            pw_pill = len(short_val) * 4.0 + 8.0
+            ph_pill = 10.6
+            cands: List[Tuple[float, float]] = []
+            if rc.axis == "y":
+                y_svg = oy + sh_px - (rc.pos_mm + sh.kerf / 2.0) * S
+                x0_svg = ox + rc.from_mm * S
+                x1_svg = ox + rc.to_mm * S
+                seg_w = max(x1_svg - x0_svg, 1.0)
+                # Prefer ends and clear fractions along the cut line, then slight vertical nudges if tight
+                fracs = [0.02, 0.98, 0.14, 0.86, 0.28, 0.72, 0.42, 0.58, 0.50]
+                for dy_off in (0.0, -6.5, 6.5):
+                    for fr in fracs:
+                        px = x0_svg + fr * (seg_w - pw_pill) if seg_w > pw_pill + 4 else (x0_svg + x1_svg - pw_pill) / 2.0
+                        px = max(ox + 2.0, min(ox + sw_px - pw_pill - 2.0, px))
+                        py = max(oy + 2.0, min(oy + sh_px - ph_pill - 2.0, y_svg - ph_pill / 2.0 + dy_off))
+                        cands.append((px, py))
+            else:
+                x_svg = ox + (rc.pos_mm + sh.kerf / 2.0) * S
+                y_bot = oy + sh_px - rc.from_mm * S
+                y_top = oy + sh_px - rc.to_mm * S
+                seg_h = max(y_bot - y_top, 1.0)
+                fracs = [0.06, 0.94, 0.20, 0.80, 0.35, 0.65, 0.50]
+                for dx_off in (0.0, -pw_pill * 0.55, pw_pill * 0.55):
+                    for fr in fracs:
+                        py = y_top + fr * (seg_h - ph_pill) if seg_h > ph_pill + 4 else (y_top + y_bot - ph_pill) / 2.0
+                        px = max(ox + 2.0, min(ox + sw_px - pw_pill - 2.0, x_svg - pw_pill / 2.0 + dx_off))
+                        py = max(oy + 2.0, min(oy + sh_px - ph_pill - 2.0, py))
+                        cands.append((px, py))
+
+            best_xy = cands[0]
+            best_score = 1e18
+            for px, py in cands:
+                sc = box_conflict((px, py, px + pw_pill, py + ph_pill))
+                if sc < best_score:
+                    best_score = sc
+                    best_xy = (px, py)
+                    if sc == 0.0:
+                        break
+            px_pill, py_pill = best_xy
+            text_boxes.append((px_pill, py_pill, px_pill + pw_pill, py_pill + ph_pill))
+            out.append(f'  <rect x="{px_pill:.1f}" y="{py_pill:.1f}" width="{pw_pill:.1f}" height="{ph_pill:.1f}" rx="2.5" class="rough-pill"/>')
+            out.append(f'  <text x="{px_pill + pw_pill/2:.1f}" y="{py_pill + ph_pill/2 + 2.3:.1f}" text-anchor="middle" class="rough-txt">{html.escape(short_val)}</text>')
 
         out.append(f'  <text x="{ox:.1f}" y="{oy + sh_px + 13:.1f}" class="off-lbl">0</text>')
         out.append(f'  <text x="{ox + sw_px/2:.1f}" y="{oy + sh_px + 13:.1f}" text-anchor="middle" class="off-lbl">2440 mm (X / Grain Axis)</text>')
         out.append(f'  <text x="{ox + sw_px:.1f}" y="{oy + sh_px + 13:.1f}" text-anchor="end" class="off-lbl">2440</text>')
         out.append(f'  <text x="{ox - 6:.1f}" y="{oy + sh_px:.1f}" text-anchor="end" class="off-lbl">0</text>')
-        primary_rip_mm = next((rc.pos_mm for rc in sh.rough_cuts if rc.axis == "y"), 530 if sh.thickness == 16 else 1010)
+        primary_rip_mm = next((rc.pos_mm for rc in sh.rough_cuts if rc.axis == "y"), 520 if sh.thickness == 16 else 996)
         tick_y = oy + sh_px - primary_rip_mm * S + 3
         out.append(f'  <text x="{ox - 6:.1f}" y="{tick_y:.1f}" text-anchor="end" class="off-lbl" style="fill:#B45309;font-weight:700;">{primary_rip_mm}</text>')
         out.append(f'  <text x="{ox - 6:.1f}" y="{oy + 8:.1f}" text-anchor="end" class="off-lbl">1220</text>')
@@ -1413,9 +1486,9 @@ def generate_sheet_layouts_svg(
         out.append(f'  <rect x="{lx:.1f}" y="{ly - 10:.1f}" width="13" height="11" rx="2" fill="{fill}" stroke="{stroke}" stroke-width="1"/>')
         out.append(f'  <text x="{lx + 17:.1f}" y="{ly - 1:.1f}" class="sh-meta" style="font-size:10px;">{html.escape(lbl)}</text>')
         lx += 17 + len(lbl) * 5.6 + 15
-    # Lumberyard rough-cut legend swatch
+    # Egoz Wood panel-saw legend swatch
     out.append(f'  <line x1="{lx:.1f}" y1="{ly - 4.5:.1f}" x2="{lx + 20:.1f}" y2="{ly - 4.5:.1f}" class="rough-line"/>')
-    out.append(f'  <text x="{lx + 25:.1f}" y="{ly - 1:.1f}" class="sh-meta" style="font-size:10px;fill:#92400E;font-weight:700;">Lumberyard Rough Cut (14 total)</text>')
+    out.append(f'  <text x="{lx + 25:.1f}" y="{ly - 1:.1f}" class="sh-meta" style="font-size:10px;fill:#92400E;font-weight:700;">Egoz Wood Panel-Saw Cut (32+2)</text>')
 
     out.append("</svg>\n")
     svg_text = "\n".join(out)
@@ -1445,12 +1518,12 @@ def run_sensitivity_table(base: CabinetParams) -> List[Dict[str, object]]:
         st = verify_sheets(sh, p16, kerf=params.kerf, edge_trim=params.edge_trim, sheet_L=params.sheet_length, sheet_W=params.sheet_width)
         rows.append({"case": label, **st})
 
-    eval_case("LOCKED v4: 2000×1000×524, 500 rails, 4 S1, 6mm cut+5mm trim", base, try_uniform=True)
-    eval_case("Same @ 5 mm kerf, 5 mm trim", dataclasses.replace(base, kerf=5), try_uniform=True)
-    eval_case("Same @ 4 mm kerf (3 mm blade + 1 mm safety), 5 mm trim", dataclasses.replace(base, kerf=4), try_uniform=True)
-    eval_case("Same @ 6 mm cut, 0 mm trim (square factory edges)", dataclasses.replace(base, edge_trim=0), try_uniform=True)
-    eval_case("Concealed undermount 500 mm (434 mm inner W), 5mm kerf, 0 trim", dataclasses.replace(base, drawer_side_deduction=10, kerf=5, edge_trim=0), try_uniform=True)
-    eval_case("6 removable S1 shelves (instead of 4), 6mm cut+5mm trim", dataclasses.replace(base, adj_shelves_per_bay=3))
+    eval_case("LOCKED v4: Egoz Wood 32+2 cuts, 6mm kerf, square edges", base, try_uniform=True)
+    eval_case("Same @ 6 mm kerf + free 5 mm squaring shave (2435×1215)", dataclasses.replace(base, sheet_length=2435, sheet_width=1215), try_uniform=True)
+    eval_case("Same @ 5 mm kerf (3 mm blade + 2 mm safety)", dataclasses.replace(base, kerf=5), try_uniform=True)
+    eval_case("Same @ 4 mm kerf (3 mm blade + 1 mm safety)", dataclasses.replace(base, kerf=4), try_uniform=True)
+    eval_case("Concealed undermount 500 mm (434 mm inner W), 5mm kerf", dataclasses.replace(base, drawer_side_deduction=10, kerf=5, edge_trim=0), try_uniform=True)
+    eval_case("6 removable S1 shelves (instead of 4), 6mm kerf", dataclasses.replace(base, adj_shelves_per_bay=3))
     return rows
 
 
@@ -1464,18 +1537,24 @@ def main() -> None:
     stats_4 = verify_sheets([sheet_4mm], parts_4mm, kerf=p.kerf, edge_trim=p.edge_trim, sheet_L=p.sheet_length, sheet_W=p.sheet_width)
     eb = compute_edge_banding(parts_16mm)
 
-    print("=== VERIFIED LOCKED v4 CUTLIST (2000 × 1000 × 524 mm, 500 mm RAILS, 4×16 mm + 1×4 mm @ 2440×1220, 6 mm CUT + 5 mm TRIM) ===")
-    print(f"16 mm Birch Ply : {stats_16['sheets']} sheets | {stats_16['total_parts']} parts | "
+    total_cuts_16 = sum(len(sh.rough_cuts) for sh in sheets_16mm)
+    total_cuts_4 = len(sheet_4mm.rough_cuts)
+    print(f"=== VERIFIED LOCKED v4 CUTLIST (EGOZ WOOD {total_cuts_16}+{total_cuts_4} PANEL-SAW CUTS, 6 mm KERF, 2440×1220) ===")
+    print(f"16 mm Birch Ply : {stats_16['sheets']} sheets | {stats_16['total_parts']} parts | {total_cuts_16} panel-saw cuts | "
           f"Part area {stats_16['part_area_m2']:.3f} / {stats_16['gross_area_m2']:.3f} m² "
-          f"({stats_16['util_gross_pct']:.1f}% gross, {stats_16['util_usable_pct']:.1f}% usable) | "
-          f"Min gap verified = {stats_16['min_gap_mm']} mm")
+          f"({stats_16['util_gross_pct']:.1f}% gross) | Min gap verified = {stats_16['min_gap_mm']} mm")
     for sh in sheets_16mm:
         mx = max(pp.x + pp.w for pp in sh.placements)
         my = max(pp.y + pp.h for pp in sh.placements)
-        print(f"  Sheet {sh.sheet_idx+1}: {len(sh.placements):2d} pcs | gross {sh.utilization_gross()*100:5.1f}% | "
-              f"usable {sh.utilization_usable()*100:5.1f}% | bounds X≤{mx}/{p.sheet_length - p.edge_trim}, Y≤{my}/{p.sheet_width - p.edge_trim}")
-    print(f"4 mm Birch Ply  : {stats_4['sheets']} sheet  | {stats_4['total_parts']} parts | "
-          f"Part area {stats_4['part_area_m2']:.3f} / {stats_4['gross_area_m2']:.3f} m² ({stats_4['util_gross_pct']:.1f}% gross)")
+        print(f"  Sheet {sh.sheet_idx+1}: {len(sh.placements):2d} pcs | {len(sh.rough_cuts)} cuts | gross {sh.utilization_gross()*100:5.1f}% | "
+              f"bounds X≤{mx}/{p.sheet_length - p.edge_trim} (+{p.sheet_length - p.edge_trim - mx}), "
+              f"Y≤{my}/{p.sheet_width - p.edge_trim} (+{p.sheet_width - p.edge_trim - my})")
+    mx5 = max(pp.x + pp.w for pp in sheet_4mm.placements)
+    my5 = max(pp.y + pp.h for pp in sheet_4mm.placements)
+    print(f"4 mm Birch Ply  : {stats_4['sheets']} sheet  | {stats_4['total_parts']} parts | {total_cuts_4} cuts | "
+          f"Part area {stats_4['part_area_m2']:.3f} / {stats_4['gross_area_m2']:.3f} m² ({stats_4['util_gross_pct']:.1f}% gross) | "
+          f"bounds X≤{mx5}/{p.sheet_length - p.edge_trim} (+{p.sheet_length - p.edge_trim - mx5}), "
+          f"Y≤{my5}/{p.sheet_width - p.edge_trim} (+{p.sheet_width - p.edge_trim - my5})")
     print(f"Edge Banding    : {eb['required_m']:.2f} m exposed + {eb['optional_drawer_tops_m']:.2f} m optional drawer tops "
           f"= {eb['total_m']:.2f} m total (optional — birch ply edges can be left exposed)")
 

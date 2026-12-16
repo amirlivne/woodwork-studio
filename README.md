@@ -16,7 +16,7 @@ A **100% static, offline-capable, zero-build-step** Three.js woodworking studio 
   - Independent opacity sliders for **Cabinet Body**, **Doors & Fronts** (peek straight through fronts into internal shelves, dividers & drawer rails), and **Labels & Guides**, plus per-piece hiding via **`Shift+Click` / `Alt+Click`** (or the Part Inspector `Hide` button), 1-click **`Hide Back`**, and **`Show All (N)`** restore.
 - **Multi-Tab Workshop Workspace:**
   - **Cutlist:** Search, filter by category/sheet/material, sort, export CSV, and click `3D View` on any row to highlight and focus that panel in 3D.
-  - **Sheet Nesting:** Interactive vector SVG nesting layouts with explicit human-readable piece names, kerf/trim visualization, primary rip guide, optional **Lumberyard Rough Cuts & Car Fit** breakdown overlays (`sheet.roughCuts` & `sheet.transportChunks`), offcuts, Parts-on-Sheet legend table, hover readout, and ordered rip-then-crosscut shop sequence.
+  - **Sheet Nesting:** Interactive vector SVG nesting layouts with explicit human-readable piece names, kerf/trim visualization, primary rip guide, optional **Lumberyard Panel-Saw / Rough Cuts** overlays (`sheet.lumberyardTitle`, `sheet.roughCuts` & `sheet.transportChunks` with `Finished` / `Home Cuts` / `Flat` / `Passenger Side` badges), offcuts, Parts-on-Sheet legend table, hover readout, and ordered rip-then-crosscut shop sequence.
   - **Schematics & Plan:** Inline full-width SVG elevation & section blueprint viewer (with pill switcher + full-size lightbox), interactive Working Stages workshop checklist (persisted per project in `localStorage`), and a collapsed drawer for the Hardware Shopping List (BOM), rail reference tables, and archived design docs/scripts.
 
 ## Architecture (Engine vs. Project Data)

@@ -6,15 +6,17 @@ and docs/optimize_cutlist.py.
 
 Locked v4 Highlights:
   - 2000 x 1000 x 524 mm carcass (542 mm overall w/ 16 mm overlay fronts + 2 mm bumpers)
-  - Actual 2440 x 1220 mm birch ply sheets: 4 x 16 mm (89.8% gross / 90.9% usable) + 1 x 4 mm back = 5 sheets total (968 NIS incl. VAT)
-  - 6.0 mm cut budget (3 mm blade + 3 mm safety) on ALL cuts + 5 mm outer factory-edge trim (usable 2430 x 1210 mm)
+  - Actual 2440 x 1220 mm birch ply sheets: 4 x 16 mm (89.8% gross) + 1 x 4 mm back = 5 sheets total
+  - Egoz Wood 32-cut panel-saw plan (8 cuts/sheet x 4 on 16 mm + 2 optional cuts on 4 mm back = 34 cuts total) + 100 NIS delivery:
+    1,140 NIS ex-VAT / 1,345 NIS incl. 18% VAT (or 1,270 NIS if cutting/delivery quoted incl. VAT) + 1x 4 mm back (+100 / +118 NIS)
+  - 6.0 mm cut budget (3 mm blade + 3 mm safety) on ALL cuts; 0 mm outer trim (direct square-edge cuts with >=15 mm X & >=6 mm Y spare on every sheet!)
+  - 17/46 16 mm parts (18/48 incl. B1b) arrive 100% FINISHED off the truck; ZERO long home rips (max home cut 53.4 cm on S1-2, <=49.2 cm elsewhere!)
   - Built for user's existing 500 x 13 mm drawer rails (D_int = 520 mm; 30–32 mm rear box clearance; maxTravel = 490 mm)
   - 4 split drawers (2 per side, all 16 mm ply, y=100..803 mm, 280/250 mm boxes, 370/330 mm fronts; DB/DM1 nominal 417 mm CUT LAST!)
   - 2 matched-grain upper doors (1191 x 496 mm, y=807..1998 mm, 3 hinges/door @ y=907/1580/1898, pulls @ y=1250..1378, magnetic locks REQUIRED)
   - Fixed C4 upper-top shelf (y=1648..1664 -> 968 x 320 mm full-width penthouse bay)
   - 4 removable upper shelves S1 (473 x 465 mm CUT LAST, 2 per bay @ y=1091/1379 on 16x Ø5 mm anti-tip locking pins)
   - 2-piece horizontal split 4 mm back panel (B1a 711x996 y=102..813 + B1b 1185x996 y=813..1998; meets at C3 top face y=813)
-  - 14-cut Kia Sportage 2021 rough-breakdown layout (2-3 straight lumberyard cuts per sheet, 53.5/53.0/101.0 cm rips)
 """
 
 from __future__ import annotations
@@ -490,13 +492,14 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
         {
             "sheetNumber": sh.sheet_idx + 1,
             "title": sh.title,
+            "lumberyardTitle": sh.lumberyard_title,
             "material": "birch_4mm" if sh.thickness == 4 else "birch_16mm",
             "thickness": sh.thickness,
             "length": sh.sheet_length,
             "width": sh.sheet_width,
             "kerf": sh.kerf,
             "edgeTrim": sh.edge_trim,
-            "primaryRip": next((rc.pos_mm for rc in sh.rough_cuts if rc.axis == "y"), 530 if sh.thickness == 16 else 1010),
+            "primaryRip": next((rc.pos_mm for rc in sh.rough_cuts if rc.axis == "y"), 520 if sh.thickness == 16 else 996),
             "utilizationGrossPct": round(sh.utilization_gross() * 100.0, 1),
             "utilizationUsablePct": round(sh.utilization_usable() * 100.0, 1),
             "partCount": len(sh.placements),
@@ -668,10 +671,10 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
             {"step": 4, "title": "Soft-Close & Flush Test Fit", "target": "Cabinet member z=0–1 mm, drawer member flush w/ DB; test-fit ONE drawer first", "why": "Confirms firm soft-close engagement and zero bind before drilling all 4 drawers (add 4× universal dampers if rails lack soft-close)."},
         ],
         "railAdjustments": [
-            {"railType": "45 mm Side-Mount Ball-Bearing (500 × 13 mm — DEFAULT)", "sideDeductionMm": "26.5 (2×13 + 0.5 clr)", "boxOuterW": "449 mm (nominal, CUT LAST)", "boxInnerW": "417 mm (W_bay−26.5−2t)", "boxLength": "490 mm", "bottomRecess": "Flush (0 mm)", "sheetImpact": "Locked 4× 16 mm sheets (89.8% gross, 6 mm cut budget + 5 mm trim)"},
+            {"railType": "45 mm Side-Mount Ball-Bearing (500 × 13 mm — DEFAULT)", "sideDeductionMm": "26.5 (2×13 + 0.5 clr)", "boxOuterW": "449 mm (nominal, CUT LAST)", "boxInnerW": "417 mm (W_bay−26.5−2t)", "boxLength": "490 mm", "bottomRecess": "Flush (0 mm)", "sheetImpact": "Locked 4× 16 mm sheets (89.8% gross, Egoz Wood 32-cut 6 mm kerf plan)"},
             {"railType": "Imperial 20\" Side-Mount (508 × 13 mm)", "sideDeductionMm": "26.5 (2×13 + 0.5 clr)", "boxOuterW": "449 mm (CUT LAST)", "boxInnerW": "417 mm", "boxLength": "490 mm", "bottomRecess": "Flush (0 mm)", "sheetImpact": "Zero changes — fits 520 mm D_int with 12 mm rear clearance!"},
-            {"railType": "Euro Epoxy Roller (500 × 12.5 mm)", "sideDeductionMm": "25.5 (2×12.5 + 0.5 clr)", "boxOuterW": "450 mm (CUT LAST)", "boxInnerW": "418 mm", "boxLength": "490 mm", "bottomRecess": "Flush (0 mm)", "sheetImpact": "Zero changes — still 4× 16 mm sheets (6 mm cut budget + 5 mm trim)"},
-            {"railType": "Concealed Undermount (Blum/Hettich 500 mm)", "sideDeductionMm": "10 (outer W = bay − 10)", "boxOuterW": "466 mm (ply <=16.0 mm!)", "boxInnerW": "434 mm", "boxLength": "490 mm (exact NL−10!)", "bottomRecess": "13 mm recessed up + rear notch", "sheetImpact": "STILL 4× 16 mm sheets (90.4% gross) at 5 mm kerf + 0 mm factory trim!"},
+            {"railType": "Euro Epoxy Roller (500 × 12.5 mm)", "sideDeductionMm": "25.5 (2×12.5 + 0.5 clr)", "boxOuterW": "450 mm (CUT LAST)", "boxInnerW": "418 mm", "boxLength": "490 mm", "bottomRecess": "Flush (0 mm)", "sheetImpact": "Zero changes — still 4× 16 mm sheets (Egoz Wood 32-cut 6 mm kerf plan)"},
+            {"railType": "Concealed Undermount (Blum/Hettich 500 mm)", "sideDeductionMm": "10 (outer W = bay − 10)", "boxOuterW": "466 mm (ply <=16.0 mm!)", "boxInnerW": "434 mm", "boxLength": "490 mm (exact NL−10!)", "bottomRecess": "13 mm recessed up + rear notch", "sheetImpact": "STILL 4× 16 mm sheets (90.4% gross) on exact 32-cut plan at 5 mm kerf!"},
         ],
     }
 
@@ -679,13 +682,13 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
         "phases": [
             {
                 "phase": 1,
-                "title": "Pre-Cut Checks, 14-Cut Kia Sportage Breakdown & Stage-A Cuts",
-                "summary": "Budget 6.0 mm per cut (3 mm blade + 3 mm safety) + 5 mm outer factory trim; have the lumberyard make 14 rough cuts (2–3/sheet), then cut carcass/plinth/nailers first while holding DB1/DB2/DM1/S1/B1a to CUT LAST!",
+                "title": "Pre-Cut Checks, Egoz Wood 32-Cut Order & Short Home Cuts",
+                "summary": "Budget 6.0 mm per cut; Egoz Wood cuts all 4×16 mm sheets (8 cuts/sheet = 32 cuts) + delivers (100 ₪) so 17/46 critical parts (18/48 incl. B1b) arrive 100% FINISHED — ZERO long home rips!",
                 "steps": [
-                    "PRE-CUT CHECKS: Buy your Ø5 mm locking shelf pins, hinges (check cup depth datasheet!), and magnetic locks first; measure real plywood thickness t (~15.5–15.8 mm) and real rail thickness (~13.0 mm/side) + rail hole patterns.",
-                    "LUMBERYARD 14-CUT ROUGH BREAKDOWN (6 mm cut budget; use lumberyard edges as clean reference edges!): Sh 1 (X=193.0, Y=53.5 & 107.6 cm); Sh 2 (Y=53.5, X=97.8 & 100.6 cm); Sh 3 (Y=53.5, X=97.8 & 121.7 cm); Sh 4 (Y=53.0, X=154.5 & 93.1 cm); Sh 5 4 mm back (Y=101.0, X=121.0 cm).",
-                    "LOAD KIA SPORTAGE 2021 (18 chunks): 15 flat chunks (<= 154.5 × 101.0 cm, 21.6 cm stack) behind normal front seats; 3 narrow Sheet 1 strips (193 × 53.5/13.8 cm, 4.8 cm stack) on passenger side.",
-                    "STAGE A HOME CUTS: Cut carcass (C1–C4, D1–D2), nailers (N1, N2), plinth (P1, P2), and B1b (1185×996). HOLD DB1, DB2, DM1, S1, B1a (and optionally DR1/DF) to CUT LAST after the carcass is assembled, squared, and anchored!"
+                    "PRE-CUT CHECKS: Buy your Ø5 mm locking shelf pins, hinges (check cup depth datasheet!), and magnetic locks first; measure real plywood thickness t (~15.5–15.8 mm) and real 500 mm rail thickness (~13.0 mm/side) + rail hole patterns.",
+                    "EGOZ WOOD 32-CUT ORDER (8 cuts/sheet × 4 + 100 ₪ delivery = 1,140 ₪ ex-VAT / 1,345 ₪ incl. VAT, plus 1×4 mm back +100/+118 ₪): Sh 1 two kerf-independent direct 52.0 cm rips → C1-1/2 & P1-1/2 FINISHED + S1-1/2 strips; Sh 2 → C2-1/2 & DF1-1/2 FINISHED + 28.0 cm DS1 & 33.0 cm DF2 strips; Sh 3 → C3, C4, DR1-1/2 & N1 FINISHED + N2 & 244×10.6 cm P2-1 strip; Sh 4 → D1, D2 & P2-2/3 FINISHED + 25.0 cm DS2 & 43.8 cm DM1/DB1 Cut-Last strip; Sh 5 (2 optional cuts) → B1b FINISHED + B1a blank (or 1-piece 189.6×99.6 cm back w/ delivery!).",
+                    "VERIFY TRUCK DELIVERY & PRE-ASSEMBLY SHORT CUTS (<= 49.6 cm): Label all 18 finished pieces off the truck (save Sh 1 42.8×10 cm offcut for hinge test bore!). Cut P2-1 (438×100) from Sh 3 top strip, N2-1/2 (476×70) from 3D, plus optional short crosscuts for DS1 (28 cm), DF2 (33 cm), and DS2 (25 cm) — leaving tails uncut for DB1/DB2!",
+                    "STOP — HOLD CUT-LAST STRIPS FOR PHASE 5/6: Do NOT cut DB1, DB2, DM1 (Sh 4 244×43.8 cm strip & tails), S1-1..4 (Sh 1–3 blanks; max cut 53.4 cm on S1-2), or B1a until the carcass is assembled, squared, and wall-anchored!"
                 ],
             },
             {
@@ -726,7 +729,7 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                 "title": "CUT LAST Drawer Parts, 500 mm Slides & Overlay Fronts",
                 "summary": "Measure each anchored bay, cut DB1/DB2/DM1 to exact running clearance, fit 500 mm slides (lower tier first), and attach DF1/DF2 with Ø4×25 screws.",
                 "steps": [
-                    "MEASURE & CUT LAST: Measure each drawer bay (front & back, both slide heights) and real ply t. Cut DB1/DB2 & DM1 width = W_bay_min − 26.5 − 2×t_measured (417.5 mm @ 16.0; 418.5 mm @ 15.6) and DM1 length = DS − 2×t_measured (~458 mm). On thin 15.5–15.8 mm ply in chunks 2D/4C/4D, use your actual 3 mm blade (~3.5–4 mm kerf) for 5–7 mm spare margin (or keep DM1_L = 458 mm).",
+                    "MEASURE & CUT LAST: Measure each drawer bay (front & back, both slide heights) and real ply t. Cut DB1/DB2 & DM1 width = W_bay_min − 26.5 − 2×t_measured (417.5 mm @ 16.0; 418.5 mm @ 15.6) and DM1 length = DS − 2×t_measured (~458 mm). On Sheet 4's 244×43.8 cm strip (4D), crosscut 4× 45.8 cm (DM1) & 2× 28.0 cm (DB1-3/4) FIRST, then short-trim each piece to measured width — ZERO long rips!",
                     "Mount stationary 500 mm outer slide rails (lower tier first! use 150–300 mm bit extension) at z=0–1 mm front setback with Ø4×13–14 mm MAX screws, obeying your verified >=10 mm real-hole stagger on D1.",
                     "Assemble all 4 drawer boxes (glue + Ø4×35–40 screws w/ 2.5–2.8 mm pilots, keeping DS–DB screws OUTSIDE the slide band CL ± 25 mm!) with flush inset 16 mm DM1 bottoms. Mount inner drawer rails flush with box front using a rear hole <=475 mm from front. Test-fit ONE drawer first for crisp soft-close engagement!",
                     "Attach DF1 (370 H, flush at y=100) and DF2 (330 H, 3 mm shim above DF1) directly against DB sub-fronts using 4× Ø4×25 mm MAX washer-head screws/front (Ø2.5 mm pilot + depth stop — NEVER 30 mm!). Mount the 4 rounded wood pulls in the UPPER DF overhang above DB (DF1 center y=440, DF2 center y=773) w/ standard M4×22–25 mm bolts through 16 mm DF alone (alt: through DF+DB at y<=390/715 w/ M4×40–45). NO stick-on bumpers on toddler drawers!"
@@ -758,15 +761,16 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
         "meta": {
             "slug": "birch-toy-cabinet-v4",
             "title": "Birch Toy Cabinet v4 (Full-Size 200×100 cm, 500 mm Rails, 4-Sheet)",
-            "subtitle": "2000 × 1000 × 524 mm Carcass (542 mm Overall excl. Pulls) · 4×16 mm + 1×4 mm (2440×1220) · 968 ₪",
+            "subtitle": "2000 × 1000 × 524 mm Carcass (542 mm Overall excl. Pulls) · 4×16 mm + 1×4 mm · Egoz Wood 32-Cut Plan",
             "summary": (
                 "Pre-build audited v4 birch plywood cabinet built for your existing 500 × 13 mm drawer rails and "
-                "Kia Sportage 2021 transport: restores the full 200 × 100 cm target height & width on just 4 × 16 mm "
-                "sheets (89.8% gross / 90.9% usable, 968 ₪ total wood incl. 18% VAT) budgeting 6.0 mm on EVERY cut "
-                "(3 mm blade + 3 mm safety) + 5 mm outer factory trim and ONLY 2–3 straight lumberyard rough cuts per "
-                "sheet (14 cuts total, 2-piece split 4 mm back meeting at C3 top y=813 mm)! Features 4 split 16 mm "
-                "drawers (CUT-LAST 417 mm nominal DB/DM1), 2 matched-grain 1191 mm doors w/ mandatory magnetic locks, "
-                "4 CUT-LAST removable shelves (473×465 mm @ y=1091/1379 mm), and a fixed C4 penthouse bay (968×320 mm)."
+                "Egoz Wood's 32-cut panel-saw service (8 cuts/sheet × 4 + 100 ₪ delivery = 1,140 ₪ ex-VAT / 1,345 ₪ incl. "
+                "18% VAT, plus 1×4 mm back +100/+118 ₪): restores the full 200 × 100 cm target height & width on just "
+                "4 × 16 mm sheets (89.8% gross, 6.0 mm cut budget) with 17/46 critical 16 mm parts (18/48 incl. B1b) "
+                "arriving 100% FINISHED off the truck — all 8 carcass/divider panels, both matched 1191 mm doors, both "
+                "bottom drawer fronts, P1-1/2, P2-2/3, and N1 — and ZERO long rips left for home (max home cut 53.4 cm "
+                "on S1-2, <=49.2 cm elsewhere)! Features 4 split 16 mm drawers (CUT-LAST 417 mm nominal DB/DM1), mandatory "
+                "magnetic door locks, 4 CUT-LAST removable shelves (473×465 mm @ y=1091/1379 mm), and a fixed C4 penthouse bay."
             ),
             "units": "mm",
             "dimensions": {
@@ -920,7 +924,7 @@ def main() -> None:
     print(f"  Wood parts : {wood_cnt} (100% matched to v4 optimize_cutlist.py, 0 overlaps)")
     print(f"  HW parts   : {hw_cnt} (500 mm slides, pulls, hinges, bumpers, 0 overlaps)")
     print(f"  Mechanisms : {len(data['mechanisms'])} (2 doors 1191mm 0..110 deg + 4 drawers 0..490 mm, collision-free)")
-    print(f"  Sheets     : {len(data['sheets'])} (4x 16 mm @ {data['meta']['stock']['utilization16mmGrossPct']}% gross + 1x 4 mm back on 2440x1220 w/ 5mm trim)")
+    print(f"  Sheets     : {len(data['sheets'])} (4x 16 mm @ {data['meta']['stock']['utilization16mmGrossPct']}% gross + 1x 4 mm back on 2440x1220; Egoz Wood 32+2 cuts)")
 
 
 if __name__ == "__main__":

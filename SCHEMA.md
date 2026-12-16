@@ -220,20 +220,22 @@ Verified 2D guillotine sheet layouts powering the interactive Sheet Nesting tab:
   ],
   "offcuts": [{ "x": 1910, "y": 575, "w": 474, "h": 50 }],
   "shopSteps": ["..."],
+  "lumberyardTitle": "Egoz Wood Panel-Saw Cuts (8 Cuts)",
   "roughCuts": [
-    { "step": 1, "axis": "x", "posMm": 1930, "fromMm": 0, "toMm": 1220, "label": "Cut 1 · 193.0 cm" }
+    { "step": 1, "axis": "y", "posMm": 520, "fromMm": 0, "toMm": 2440, "label": "Cut 1 · 52.0 cm" }
   ],
-  "transportSummary": "Optional 1-line car-fit summary for this sheet.",
+  "transportSummary": "Optional 1-line finished-parts or vehicle-fit summary for this sheet.",
   "transportChunks": [
-    { "id": "1A", "sizeCm": "193.0 × 53.0 cm", "fit": "passenger", "contents": "Outer Side Left (C1-1)" }
+    { "id": "1A", "sizeCm": "190.0 × 52.0 cm", "fit": "finished", "contents": "Outer Side Left (C1-1) — ready for assembly" }
   ]
 }
 ```
 
-- `roughCuts`, `transportSummary`, and `transportChunks` are **optional** per-sheet fields for projects that include a lumberyard rough-breakdown / vehicle-transport plan:
+- `lumberyardTitle`, `roughCuts`, `transportSummary`, and `transportChunks` are **optional** per-sheet fields for projects that include a lumberyard panel-saw cutting plan or rough-breakdown / vehicle-transport plan:
+  - `lumberyardTitle`: Optional custom card header rendered in the Sheet Nesting sidebar (falls back to `"Lumberyard Cuts & Breakdown"` when omitted).
   - `roughCuts[].axis`: `"x"` draws a vertical crosscut segment at `x = posMm` from `y = fromMm` to `toMm`; `"y"` draws a horizontal rip segment at `y = posMm` from `x = fromMm` to `toMm`.
-  - `transportChunks[].fit`: `"flat"` (lies flat in trunk) or `"passenger"` (narrow long strip riding along the passenger side).
-  - When omitted (e.g. v1, v2, v3, or projects without rough-cut breakdowns), the UI cleanly hides the Lumberyard Rough Cuts toggle and sidebar card.
+  - `transportChunks[].fit`: `"finished"` (arrives 100% finished off the lumberyard saw — emerald `Finished` badge), `"strip"` (pre-ripped strip/blank needing short home cuts — amber `Home Cuts` badge), `"flat"` (lies flat in trunk — emerald `Flat` badge), or `"passenger"` (narrow long strip riding along the passenger side — amber `Passenger Side` badge).
+  - When omitted (e.g. v1, v2, v3, or projects without lumberyard cut breakdowns), the UI cleanly hides the Lumberyard Cuts toggle and sidebar card.
 
 ### 3.7 `edgeBandingSummary`, `hardware`, and `assembly`
 

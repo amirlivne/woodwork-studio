@@ -1446,12 +1446,16 @@ input[type="range"]::-webkit-slider-thumb:hover {
   gap: 4px;
   font-size: 11.5px;
   color: var(--text-primary);
+  max-height: 195px;
+  overflow-y: auto;
 }
 
 .transport-chunks {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  max-height: 220px;
+  overflow-y: auto;
 }
 
 .transport-chunk-row {

@@ -157,7 +157,7 @@ export class SheetsUI {
       btn.id = 'btn-toggle-rough-cuts';
       btn.className = 'rough-toggle-pill active hidden';
       btn.type = 'button';
-      btn.innerHTML = '<i class="leg-swatch swatch-rough"></i><span>Lumberyard Rough Cuts</span><span class="rough-toggle-state">ON</span>';
+      btn.innerHTML = '<i class="leg-swatch swatch-rough"></i><span>Lumberyard Cuts</span><span class="rough-toggle-state">ON</span>';
       btn.addEventListener('click', () => {
         this.showRoughCuts = !this.showRoughCuts;
         this._syncRoughToggleBtn();
@@ -171,7 +171,7 @@ export class SheetsUI {
       const item = document.createElement('span');
       item.id = 'leg-rough-cut';
       item.className = 'leg-item hidden';
-      item.innerHTML = '<i class="leg-swatch swatch-rough"></i>Rough Cut';
+      item.innerHTML = '<i class="leg-swatch swatch-rough"></i>Yard Cut';
       this.els.legend.prepend(item);
       this.els.roughLegendItem = item;
     }
@@ -454,61 +454,116 @@ export class SheetsUI {
       }
     }
 
-    // Lumberyard Rough Cuts overlay (bold dashed amber/orange guillotine segments + non-overlapping badges)
+    // Lumberyard Cuts overlay (bold dashed amber/orange guillotine segments + collision-free Cut 1..N badges)
     let roughCutsSvg = '';
     if (hasRoughCuts && this.showRoughCuts) {
       const placedBadges = [];
-      const overlapsBadge = (b) => placedBadges.some((o) => !(b.x2 + 12 < o.x1 || b.x1 - 12 > o.x2 || b.y2 + 10 < o.y1 || b.y1 - 10 > o.y2));
+      const padX = 10;
+      const padY = 8;
+      const overlapsBox = (a, b, mx = padX, my = padY) =>
+        !(a.x2 + mx < b.x1 || a.x1 - mx > b.x2 || a.y2 + my < b.y1 || a.y1 - my > b.y2);
+
+      // Softly penalize overlapping the center label band of placed wooden parts
+      const partTextZones = placements.map((pl) => ({
+        x1: pl.x + pl.w * 0.22,
+        y1: pl.y + pl.h * 0.34,
+        x2: pl.x + pl.w * 0.78,
+        y2: pl.y + pl.h * 0.66,
+      }));
+
+      const isDense = roughCuts.length >= 5;
+      const baseFont = isDense ? 18 : 21;
+      const badgeH = isDense ? 30 : 35;
 
       roughCutsSvg = roughCuts.map((rc, rIdx) => {
         const axis = (rc.axis || 'x').toLowerCase();
         const pos = Number(rc.posMm ?? rc.pos ?? 0);
         const from = Number(rc.fromMm ?? rc.from ?? 0);
         const to = Number(rc.toMm ?? rc.to ?? (axis === 'x' ? sheetW : sheetL));
-        const label = rc.label || `Cut ${rc.step ?? rIdx + 1} · ${(pos / 10).toFixed(1)} cm`;
+        const span = Math.max(1, to - from);
+        const stepNum = rc.step ?? rIdx + 1;
+        let label = rc.label || `Cut ${stepNum} · ${(pos / 10).toFixed(1)} cm`;
+        // Compact label on dense/short segments so pills never crowd or overflow
+        if (isDense && (span < 480 || label.length > 18)) {
+          const compactMatch = label.match(/(\d+(?:\.\d+)?\s*cm)/i);
+          label = compactMatch
+            ? `C${stepNum} · ${compactMatch[1].replace(/\s+/g, '')}`
+            : `C${stepNum} · ${(pos / 10).toFixed(1)}cm`;
+        }
 
         const x1 = axis === 'x' ? pos : from;
         const y1 = axis === 'x' ? from : pos;
         const x2 = axis === 'x' ? pos : to;
         const y2 = axis === 'x' ? to : pos;
 
-        // Compute clean, non-overlapping pill coordinates inside the sheet viewBox
-        const fontSize = 23;
-        const badgeW = Math.max(170, label.length * fontSize * 0.60 + 28);
-        const badgeH = 38;
-        let bx;
-        let by;
+        const badgeW = Math.max(isDense ? 116 : 162, label.length * baseFont * 0.60 + 22);
+        const clampX = (v) => Math.max(8, Math.min(sheetL - badgeW - 8, v));
+        const clampY = (v) => Math.max(8, Math.min(sheetW - badgeH - 8, v));
 
+        // Build ordered candidate anchor points along the cut line (+ slight perpendicular fallbacks)
+        const cands = [];
         if (axis === 'x') {
-          // Vertical crosscut: anchor near top end if cut starts near 0, or near bottom end if lower half
-          bx = Math.max(12, Math.min(sheetL - badgeW - 12, pos - badgeW / 2));
-          by = from <= 40 ? from + 18 : Math.max(from + 18, to - badgeH - 18);
+          const bxCenter = clampX(pos - badgeW / 2);
+          const bxRight = clampX(pos + 10);
+          const bxLeft = clampX(pos - badgeW - 10);
+          const yTop = clampY(from + 14);
+          const yBot = clampY(to - badgeH - 14);
+          const yQ1 = clampY(from + span * 0.22 - badgeH / 2);
+          const yQ3 = clampY(from + span * 0.78 - badgeH / 2);
+          const yMid = clampY((from + to) / 2 - badgeH / 2);
+
+          if (from <= 40) {
+            cands.push([bxCenter, yTop], [bxCenter, yBot], [bxCenter, yQ1], [bxCenter, yQ3], [bxCenter, yMid]);
+          } else {
+            cands.push([bxCenter, yBot], [bxCenter, yTop], [bxCenter, yQ3], [bxCenter, yQ1], [bxCenter, yMid]);
+          }
+          cands.push([bxRight, yTop], [bxLeft, yTop], [bxRight, yBot], [bxLeft, yBot], [bxRight, yMid], [bxLeft, yMid]);
         } else {
-          // Horizontal rip: anchor neatly inside left end of the cut segment
-          bx = Math.max(16, Math.min(sheetL - badgeW - 16, from + 20));
-          by = Math.max(10, Math.min(sheetW - badgeH - 10, pos - badgeH / 2));
+          const byCenter = clampY(pos - badgeH / 2);
+          const byAbove = clampY(pos - badgeH - 8);
+          const byBelow = clampY(pos + 8);
+          const xLeft = clampX(from + 16);
+          const xRight = clampX(to - badgeW - 16);
+          const xQ1 = clampX(from + span * 0.22 - badgeW / 2);
+          const xQ3 = clampX(from + span * 0.78 - badgeW / 2);
+          const xMid = clampX((from + to) / 2 - badgeW / 2);
+
+          cands.push(
+            [xLeft, byCenter], [xRight, byCenter], [xQ1, byCenter], [xQ3, byCenter], [xMid, byCenter],
+            [xLeft, byAbove], [xLeft, byBelow], [xRight, byAbove], [xRight, byBelow],
+            [xMid, byAbove], [xMid, byBelow]
+          );
         }
 
-        // Nudge cleanly along the cut line if another rough-cut badge already occupies this spot
-        let candidate = { x1: bx, y1: by, x2: bx + badgeW, y2: by + badgeH };
-        if (overlapsBadge(candidate)) {
-          if (axis === 'x') {
-            by = Math.max(from + 18, Math.min(to - badgeH - 18, (from + to) / 2 - badgeH / 2));
-          } else {
-            bx = Math.max(from + 20, Math.min(to - badgeW - 20, (from + to) / 2 - badgeW / 2));
+        let best = null;
+        let bestScore = Infinity;
+        for (let ci = 0; ci < cands.length; ci++) {
+          const [cxB, cyB] = cands[ci];
+          const box = { x1: cxB, y1: cyB, x2: cxB + badgeW, y2: cyB + badgeH };
+          const hitBadge = placedBadges.some((o) => overlapsBox(box, o, padX, padY));
+          if (hitBadge) continue;
+          const partHits = partTextZones.reduce((acc, pz) => acc + (overlapsBox(box, pz, 2, 2) ? 1 : 0), 0);
+          const score = partHits * 20 + ci;
+          if (score < bestScore) {
+            bestScore = score;
+            best = box;
+            if (partHits === 0) break;
           }
-          candidate = { x1: bx, y1: by, x2: bx + badgeW, y2: by + badgeH };
         }
-        placedBadges.push(candidate);
+        if (!best) {
+          const [fx, fy] = cands[0];
+          best = { x1: fx, y1: fy, x2: fx + badgeW, y2: fy + badgeH };
+        }
+        placedBadges.push(best);
 
         return `
-          <g class="rough-cut-group" data-rough-step="${escapeHtml(rc.step ?? rIdx + 1)}">
-            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0e1116" stroke-width="11" stroke-linecap="butt" opacity="0.82" />
-            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f97316" stroke-width="6.5" stroke-dasharray="28 14" stroke-linecap="butt" />
-            <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${badgeW.toFixed(1)}" height="${badgeH}" rx="7"
-                  fill="#18120c" stroke="#fb923c" stroke-width="3" />
-            <text x="${(bx + badgeW / 2).toFixed(1)}" y="${(by + badgeH / 2 + 8).toFixed(1)}" text-anchor="middle"
-                  font-family="ui-monospace, monospace" font-size="${fontSize}" font-weight="700" fill="#fed7aa">${escapeHtml(label)}</text>
+          <g class="rough-cut-group" data-rough-step="${escapeHtml(stepNum)}">
+            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0e1116" stroke-width="10" stroke-linecap="butt" opacity="0.82" />
+            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f97316" stroke-width="5.5" stroke-dasharray="26 13" stroke-linecap="butt" />
+            <rect x="${best.x1.toFixed(1)}" y="${best.y1.toFixed(1)}" width="${badgeW.toFixed(1)}" height="${badgeH}" rx="6"
+                  fill="#18120c" stroke="#fb923c" stroke-width="2.6" />
+            <text x="${(best.x1 + badgeW / 2).toFixed(1)}" y="${(best.y1 + badgeH / 2 + baseFont * 0.34).toFixed(1)}" text-anchor="middle"
+                  font-family="ui-monospace, monospace" font-size="${baseFont}" font-weight="700" fill="#fed7aa">${escapeHtml(label)}</text>
           </g>
         `;
       }).join('');
@@ -566,13 +621,14 @@ export class SheetsUI {
       });
     });
 
-    // Sidebar Lumberyard Rough Cuts & Car Fit card (shown only when project sheet carries roughCuts/transportChunks)
+    // Sidebar Lumberyard Cuts card (shown only when project sheet carries roughCuts/transportChunks)
     if (this.els.roughCard) {
       if (!hasRoughCuts && !hasTransport) {
         this.els.roughCard.classList.add('hidden');
         this.els.roughCard.innerHTML = '';
       } else {
         this.els.roughCard.classList.remove('hidden');
+        const cardTitle = sheet.lumberyardTitle || 'Lumberyard Cuts & Breakdown';
         const cutsHtml = hasRoughCuts
           ? `<ol class="rough-cuts-steps">
               ${roughCuts.map((rc, i) => {
@@ -583,17 +639,25 @@ export class SheetsUI {
             </ol>`
           : '';
 
+        const resolveFitBadge = (rawFit) => {
+          const f = String(rawFit || '').toLowerCase();
+          if (f === 'finished' || f.includes('ready')) return { label: 'Finished', cls: 'fit-flat' };
+          if (f === 'strip' || f.includes('home')) return { label: 'Home Cuts', cls: 'fit-passenger' };
+          if (f.includes('pass')) return { label: 'Passenger Side', cls: 'fit-passenger' };
+          if (f === 'flat') return { label: 'Flat', cls: 'fit-flat' };
+          return { label: rawFit || 'Blank', cls: 'fit-flat' };
+        };
+
         const chunksHtml = hasTransport
           ? `<div class="transport-chunks">
               ${sheet.transportChunks.map((ch) => {
-                const isPass = String(ch.fit || '').toLowerCase().includes('pass');
-                const fitLabel = isPass ? 'Passenger Side' : 'Flat';
+                const badge = resolveFitBadge(ch.fit);
                 return `
                   <div class="transport-chunk-row">
                     <div class="transport-chunk-top">
                       <span class="chunk-id">${escapeHtml(ch.id || '')}</span>
                       <span class="mono chunk-size">${escapeHtml(ch.sizeCm || '')}</span>
-                      <span class="fit-badge ${isPass ? 'fit-passenger' : 'fit-flat'}">${fitLabel}</span>
+                      <span class="fit-badge ${badge.cls}">${escapeHtml(badge.label)}</span>
                     </div>
                     ${ch.contents ? `<div class="chunk-contents">${escapeHtml(ch.contents)}</div>` : ''}
                   </div>
@@ -604,7 +668,7 @@ export class SheetsUI {
 
         this.els.roughCard.innerHTML = `
           <div class="rough-card-head">
-            <h3>Lumberyard Rough Cuts &amp; Car Fit</h3>
+            <h3>${escapeHtml(cardTitle)}</h3>
             ${hasRoughCuts ? `<span class="rough-count-badge">${roughCuts.length} cut${roughCuts.length === 1 ? '' : 's'}</span>` : ''}
           </div>
           ${sheet.transportSummary ? `<p class="rough-summary">${escapeHtml(sheet.transportSummary)}</p>` : ''}
