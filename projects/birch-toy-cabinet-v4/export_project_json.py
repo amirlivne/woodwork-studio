@@ -7,10 +7,11 @@ and docs/optimize_cutlist.py.
 Locked v4 Highlights:
   - 2000 x 1000 x 524 mm carcass (542 mm overall w/ 16 mm overlay fronts + 2 mm bumpers)
   - Actual 2440 x 1220 mm birch ply sheets: 4 x 16 mm (89.8% gross) + 1 x 4 mm back = 5 sheets total
-  - Egoz Wood 32-cut panel-saw plan (8 cuts/sheet x 4 on 16 mm + 2 optional cuts on 4 mm back = 34 cuts total) + 100 NIS delivery:
-    1,140 NIS ex-VAT / 1,345 NIS incl. 18% VAT (or 1,270 NIS if cutting/delivery quoted incl. VAT) + 1x 4 mm back (+100 / +118 NIS)
-  - 6.0 mm cut budget (3 mm blade + 3 mm safety) on ALL cuts; 0 mm outer trim (direct square-edge cuts with >=15 mm X & >=6 mm Y spare on every sheet!)
-  - 17/46 16 mm parts (18/48 incl. B1b) arrive 100% FINISHED off the truck; ZERO long home rips (max home cut 53.4 cm on S1-2, <=49.2 cm elsewhere!)
+  - Unified Carcass-First Sequential 8-Cut Plan (8 cuts/sheet x 4 on 16 mm + 2 optional cuts on 4 mm back = 34 cuts total):
+    * 4-sheet yard cutting + delivery = 1,140 NIS ex-VAT / 1,345 NIS incl. 18% VAT (or 3-sheet yard + Sheet 3 DIY = 1,060 NIS ex-VAT, saving 80 NIS!) + 1x 4 mm back (+100/+118 NIS)
+    * 6.0 mm cut budget on ALL cuts; 0 mm outer trim (direct square-edge cuts with >=+12 mm X & >=+21 mm Y spare on every sheet!)
+    * Strict sequential guillotine order 1 -> 8; ZERO 244 cm strips remaining (every non-C1 piece/strip <= 150.6 cm!); 15/46 16 mm parts (16/48 incl. B1b) FINISHED!
+    * Sheet 3 (D1, D2, P2-2/3, DS2x4, DB2x4, DM1x4, DB1-3/4, max piece 83.5 cm) doubles as an ideal optional DIY-from-0 home sheet (1 crosscut @ 152.0 cm = 0 long rips!)
   - Built for user's existing 500 x 13 mm drawer rails (D_int = 520 mm; 30–32 mm rear box clearance; maxTravel = 490 mm)
   - 4 split drawers (2 per side, all 16 mm ply, y=100..803 mm, 280/250 mm boxes, 370/330 mm fronts; DB/DM1 nominal 417 mm CUT LAST!)
   - 2 matched-grain upper doors (1191 x 496 mm, y=807..1998 mm, 3 hinges/door @ y=907/1580/1898, pulls @ y=1250..1378, magnetic locks REQUIRED)
@@ -682,13 +683,13 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
         "phases": [
             {
                 "phase": 1,
-                "title": "Pre-Cut Checks, Egoz Wood 32-Cut Order & Short Home Cuts",
-                "summary": "Budget 6.0 mm per cut; Egoz Wood cuts all 4×16 mm sheets (8 cuts/sheet = 32 cuts) + delivers (100 ₪) so 17/46 critical parts (18/48 incl. B1b) arrive 100% FINISHED — ZERO long home rips!",
+                "title": "Pre-Cut Checks, Sequential 8-Cut Plan (Zero 244 cm Strips) & Short Home Cuts",
+                "summary": "Budget 6.0 mm per cut; Unified Carcass-First sequential cuts 1→8 on 4×16 mm sheets leave ZERO 244 cm strips (max non-C1 <= 150.6 cm), finish 15/46 parts (16/48 incl. B1b), and let you optionally DIY Sheet 3 from 0 at home (saving 80 ₪)!",
                 "steps": [
                     "PRE-CUT CHECKS: Buy your Ø5 mm locking shelf pins, hinges (check cup depth datasheet!), and magnetic locks first; measure real plywood thickness t (~15.5–15.8 mm) and real 500 mm rail thickness (~13.0 mm/side) + rail hole patterns.",
-                    "EGOZ WOOD 32-CUT ORDER (8 cuts/sheet × 4 + 100 ₪ delivery = 1,140 ₪ ex-VAT / 1,345 ₪ incl. VAT, plus 1×4 mm back +100/+118 ₪): Sh 1 two kerf-independent direct 52.0 cm rips → C1-1/2 & P1-1/2 FINISHED + S1-1/2 strips; Sh 2 → C2-1/2 & DF1-1/2 FINISHED + 28.0 cm DS1 & 33.0 cm DF2 strips; Sh 3 → C3, C4, DR1-1/2 & N1 FINISHED + N2 & 244×10.6 cm P2-1 strip; Sh 4 → D1, D2 & P2-2/3 FINISHED + 25.0 cm DS2 & 43.8 cm DM1/DB1 Cut-Last strip; Sh 5 (2 optional cuts) → B1b FINISHED + B1a blank (or 1-piece 189.6×99.6 cm back w/ delivery!).",
-                    "VERIFY TRUCK DELIVERY & PRE-ASSEMBLY SHORT CUTS (<= 49.6 cm): Label all 18 finished pieces off the truck (save Sh 1 42.8×10 cm offcut for hinge test bore!). Cut P2-1 (438×100) from Sh 3 top strip, N2-1/2 (476×70) from 3D, plus optional short crosscuts for DS1 (28 cm), DF2 (33 cm), and DS2 (25 cm) — leaving tails uncut for DB1/DB2!",
-                    "STOP — HOLD CUT-LAST STRIPS FOR PHASE 5/6: Do NOT cut DB1, DB2, DM1 (Sh 4 244×43.8 cm strip & tails), S1-1..4 (Sh 1–3 blanks; max cut 53.4 cm on S1-2), or B1a until the carcass is assembled, squared, and wall-anchored!"
+                    "UNIFIED SEQUENTIAL 8-CUT ORDER (1→8, ZERO 244 cm strips; 1,140 ₪ ex-VAT for all 4 yard sheets + delivery, or 1,060 ₪ if DIYing Sheet 3, plus 1×4 mm back +100/+118 ₪): Sh 1 (kerf-indep. 52.0 rips → C1-1/2 & P1-1/2 FINISHED, max non-C1 100.0 cm); Sh 2 (kerf-indep. 52.0 rips → C2-1/2, C3, C4 & N1 FINISHED, max 146.6 cm); Sh 3 (→ D1 & D2 FINISHED + strips <=150.6 cm, OR optional DIY-from-0 sheet: max piece 83.5 cm, 1 crosscut @ 152.0 cm = 0 long rips!); Sh 4 (→ matched DR1-1/2 & DF1-1/2 FINISHED + strips <=143.6 cm); Sh 5 (2 optional cuts → B1b FINISHED + B1a blank, or 1-pc 189.6×99.6 back).",
+                    "VERIFY FINISHED PIECES & PRE-ASSEMBLY SHORT CUTS (<= 49.6 cm): Label all 16 finished pieces (save Sh 1 42.8×10 cm offcut for hinge test bore!). Cut N2-1/2 (476×70) & P2-1 (438×100) from Sh 2 2D (146.6×16.8 cm), P2-2/3 (438×100) from Sh 3 3B (43.8×26.4 cm), plus optional short crosscuts for DS1 (Sh 4 28 cm strips), DF2 (Sh 4 4E), and DS2 (Sh 3 25 cm strips) — leaving tails uncut for DB1/DB2!",
+                    "STOP — HOLD CUT-LAST STRIPS FOR PHASE 5/6: Do NOT cut DB1, DB2, DM1 (Sh 3 3D strips & Sh 3/4 tails), S1-1..4 (Sh 1–2 blanks; max cut 53.4 cm on S1-2), or B1a until the carcass is assembled, squared, and wall-anchored!"
                 ],
             },
             {
@@ -729,7 +730,7 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                 "title": "CUT LAST Drawer Parts, 500 mm Slides & Overlay Fronts",
                 "summary": "Measure each anchored bay, cut DB1/DB2/DM1 to exact running clearance, fit 500 mm slides (lower tier first), and attach DF1/DF2 with Ø4×25 screws.",
                 "steps": [
-                    "MEASURE & CUT LAST: Measure each drawer bay (front & back, both slide heights) and real ply t. Cut DB1/DB2 & DM1 width = W_bay_min − 26.5 − 2×t_measured (417.5 mm @ 16.0; 418.5 mm @ 15.6) and DM1 length = DS − 2×t_measured (~458 mm). On Sheet 4's 244×43.8 cm strip (4D), crosscut 4× 45.8 cm (DM1) & 2× 28.0 cm (DB1-3/4) FIRST, then short-trim each piece to measured width — ZERO long rips!",
+                    "MEASURE & CUT LAST: Measure each drawer bay (front & back, both slide heights) and real ply t. Cut DB1/DB2 & DM1 width = W_bay_min − 26.5 − 2×t_measured (417.5 mm @ 16.0; 418.5 mm @ 15.6) and DM1 length = DS − 2×t_measured (~458 mm). On Sheet 3's 3D strips (92.8×43.8 & 150.6×43.8 cm), crosscut 4× 45.8 cm (DM1) & 2× 28.0 cm (DB1-3/4) FIRST, then short-trim each piece to measured width — ZERO long rips!",
                     "Mount stationary 500 mm outer slide rails (lower tier first! use 150–300 mm bit extension) at z=0–1 mm front setback with Ø4×13–14 mm MAX screws, obeying your verified >=10 mm real-hole stagger on D1.",
                     "Assemble all 4 drawer boxes (glue + Ø4×35–40 screws w/ 2.5–2.8 mm pilots, keeping DS–DB screws OUTSIDE the slide band CL ± 25 mm!) with flush inset 16 mm DM1 bottoms. Mount inner drawer rails flush with box front using a rear hole <=475 mm from front. Test-fit ONE drawer first for crisp soft-close engagement!",
                     "Attach DF1 (370 H, flush at y=100) and DF2 (330 H, 3 mm shim above DF1) directly against DB sub-fronts using 4× Ø4×25 mm MAX washer-head screws/front (Ø2.5 mm pilot + depth stop — NEVER 30 mm!). Mount the 4 rounded wood pulls in the UPPER DF overhang above DB (DF1 center y=440, DF2 center y=773) w/ standard M4×22–25 mm bolts through 16 mm DF alone (alt: through DF+DB at y<=390/715 w/ M4×40–45). NO stick-on bumpers on toddler drawers!"
@@ -761,16 +762,16 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
         "meta": {
             "slug": "birch-toy-cabinet-v4",
             "title": "Birch Toy Cabinet v4 (Full-Size 200×100 cm, 500 mm Rails, 4-Sheet)",
-            "subtitle": "2000 × 1000 × 524 mm Carcass (542 mm Overall excl. Pulls) · 4×16 mm + 1×4 mm · Egoz Wood 32-Cut Plan",
+            "subtitle": "2000 × 1000 × 524 mm Carcass (542 mm Overall excl. Pulls) · 4×16 mm + 1×4 mm · Sequential 8-Cut Plan",
             "summary": (
-                "Pre-build audited v4 birch plywood cabinet built for your existing 500 × 13 mm drawer rails and "
-                "Egoz Wood's 32-cut panel-saw service (8 cuts/sheet × 4 + 100 ₪ delivery = 1,140 ₪ ex-VAT / 1,345 ₪ incl. "
-                "18% VAT, plus 1×4 mm back +100/+118 ₪): restores the full 200 × 100 cm target height & width on just "
-                "4 × 16 mm sheets (89.8% gross, 6.0 mm cut budget) with 17/46 critical 16 mm parts (18/48 incl. B1b) "
-                "arriving 100% FINISHED off the truck — all 8 carcass/divider panels, both matched 1191 mm doors, both "
-                "bottom drawer fronts, P1-1/2, P2-2/3, and N1 — and ZERO long rips left for home (max home cut 53.4 cm "
-                "on S1-2, <=49.2 cm elsewhere)! Features 4 split 16 mm drawers (CUT-LAST 417 mm nominal DB/DM1), mandatory "
-                "magnetic door locks, 4 CUT-LAST removable shelves (473×465 mm @ y=1091/1379 mm), and a fixed C4 penthouse bay."
+                "Pre-build audited v4 birch plywood cabinet built for your existing 500 × 13 mm drawer rails with the "
+                "Unified Carcass-First, Zero-244 cm Sequential 8-Cut Layout (8 cuts/sheet × 4 + delivery = 1,140 ₪ ex-VAT / "
+                "1,345 ₪ incl. VAT, or 1,060 ₪ ex-VAT if DIYing Sheet 3 from 0 at home, plus 1×4 mm back +100/+118 ₪): "
+                "restores the full 200 × 100 cm height & width on 4 × 16 mm sheets (89.8% gross, strict 6.0 mm kerf, "
+                "Y spare >= +21 mm) with ZERO 244 cm strips remaining (every non-C1 strip <= 150.6 cm) and 15/46 critical "
+                "16 mm parts (16/48 incl. B1b) arriving 100% FINISHED! Features 4 split 16 mm drawers (CUT-LAST 417 mm "
+                "nominal DB/DM1), matched 1191 mm doors w/ mandatory magnetic locks, 4 CUT-LAST removable shelves (473×465 mm), "
+                "and a fixed C4 penthouse bay."
             ),
             "units": "mm",
             "dimensions": {

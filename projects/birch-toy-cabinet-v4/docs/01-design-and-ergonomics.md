@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary & Locked Master Dimensions (v4)
 
-Built around the user's **existing `500 mm` × `13 mm/side` side-mount drawer rails** (4 pairs), version 4 delivers the **full `200 × 100 cm` cabinet footprint** on **4 sheets of `16 mm` birch plywood + 1 sheet of `4 mm` back plywood (5 sheets total)** with generous `6.0 mm` kerf+safety cut allowance and an **Egoz Wood 32-cut (`8 cuts/sheet` × 4) panel-saw + `100 ₪` delivery plan** that delivers **17 critical panels 100% finished** and leaves **zero long rips for home**:
+Built around the user's **existing `500 mm` × `13 mm/side` side-mount drawer rails** (4 pairs), version 4 delivers the **full `200 × 100 cm` cabinet footprint** on **4 sheets of `16 mm` birch plywood + 1 sheet of `4 mm` back plywood (5 sheets total)** with generous `6.0 mm` kerf+safety cut allowance and a **Unified Carcass-First, Zero-`244 cm` Sequential 8-Cut Layout** (`8 cuts/sheet` × 4 @ Egoz Wood + `100 ₪` delivery) that delivers **15 critical panels 100% finished** and leaves **zero `244 cm` strips** (`max non-C1 strip ≤ 150.6 cm`):
 
 1. **Full `2000 × 1000 mm` Size on 4 Sheets of `16 mm` Ply:** At `D_int = 520 mm`, **two `520 mm` carcass strips fit side-by-side** on `2440 × 1220 mm` sheets with `5 mm` factory-edge trim on all 4 edges (`520 + 6 + 520 = 1046 mm ≤ 1210 mm` usable, leaving a companion strip for wall nailers and plinth stretchers). Net 16 mm wood area is **`10.696 m²`** (`89.8%` gross / `90.9%` usable across 4 sheets).
 2. **Classic Kids'-Room / Living-Room Depth (`54.2 cm` excl. pulls):** Projects **10 cm less** into the room than 60 cm-rail versions, keeps upper shelves bright and accessible (`465 mm` deep), and trims drawer empty weight to **`9.05–9.88 kg`**.
@@ -26,7 +26,7 @@ Built around the user's **existing `500 mm` × `13 mm/side` side-mount drawer ra
 | **Carcass Box Depth (`D_carcass`)** | **524 mm** | 52.4 cm | 520 mm carcass sides + 4 mm surface-mounted 2-piece plywood back (`B1a` + `B1b`) |
 | **Overall Depth (`D_total`)** | **542 mm** *(excl. pulls)* | 54.2 cm | 524 mm carcass + 16 mm overlay fronts + 2 mm front setback/bumper clearance (pulls add `~22–26 mm` projection) |
 | **Plinth Dimensions (`H × W × D`)** | **100 × 1000 × 470 mm** | 10 × 100 × 47.0 cm | Separate leveled base; 50 mm front toe-kick recess from carcass (68 mm behind fronts) |
-| **Sheet Material (Body & Drawers)** | **16 mm Birch Ply** | 1.6 cm | **4 sheets** of `2440 × 1220 mm` (`10.696 m²`, `89.8%` gross / `90.9%` usable; **`6.0 mm` allowance on ALL cuts** + `5 mm` edge trim; **Egoz Wood 32-cut plan**: `8 cuts/sheet` × 4 @ `80 ₪/sheet` + `100 ₪` delivery → **17 parts finished**, `0` long rips at home!) |
+| **Sheet Material (Body & Drawers)** | **16 mm Birch Ply** | 1.6 cm | **4 sheets** of `2440 × 1220 mm` (`10.696 m²`, `89.8%` gross / `90.9%` usable; **`6.0 mm` allowance on ALL cuts**, `≥+12 mm` X / `≥+21 mm` Y spare on all 4 sheets; **Unified Carcass-First 32-cut plan**: `8` sequential cuts/sheet @ `80 ₪/sheet` + `100 ₪` delivery → **15 parts finished**, **0 `244 cm` strips**, `max non-C1 = 150.6 cm`!) |
 | **Sheet Material (Back Panel)** | **4 mm Birch Ply** | 0.4 cm | **1 sheet** of `2440 × 1220 mm`, split horizontally at `C3` top face (`y = 813 mm`) into **`B1a = 711 × 996 mm`** + **`B1b = 1185 × 996 mm`** (**2 cuts**; with delivery, 1-piece `1896 × 996 mm` also works), backed by 16 mm anti-tip wall nailers (`N1`, `N2`) |
 | **Total Wooden Parts** | **48 parts** | — | 46 parts in 16 mm birch ply + 2 parts (`B1a`, `B1b`) in 4 mm ply (21 unique part codes) |
 
@@ -244,11 +244,12 @@ Each `496 mm` drawer front overhangs its `449 mm` nominal drawer box (`417 + 32`
 
 **Part Count Audit (v4):** `15 (A) + 5 (B) + 6 (C) + 20 (D)` = **46 parts in 16 mm birch ply** (`10.696 m²`) + `2 (E)` = **48 total wooden parts** (`21` unique part codes).
 
-### 6.1 Egoz Wood 32-Cut Panel-Saw & Delivery Summary (`8 Cuts/Sheet` × 4 + `100 ₪` Delivery)
-With Egoz Wood's **`80 ₪ / sheet` cutting service (up to 8 straight panel-saw cuts per sheet)** and **`100 ₪` flat delivery**, all long rips and critical structural dimensions happen on their industrial panel saw (strict `6.0 mm` kerf verified; kerf-independent `52.0 cm` direct rips on Sheet 1):
-- **17 / 46 `16 mm` parts arrive 100% FINISHED off the truck:** **ALL 8 carcass panels** (`C1-1/2`, `C2-1/2`, `C3`, `C4`, `D1`, `D2`, dead-on `520 mm` depth), **BOTH matched-grain doors** (`DR1-1/2`), **BOTH bottom drawer fronts** (`DF1-1/2`), plinth rails (`P1-1/2`, `P2-2/3`), and top wall nailer (`N1`).
-- **ZERO `244 cm` long rips left for home:** The remaining **29 `16 mm` parts** (`16` of which are **Cut-Last** parts that *should* be trimmed after carcass assembly anyway!) arrive as pre-ripped strips needing only **short home cuts (`≤ 53.4 cm` on `S1-2`, `≤ 49.2 cm` on all other strips)** — exact 32-cut order table and cost summary in `03-cutlist-and-nesting.md` and `sheet-layouts.svg`.
-- **`4 mm` Back Sheet (Sheet 5):** Keeps our verified 2-piece `B1a (711 × 996)` + `B1b (1185 × 996)` (2 cuts — or optionally kept as a single `1896 × 996 mm` piece since delivery eliminates trunk limits).
+### 6.1 Unified Carcass-First Zero-`244 cm` Sequential 8-Cut Summary (`8 Cuts/Sheet` × 4 + `100 ₪` Delivery)
+With Egoz Wood's **`80 ₪ / sheet` cutting service (up to 8 sequential straight panel-saw cuts `1..8` per sheet)** and **`100 ₪` flat delivery**, the v4 nesting cleanly separates carcass/plinth/nailers/shelves (Sheets 1–2) from dividers/upper drawers (Sheet 3) and doors/fronts/bottom drawers (Sheet 4) at strict **`6.0 mm` kerf** (`Y spare ≥ +21 mm` on every sheet; kerf-independent `52.0 cm` direct rips on Sheets 1 & 2):
+- **15 / 46 `16 mm` parts arrive 100% FINISHED off the truck:** **ALL 8 structural carcass panels** (`C1-1/2`, `C2-1/2`, `C3`, `C4`, `D1`, `D2`, dead-on `520 mm` depth), **BOTH matched-grain doors** (`DR1-1/2`), **BOTH bottom drawer fronts** (`DF1-1/2`), plinth rails (`P1-1/2`), and top wall nailer (`N1`).
+- **ZERO `244 cm` strips left over (`max non-C1 strip ≤ 150.6 cm`):** Every remaining blank is broken down to manageable length (`100.0 cm` Sh 1, `146.6 cm` Sh 2, `150.6 cm` Sh 3, `143.6 cm` Sh 4) for short home finish cuts and Cut-Last parts (`DB1/2`, `DM1`, `S1`) — exact numbered `1..8` cut sequences and cost tables in `03-cutlist-and-nesting.md` and `sheet-layouts.svg`.
+- **Optional DIY-from-0 Sheet 3 Workflow (Saves `80 ₪`):** Every piece on Sheet 3 (`D1`, `D2`, `P2-2/3`, `DS2×4`, `DB2×4`, `DM1×4`, `DB1-3/4`) is **`≤ 83.5 cm` long** — a single `122 cm` home crosscut at `152.0 cm` splits Sheet 3 cleanly with **zero `244 cm` rips at home**, letting you cut `D1`, `D2`, `P2-2/3`, and `DS2×4` right away while dropping yard cutting+wood+delivery from `1,140 ₪` → **`1,060 ₪` ex-VAT**!
+- **`4 mm` Back Sheet (Sheet 5):** Keeps our verified 2-piece `B1a (711 × 996)` + `B1b (1185 × 996)` (2 sequential cuts — or optionally kept as a single `1896 × 996 mm` piece since delivery eliminates trunk limits).
 
 ---
 
@@ -268,7 +269,7 @@ Because v4 uses `D_int = 520 mm`, `DS = 490 mm`, and `20 mm` bottom / `54–77 m
 
 | Snapshot | Outer `H × W × D_carc` (`D_int`) | Rails | Drawers | Remov. `S1` | Sheet Stock (`16 mm + 4 mm`) | Wood Cost (incl. 18% VAT) | Best For |
 |---|---|---|---|---|---|---:|---|
-| **v4 (Default)** | **`2000 × 1000 × 524`** (`520`) | **500 × 13 mm** *(owned)* | **4 split** (`280/250`) | **4** (`278/272/253 mm` cubbies) | **4 + 1 = 5 sheets** (`2440×1220`, `6 mm` cut allowance + `5 mm` trim, Egoz Wood 32-cut plan + delivery) | **`968 ₪`** | **Best overall match:** full `200 × 100 cm` size, lowest wood cost (`4+1` sheets), 17 parts finished off truck, `0` long home rips, `500 mm` rails! |
+| **v4 (Default)** | **`2000 × 1000 × 524`** (`520`) | **500 × 13 mm** *(owned)* | **4 split** (`280/250`) | **4** (`278/272/253 mm` cubbies) | **4 + 1 = 5 sheets** (`2440×1220`, `6 mm` cut allowance, sequential 8-cut zero-`244 cm` plan + delivery) | **`968 ₪`** | **Best overall match:** full `200 × 100 cm` size, lowest wood cost (`4+1` sheets), 15 parts finished off truck, `0` `244 cm` strips (`≤150.6 cm`), `500 mm` rails! |
 | **v3** | `1900 × 900 × 609` (`605`) | 600 mm | 4 split (`220/200`) | 4 (`268 mm` cubbies) | 4 + 1 = 5 sheets (`2440×1220`, `0 mm` width trim) | `968 ₪` | Compact 4-sheet build if rails were 600 mm. |
 | **v2** | `2000 × 1000 × 624` (`620`) | 600 mm | 4 split (`280/250`) | **6** (`197 mm` cubbies) | 5 + 1 = 6 sheets (`2400×1200`, `5 mm` trim) | `1,180 ₪` | Full 2×1 m + extra 10 cm depth & 6 shelves if rails were 600 mm. |
 | **v1** | `2000 × 1000 × 624` (`620`) | 600 mm | **6 split** (`240/220/180`) | 4 (`226 mm` cubbies) | 5 + 1 = 6 sheets (`2400×1200`, `5 mm` trim) | `1,180 ₪` | 6 categorized toddler drawers if 6 pairs of 600 mm rails were owned. |

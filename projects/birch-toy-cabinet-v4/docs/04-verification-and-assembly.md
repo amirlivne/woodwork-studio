@@ -1,7 +1,7 @@
 # 04 — Independent Verification Report & Workshop Assembly Guide (v4 — 500 mm Rails, Full 200 × 100 cm on 4 Sheets, 6 mm Cut Budget)
 
 > **Audit Status:** **ALL PRE-BUILD AUDIT FIXES APPLIED (`#135` build-audit + `#136` geo-audit + `#137` / `#139` locked decisions)**  
-> **Variant:** **v4 Recommended Build (`500 mm × 13 mm/side` Existing Rails)** — **Full `2000 × 1000 × 524 mm` Carcass (`542 mm` Overall, excluding pulls)** on **ONLY `4 × 16 mm` sheets + `1 × 4 mm` back sheet = 5 sheets total** (`2440 × 1220 mm` birch plywood; Egoz Wood **`4 × 16 mm` + `32` panel-saw cuts (`8/sheet`) + delivery = `1,140 ₪` ex-VAT / `1,345 ₪` incl. 18% VAT** [or `1,270 ₪` if cutting/delivery quoted incl. VAT] + `1 × 4 mm` back `+100 / +118 ₪`), WITH **`6.0 mm` per cut (`3 mm` blade + `3 mm` safety)** on direct square factory edges (`edge_trim = 0`, with `+6..68 mm` spare — fits a free `5 mm` 2-edge squaring shave `2435 × 1215`!), **17 critical parts arriving 100% finished off the truck**, **ZERO long rips left for home**, and **`0 ₪` for new slides!** *(v1, v2, and v3 snapshots preserved 100% untouched)*  
+> **Variant:** **v4 Recommended Build (`500 mm × 13 mm/side` Existing Rails)** — **Full `2000 × 1000 × 524 mm` Carcass (`542 mm` Overall, excluding pulls)** on **ONLY `4 × 16 mm` sheets + `1 × 4 mm` back sheet = 5 sheets total** (`2440 × 1220 mm` birch plywood; **Unified Carcass-First, Zero-`244 cm` Sequential 8-Cut Layout**: Egoz Wood `4 × 16 mm` + `32` cuts + delivery = **`1,140 ₪` ex-VAT / `1,345 ₪` incl. 18% VAT**, OR `3` yard sheets + DIY Sheet 3 = **`1,060 ₪` ex-VAT / `1,251 ₪` incl. VAT** saving `80 ₪`, + `1 × 4 mm` back `+100 / +118 ₪`), WITH **`6.0 mm` per cut (`3 mm` blade + `3 mm` safety)** on direct square edges (`edge_trim = 0`, `Y spare ≥ +21 mm` on every sheet!), **15 / 46 `16 mm` parts (+ `B1b`) arriving 100% finished**, **ZERO `244 cm` strips left over (`max non-C1 ≤ 150.6 cm`)**, and **`0 ₪` for new slides!** *(v1, v2, and v3 snapshots preserved 100% untouched)*  
 > **Layout:** **4 Deep Split Drawers** (`2 cols × 2 tiers`, nominal `449 × 490 mm` outer / **`417 × 458 mm` inner — CUT `DB1`/`DB2`/`DM1` LAST after measuring assembled carcass!**) + **2 Matched-Grain `1191 × 496 mm` Full-Overlay Doors** (w/ **required** magnetic child locks) + **Fixed `C4` Penthouse (`968 × 320 mm`)** + **4 Removable Upper Shelves (nominal `S1 = 473 × 465 mm` — BUY PINS FIRST & CUT LAST!)** on `Ø5 mm` anti-tip locking pins (`y = 1091 / 1379 mm` default 32 mm grid) + **2-Piece Split `4 mm` Back (`B1a` + `B1b`, seam at `C3` top `y = 813 mm`)**  
 > **Audited Deliverables:** [`01-design-and-ergonomics.md`](./01-design-and-ergonomics.md) | [`02-hardware-and-mechanisms.md`](./02-hardware-and-mechanisms.md) | [`03-cutlist-and-nesting.md`](./03-cutlist-and-nesting.md) | [`optimize_cutlist.py`](./optimize_cutlist.py) | [`cabinet-elevation.svg`](./cabinet-elevation.svg) | [`sheet-layouts.svg`](./sheet-layouts.svg)
 
@@ -9,7 +9,7 @@
 
 ## Part A — Independent Verification Checklist & Audit Results
 
-All dimensional math, part tables, `2440 × 1220 mm` sheet bounds (`edge_trim = 0` direct square-edge panel-saw cuts, with `+6..68 mm` spare fitting a free `5 mm` 2-edge squaring shave `2435 × 1215`), **`6.0 mm` per cut (`3 mm` saw blade + `3 mm` safety allowance)** across both Egoz Wood panel-saw cuts and home crosscuts, the **32-cut (`8 cuts/sheet` × 4) Egoz Wood panel-saw plan** (+ 2 optional cuts on Sheet 5), real-ply (`15.5–15.8 mm`) fit tolerances, structural deflections, hardware capacities, SVG diagrams, and 3D `project.json` geometry/kinematics are synchronized across all v4 files.
+All dimensional math, part tables, `2440 × 1220 mm` sheet bounds (`edge_trim = 0` direct square-edge cuts with `X spare ≥ +12 mm` and `Y spare ≥ +21 mm` on every sheet — comfortably passing even a `5 mm` 2-edge or 4-edge trim!), **`6.0 mm` per cut (`3 mm` saw blade + `3 mm` safety allowance)**, the **Unified Carcass-First, Zero-`244 cm` Sequential 8-Cut Layout (`1 → 8` × 4 + `1 → 2` on Sheet 5)**, real-ply (`15.5–15.8 mm`) fit tolerances, structural deflections, hardware capacities, SVG diagrams, and 3D `project.json` geometry/kinematics are synchronized across all v4 files.
 
 ### 1. Cross-Document Consistency & Snapshot Preservation Audit
 
@@ -17,11 +17,11 @@ All dimensional math, part tables, `2440 × 1220 mm` sheet bounds (`edge_trim = 
 | :--- | :--- | :--- | :---: |
 | **Outer Dimensions (`H × W × D`)** | **`2000 × 1000 × 524 mm`** carcass (**`542 mm`** overall w/ `16 mm` fronts + `2 mm` bumpers, **excluding pulls**) | `01`, `02`, `03`, `.py`, SVGs, `project.json` | **PASS** |
 | **Internal Carcass Depth (`D_int`)** | **`520 mm`** unobstructed (**`30–32 mm`** rear clearance behind `490 mm` drawer boxes — fits ALL standard `500 mm` rail families!) | `01`, `02`, `03`, `.py`, SVGs, `project.json` | **PASS** |
-| **Sheet Stock, Cut Budget & Cost** | **`2440 × 1220 mm`** birch ply: **4 × `16 mm`** (`180 ₪` ea) + **4 × `8` Egoz Wood cuts** (`80 ₪/sheet`) + **delivery** (`100 ₪`) = **`1,140 ₪` ex-VAT / `1,345 ₪` incl. 18% VAT** *(or `1,270 ₪` if cutting/delivery incl. VAT)* + **1 × `4 mm` back** (`+100 / +118 ₪`); **`6.0 mm` per cut (`3 mm` blade + `3 mm` safety)** on direct square edges (`edge_trim = 0`; `+6..68 mm` spare passes a free `5 mm` 2-edge shave `2435 × 1215`!) | `01`, `02`, `03`, `.py`, `project.json` | **PASS** |
+| **Sheet Stock, Cut Budget & Cost** | **`2440 × 1220 mm`** birch ply: **4 × `16 mm`** (`180 ₪` ea) + **4 × `8` cuts** (`80 ₪/sheet`) + **delivery** (`100 ₪`) = **`1,140 ₪` ex-VAT / `1,345 ₪` incl. 18% VAT** *(OR **3 yard sheets + DIY Sheet 3** = **`1,060 ₪` ex-VAT / `1,251 ₪` incl. VAT**, saving `80 ₪`!)* + **1 × `4 mm` back** (`+100 / +118 ₪`); **`6.0 mm` per cut (`3 mm` blade + `3 mm` safety)**, `X spare ≥ +12 mm`, **`Y spare ≥ +21 mm`** | `01`, `02`, `03`, `.py`, `project.json` | **PASS** |
 | **Back Panel (`B1a` + `B1b`)** | 2-piece horizontal split `4 mm` plywood meeting at **`C3` top face (`y = 813 mm`)**: **`B1a = 711 × 996 mm`** (`y = 102..813`, cut to measured `C3_top − 102`, fastened into `C3` center `y ≈ 805` w/ full `16 mm` bearing) + **`B1b = 1185 × 996 mm`** (`y = 813..1998`, fastened into `N2` at `y ≈ 845` + `D2`); `711 + 1185 = 1896 mm` *(with truck delivery, keeping a single `1896 × 996 mm` back panel is also fine if preferred!)* | `01`, `02`, `03`, `.py`, SVGs, `project.json` | **PASS** |
 | **Bay Count & Widths** | 2 equal **`476 mm`** nominal bays (`16 + 476 + 16 + 476 + 16 = 1000 mm`; `~476.2 mm` at `t = 15.6 mm`); `968 mm` full-width penthouse bay | `01`, `02`, `03`, `.py`, SVGs, `project.json` | **PASS** |
 | **Complete Bill of Parts Match** | **21 unique part codes / 48 total wooden parts** (`46 × 16 mm` + `2 × 4 mm`) — 100% exact qty, thickness, nominal `L × W`, and grain match | `01` == `03` == `.py` == `project.json` | **PASS** |
-| **Egoz Wood 32-Cut Panel-Saw Plan (`8/sheet` × 4)** | **32 straight guillotine cuts** on `4 × 16 mm` sheets (`8+8+8+8`, 100% kerf-independent `52.0 cm` direct rips on Sh 1–4) + **2 cuts** on `4 mm` Sh 5; **0 part intersections**, `≥6.0 mm` kerf; **17 / 46 parts arrive 100% FINISHED** (all 8 carcass panels, both doors `DR1`, both `DF1` fronts, `P1-1/2`, `P2-2/3`, `N1`); **0 long rips left for home** (max home cut **`53.4 cm`** on `S1-2` / `49.2 cm` on all other pre-ripped strips!) | `01`, `03`, `.py`, `sheet-layouts.svg`, `project.json` | **PASS** |
+| **Unified Carcass-First Zero-`244 cm` Sequential 8-Cut Layout** | **32 strict sequential guillotine cuts (`1 → 8` × 4)** on `16 mm` + **2 cuts (`1 → 2`)** on `4 mm` Sh 5; **0 part intersections**, `≥6.0 mm` kerf; kerf-independent `52.0 cm` direct rips on **both Sh 1 & Sh 2**; **15 / 46 `16 mm` parts (+ `B1b`) arrive 100% FINISHED** (all 8 carcass panels, both doors `DR1`, both `DF1` fronts, `P1-1/2`, `N1`); **ZERO `244 cm` strips (`max non-C1 = 150.6 cm`)**; **Sheet 3** is ideal optional DIY-from-0 sheet (max piece `83.5 cm`, 1 crosscut @ `152.0 cm`, zero long rips!) | `01`, `03`, `.py`, `sheet-layouts.svg`, `project.json` | **PASS** |
 | **v1, v2 & v3 Preservation** | All 3 earlier snapshots (`birch-cabinet-plan{,-v2,-v3}/` & `projects/birch-toy-cabinet{,-v2,-v3}/`) verified **100% untouched** | `git status` + byte-for-byte check | **PASS** |
 
 ### 2. Dimensional, Tolerance & Hardware Math Audit (Including Real `15.5–15.8 mm` Birch Ply)
@@ -40,21 +40,21 @@ All dimensional math, part tables, `2440 × 1220 mm` sheet bounds (`edge_trim = 
 | **Door Weight & 35 mm Cup Hinges** | `DR1 = 1191 × 496 mm = 0.5907 m²` → **`6.62 kg`** bare (`~6.9 kg` w/ hardware) → **3 hinges/door (6 total)** (`110°`, `0 mm` crank, `0 mm` plate, `TB = 3 mm` → `14 mm` overlay; **`≥30 mm` side-wall clearance** for `110°` open swing). **Cup depth from bought hinge datasheet** (note Blum Clip Top `71T3550` = **`13.0 mm`**; prefer `11.0–12.0 mm` cup depth keeping **`≥3.0 mm` remaining cover** in measured `15.5–15.8 mm` ply!). Mount Euro-screw plates w/ **`Ø6.3 × 13 mm` Euro screws** (`Ø5 mm` pilots **`≤11 mm` total incl. tip/spur**), OR use **`Ø4 × 13 mm` screws** (`Ø2.5 mm` pilots `≤11 mm`) in standard retail slotted plates. | **PASS** |
 | **Removable Shelves (`S1`) — BUY PINS FIRST & CUT LAST** | Nominal **`S1 = 473 × 465 mm`** (`W_bay − 3 mm` for spoon/underside-peg locking pins, or `−4..6 mm` per spec for wrap-around clip pins!). **Default shelf bottoms strictly on 32 mm grid: `y = 1091 & 1379 mm`** (`278 / 272 / 253 mm` cubbies). Hinges at `y = 907, 1580, 1898` (`807, 1480, 1798` from `C1` bottom); 18 pin holes span `y = 963..1507` (**`C1`: `863..1407` from `C1` bottom; `D2`: `150..694` from `D2` bottom**) with staggered `z` columns on `D2` (`60/430` vs `92/450 mm`) and total hole depth **`≤10 mm` incl. brad spur** → **zero clash, zero blow-through**! | **PASS** |
 
-### 3. Cutlist (`2440 × 1220 mm`), `6.0 mm` Per Cut, Egoz Wood 32-Cut Panel-Saw Plan, SVG & 3D Verification
+### 3. Cutlist (`2440 × 1220 mm`), `6.0 mm` Per Cut, Unified Carcass-First Zero-`244 cm` Sequential 8-Cut Plan, SVG & 3D Verification
 
-> **Explicit Cut Allowance Rule:** Every cut in this nesting — **both Egoz Wood's 32 panel-saw cuts AND every short home crosscut** — budgets **`6.0 mm` per cut (`3 mm` saw blade + `3 mm` safety allowance)** on direct square factory edges (`edge_trim = 0`, `0` trim cuts burned from the 8-cut quota), while leaving **`+6..68 mm` spare** on every sheet (Sh 1 `X≤2379, Y≤1152`; Sh 2 `X≤2425, Y≤1182`; Sh 3 `X≤2421, Y≤1214`; Sh 4 `X≤2422, Y≤1199`; Sh 5 `X≤1902, Y≤996`) so even a free `5 mm` squaring shave on `x=0`/`y=0` (`2435 × 1215`) still passes on all 5 sheets!
+> **Explicit Cut Allowance & Sequential Guillotine Rule:** Every cut — **all 32 + 2 sequential cuts (`1 → 8` on Sheets 1–4, `1 → 2` on Sheet 5) AND every short home cut** — budgets **`6.0 mm` per cut (`3 mm` saw blade + `3 mm` safety)** on direct square factory edges (`edge_trim = 0`), with **`X spare ≥ +12 mm` and `Y spare ≥ +21 mm`** on every single sheet! Every cut `1 → 8` splits one existing piece edge-to-edge in strict execution order, leaving **ZERO `244 cm` strips** (`max non-C1 leaf ≤ 150.6 cm`)!
 
-| Sheet | Stock (`2440×1220`) | Parts | Egoz Wood Cuts (`6 mm` Kerf) | Finished Off Truck | Home Strips (`≤53.4 cm` Cuts) | Min Pairwise Gap | Gross / Usable Util. | Status |
-| :---: | :---: | :---: | :---: | :--- | :--- | :---: | :---: | :---: |
-| **Sheet 1** | 16 mm | 6 pcs | **8 cuts** (`0` hits) | **`C1-1`, `C1-2`, `P1-1`, `P1-2`** (`4`) | `S1-1` (`465` strip), `S1-2` (`534×520`) | `6 mm` | `87.9%` / `89.0%` | **PASS** |
-| **Sheet 2** | 16 mm | 13 pcs | **8 cuts** (`0` hits) | **`C2-1`, `C2-2`, `DF1-1`, `DF1-2`** (`4`) | `S1-3` blank, `280` `DS1`/`DB1-1`, `330` `DF2`/`DB1-2` | `6 mm` | `90.8%` / `91.9%` | **PASS** |
-| **Sheet 3** | 16 mm | 9 pcs | **8 cuts** (`0` hits) | **`C3`, `C4`, `DR1-1`, `DR1-2`, `N1`** (`5`) | `S1-4` blank, `80` `N2-1/2`, `106` `P2-1` | `6 mm` | `87.2%` / `88.3%` | **PASS** |
-| **Sheet 4** | 16 mm | 18 pcs | **8 cuts** (`0` hits) | **`D1`, `D2`, `P2-2`, `P2-3`** (`4`) | `250` `DS2`/`DB2-4`, `250` `DB2-1/2`, `DB2-3`, `438` `DM1`/`DB1-3/4` | `6 mm` | `93.4%` / `94.6%` | **PASS** |
-| **Sheet 5** | 4 mm | 2 pcs (`B1a`/`B1b`) | **2 cuts** (`0` hits) | **`B1b`** (`1185×996`) *(or keep `1896×996` whole!)* | `B1a` (`1249×996`, Cut-Last `C3_top − 102`) | `≥ 6 mm` | `63.4%` / `64.2%` | **PASS** |
-| **TOTAL** | **4×16 + 1×4** | **48 pcs** | **32 + 2 cuts** | **17 / 46 `16 mm` + `B1b` FINISHED** | **0 long rips at home!** | **≥ 6 mm** | **`89.8%` / `90.9%` (`10.70 m²`, 16 mm)** | **PASS** |
+| Sheet | Stock (`2440×1220`) | Parts | Sequential Cuts (`6 mm` Kerf) | Finished Off Saw | Max Non-`C1` Strip (0× `244 cm`!) | Spare (`X / Y`) | Gross Util. | Status |
+| :---: | :---: | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
+| **Sheet 1** | 16 mm | 6 pcs | **8 seq (`1..8`)** | **`C1-1`, `C1-2`, `P1-1`, `P1-2`** (`4`) | **`100.0 cm`** | `+61 / +68 mm` | `87.9%` | **PASS** |
+| **Sheet 2** | 16 mm | 10 pcs | **8 seq (`1..8`)** | **`C2-1`, `C2-2`, `C3`, `C4`, `N1`** (`5`) | **`146.6 cm`** | `+19 / +68 mm` | `88.7%` | **PASS** |
+| **Sheet 3** | 16 mm | 18 pcs | **8 seq (`1..8`)** *(or DIY!)* | **`D1`, `D2`** (`2`) | **`150.6 cm`** | `+12 / +21 mm` | `93.4%` | **PASS** |
+| **Sheet 4** | 16 mm | 12 pcs | **8 seq (`1..8`)** | **`DR1-1`, `DR1-2`, `DF1-1`, `DF1-2`** (`4`) | **`143.6 cm`** | `+15 / +62 mm` | `89.3%` | **PASS** |
+| **Sheet 5** | 4 mm | 2 pcs (`B1a`/`B1b`) | **2 seq (`1..2`)** | **`B1b`** (`1185×996`) *(or whole `1896×996`!)* | **`124.9 cm`** | `+538 / +224 mm` | `63.4%` | **PASS** |
+| **TOTAL** | **4×16 + 1×4** | **48 pcs** | **32 + 2 seq cuts** | **15 / 46 `16 mm` + `B1b` FINISHED** | **`≤ 150.6 cm`** | **`≥ +12 / +21 mm`** | **`89.8%` (`10.70 m²`, 16 mm)** | **PASS** |
 
 - **`cabinet-elevation.svg` (`1280 × 780`):** Valid XML, **0 OOB, 0 text overlaps**, explicit human-readable part names, default `S1` shelves at `y = 1091 / 1379 mm`, split `4 mm` back at `C3` top face (`B1a 711` + `B1b 1185 × 996 mm`), door pulls at `y = 1250–1378 mm`, `500 mm` rails + `30–32 mm` rear gap clearly dimensioned.
-- **`sheet-layouts.svg` (`1433 × 1335`):** Valid XML, **0 OOB, 0 text overlaps, 0 rect overflows**, `2440 × 1220 mm` sheets (`edge_trim = 0`, `6.0 mm` kerf corridors), explicit human-readable piece names, and all **32 + 2 bold dashed amber Egoz Wood panel-saw cut lines (`Cut 1..8` on Sheets 1–4, `Cut 1..2` on Sheet 5)** cleanly labeled.
+- **`sheet-layouts.svg` (`1433 × 1335`):** Valid XML, **0 OOB, 0 text overlaps, 0 rect overflows**, `2440 × 1220 mm` sheets (`edge_trim = 0`, `6.0 mm` kerf corridors), explicit human-readable piece names, and all **34 circled sequential cut badges `(1)`–`(8)` (`(1)`–`(2)` on Sheet 5)** cleanly placed along their dashed amber cut lines.
 - **3D Model (`projects/birch-toy-cabinet-v4/project.json`):** 88 total parts (`48` wood + `40` hardware — 8 stick-on drawer bumpers removed; 4 press-in door bumpers strictly on the **latch** corners on `C2` top `x = 480/520, y = 1988` & `C3` front edge `x = 480/520, y = 809`, zero bumpers on hinge stile `C1`; drawer pulls centered cleanly in the upper `DF` overhang above `DB` at `y = 440` & `773 mm`; `B1a` `y = 102..813` & `B1b` `y = 813..1998`, `S1 = 473 × 465` at `y = 1091 / 1379`, `DB1`/`DB2`/`DM1` `417 mm` nominal, `DB` flush against `DF`), **0 closed-state 3D collisions**, **0 door swing clips** (`0..110°`), **0 drawer slide clips** (`0..490 mm`), plus verified `roughCuts`, `transportSummary`, and `transportChunks` on all 5 sheets.
 
 ### 4. Structural & 3-Year-Old Safety Audit
@@ -76,62 +76,63 @@ All dimensional math, part tables, `2440 × 1220 mm` sheet bounds (`edge_trim = 
    - **Buy:** `4 × 16 mm` birch ply (`2440 × 1220 mm`) + `4 × 8` Egoz Wood panel-saw cuts + delivery (**`1,140 ₪` ex-VAT / `1,345 ₪` incl. 18% VAT**, or `1,270 ₪` if cutting/delivery quoted incl. VAT) + `1 × 4 mm` birch back (`+100 / +118 ₪`), `6×` 35 mm 110° soft-close cup hinges + `0 mm` plates (**Euro-screw plates + `12× Ø6.3 × 13 mm` Euro screws**, OR standard retail slotted plates + `12× Ø4 × 13 mm` wood screws), `20-pack` `Ø5 mm` anti-tip locking shelf pins (`16` used — measure their side clearance before cutting `S1`!), **`2×` hidden magnetic child door locks (REQUIRED)**, `4×` rounded kid pulls (**`M4 × 22–25 mm` bolts** in upper `DF` overhang, or `M4 × 40–45 mm` if through-bolting `DF+DB` at `y ≤ 390 / 715`) + `2×` adult door pulls (`M4 × 22–25 mm`), `2–4×` press-in `2 mm` latch-edge door bumpers (`2× Ø6–8` top on `C2` + optional `2× Ø5` bottom on `C3`; NO stick-on drawer bumpers, NO bumpers on hinge stile `C1`!), `4×` wall anchors (**`Ø6 × 100 mm` min** masonry / `110–120 mm` w/ plaster or spacer + `Fischer DuoPower 8×65` + `M6` fender washers) + `2×` hidden top L-brackets, conditional `4×` add-on drawer dampers if existing rails lack soft-close.
    - **Already Owned / Skipped:** 4 pairs `500 mm × 13 mm` rails (`0 ₪`), wood screws (`7 × 50 mm` Confirmat w/ stepped bit OR `Ø4.5 × 50` w/ `5 mm` clearance + `3 × 45` pilot; `Ø4 × 35–40` drawer boxes; **`Ø4 × 25 mm` washer-head for `DF*` fronts**; **`Ø4 × 13–14 mm` STRICT MAX 14 mm for slides**; `Ø3.5 × 20` or `18 ga × 20` staples for back), PVA wood glue, `Ø35 mm` low-spur (`≤0.8 mm`) carbide hinge bit, `Ø5 mm` brad-point bit w/ depth collar. *(Lacquer & edge banding skipped — sand all raw edges to R2–3 mm!)*
 
-### Phase 1 — Egoz Wood 32-Cut Panel-Saw Order (`8 Cuts/Sheet`) & Short Home Cuts (`≤ 53.4 cm`)
-Refer to [`03-cutlist-and-nesting.md`](./03-cutlist-and-nesting.md) and [`sheet-layouts.svg`](./sheet-layouts.svg) (amber dashed `Cut 1..8` lines). **Budget `6.0 mm` per cut (`3 mm` blade + `3 mm` safety)** on ALL cuts. Because Egoz Wood delivers for `100 ₪` and performs **8 straight cuts per `16 mm` sheet (`80 ₪/sheet`)**, **ALL 8 carcass panels (`C1–C4`, `D1–D2`), BOTH matched doors (`DR1`), BOTH bottom drawer fronts (`DF1`), `P1-1/2`, `P2-2/3`, and `N1` arrive 100% FINISHED off the truck** — leaving **ZERO long rips for home**!
+### Phase 1 — Unified Carcass-First Sequential 8-Cut Breakdown (`Zero 244 cm Strips!`) & Short Home Cuts
+Refer to [`03-cutlist-and-nesting.md`](./03-cutlist-and-nesting.md) and [`sheet-layouts.svg`](./sheet-layouts.svg) (circled sequential `(1)`–`(8)` amber cut lines). **Budget `6.0 mm` per cut (`3 mm` blade + `3 mm` safety)** on ALL cuts. Every cut `1 → 8` runs in strict guillotine execution order, leaving **ZERO `244 cm` strips** (`max non-C1 strip = 150.6 cm`, `Y spare ≥ +21 mm`), while finishing **ALL 8 carcass panels (`C1–C4`, `D1–D2`), BOTH doors (`DR1`), BOTH `DF1` fronts, `P1-1/2`, and `N1` (`15 / 46` `16 mm` parts + `B1b`)** cleanly!
+> **Optional DIY-from-0 Sheet 3 Tip (Saves `80 ₪`!):** Because **Sheet 3** has **every piece `≤ 83.5 cm` long**, you can either have Egoz Wood cut all 4 sheets (`1,140 ₪` ex-VAT) **OR** order Sheets 1, 2 & 4 cut at Egoz Wood (`1,060 ₪` ex-VAT) and cut **Sheet 3 from scratch at home** — a single `122 cm` crosscut at `X = 152.0 cm` splits Sheet 3 into `152 × 122` & `91.6 × 122 cm` (**zero `244 cm` rips at home!**) so you can start cutting `D1`, `D2`, `P2-2/3`, and `DS2×4` right away!
 
-#### Step 1A — Egoz Wood 32-Cut Panel-Saw Order Checklist (`2440 × 1220 mm`, `6.0 mm` Kerf Safe)
-- [ ] **Sheet 1 (`16 mm`, 8 cuts — 100% kerf-independent `52.0 cm` direct rips!):**
-  1. RIP **`52.0 cm`** → `Strip A` (`2440×520`).
-  2. RIP **`52.0 cm`** → `Strip B` (`2440×520`) + `Strip C` (`2440×168`).
-  3. CROSSCUT `Strip A` @ **`190.0 cm`** → **`C1-1` (`1900×520` FINISHED)** + `S1-1` blank (`534×520`).
-  4. CROSSCUT `Strip B` @ **`190.0 cm`** → **`C1-2` (`1900×520` FINISHED)** + `S1-2` Cut-Last blank (`534×520`).
-  5. RIP `Strip C` @ **`10.0 cm`** → `Strip P1` (`2440×100`).
-  6. CROSSCUT `Strip P1` @ **`100.0 cm`** → **`P1-1` (`1000×100` FINISHED)**.
-  7. CROSSCUT remainder @ **`100.0 cm`** → **`P1-2` (`1000×100` FINISHED)** + `428×100` hinge test scrap.
-  8. RIP `S1-1` blank @ **`46.5 cm`** → `S1-1` Cut-Last strip (`534×465`, exact depth!).
-- [ ] **Sheet 2 (`16 mm`, 8 cuts):**
-  1. RIP **`52.0 cm`** → `Strip A` (`2440×520`) + `Strip B` (`2440×694`).
-  2. CROSSCUT `Strip A` @ **`96.8 cm`** → **`C2-1` (`968×520` FINISHED)**.
-  3. CROSSCUT remainder @ **`96.8 cm`** → **`C2-2` (`968×520` FINISHED)** + `S1-3` Cut-Last blank (`492×520`).
-  4. RIP `Strip B` @ **`28.0 cm`** → `Strip_DS1` (`2440×280`, exact height for `4× DS1` + Cut-Last `DB1-1`).
-  5. RIP remainder @ **`37.0 cm`** → `Strip_DF` (`2440×370`).
-  6. CROSSCUT `Strip_DF` @ **`49.6 cm`** → **`DF1-1` (`496×370` FINISHED)**.
-  7. CROSSCUT remainder @ **`49.6 cm`** → **`DF1-2` (`496×370` FINISHED, grain matched)**.
-  8. RIP remainder (`1436×370`) @ **`33.0 cm`** → `Strip_DF2` (`1436×330`, exact height for matched `DF2-1/2` + Cut-Last `DB1-2`).
-- [ ] **Sheet 3 (`16 mm`, 8 cuts):**
-  1. RIP **`52.0 cm`** → `Strip A` (`2440×520`) + `Strip B` (`2440×694`).
-  2. CROSSCUT `Strip A` @ **`96.8 cm`** → **`C3` (`968×520` FINISHED)**.
-  3. CROSSCUT remainder @ **`96.8 cm`** → **`C4` (`968×520` FINISHED)** + `S1-4` Cut-Last blank (`492×520`).
-  4. RIP `Strip B` @ **`49.6 cm`** → `Strip_DR` (`2440×496`) + `Strip_Top` (`2440×192`).
-  5. CROSSCUT `Strip_DR` @ **`119.1 cm`** → **`DR1-1` (`1191×496` FINISHED)**.
-  6. CROSSCUT remainder @ **`119.1 cm`** → **`DR1-2` (`1191×496` FINISHED, grain matched)**.
-  7. RIP `Strip_Top` @ **`8.0 cm`** → `Strip_N1` (`2440×80`) + `Strip_P2_1` (`2440×106`, holds `P2-1` + spacer/jig stock!).
-  8. CROSSCUT `Strip_N1` @ **`96.8 cm`** → **`N1` (`968×80` FINISHED)** + `Strip_N2` (`1466×80`, for `N2-1/2`).
-- [ ] **Sheet 4 (`16 mm`, 8 cuts):**
-  1. RIP **`52.0 cm`** → `Strip A` (`2440×520`) + `Strip B` (`2440×694`).
-  2. CROSSCUT `Strip A` @ **`68.1 cm`** → **`D1` (`681×520` FINISHED)**.
-  3. CROSSCUT remainder @ **`83.5 cm`** → **`D2` (`835×520` FINISHED)** + `Block4B` (`912×520`).
-  4. RIP `Strip B` @ **`25.0 cm`** → `Strip_DS2` (`2440×250`, exact height for `4× DS2` + Cut-Last `DB2-4`) + `Strip_DM1` (`2440×438`, Cut-Last `4× DM1` + `DB1-3/4` rot.).
-  5. RIP `Block4B` @ **`25.0 cm`** → `Strip_DB2a` (`912×250`, Cut-Last `DB2-1/2`) + `Rem4B` (`912×264`).
-  6. CROSSCUT `Rem4B` @ **`43.8 cm`** → `Block_P2` (`438×264`) + `Blank_DB2_3` (`468×264`, Cut-Last `DB2-3`).
-  7. RIP `Block_P2` @ **`10.0 cm`** → **`P2-2` (`438×100` FINISHED)**.
-  8. RIP remainder @ **`10.0 cm`** → **`P2-3` (`438×100` FINISHED)**.
-- [ ] **Sheet 5 (`4 mm` back, 2 cuts — optional at yard or home):**
-  1. RIP **`99.6 cm`** (or `101.0 cm` rough).
-  2. CROSSCUT @ **`118.5 cm`** (or `121.0 cm` rough) → **`B1b`** Upper Back (`1185 × 996 mm`) + `B1a` blank (`1249 × 996 mm`, Cut-Last to measured `C3_top − 102`!). *(With Egoz Wood truck delivery, keeping `B1` as a single uncut `1896 × 996 mm` back panel is also completely fine if preferred!)*
+#### Step 1A — Exact Sequential `1 → 8` Cut Checklist (`2440 × 1220 mm`, `6.0 mm` Kerf Safe)
+- [ ] **Sheet 1 (`16 mm`, 8 seq cuts — kerf-independent `52.0 cm` direct rips; max non-`C1` = `100.0 cm`):**
+  1. RIP **`52.0 cm`** (`y = 520`, `0..2440`).
+  2. RIP **`52.0 cm`** (`y = 1046`, `0..2440`).
+  3. CROSSCUT Strip A @ **`190.0 cm`** (`x = 1900`, `0..520`) → **`C1-1` (`1900×520` FINISHED)** + `S1-1` blank (`534×520`).
+  4. CROSSCUT Strip B @ **`190.0 cm`** (`x = 1900`, `526..1046`) → **`C1-2` (`1900×520` FINISHED)** + `S1-2` blank (`534×520`).
+  5. RIP Strip C @ **`10.0 cm`** (`y = 1152`, `0..2440`).
+  6. CROSSCUT `Strip P1` @ **`100.0 cm`** (`x = 1000`, `1052..1152`) → **`P1-1` (`1000×100` FINISHED)**.
+  7. CROSSCUT remainder @ **`100.0 cm`** (`x = 2006`, `1052..1152`) → **`P1-2` (`1000×100` FINISHED)** + `428×100` hinge test scrap.
+  8. RIP `S1-1` blank @ **`46.5 cm`** (`y = 465`, `1906..2440`) → `S1-1` Cut-Last strip (`534×465`).
+- [ ] **Sheet 2 (`16 mm`, 8 seq cuts — kerf-independent `52.0 cm` direct rips; max strip = `146.6 cm`):**
+  1. RIP **`52.0 cm`** (`y = 520`, `0..2440`).
+  2. RIP **`52.0 cm`** (`y = 1046`, `0..2440`).
+  3. CROSSCUT Strip A @ **`96.8 cm`** (`x = 968`, `0..520`) → **`C2-1` (`968×520` FINISHED)**.
+  4. CROSSCUT rem Strip A @ **`96.8 cm`** (`x = 1942`, `0..520`) → **`C2-2` (`968×520` FINISHED)** + `S1-3` Cut-Last blank (`492×520`).
+  5. CROSSCUT Strip B @ **`96.8 cm`** (`x = 968`, `526..1046`) → **`C3` (`968×520` FINISHED)**.
+  6. CROSSCUT rem Strip B @ **`96.8 cm`** (`x = 1942`, `526..1046`) → **`C4` (`968×520` FINISHED)** + `S1-4` Cut-Last blank (`492×520`).
+  7. CROSSCUT Strip C @ **`96.8 cm`** (`x = 968`, `1052..1220`) → `N1` block (`968×168`) + `Strip 2D` (`1466×168` for `N2-1/2` & `P2-1`).
+  8. RIP `N1` block @ **`8.0 cm`** (`y = 1132`, `0..968`) → **`N1` (`968×80` FINISHED)** + `968×82` spacer/jig scrap!
+- [ ] **Sheet 3 (`16 mm`, 8 seq cuts — OR optional DIY-from-0 sheet!; max strip = `150.6 cm`):**
+  1. RIP **`52.0 cm`** (`y = 520`, `0..2440`).
+  2. CROSSCUT Strip A @ **`68.1 cm`** (`x = 681`, `0..520`) → **`D1` (`681×520` FINISHED)**.
+  3. CROSSCUT rem Strip A @ **`83.5 cm`** (`x = 1522`, `0..520`) → **`D2` (`835×520` FINISHED)** + `Block 3B` (`912×520`).
+  4. CROSSCUT Strip B @ **`92.8 cm`** (`x = 928`, `526..1220`) → Left (`928×694`) + Right (`1506×694`) *(breaks the `244 cm` strip!)*.
+  5. RIP Left Strip B @ **`25.0 cm`** (`y = 776`, `0..928`) → `928×250` (`DS2-1` + Cut-Last `DB2-4`) + `928×438` (Cut-Last `DM1-1/2`).
+  6. RIP Right Strip B @ **`25.0 cm`** (`y = 776`, `934..2440`) → `1506×250` (`DS2-2..4`) + `1506×438` (Cut-Last `DM1-3/4` + `DB1-3/4`).
+  7. RIP `Block 3B` @ **`25.0 cm`** (`y = 250`, `1528..2440`) → `912×250` (Cut-Last `DB2-1/2`) + `912×264`.
+  8. CROSSCUT `912×264` @ **`43.8 cm`** (`x = 1966`, `256..520`) → `438×264` (`P2-2/3`) + `468×264` (Cut-Last `DB2-3`).
+- [ ] **Sheet 4 (`16 mm`, 8 seq cuts — Doors, Fronts & Bottom Drawers; max strip = `143.6 cm`):**
+  1. RIP **`49.6 cm`** (`y = 496`, `0..2440`).
+  2. CROSSCUT Strip A @ **`119.1 cm`** (`x = 1191`, `0..496`) → **`DR1-1` (`1191×496` FINISHED)**.
+  3. CROSSCUT rem Strip A @ **`119.1 cm`** (`x = 2388`, `0..496`) → **`DR1-2` (`1191×496` FINISHED, grain matched)**.
+  4. CROSSCUT Strip B @ **`99.8 cm`** (`x = 998`, `502..1220`) → Left (`998×718`) + Right (`1436×718`) *(breaks the `244 cm` strip!)*.
+  5. RIP Left Strip B @ **`28.0 cm`** (`y = 782`, `0..998`) → `998×280` (`DS1-1/2`).
+  6. RIP Left rem @ **`37.0 cm`** (`y = 1158`, `0..998`) → `998×370` (`DF1-1/2`).
+  7. CROSSCUT `998×370` @ **`49.6 cm`** (`x = 496`, `788..1158`) → **`DF1-1` & `DF1-2` (`496×370` FINISHED, grain matched)**.
+  8. RIP Right Strip B @ **`28.0 cm`** (`y = 782`, `1004..2440`) → `1436×280` (`DS1-3/4` + Cut-Last `DB1-1`) + `1436×432` (matched `DF2-1/2` + Cut-Last `DB1-2`).
+- [ ] **Sheet 5 (`4 mm` back, 2 seq cuts — optional at yard or home):**
+  1. RIP **`99.6 cm`** (`y = 996`, `0..2440`).
+  2. CROSSCUT @ **`118.5 cm`** (`x = 1185`, `0..996`) → **`B1b`** Upper Back (`1185 × 996 mm` FINISHED) + `B1a` blank (`1249 × 996 mm`, Cut-Last to measured `C3_top − 102`!). *(With truck delivery, keeping `B1` as a single uncut `1896 × 996 mm` back panel is also completely fine if preferred!)*
 
-#### Step 1B — Short Home Cuts BEFORE Assembly (**SET ASIDE "CUT LAST" STRIPS!**)
-1. **Verify all 17 finished pieces off the truck** (`C1-1/2`, `C2-1/2`, `C3`, `C4`, `D1`, `D2`, `DR1-1/2`, `DF1-1/2`, `P1-1/2`, `P2-2/3`, `N1`) and label every piece with painter's tape.
+#### Step 1B — Short Home Cuts BEFORE Assembly (**SET ASIDE "CUT LAST" BLANKS!**)
+1. **Verify all 15 finished `16 mm` pieces (+ `B1b`)** (`C1-1/2`, `C2-1/2`, `C3`, `C4`, `D1`, `D2`, `DR1-1/2`, `DF1-1/2`, `P1-1/2`, `N1`) and label every piece with painter's tape.
 2. **Make ONLY the short pre-assembly strip cuts (`≤ 49.6 cm` long):**
-   - `P2-1` (`438 × 100 mm`) from Sheet 3's `2440 × 106` top strip (also yields your two slide spacer boards!).
-   - `N2-1` & `N2-2` (`476 × 70 mm`) from Sheet 3's `Strip_N2` (`1466 × 80`).
-   - `DS1-1..4` (`490 × 280 mm`) from Sheet 2's `Strip_DS1` (`2440 × 280`; **leave the remaining `~460 × 280` tail uncut for Cut-Last `DB1-1`!**).
-   - `DF2-1` & `DF2-2` (`496 × 330 mm`, grain-matched) from Sheet 2's `Strip_DF2` (`1436 × 330`; **leave the remaining `~432 × 330` tail uncut for Cut-Last `DB1-2`!**).
-   - `DS2-1..4` (`490 × 250 mm`) from Sheet 4's `Strip_DS2` (`2440 × 250`; **leave the remaining `~460 × 250` tail uncut for Cut-Last `DB2-4`!**).
+   - `N2-1`, `N2-2` (`476 × 70 mm`) & `P2-1` (`438 × 100 mm`) from Sheet 2's `146.6 × 16.8 cm` strip `2D`.
+   - `P2-2` & `P2-3` (`438 × 100 mm`) from Sheet 3's `43.8 × 26.4 cm` block `3B`.
+   - `DS2-1..4` (`490 × 250 mm`) from Sheet 3's `92.8 × 25.0` & `150.6 × 25.0 cm` strips (**leave `DB2-4` tail uncut for Cut-Last!**).
+   - `DS1-1..4` (`490 × 280 mm`) from Sheet 4's `99.8 × 28.0` & `143.6 × 28.0 cm` strips (**leave `DB1-1` tail uncut for Cut-Last!**).
+   - `DF2-1` & `DF2-2` (`496 × 330 mm`, grain-matched) from Sheet 4's `143.6 × 43.2 cm` strip (**leave `DB1-2` tail uncut for Cut-Last!**).
 3. **STOP — DO NOT CUT THESE PARTS YET (CUT LAST IN PHASE 5/6 AFTER CARCASS IS ASSEMBLED, SQUARED & WALL-ANCHORED!):**
-   - **Drawer width blanks (`DB1`, `DB2`, `DM1`)** on Sheet 2 tails (`DB1-1/2`) & Sheet 4 strips (`Strip_DB2a`, `Blank_DB2_3`, `Strip_DS2` tail, `Strip_DM1`) → cut after measuring real bay widths & ply thickness `t`! *(Note: on `Strip_DM1` `2440×438`, crosscut into `45.8` & `28.0 cm` pieces first at home, then short-shave width to measured `~418.5 mm` — zero long rips!)*
-   - **Removable shelves (`S1-1..4`)** from Sheet 1 (`S1-1` `534×465`, `S1-2` `534×520` — single `53.4 cm` rip to `465 mm`), Sheet 2 (`S1-3` `492×520`), and Sheet 3 (`S1-4` `492×520`) → buy pins first, cut after measuring real upper bay widths!
-   - **Lower back (`B1a`)** → cut height to exact measured **`C3_top − 102 mm`** (nominally `711 × 996 mm`)!
+   - **Drawer width blanks (`DB1`, `DB2`, `DM1`)** on Sheet 3 (`91.2×25.0`, `46.8×26.4`, `92.8×25.0` tail, `92.8×43.8` & `150.6×43.8` strips) and Sheet 4 tails (`DB1-1/2`) → cut after measuring real bay widths & ply thickness `t`! *(On the `43.8 cm` `DM1` strips, crosscut into `45.8` & `28.0 cm` pieces first, then short-shave width to measured `DB` — zero long rips!)*
+   - **Removable shelves (`S1-1..4`)** from Sheet 1 (`S1-1` `53.4×46.5`, `S1-2` `53.4×52.0`) and Sheet 2 (`S1-3/4` `49.2×52.0`) → buy pins first, cut after measuring real upper bay widths!
+   - **Lower back (`B1a`)** → cut height from Sheet 5's `124.9 × 99.6 cm` blank to exact measured **`C3_top − 102 mm`** (nominally `711 × 996 mm`)!
 
 ### Phase 2 — Raw-Edge Sanding, Part-Relative Pre-Drilling & Hinge Boring (Before Assembly!)
 1. **Raw birch edge prep (lacquer & edge banding skipped):** Sand all exposed plywood edges (`C1–C4`, `D1–D2`, `S1`, `DR1`, `DF1–DF2`, drawer rims) through `120 → 180 → 220 grit`, easing every corner and edge to a smooth **`2–3 mm` toddler-safe radius**.

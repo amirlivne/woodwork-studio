@@ -473,7 +473,8 @@ export class SheetsUI {
 
       const isDense = roughCuts.length >= 5;
       const baseFont = isDense ? 18 : 21;
-      const badgeH = isDense ? 30 : 35;
+      const badgeH = isDense ? 34 : 38;
+      const circleR = badgeH / 2;
 
       roughCutsSvg = roughCuts.map((rc, rIdx) => {
         const axis = (rc.axis || 'x').toLowerCase();
@@ -482,21 +483,18 @@ export class SheetsUI {
         const to = Number(rc.toMm ?? rc.to ?? (axis === 'x' ? sheetW : sheetL));
         const span = Math.max(1, to - from);
         const stepNum = rc.step ?? rIdx + 1;
-        let label = rc.label || `Cut ${stepNum} · ${(pos / 10).toFixed(1)} cm`;
-        // Compact label on dense/short segments so pills never crowd or overflow
-        if (isDense && (span < 480 || label.length > 18)) {
-          const compactMatch = label.match(/(\d+(?:\.\d+)?\s*cm)/i);
-          label = compactMatch
-            ? `C${stepNum} · ${compactMatch[1].replace(/\s+/g, '')}`
-            : `C${stepNum} · ${(pos / 10).toFixed(1)}cm`;
-        }
+        const dimMatch = String(rc.label || '').match(/(\d+(?:\.\d+)?\s*(?:cm|mm))/i);
+        const dimLabel = dimMatch
+          ? dimMatch[1].replace(/\s+/g, ' ')
+          : `${(pos / 10).toFixed(1)} cm`;
 
         const x1 = axis === 'x' ? pos : from;
         const y1 = axis === 'x' ? from : pos;
         const x2 = axis === 'x' ? pos : to;
         const y2 = axis === 'x' ? to : pos;
 
-        const badgeW = Math.max(isDense ? 116 : 162, label.length * baseFont * 0.60 + 22);
+        const textW = dimLabel.length * baseFont * 0.62;
+        const badgeW = Math.max(isDense ? 118 : 138, badgeH + textW + 20);
         const clampX = (v) => Math.max(8, Math.min(sheetL - badgeW - 8, v));
         const clampY = (v) => Math.max(8, Math.min(sheetW - badgeH - 8, v));
 
@@ -556,14 +554,23 @@ export class SheetsUI {
         }
         placedBadges.push(best);
 
+        const circCx = best.x1 + circleR;
+        const circCy = best.y1 + circleR;
+        const textCenterX = best.x1 + badgeH + (badgeW - badgeH) / 2 - 2;
+        const textBaseY = circCy + baseFont * 0.34;
+        const numFont = baseFont + 1;
+
         return `
           <g class="rough-cut-group" data-rough-step="${escapeHtml(stepNum)}">
             <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0e1116" stroke-width="10" stroke-linecap="butt" opacity="0.82" />
             <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f97316" stroke-width="5.5" stroke-dasharray="26 13" stroke-linecap="butt" />
-            <rect x="${best.x1.toFixed(1)}" y="${best.y1.toFixed(1)}" width="${badgeW.toFixed(1)}" height="${badgeH}" rx="6"
+            <rect x="${best.x1.toFixed(1)}" y="${best.y1.toFixed(1)}" width="${badgeW.toFixed(1)}" height="${badgeH}" rx="${circleR.toFixed(1)}"
                   fill="#18120c" stroke="#fb923c" stroke-width="2.6" />
-            <text x="${(best.x1 + badgeW / 2).toFixed(1)}" y="${(best.y1 + badgeH / 2 + baseFont * 0.34).toFixed(1)}" text-anchor="middle"
-                  font-family="ui-monospace, monospace" font-size="${baseFont}" font-weight="700" fill="#fed7aa">${escapeHtml(label)}</text>
+            <circle cx="${circCx.toFixed(1)}" cy="${circCy.toFixed(1)}" r="${(circleR - 2.2).toFixed(1)}" fill="#f97316" />
+            <text x="${circCx.toFixed(1)}" y="${(circCy + numFont * 0.35).toFixed(1)}" text-anchor="middle"
+                  font-family="ui-monospace, monospace" font-size="${numFont}" font-weight="800" fill="#140c04">${escapeHtml(stepNum)}</text>
+            <text x="${textCenterX.toFixed(1)}" y="${textBaseY.toFixed(1)}" text-anchor="middle"
+                  font-family="ui-monospace, monospace" font-size="${baseFont}" font-weight="700" fill="#fed7aa">${escapeHtml(dimLabel)}</text>
           </g>
         `;
       }).join('');
@@ -632,9 +639,10 @@ export class SheetsUI {
         const cutsHtml = hasRoughCuts
           ? `<ol class="rough-cuts-steps">
               ${roughCuts.map((rc, i) => {
+                const stepNum = rc.step ?? i + 1;
                 const axisLabel = (rc.axis || 'x').toLowerCase() === 'x' ? 'Crosscut' : 'Rip';
-                const txt = rc.label || `Cut ${rc.step ?? i + 1} · ${(Number(rc.posMm || 0) / 10).toFixed(1)} cm`;
-                return `<li><strong>${escapeHtml(txt)}</strong> <span class="muted-meta">(${axisLabel} ${Math.round(rc.fromMm ?? 0)}–${Math.round(rc.toMm ?? 0)} mm)</span></li>`;
+                const txt = rc.label || `Cut ${stepNum} · ${(Number(rc.posMm || 0) / 10).toFixed(1)} cm`;
+                return `<li><span class="rough-step-circle">${escapeHtml(stepNum)}</span><span><strong>${escapeHtml(txt)}</strong> <span class="muted-meta">(${axisLabel} ${Math.round(rc.fromMm ?? 0)}–${Math.round(rc.toMm ?? 0)} mm)</span></span></li>`;
               }).join('')}
             </ol>`
           : '';

@@ -3,8 +3,8 @@
   "meta": {
     "slug": "birch-toy-cabinet-v4",
     "title": "Birch Toy Cabinet v4 (Full-Size 200×100 cm, 500 mm Rails, 4-Sheet)",
-    "subtitle": "2000 × 1000 × 524 mm Carcass (542 mm Overall excl. Pulls) · 4×16 mm + 1×4 mm · Egoz Wood 32-Cut Plan",
-    "summary": "Pre-build audited v4 birch plywood cabinet built for your existing 500 × 13 mm drawer rails and Egoz Wood's 32-cut panel-saw service (8 cuts/sheet × 4 + 100 ₪ delivery = 1,140 ₪ ex-VAT / 1,345 ₪ incl. 18% VAT, plus 1×4 mm back +100/+118 ₪): restores the full 200 × 100 cm target height & width on just 4 × 16 mm sheets (89.8% gross, 6.0 mm cut budget) with 17/46 critical 16 mm parts (18/48 incl. B1b) arriving 100% FINISHED off the truck — all 8 carcass/divider panels, both matched 1191 mm doors, both bottom drawer fronts, P1-1/2, P2-2/3, and N1 — and ZERO long rips left for home (max home cut 53.4 cm on S1-2, <=49.2 cm elsewhere)! Features 4 split 16 mm drawers (CUT-LAST 417 mm nominal DB/DM1), mandatory magnetic door locks, 4 CUT-LAST removable shelves (473×465 mm @ y=1091/1379 mm), and a fixed C4 penthouse bay.",
+    "subtitle": "2000 × 1000 × 524 mm Carcass (542 mm Overall excl. Pulls) · 4×16 mm + 1×4 mm · Sequential 8-Cut Plan",
+    "summary": "Pre-build audited v4 birch plywood cabinet built for your existing 500 × 13 mm drawer rails with the Unified Carcass-First, Zero-244 cm Sequential 8-Cut Layout (8 cuts/sheet × 4 + delivery = 1,140 ₪ ex-VAT / 1,345 ₪ incl. VAT, or 1,060 ₪ ex-VAT if DIYing Sheet 3 from 0 at home, plus 1×4 mm back +100/+118 ₪): restores the full 200 × 100 cm height & width on 4 × 16 mm sheets (89.8% gross, strict 6.0 mm kerf, Y spare >= +21 mm) with ZERO 244 cm strips remaining (every non-C1 strip <= 150.6 cm) and 15/46 critical 16 mm parts (16/48 incl. B1b) arriving 100% FINISHED! Features 4 split 16 mm drawers (CUT-LAST 417 mm nominal DB/DM1), matched 1191 mm doors w/ mandatory magnetic locks, 4 CUT-LAST removable shelves (473×465 mm), and a fixed C4 penthouse bay.",
     "units": "mm",
     "dimensions": {
       "width": 1000,
@@ -320,7 +320,7 @@
       "cutW": 100,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 3,
+      "sheet": 2,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -354,7 +354,7 @@
       "cutW": 100,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -388,7 +388,7 @@
       "cutW": 100,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -558,7 +558,7 @@
       "cutW": 520,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 3,
+      "sheet": 2,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 968,
@@ -592,7 +592,7 @@
       "cutW": 520,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 3,
+      "sheet": 2,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 968,
@@ -626,7 +626,7 @@
       "cutW": 520,
       "thickness": 16,
       "grainAxis": "y",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 681,
@@ -660,7 +660,7 @@
       "cutW": 520,
       "thickness": 16,
       "grainAxis": "y",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 835,
@@ -694,7 +694,7 @@
       "cutW": 80,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 3,
+      "sheet": 2,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -728,7 +728,7 @@
       "cutW": 70,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 3,
+      "sheet": 2,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -762,7 +762,7 @@
       "cutW": 70,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 3,
+      "sheet": 2,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -898,7 +898,7 @@
       "cutW": 465,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 3,
+      "sheet": 2,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 473,
@@ -932,7 +932,7 @@
       "cutW": 496,
       "thickness": 16,
       "grainAxis": "y",
-      "sheet": 3,
+      "sheet": 4,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 3374,
@@ -1146,7 +1146,7 @@
       "cutW": 496,
       "thickness": 16,
       "grainAxis": "y",
-      "sheet": 3,
+      "sheet": 4,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 3374,
@@ -1360,7 +1360,7 @@
       "cutW": 370,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 2,
+      "sheet": 4,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 1732,
@@ -1394,7 +1394,7 @@
       "cutW": 280,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 2,
+      "sheet": 4,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 490,
@@ -1428,7 +1428,7 @@
       "cutW": 280,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 2,
+      "sheet": 4,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 490,
@@ -1462,7 +1462,7 @@
       "cutW": 280,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 2,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 417,
@@ -1496,7 +1496,7 @@
       "cutW": 280,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 2,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 417,
@@ -1530,7 +1530,7 @@
       "cutW": 417,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -1774,7 +1774,7 @@
       "cutW": 370,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 2,
+      "sheet": 4,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 1732,
@@ -1808,7 +1808,7 @@
       "cutW": 280,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 2,
+      "sheet": 4,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 490,
@@ -1842,7 +1842,7 @@
       "cutW": 280,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 2,
+      "sheet": 4,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 490,
@@ -1944,7 +1944,7 @@
       "cutW": 417,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -2188,7 +2188,7 @@
       "cutW": 330,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 2,
+      "sheet": 4,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 1652,
@@ -2222,7 +2222,7 @@
       "cutW": 250,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 490,
@@ -2256,7 +2256,7 @@
       "cutW": 250,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 490,
@@ -2290,7 +2290,7 @@
       "cutW": 250,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 417,
@@ -2324,7 +2324,7 @@
       "cutW": 250,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 417,
@@ -2358,7 +2358,7 @@
       "cutW": 417,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -2602,7 +2602,7 @@
       "cutW": 330,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 2,
+      "sheet": 4,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 1652,
@@ -2636,7 +2636,7 @@
       "cutW": 250,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 490,
@@ -2670,7 +2670,7 @@
       "cutW": 250,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 490,
@@ -2704,7 +2704,7 @@
       "cutW": 250,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 417,
@@ -2738,7 +2738,7 @@
       "cutW": 250,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "Exposed birch ply (sanded R2–3 mm; edge banding skipped)",
         "lengthMm": 417,
@@ -2772,7 +2772,7 @@
       "cutW": 417,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 4,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -3550,7 +3550,7 @@
     {
       "sheetNumber": 1,
       "title": "Sheet 1 (16 mm) — Outer Sides (C1), Plinth Rails (P1) & Shelves (S1-1/2)",
-      "lumberyardTitle": "Egoz Wood Panel-Saw Cuts (8 Cuts)",
+      "lumberyardTitle": "Sequential Panel-Saw Cuts (1–8)",
       "material": "birch_16mm",
       "thickness": 16,
       "length": 2440,
@@ -3627,7 +3627,7 @@
           "label": "Cut 8 · 46.5 cm"
         }
       ],
-      "transportSummary": "4/6 parts 100% FINISHED off truck (C1-1/2, P1-1/2); 100% kerf-independent direct 52.0 cm rips; max home cut 53.4 cm.",
+      "transportSummary": "4/6 finished (C1-1/2, P1-1/2); kerf-independent 52.0 cm direct rips; ZERO 244 cm strips (max non-C1 = 100.0 cm; +68 mm Y spare)!",
       "transportChunks": [
         {
           "id": "1A",
@@ -3869,14 +3869,14 @@
         }
       ],
       "shopSteps": [
-        "**Egoz Wood Panel Saw (8 cuts — 100% kerf-independent!):** Direct rip **`52.0 cm`** (Cut 1) + direct rip **`52.0 cm`** (Cut 2) → crosscut both at **`190.0 cm`** (Cuts 3 & 4 → **`C1-1` & `C1-2` FINISHED**). Rip **`10.0 cm`** (Cut 5) → crosscut **`100.0 cm`** twice (Cuts 6 & 7 → **`P1-1` & `P1-2` FINISHED** + `42.8×10 cm` hinge-test scrap!). Rip one `53.4×52.0 cm` offcut to **`46.5 cm`** (Cut 8 → **`S1-1`** width finished).",
-        "**Home Cuts (CUT LAST after carcass assembly):** **`S1-1`** (`53.4 × 46.5 cm`) needs **1 short crosscut** to `W_bay − 3` (`~473 mm`). **`S1-2`** (`53.4 × 52.0 cm`) needs **1 short 53.4 cm rip** to `465 mm` (longest home cut in the whole build!) + **1 crosscut** to `~473 mm`."
+        "**Sequential Panel-Saw Cuts (1 → 8, kerf-independent `52.0 cm` direct rips!):** (1) Rip `52.0 cm`; (2) Rip `52.0 cm`; (3–4) Crosscut both at `190.0 cm` → **`C1-1` & `C1-2` FINISHED**; (5) Rip top to `10.0 cm`; (6–7) Crosscut `100.0 cm` twice → **`P1-1` & `P1-2` FINISHED** (+ `42.8×10 cm` hinge test scrap); (8) Rip one `53.4×52.0 cm` blank to `46.5 cm` → **`S1-1`** width finished.",
+        "**Home Cuts (CUT LAST after carcass assembly):** **`S1-1`** (`53.4 × 46.5 cm`) needs **1 short crosscut** to `W_bay − 3` (`~473 mm`). **`S1-2`** (`53.4 × 52.0 cm`) needs **1 short 53.4 cm rip** to `465 mm` + **1 crosscut** to `~473 mm`."
       ]
     },
     {
       "sheetNumber": 2,
-      "title": "Sheet 2 (16 mm) — Top/Bot (C2), Shelf (S1-3), Drawer Sides (DS1) & Fronts (DF1/DF2)",
-      "lumberyardTitle": "Egoz Wood Panel-Saw Cuts (8 Cuts)",
+      "title": "Sheet 2 (16 mm) — Horizontal Carcass (C2/C3/C4), Shelves (S1-3/4), Nailers & Brace (P2-1)",
+      "lumberyardTitle": "Sequential Panel-Saw Cuts (1–8)",
       "material": "birch_16mm",
       "thickness": 16,
       "length": 2440,
@@ -3884,9 +3884,9 @@
       "kerf": 6,
       "edgeTrim": 0,
       "primaryRip": 520,
-      "utilizationGrossPct": 90.8,
-      "utilizationUsablePct": 90.8,
-      "partCount": 13,
+      "utilizationGrossPct": 88.7,
+      "utilizationUsablePct": 88.7,
+      "partCount": 10,
       "roughCuts": [
         {
           "step": 1,
@@ -3898,62 +3898,62 @@
         },
         {
           "step": 2,
-          "axis": "x",
-          "posMm": 968,
+          "axis": "y",
+          "posMm": 1046,
           "fromMm": 0,
-          "toMm": 520,
-          "label": "Cut 2 · 96.8 cm"
+          "toMm": 2440,
+          "label": "Cut 2 · 52.0 cm"
         },
         {
           "step": 3,
           "axis": "x",
-          "posMm": 1942,
+          "posMm": 968,
           "fromMm": 0,
           "toMm": 520,
           "label": "Cut 3 · 96.8 cm"
         },
         {
           "step": 4,
-          "axis": "y",
-          "posMm": 806,
+          "axis": "x",
+          "posMm": 1942,
           "fromMm": 0,
-          "toMm": 2440,
-          "label": "Cut 4 · 28.0 cm"
+          "toMm": 520,
+          "label": "Cut 4 · 96.8 cm"
         },
         {
           "step": 5,
-          "axis": "y",
-          "posMm": 1182,
-          "fromMm": 0,
-          "toMm": 2440,
-          "label": "Cut 5 · 37.0 cm"
+          "axis": "x",
+          "posMm": 968,
+          "fromMm": 526,
+          "toMm": 1046,
+          "label": "Cut 5 · 96.8 cm"
         },
         {
           "step": 6,
           "axis": "x",
-          "posMm": 496,
-          "fromMm": 812,
-          "toMm": 1182,
-          "label": "Cut 6 · 49.6 cm"
+          "posMm": 1942,
+          "fromMm": 526,
+          "toMm": 1046,
+          "label": "Cut 6 · 96.8 cm"
         },
         {
           "step": 7,
           "axis": "x",
-          "posMm": 998,
-          "fromMm": 812,
-          "toMm": 1182,
-          "label": "Cut 7 · 49.6 cm"
+          "posMm": 968,
+          "fromMm": 1052,
+          "toMm": 1220,
+          "label": "Cut 7 · 96.8 cm"
         },
         {
           "step": 8,
           "axis": "y",
-          "posMm": 1142,
-          "fromMm": 1004,
-          "toMm": 2440,
-          "label": "Cut 8 · 33.0 cm"
+          "posMm": 1132,
+          "fromMm": 0,
+          "toMm": 968,
+          "label": "Cut 8 · 8.0 cm"
         }
       ],
-      "transportSummary": "4/13 parts 100% FINISHED off truck (C2-1/2, DF1-1/2); exact 28.0 cm & 33.0 cm drawer strips -> short crosscuts only!",
+      "transportSummary": "5/10 finished (C2-1/2, C3, C4, N1); kerf-independent 52.0 cm rips; ZERO 244 cm strips (max strip = 146.6 cm; +68 mm Y spare)!",
       "transportChunks": [
         {
           "id": "2A",
@@ -3963,27 +3963,27 @@
         },
         {
           "id": "2B",
-          "sizeCm": "49.6 × 37.0 cm (×2)",
+          "sizeCm": "96.8 × 52.0 cm (×2)",
           "fit": "finished",
-          "contents": "Bottom Drawer Fronts (DF1-1, DF1-2) — grain-matched & finished"
+          "contents": "Fixed Mid & Top Shelves (C3, C4) — ready for assembly"
         },
         {
           "id": "2C",
-          "sizeCm": "244.0 × 28.0 cm",
-          "fit": "strip",
-          "contents": "4× Bot Drawer Sides (DS1) + DB1-1 (CUT LAST) — short 28 cm crosscuts only"
+          "sizeCm": "96.8 × 8.0 cm",
+          "fit": "finished",
+          "contents": "Top Wall Nailer (N1) — ready for wall anchoring"
         },
         {
           "id": "2D",
-          "sizeCm": "143.6 × 33.0 cm",
+          "sizeCm": "146.6 × 16.8 cm",
           "fit": "strip",
-          "contents": "Upper Fronts (DF2-1/2) + DB1-2 (CUT LAST) — short 33 cm crosscuts"
+          "contents": "Mid Wall Nailers (N2-1/2) & Plinth Brace (P2-1) — short <=47.6 cm cuts"
         },
         {
           "id": "2E",
-          "sizeCm": "49.2 × 52.0 cm",
+          "sizeCm": "49.2 × 52.0 cm (×2)",
           "fit": "strip",
-          "contents": "Removable Shelf (S1-3 — CUT LAST: short 49.2 cm rip + crosscut)"
+          "contents": "Removable Shelves (S1-3, S1-4 — CUT LAST: short 49.2 cm rip + crosscut)"
         }
       ],
       "placements": [
@@ -4027,407 +4027,13 @@
           "grainLocked": true
         },
         {
-          "id": "DS1-1",
-          "code": "DS1",
-          "label": "DS1-1",
-          "name": "Bottom Drawer Side (280 mm)",
-          "category": "drawer_box",
-          "x": 0,
-          "y": 526,
-          "w": 490,
-          "h": 280,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DS1-2",
-          "code": "DS1",
-          "label": "DS1-2",
-          "name": "Bottom Drawer Side (280 mm)",
-          "category": "drawer_box",
-          "x": 496,
-          "y": 526,
-          "w": 490,
-          "h": 280,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DS1-3",
-          "code": "DS1",
-          "label": "DS1-3",
-          "name": "Bottom Drawer Side (280 mm)",
-          "category": "drawer_box",
-          "x": 992,
-          "y": 526,
-          "w": 490,
-          "h": 280,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DS1-4",
-          "code": "DS1",
-          "label": "DS1-4",
-          "name": "Bottom Drawer Side (280 mm)",
-          "category": "drawer_box",
-          "x": 1488,
-          "y": 526,
-          "w": 490,
-          "h": 280,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DB1-1",
-          "code": "DB1",
-          "label": "DB1-1",
-          "name": "Bottom Drawer End (280 mm)",
-          "category": "drawer_box",
-          "x": 1984,
-          "y": 526,
-          "w": 417,
-          "h": 280,
-          "rotated": false,
-          "grainLocked": false
-        },
-        {
-          "id": "DF1-1",
-          "code": "DF1",
-          "label": "DF1-1",
-          "name": "Bottom Drawer Front (370 mm)",
-          "category": "drawer_front",
-          "x": 0,
-          "y": 812,
-          "w": 496,
-          "h": 370,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DF1-2",
-          "code": "DF1",
-          "label": "DF1-2",
-          "name": "Bottom Drawer Front (370 mm)",
-          "category": "drawer_front",
-          "x": 502,
-          "y": 812,
-          "w": 496,
-          "h": 370,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DF2-1",
-          "code": "DF2",
-          "label": "DF2-1",
-          "name": "Upper Drawer Front (330 mm)",
-          "category": "drawer_front",
-          "x": 1004,
-          "y": 812,
-          "w": 496,
-          "h": 330,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DF2-2",
-          "code": "DF2",
-          "label": "DF2-2",
-          "name": "Upper Drawer Front (330 mm)",
-          "category": "drawer_front",
-          "x": 1506,
-          "y": 812,
-          "w": 496,
-          "h": 330,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DB1-2",
-          "code": "DB1",
-          "label": "DB1-2",
-          "name": "Bottom Drawer End (280 mm)",
-          "category": "drawer_box",
-          "x": 2008,
-          "y": 812,
-          "w": 417,
-          "h": 280,
-          "rotated": false,
-          "grainLocked": false
-        }
-      ],
-      "cuts": [
-        {
-          "orientation": "H",
-          "pos": 520,
-          "spanStart": 0,
-          "spanEnd": 2440,
-          "stage": 1,
-          "label": "Cut 1 · 52.0 cm"
-        },
-        {
-          "orientation": "V",
-          "pos": 968,
-          "spanStart": 0,
-          "spanEnd": 520,
-          "stage": 1,
-          "label": "Cut 2 · 96.8 cm"
-        },
-        {
-          "orientation": "V",
-          "pos": 1942,
-          "spanStart": 0,
-          "spanEnd": 520,
-          "stage": 1,
-          "label": "Cut 3 · 96.8 cm"
-        },
-        {
-          "orientation": "H",
-          "pos": 806,
-          "spanStart": 0,
-          "spanEnd": 2440,
-          "stage": 1,
-          "label": "Cut 4 · 28.0 cm"
-        },
-        {
-          "orientation": "H",
-          "pos": 1182,
-          "spanStart": 0,
-          "spanEnd": 2440,
-          "stage": 1,
-          "label": "Cut 5 · 37.0 cm"
-        },
-        {
-          "orientation": "V",
-          "pos": 496,
-          "spanStart": 812,
-          "spanEnd": 1182,
-          "stage": 1,
-          "label": "Cut 6 · 49.6 cm"
-        },
-        {
-          "orientation": "V",
-          "pos": 998,
-          "spanStart": 812,
-          "spanEnd": 1182,
-          "stage": 1,
-          "label": "Cut 7 · 49.6 cm"
-        },
-        {
-          "orientation": "H",
-          "pos": 1142,
-          "spanStart": 1004,
-          "spanEnd": 2440,
-          "stage": 1,
-          "label": "Cut 8 · 33.0 cm"
-        },
-        {
-          "orientation": "H",
-          "pos": 465,
-          "spanStart": 1948,
-          "spanEnd": 2440,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 490,
-          "spanStart": 526,
-          "spanEnd": 806,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 986,
-          "spanStart": 526,
-          "spanEnd": 806,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1482,
-          "spanStart": 526,
-          "spanEnd": 806,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1978,
-          "spanStart": 526,
-          "spanEnd": 806,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1500,
-          "spanStart": 812,
-          "spanEnd": 1142,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 2002,
-          "spanStart": 812,
-          "spanEnd": 1142,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "H",
-          "pos": 1092,
-          "spanStart": 2008,
-          "spanEnd": 2440,
-          "stage": 4,
-          "label": ""
-        }
-      ],
-      "offcuts": [
-        {
-          "x": 1948,
-          "y": 471,
-          "w": 492,
-          "h": 49
-        },
-        {
-          "x": 2008,
-          "y": 1098,
-          "w": 432,
-          "h": 44
-        }
-      ],
-      "shopSteps": [
-        "**Egoz Wood Panel Saw (8 cuts):** Rip **`52.0 cm`** (Cut 1) → crosscut **`96.8 cm`** twice (Cuts 2 & 3 → **`C2-1` & `C2-2` FINISHED** + `49.2×52 cm` `S1-3` blank). Rip **`28.0 cm`** (Cut 4 → exact `244×28 cm` `DS1/DB1` strip). Rip **`37.0 cm`** (Cut 5) → crosscut **`49.6 cm`** twice (Cuts 6 & 7 → **`DF1-1` & `DF1-2` FINISHED**). Rip remaining `143.6 cm` piece down to **`33.0 cm`** (Cut 8 → exact `143.6×33 cm` `DF2/DB1-2` strip).",
-        "**Home Cuts (zero long rips!):** **`2C`** (`244×28 cm`): 4 short 28 cm crosscuts at `490 mm` (`DS1-1..4`), hold remainder for **CUT LAST `DB1-1`**. **`2D`** (`143.6×33 cm`): 2 short 33 cm crosscuts at `496 mm` (`DF2-1/2` grain-matched!), trim remainder to **CUT LAST `DB1-2`** (`~417×280`). **`2E`** (`49.2×52 cm`): hold for **CUT LAST `S1-3`** (`~473×465`)."
-      ]
-    },
-    {
-      "sheetNumber": 3,
-      "title": "Sheet 3 (16 mm) — Fixed Shelves (C3/C4), Doors (DR1), Nailers (N1/N2) & Brace (P2-1)",
-      "lumberyardTitle": "Egoz Wood Panel-Saw Cuts (8 Cuts)",
-      "material": "birch_16mm",
-      "thickness": 16,
-      "length": 2440,
-      "width": 1220,
-      "kerf": 6,
-      "edgeTrim": 0,
-      "primaryRip": 520,
-      "utilizationGrossPct": 87.2,
-      "utilizationUsablePct": 87.2,
-      "partCount": 9,
-      "roughCuts": [
-        {
-          "step": 1,
-          "axis": "y",
-          "posMm": 520,
-          "fromMm": 0,
-          "toMm": 2440,
-          "label": "Cut 1 · 52.0 cm"
-        },
-        {
-          "step": 2,
-          "axis": "x",
-          "posMm": 968,
-          "fromMm": 0,
-          "toMm": 520,
-          "label": "Cut 2 · 96.8 cm"
-        },
-        {
-          "step": 3,
-          "axis": "x",
-          "posMm": 1942,
-          "fromMm": 0,
-          "toMm": 520,
-          "label": "Cut 3 · 96.8 cm"
-        },
-        {
-          "step": 4,
-          "axis": "y",
-          "posMm": 1022,
-          "fromMm": 0,
-          "toMm": 2440,
-          "label": "Cut 4 · 49.6 cm"
-        },
-        {
-          "step": 5,
-          "axis": "x",
-          "posMm": 1191,
-          "fromMm": 526,
-          "toMm": 1022,
-          "label": "Cut 5 · 119.1 cm"
-        },
-        {
-          "step": 6,
-          "axis": "x",
-          "posMm": 2388,
-          "fromMm": 526,
-          "toMm": 1022,
-          "label": "Cut 6 · 119.1 cm"
-        },
-        {
-          "step": 7,
-          "axis": "y",
-          "posMm": 1108,
-          "fromMm": 0,
-          "toMm": 2440,
-          "label": "Cut 7 · 8.0 cm"
-        },
-        {
-          "step": 8,
-          "axis": "x",
-          "posMm": 968,
-          "fromMm": 1028,
-          "toMm": 1108,
-          "label": "Cut 8 · 96.8 cm"
-        }
-      ],
-      "transportSummary": "5/9 parts 100% FINISHED off truck (C3, C4, matched doors DR1-1/2, N1); P2-1 sits on top 244×10.6 cm strip!",
-      "transportChunks": [
-        {
-          "id": "3A",
-          "sizeCm": "96.8 × 52.0 cm (×2)",
-          "fit": "finished",
-          "contents": "Fixed Mid & Top Shelves (C3, C4) — ready for assembly"
-        },
-        {
-          "id": "3B",
-          "sizeCm": "119.1 × 49.6 cm (×2)",
-          "fit": "finished",
-          "contents": "Upper Doors (DR1-1, DR1-2) — matched vertical grain & finished"
-        },
-        {
-          "id": "3C",
-          "sizeCm": "96.8 × 8.0 cm",
-          "fit": "finished",
-          "contents": "Top Wall Nailer (N1) — ready for wall anchoring"
-        },
-        {
-          "id": "3D",
-          "sizeCm": "146.6 × 8.0 cm",
-          "fit": "strip",
-          "contents": "Mid Wall Nailers (N2-1, N2-2) — 2 short crosscuts + 10 mm shave"
-        },
-        {
-          "id": "3E",
-          "sizeCm": "244.0×10.6 & 49.2×52.0 cm",
-          "fit": "strip",
-          "contents": "Plinth Brace (P2-1, 43.8 cm shave) & Shelf (S1-4 — CUT LAST)"
-        }
-      ],
-      "placements": [
-        {
           "id": "C3",
           "code": "C3",
           "label": "C3",
           "name": "Fixed Mid Shelf",
           "category": "carcass",
           "x": 0,
-          "y": 0,
+          "y": 526,
           "w": 968,
           "h": 520,
           "rotated": false,
@@ -4440,7 +4046,7 @@
           "name": "Fixed Top Shelf",
           "category": "carcass",
           "x": 974,
-          "y": 0,
+          "y": 526,
           "w": 968,
           "h": 520,
           "rotated": false,
@@ -4453,35 +4059,9 @@
           "name": "Removable Shelf",
           "category": "shelf",
           "x": 1948,
-          "y": 0,
+          "y": 526,
           "w": 473,
           "h": 465,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DR1-1",
-          "code": "DR1",
-          "label": "DR1-1",
-          "name": "Upper Door (Full Overlay)",
-          "category": "door",
-          "x": 0,
-          "y": 526,
-          "w": 1191,
-          "h": 496,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DR1-2",
-          "code": "DR1",
-          "label": "DR1-2",
-          "name": "Upper Door (Full Overlay)",
-          "category": "door",
-          "x": 1197,
-          "y": 526,
-          "w": 1191,
-          "h": 496,
           "rotated": false,
           "grainLocked": true
         },
@@ -4492,7 +4072,7 @@
           "name": "Top Wall Nailer",
           "category": "nailer",
           "x": 0,
-          "y": 1028,
+          "y": 1052,
           "w": 968,
           "h": 80,
           "rotated": false,
@@ -4505,7 +4085,7 @@
           "name": "Mid Wall Nailer",
           "category": "nailer",
           "x": 974,
-          "y": 1028,
+          "y": 1052,
           "w": 476,
           "h": 70,
           "rotated": false,
@@ -4518,7 +4098,7 @@
           "name": "Mid Wall Nailer",
           "category": "nailer",
           "x": 1456,
-          "y": 1028,
+          "y": 1052,
           "w": 476,
           "h": 70,
           "rotated": false,
@@ -4530,8 +4110,8 @@
           "label": "P2-1",
           "name": "Plinth Side / Center Brace",
           "category": "plinth",
-          "x": 0,
-          "y": 1114,
+          "x": 1938,
+          "y": 1052,
           "w": 438,
           "h": 100,
           "rotated": false,
@@ -4548,12 +4128,20 @@
           "label": "Cut 1 · 52.0 cm"
         },
         {
+          "orientation": "H",
+          "pos": 1046,
+          "spanStart": 0,
+          "spanEnd": 2440,
+          "stage": 1,
+          "label": "Cut 2 · 52.0 cm"
+        },
+        {
           "orientation": "V",
           "pos": 968,
           "spanStart": 0,
           "spanEnd": 520,
           "stage": 1,
-          "label": "Cut 2 · 96.8 cm"
+          "label": "Cut 3 · 96.8 cm"
         },
         {
           "orientation": "V",
@@ -4561,47 +4149,39 @@
           "spanStart": 0,
           "spanEnd": 520,
           "stage": 1,
-          "label": "Cut 3 · 96.8 cm"
-        },
-        {
-          "orientation": "H",
-          "pos": 1022,
-          "spanStart": 0,
-          "spanEnd": 2440,
-          "stage": 1,
-          "label": "Cut 4 · 49.6 cm"
-        },
-        {
-          "orientation": "V",
-          "pos": 1191,
-          "spanStart": 526,
-          "spanEnd": 1022,
-          "stage": 1,
-          "label": "Cut 5 · 119.1 cm"
-        },
-        {
-          "orientation": "V",
-          "pos": 2388,
-          "spanStart": 526,
-          "spanEnd": 1022,
-          "stage": 1,
-          "label": "Cut 6 · 119.1 cm"
-        },
-        {
-          "orientation": "H",
-          "pos": 1108,
-          "spanStart": 0,
-          "spanEnd": 2440,
-          "stage": 1,
-          "label": "Cut 7 · 8.0 cm"
+          "label": "Cut 4 · 96.8 cm"
         },
         {
           "orientation": "V",
           "pos": 968,
-          "spanStart": 1028,
-          "spanEnd": 1108,
+          "spanStart": 526,
+          "spanEnd": 1046,
           "stage": 1,
-          "label": "Cut 8 · 96.8 cm"
+          "label": "Cut 5 · 96.8 cm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1942,
+          "spanStart": 526,
+          "spanEnd": 1046,
+          "stage": 1,
+          "label": "Cut 6 · 96.8 cm"
+        },
+        {
+          "orientation": "V",
+          "pos": 968,
+          "spanStart": 1052,
+          "spanEnd": 1220,
+          "stage": 1,
+          "label": "Cut 7 · 96.8 cm"
+        },
+        {
+          "orientation": "H",
+          "pos": 1132,
+          "spanStart": 0,
+          "spanEnd": 968,
+          "stage": 1,
+          "label": "Cut 8 · 8.0 cm"
         },
         {
           "orientation": "H",
@@ -4612,27 +4192,51 @@
           "label": ""
         },
         {
+          "orientation": "H",
+          "pos": 991,
+          "spanStart": 1948,
+          "spanEnd": 2440,
+          "stage": 3,
+          "label": ""
+        },
+        {
           "orientation": "V",
           "pos": 1450,
-          "spanStart": 1028,
-          "spanEnd": 1108,
+          "spanStart": 1052,
+          "spanEnd": 1220,
           "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1122,
+          "spanStart": 974,
+          "spanEnd": 1450,
+          "stage": 4,
           "label": ""
         },
         {
           "orientation": "V",
           "pos": 1932,
-          "spanStart": 1028,
-          "spanEnd": 1108,
+          "spanStart": 1052,
+          "spanEnd": 1220,
           "stage": 3,
           "label": ""
         },
         {
-          "orientation": "V",
-          "pos": 438,
-          "spanStart": 1114,
-          "spanEnd": 1220,
-          "stage": 3,
+          "orientation": "H",
+          "pos": 1122,
+          "spanStart": 1456,
+          "spanEnd": 1932,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1152,
+          "spanStart": 1938,
+          "spanEnd": 2440,
+          "stage": 4,
           "label": ""
         }
       ],
@@ -4644,33 +4248,45 @@
           "h": 49
         },
         {
-          "x": 2394,
-          "y": 526,
-          "w": 46,
-          "h": 496
+          "x": 1948,
+          "y": 997,
+          "w": 492,
+          "h": 49
+        },
+        {
+          "x": 0,
+          "y": 1138,
+          "w": 968,
+          "h": 82
+        },
+        {
+          "x": 974,
+          "y": 1128,
+          "w": 476,
+          "h": 92
+        },
+        {
+          "x": 1456,
+          "y": 1128,
+          "w": 476,
+          "h": 92
         },
         {
           "x": 1938,
-          "y": 1028,
+          "y": 1158,
           "w": 502,
-          "h": 80
-        },
-        {
-          "x": 444,
-          "y": 1114,
-          "w": 1996,
-          "h": 106
+          "h": 62
         }
       ],
       "shopSteps": [
-        "**Egoz Wood Panel Saw (8 cuts):** Rip **`52.0 cm`** (Cut 1) → crosscut **`96.8 cm`** twice (Cuts 2 & 3 → **`C3` & `C4` FINISHED** + `49.2×52 cm` `S1-4` blank). Rip **`49.6 cm`** (Cut 4) → crosscut **`119.1 cm`** twice (Cuts 5 & 6 → **`DR1-1` & `DR1-2` FINISHED**, matched vertical grain!). Rip **`8.0 cm`** (Cut 7 → leaves `244×10.6 cm` top strip for `P2-1`!) → crosscut **`96.8 cm`** (Cut 8 → **`N1` FINISHED** + `146.6×8 cm` `N2` strip).",
-        "**Home Cuts:** **`3D`** (`146.6×8 cm`): crosscut 2× **`N2`** (`476 mm`) and shave `10 mm` off width (`80 → 70 mm`, or leave `80 mm` — clears `S1`!). **`3E`** (`244×10.6 cm`): crosscut **`P2-1`** (`438 mm`) and shave `6 mm` to `100 mm` (bonus `199×10.6 cm` scrap!). Hold `49.2×52 cm` for **CUT LAST `S1-4`** (`~473×465`)."
+        "**Sequential Panel-Saw Cuts (1 → 8, kerf-independent `52.0 cm` direct rips!):** (1) Rip `52.0 cm`; (2) Rip `52.0 cm`; (3–4) Crosscut Strip 1 at `96.8 cm` twice → **`C2-1` & `C2-2` FINISHED** + `S1-3` blank; (5–6) Crosscut Strip 2 at `96.8 cm` twice → **`C3` & `C4` FINISHED** + `S1-4` blank; (7) Crosscut top `16.8 cm` strip at `96.8 cm` (eliminates `244 cm` strip!); (8) Rip left `96.8 cm` piece to `8.0 cm` → **`N1` FINISHED**.",
+        "**Home Cuts (zero long rips!):** **`2D`** (`146.6 × 16.8 cm`): crosscut 2× **`N2`** (`476 mm`, rip to `70 mm`) + 1× **`P2-1`** (`438 mm`, rip to `100 mm`, bonus spacer/jig offcuts!). **`2E`** (`49.2 × 52.0 cm` × 2): hold for **CUT LAST `S1-3` & `S1-4`** (`~473 × 465 mm`)."
       ]
     },
     {
-      "sheetNumber": 4,
-      "title": "Sheet 4 (16 mm) — Dividers (D1/D2), Plinth Braces (P2-2/3), Upper Drawers & Bottoms (DM1)",
-      "lumberyardTitle": "Egoz Wood Panel-Saw Cuts (8 Cuts)",
+      "sheetNumber": 3,
+      "title": "Sheet 3 (16 mm) — Dividers (D1/D2), Braces (P2-2/3), Upper Drawers & Bottoms (DM1)",
+      "lumberyardTitle": "Sequential Panel-Saw Cuts (1–8)",
       "material": "birch_16mm",
       "thickness": 16,
       "length": 2440,
@@ -4708,76 +4324,76 @@
         },
         {
           "step": 4,
-          "axis": "y",
-          "posMm": 776,
-          "fromMm": 0,
-          "toMm": 2440,
-          "label": "Cut 4 · 25.0 cm"
+          "axis": "x",
+          "posMm": 928,
+          "fromMm": 526,
+          "toMm": 1220,
+          "label": "Cut 4 · 92.8 cm"
         },
         {
           "step": 5,
           "axis": "y",
-          "posMm": 250,
-          "fromMm": 1528,
-          "toMm": 2440,
+          "posMm": 776,
+          "fromMm": 0,
+          "toMm": 928,
           "label": "Cut 5 · 25.0 cm"
         },
         {
           "step": 6,
-          "axis": "x",
-          "posMm": 1966,
-          "fromMm": 256,
-          "toMm": 520,
-          "label": "Cut 6 · 43.8 cm"
+          "axis": "y",
+          "posMm": 776,
+          "fromMm": 934,
+          "toMm": 2440,
+          "label": "Cut 6 · 25.0 cm"
         },
         {
           "step": 7,
           "axis": "y",
-          "posMm": 356,
+          "posMm": 250,
           "fromMm": 1528,
-          "toMm": 1966,
-          "label": "Cut 7 · 10.0 cm"
+          "toMm": 2440,
+          "label": "Cut 7 · 25.0 cm"
         },
         {
           "step": 8,
-          "axis": "y",
-          "posMm": 462,
-          "fromMm": 1528,
-          "toMm": 1966,
-          "label": "Cut 8 · 10.0 cm"
+          "axis": "x",
+          "posMm": 1966,
+          "fromMm": 256,
+          "toMm": 520,
+          "label": "Cut 8 · 43.8 cm"
         }
       ],
-      "transportSummary": "4/18 parts 100% FINISHED off truck (D1, D2, P2-2/3); exact 25.0 cm DS2 strip & 43.8 cm Cut-Last DM1/DB1 strip!",
+      "transportSummary": "2/18 finished (D1, D2); ZERO 244 cm strips (max strip 150.6 cm; +21 mm Y spare). Ideal optional DIY-from-0 sheet (max piece 83.5 cm; 1 crosscut @ 152.0 cm = 0 long rips, saves 80 ₪)!",
       "transportChunks": [
         {
-          "id": "4A",
+          "id": "3A",
           "sizeCm": "68.1×52.0 & 83.5×52.0 cm",
           "fit": "finished",
           "contents": "Lower & Upper Center Dividers (D1, D2) — ready for assembly"
         },
         {
-          "id": "4B",
-          "sizeCm": "43.8 × 10.0 cm (×2)",
-          "fit": "finished",
-          "contents": "Plinth Center & Right Braces (P2-2, P2-3) — ready for assembly"
+          "id": "3B",
+          "sizeCm": "43.8×26.4 & 91.2×25.0 cm",
+          "fit": "strip",
+          "contents": "Plinth Braces (P2-2/3: 2 short 43.8 cm cuts) + DB2-1/2 (CUT LAST)"
         },
         {
-          "id": "4C",
-          "sizeCm": "244.0 × 25.0 cm",
+          "id": "3C",
+          "sizeCm": "92.8×25.0 & 150.6×25.0 cm",
           "fit": "strip",
-          "contents": "4× Upper Drawer Sides (DS2) + DB2-4 (CUT LAST) — short 25 cm crosscuts only"
+          "contents": "4× Upper Drawer Sides (DS2) + DB2-4 (CUT LAST) — short 25 cm cuts"
         },
         {
-          "id": "4D",
-          "sizeCm": "244.0 × 43.8 cm",
+          "id": "3D",
+          "sizeCm": "92.8×43.8 & 150.6×43.8 cm",
           "fit": "strip",
-          "contents": "4× Bottoms (DM1) + DB1-3/4 (CUT LAST) — crosscut first, then short 41.7 cm trims"
+          "contents": "4× Bottoms (DM1) + DB1-3/4 (CUT LAST) — crosscut first, then 41.7 cm trims"
         },
         {
-          "id": "4E",
-          "sizeCm": "91.2×25.0 & 46.8×26.4 cm",
+          "id": "3E",
+          "sizeCm": "46.8 × 26.4 cm",
           "fit": "strip",
-          "contents": "Upper Drawer Ends (DB2-1, DB2-2, DB2-3 — CUT LAST)"
+          "contents": "Upper Drawer End (DB2-3 — CUT LAST: short 25 cm trim + crosscut)"
         }
       ],
       "placements": [
@@ -4886,51 +4502,12 @@
           "grainLocked": true
         },
         {
-          "id": "DS2-2",
-          "code": "DS2",
-          "label": "DS2-2",
-          "name": "Upper Drawer Side (250 mm)",
-          "category": "drawer_box",
-          "x": 496,
-          "y": 526,
-          "w": 490,
-          "h": 250,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DS2-3",
-          "code": "DS2",
-          "label": "DS2-3",
-          "name": "Upper Drawer Side (250 mm)",
-          "category": "drawer_box",
-          "x": 992,
-          "y": 526,
-          "w": 490,
-          "h": 250,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DS2-4",
-          "code": "DS2",
-          "label": "DS2-4",
-          "name": "Upper Drawer Side (250 mm)",
-          "category": "drawer_box",
-          "x": 1488,
-          "y": 526,
-          "w": 490,
-          "h": 250,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
           "id": "DB2-4",
           "code": "DB2",
           "label": "DB2-4",
           "name": "Upper Drawer End (250 mm)",
           "category": "drawer_box",
-          "x": 1984,
+          "x": 496,
           "y": 526,
           "w": 417,
           "h": 250,
@@ -4964,12 +4541,51 @@
           "grainLocked": false
         },
         {
+          "id": "DS2-2",
+          "code": "DS2",
+          "label": "DS2-2",
+          "name": "Upper Drawer Side (250 mm)",
+          "category": "drawer_box",
+          "x": 934,
+          "y": 526,
+          "w": 490,
+          "h": 250,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS2-3",
+          "code": "DS2",
+          "label": "DS2-3",
+          "name": "Upper Drawer Side (250 mm)",
+          "category": "drawer_box",
+          "x": 1430,
+          "y": 526,
+          "w": 490,
+          "h": 250,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS2-4",
+          "code": "DS2",
+          "label": "DS2-4",
+          "name": "Upper Drawer Side (250 mm)",
+          "category": "drawer_box",
+          "x": 1926,
+          "y": 526,
+          "w": 490,
+          "h": 250,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
           "id": "DM1-3",
           "code": "DM1",
           "label": "DM1-3",
           "name": "Drawer Bottom (16 mm Inset)",
           "category": "drawer_box",
-          "x": 928,
+          "x": 934,
           "y": 782,
           "w": 458,
           "h": 417,
@@ -4982,7 +4598,7 @@
           "label": "DM1-4",
           "name": "Drawer Bottom (16 mm Inset)",
           "category": "drawer_box",
-          "x": 1392,
+          "x": 1398,
           "y": 782,
           "w": 458,
           "h": 417,
@@ -4990,12 +4606,12 @@
           "grainLocked": false
         },
         {
-          "id": "DB1-3",
+          "id": "DB1-1",
           "code": "DB1",
-          "label": "DB1-3",
+          "label": "DB1-1",
           "name": "Bottom Drawer End (280 mm)",
           "category": "drawer_box",
-          "x": 1856,
+          "x": 1862,
           "y": 782,
           "w": 280,
           "h": 417,
@@ -5003,12 +4619,12 @@
           "grainLocked": false
         },
         {
-          "id": "DB1-4",
+          "id": "DB1-2",
           "code": "DB1",
-          "label": "DB1-4",
+          "label": "DB1-2",
           "name": "Bottom Drawer End (280 mm)",
           "category": "drawer_box",
-          "x": 2142,
+          "x": 2148,
           "y": 782,
           "w": 280,
           "h": 417,
@@ -5042,12 +4658,28 @@
           "label": "Cut 3 · 83.5 cm"
         },
         {
+          "orientation": "V",
+          "pos": 928,
+          "spanStart": 526,
+          "spanEnd": 1220,
+          "stage": 1,
+          "label": "Cut 4 · 92.8 cm"
+        },
+        {
           "orientation": "H",
           "pos": 776,
           "spanStart": 0,
+          "spanEnd": 928,
+          "stage": 1,
+          "label": "Cut 5 · 25.0 cm"
+        },
+        {
+          "orientation": "H",
+          "pos": 776,
+          "spanStart": 934,
           "spanEnd": 2440,
           "stage": 1,
-          "label": "Cut 4 · 25.0 cm"
+          "label": "Cut 6 · 25.0 cm"
         },
         {
           "orientation": "H",
@@ -5055,7 +4687,7 @@
           "spanStart": 1528,
           "spanEnd": 2440,
           "stage": 1,
-          "label": "Cut 5 · 25.0 cm"
+          "label": "Cut 7 · 25.0 cm"
         },
         {
           "orientation": "V",
@@ -5063,23 +4695,7 @@
           "spanStart": 256,
           "spanEnd": 520,
           "stage": 1,
-          "label": "Cut 6 · 43.8 cm"
-        },
-        {
-          "orientation": "H",
-          "pos": 356,
-          "spanStart": 1528,
-          "spanEnd": 1966,
-          "stage": 1,
-          "label": "Cut 7 · 10.0 cm"
-        },
-        {
-          "orientation": "H",
-          "pos": 462,
-          "spanStart": 1528,
-          "spanEnd": 1966,
-          "stage": 1,
-          "label": "Cut 8 · 10.0 cm"
+          "label": "Cut 8 · 43.8 cm"
         },
         {
           "orientation": "V",
@@ -5094,6 +4710,22 @@
           "pos": 2368,
           "spanStart": 0,
           "spanEnd": 250,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 356,
+          "spanStart": 1528,
+          "spanEnd": 1966,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 462,
+          "spanStart": 1528,
+          "spanEnd": 1966,
           "stage": 3,
           "label": ""
         },
@@ -5115,30 +4747,6 @@
         },
         {
           "orientation": "V",
-          "pos": 986,
-          "spanStart": 526,
-          "spanEnd": 776,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1482,
-          "spanStart": 526,
-          "spanEnd": 776,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1978,
-          "spanStart": 526,
-          "spanEnd": 776,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
           "pos": 458,
           "spanStart": 782,
           "spanEnd": 1220,
@@ -5147,7 +4755,23 @@
         },
         {
           "orientation": "V",
-          "pos": 922,
+          "pos": 1424,
+          "spanStart": 526,
+          "spanEnd": 776,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1920,
+          "spanStart": 526,
+          "spanEnd": 776,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1392,
           "spanStart": 782,
           "spanEnd": 1220,
           "stage": 3,
@@ -5155,7 +4779,7 @@
         },
         {
           "orientation": "V",
-          "pos": 1386,
+          "pos": 1856,
           "spanStart": 782,
           "spanEnd": 1220,
           "stage": 3,
@@ -5163,15 +4787,7 @@
         },
         {
           "orientation": "V",
-          "pos": 1850,
-          "spanStart": 782,
-          "spanEnd": 1220,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 2136,
+          "pos": 2142,
           "spanStart": 782,
           "spanEnd": 1220,
           "stage": 3,
@@ -5199,14 +4815,438 @@
         }
       ],
       "shopSteps": [
-        "**Egoz Wood Panel Saw (8 cuts):** Rip **`52.0 cm`** (Cut 1) → crosscut **`68.1 cm`** & **`83.5 cm`** (Cuts 2 & 3 → **`D1` & `D2` FINISHED** + `91.2×52 cm` block). Rip **`25.0 cm`** (Cut 4 → exact `244×25 cm` `DS2` strip + `244×43.8 cm` Cut-Last `DM1/DB1` strip!). Split the `91.2×52 cm` block at **`25.0 cm`** (Cut 5 → `91.2×25 cm` `DB2-1/2`), crosscut **`43.8 cm`** (Cut 6), and rip **`10.0 cm`** twice (Cuts 7 & 8 → **`P2-2` & `P2-3` FINISHED** + `46.8×26.4 cm` `DB2-3` blank!).",
-        "**Home Cuts (zero long rips!):** **`4C`** (`244×25 cm`): 4 short 25 cm crosscuts (`DS2-1..4`), hold remainder for **CUT LAST `DB2-4`**. **`4D`** (`244×43.8 cm`, **CUT LAST**): crosscut 4× `458 mm` (`DM1`) & 2× `280 mm` (`DB1-3/4`) FIRST, then trim each short piece (`≤ 45.8 cm`) to your exact measured `W_bay − 26.5 − 2×t` (`~417 mm`)! **`4E`**: hold for **CUT LAST `DB2-1..3`**."
+        "**Sequential Panel-Saw Cuts (1 → 8, ZERO `244 cm` strips!):** (1) Rip `52.0 cm`; (2–3) Crosscut Strip 1 at `68.1 cm` & `83.5 cm` → **`D1` & `D2` FINISHED** + `91.2×52 cm` block; (4) Crosscut Strip B at `92.8 cm` → `92.8×69.4 cm` & `150.6×69.4 cm` (eliminates `244 cm` strips!); (5–6) Rip both halves at `25.0 cm` → exact `25.0 cm` `DS2` strips & `43.8 cm` `DM1/DB1` Cut-Last strips; (7) Rip `91.2×52` block at `25.0 cm` → `DB2-1/2`; (8) Crosscut upper `91.2×26.4` at `43.8 cm` → `P2-2/3` block (`43.8×26.4`) + `DB2-3` blank.",
+        "**Optional DIY-from-0 Sheet (saves `80 ₪`!):** Because every piece on Sheet 3 is `≤ 83.5 cm`, you can optionally skip yard cutting on Sheet 3 and make **1 single `122 cm` crosscut at `X = 152.0 cm`** at home (`4 mm` blade) to get `152×122` & `91.6×122` with **ZERO `244 cm` rips** — cutting `D1`, `D2`, `P2-2/3`, `DS2×4` right away while holding `DB`/`DM1` for Cut-Last!"
+      ]
+    },
+    {
+      "sheetNumber": 4,
+      "title": "Sheet 4 (16 mm) — Upper Doors (DR1), All Drawer Fronts (DF1/DF2) & Bottom Drawers (DS1/DB1)",
+      "lumberyardTitle": "Sequential Panel-Saw Cuts (1–8)",
+      "material": "birch_16mm",
+      "thickness": 16,
+      "length": 2440,
+      "width": 1220,
+      "kerf": 6,
+      "edgeTrim": 0,
+      "primaryRip": 496,
+      "utilizationGrossPct": 89.3,
+      "utilizationUsablePct": 89.3,
+      "partCount": 12,
+      "roughCuts": [
+        {
+          "step": 1,
+          "axis": "y",
+          "posMm": 496,
+          "fromMm": 0,
+          "toMm": 2440,
+          "label": "Cut 1 · 49.6 cm"
+        },
+        {
+          "step": 2,
+          "axis": "x",
+          "posMm": 1191,
+          "fromMm": 0,
+          "toMm": 496,
+          "label": "Cut 2 · 119.1 cm"
+        },
+        {
+          "step": 3,
+          "axis": "x",
+          "posMm": 2388,
+          "fromMm": 0,
+          "toMm": 496,
+          "label": "Cut 3 · 119.1 cm"
+        },
+        {
+          "step": 4,
+          "axis": "x",
+          "posMm": 998,
+          "fromMm": 502,
+          "toMm": 1220,
+          "label": "Cut 4 · 99.8 cm"
+        },
+        {
+          "step": 5,
+          "axis": "y",
+          "posMm": 782,
+          "fromMm": 0,
+          "toMm": 998,
+          "label": "Cut 5 · 28.0 cm"
+        },
+        {
+          "step": 6,
+          "axis": "y",
+          "posMm": 1158,
+          "fromMm": 0,
+          "toMm": 998,
+          "label": "Cut 6 · 37.0 cm"
+        },
+        {
+          "step": 7,
+          "axis": "x",
+          "posMm": 496,
+          "fromMm": 788,
+          "toMm": 1158,
+          "label": "Cut 7 · 49.6 cm"
+        },
+        {
+          "step": 8,
+          "axis": "y",
+          "posMm": 782,
+          "fromMm": 1004,
+          "toMm": 2440,
+          "label": "Cut 8 · 28.0 cm"
+        }
+      ],
+      "transportSummary": "4/12 finished (matched doors DR1-1/2 & bottom fronts DF1-1/2); ZERO 244 cm strips (max strip 143.6 cm; +62 mm Y spare)!",
+      "transportChunks": [
+        {
+          "id": "4A",
+          "sizeCm": "119.1 × 49.6 cm (×2)",
+          "fit": "finished",
+          "contents": "Upper Doors (DR1-1, DR1-2) — matched vertical grain & finished"
+        },
+        {
+          "id": "4B",
+          "sizeCm": "49.6 × 37.0 cm (×2)",
+          "fit": "finished",
+          "contents": "Bottom Drawer Fronts (DF1-1, DF1-2) — matched horizontal grain & finished"
+        },
+        {
+          "id": "4C",
+          "sizeCm": "99.8 × 28.0 cm",
+          "fit": "strip",
+          "contents": "Bot Drawer Sides (DS1-1, DS1-2) — 2 short 28 cm crosscuts"
+        },
+        {
+          "id": "4D",
+          "sizeCm": "143.6 × 28.0 cm",
+          "fit": "strip",
+          "contents": "Bot Sides (DS1-3, DS1-4) + DB1-1 (CUT LAST) — short 28 cm crosscuts"
+        },
+        {
+          "id": "4E",
+          "sizeCm": "143.6 × 43.2 cm",
+          "fit": "strip",
+          "contents": "Upper Fronts (DF2-1/2, matched grain) + DB1-2 (CUT LAST) — short <=49.6 cm cuts"
+        }
+      ],
+      "placements": [
+        {
+          "id": "DR1-1",
+          "code": "DR1",
+          "label": "DR1-1",
+          "name": "Upper Door (Full Overlay)",
+          "category": "door",
+          "x": 0,
+          "y": 0,
+          "w": 1191,
+          "h": 496,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DR1-2",
+          "code": "DR1",
+          "label": "DR1-2",
+          "name": "Upper Door (Full Overlay)",
+          "category": "door",
+          "x": 1197,
+          "y": 0,
+          "w": 1191,
+          "h": 496,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS1-1",
+          "code": "DS1",
+          "label": "DS1-1",
+          "name": "Bottom Drawer Side (280 mm)",
+          "category": "drawer_box",
+          "x": 0,
+          "y": 502,
+          "w": 490,
+          "h": 280,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS1-2",
+          "code": "DS1",
+          "label": "DS1-2",
+          "name": "Bottom Drawer Side (280 mm)",
+          "category": "drawer_box",
+          "x": 496,
+          "y": 502,
+          "w": 490,
+          "h": 280,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DF1-1",
+          "code": "DF1",
+          "label": "DF1-1",
+          "name": "Bottom Drawer Front (370 mm)",
+          "category": "drawer_front",
+          "x": 0,
+          "y": 788,
+          "w": 496,
+          "h": 370,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DF1-2",
+          "code": "DF1",
+          "label": "DF1-2",
+          "name": "Bottom Drawer Front (370 mm)",
+          "category": "drawer_front",
+          "x": 502,
+          "y": 788,
+          "w": 496,
+          "h": 370,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS1-3",
+          "code": "DS1",
+          "label": "DS1-3",
+          "name": "Bottom Drawer Side (280 mm)",
+          "category": "drawer_box",
+          "x": 1004,
+          "y": 502,
+          "w": 490,
+          "h": 280,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS1-4",
+          "code": "DS1",
+          "label": "DS1-4",
+          "name": "Bottom Drawer Side (280 mm)",
+          "category": "drawer_box",
+          "x": 1500,
+          "y": 502,
+          "w": 490,
+          "h": 280,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DB1-3",
+          "code": "DB1",
+          "label": "DB1-3",
+          "name": "Bottom Drawer End (280 mm)",
+          "category": "drawer_box",
+          "x": 1996,
+          "y": 502,
+          "w": 417,
+          "h": 280,
+          "rotated": false,
+          "grainLocked": false
+        },
+        {
+          "id": "DF2-1",
+          "code": "DF2",
+          "label": "DF2-1",
+          "name": "Upper Drawer Front (330 mm)",
+          "category": "drawer_front",
+          "x": 1004,
+          "y": 788,
+          "w": 496,
+          "h": 330,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DF2-2",
+          "code": "DF2",
+          "label": "DF2-2",
+          "name": "Upper Drawer Front (330 mm)",
+          "category": "drawer_front",
+          "x": 1506,
+          "y": 788,
+          "w": 496,
+          "h": 330,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DB1-4",
+          "code": "DB1",
+          "label": "DB1-4",
+          "name": "Bottom Drawer End (280 mm)",
+          "category": "drawer_box",
+          "x": 2008,
+          "y": 788,
+          "w": 417,
+          "h": 280,
+          "rotated": false,
+          "grainLocked": false
+        }
+      ],
+      "cuts": [
+        {
+          "orientation": "H",
+          "pos": 496,
+          "spanStart": 0,
+          "spanEnd": 2440,
+          "stage": 1,
+          "label": "Cut 1 · 49.6 cm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1191,
+          "spanStart": 0,
+          "spanEnd": 496,
+          "stage": 1,
+          "label": "Cut 2 · 119.1 cm"
+        },
+        {
+          "orientation": "V",
+          "pos": 2388,
+          "spanStart": 0,
+          "spanEnd": 496,
+          "stage": 1,
+          "label": "Cut 3 · 119.1 cm"
+        },
+        {
+          "orientation": "V",
+          "pos": 998,
+          "spanStart": 502,
+          "spanEnd": 1220,
+          "stage": 1,
+          "label": "Cut 4 · 99.8 cm"
+        },
+        {
+          "orientation": "H",
+          "pos": 782,
+          "spanStart": 0,
+          "spanEnd": 998,
+          "stage": 1,
+          "label": "Cut 5 · 28.0 cm"
+        },
+        {
+          "orientation": "H",
+          "pos": 1158,
+          "spanStart": 0,
+          "spanEnd": 998,
+          "stage": 1,
+          "label": "Cut 6 · 37.0 cm"
+        },
+        {
+          "orientation": "V",
+          "pos": 496,
+          "spanStart": 788,
+          "spanEnd": 1158,
+          "stage": 1,
+          "label": "Cut 7 · 49.6 cm"
+        },
+        {
+          "orientation": "H",
+          "pos": 782,
+          "spanStart": 1004,
+          "spanEnd": 2440,
+          "stage": 1,
+          "label": "Cut 8 · 28.0 cm"
+        },
+        {
+          "orientation": "V",
+          "pos": 490,
+          "spanStart": 502,
+          "spanEnd": 782,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1494,
+          "spanStart": 502,
+          "spanEnd": 782,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1990,
+          "spanStart": 502,
+          "spanEnd": 782,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1500,
+          "spanStart": 788,
+          "spanEnd": 1220,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 2002,
+          "spanStart": 788,
+          "spanEnd": 1220,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1118,
+          "spanStart": 1004,
+          "spanEnd": 2002,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1068,
+          "spanStart": 2008,
+          "spanEnd": 2440,
+          "stage": 4,
+          "label": ""
+        }
+      ],
+      "offcuts": [
+        {
+          "x": 2394,
+          "y": 0,
+          "w": 46,
+          "h": 496
+        },
+        {
+          "x": 0,
+          "y": 1164,
+          "w": 998,
+          "h": 56
+        },
+        {
+          "x": 1004,
+          "y": 1124,
+          "w": 998,
+          "h": 96
+        },
+        {
+          "x": 2008,
+          "y": 1074,
+          "w": 432,
+          "h": 146
+        }
+      ],
+      "shopSteps": [
+        "**Sequential Panel-Saw Cuts (1 → 8, ZERO `244 cm` strips!):** (1) Rip `49.6 cm` door strip; (2–3) Crosscut `119.1 cm` twice → **`DR1-1` & `DR1-2` FINISHED** (matched vertical grain!); (4) Crosscut upper `71.8 cm` half at `99.8 cm` → `99.8×71.8` & `143.6×71.8` (eliminates `244 cm` strip!); (5) Rip left half at `28.0 cm` → `DS1-1/2`; (6) Rip remaining left block to `37.0 cm`; (7) Split at `49.6 cm` → **`DF1-1` & `DF1-2` FINISHED** (matched horizontal grain!); (8) Rip right `143.6 cm` half at `28.0 cm` → `DS1-3/4 + DB1-1` (`28.0 cm`) & `DF2-1/2 + DB1-2` (`43.2 cm`).",
+        "**Home Cuts (zero long rips!):** **`4C` & `4D`** (`28.0 cm` exact width): 4 short 28 cm crosscuts (`DS1-1..4`), hold `4D` tail for **CUT LAST `DB1-1`**. **`4E`** (`143.6 × 43.2 cm`): crosscut 2× `496 mm` (`DF2-1/2` grain-matched) & trim to `330 mm` (`≤ 49.6 cm` cuts!), hold tail for **CUT LAST `DB1-2`** (`~417×280`)."
       ]
     },
     {
       "sheetNumber": 5,
       "title": "Sheet 5 (4 mm Plywood) — 2-Piece Split Back Panel (B1b Upper + B1a Lower)",
-      "lumberyardTitle": "Egoz Wood Panel-Saw Cuts (2 Cuts)",
+      "lumberyardTitle": "Sequential Panel-Saw Cuts (1–2)",
       "material": "birch_4mm",
       "thickness": 4,
       "length": 2440,
@@ -5235,7 +5275,7 @@
           "label": "Cut 2 · 118.5 cm"
         }
       ],
-      "transportSummary": "B1b (118.5×99.6 cm) 100% FINISHED; B1a arrives as 124.9×99.6 cm Cut-Last blank (optional 1-piece 189.6×99.6 cm also possible with delivery!).",
+      "transportSummary": "B1b (118.5×99.6 cm) FINISHED; B1a arrives as 124.9×99.6 cm Cut-Last blank (ZERO 244 cm strips; optional 1-piece 189.6×99.6 cm w/ delivery!).",
       "transportChunks": [
         {
           "id": "5A",
@@ -5319,7 +5359,7 @@
         }
       ],
       "shopSteps": [
-        "**Egoz Wood Panel Saw (2 optional cuts on 4 mm sheet):** Cut 1 full rip at **`99.6 cm`** (`+21.8 cm` scrap). Cut 2 crosscut at **`118.5 cm`** → **`B1b` (`1185 × 996 mm`) 100% FINISHED** + **`5B`** (`124.9 × 99.6 cm`) Cut-Last blank for **`B1a`** *(or with truck delivery, ask for a single `189.6 × 99.6 cm` 1-piece back if preferred — keep 2-piece `B1a/B1b` if easier to carry & square solo!)*. ",
+        "**Sequential Panel-Saw Cuts (1 → 2 on 4 mm sheet):** (1) Full rip at `99.6 cm` (`+21.8 cm` scrap); (2) Crosscut at `118.5 cm` → **`B1b` (`1185 × 996 mm`) FINISHED** + **`5B`** (`124.9 × 99.6 cm`) Cut-Last blank for **`B1a`** *(or with truck delivery, ask for a single `189.6 × 99.6 cm` 1-piece back if preferred!)*. ",
         "**Home Cut (`5B` — CUT LAST):** After dry-fitting carcass, measure actual `C3` top height minus `102 mm` (`~711 mm`) and make 1 straight crosscut for **`B1a`** (`~711 × 996 × 4 mm`; screws cleanly into `C3` center `y ≈ 805 mm`, `B1b` into `N2` at `y ≈ 845 mm` + `D2`)."
       ]
     }
@@ -5498,13 +5538,13 @@
     "phases": [
       {
         "phase": 1,
-        "title": "Pre-Cut Checks, Egoz Wood 32-Cut Order & Short Home Cuts",
-        "summary": "Budget 6.0 mm per cut; Egoz Wood cuts all 4×16 mm sheets (8 cuts/sheet = 32 cuts) + delivers (100 ₪) so 17/46 critical parts (18/48 incl. B1b) arrive 100% FINISHED — ZERO long home rips!",
+        "title": "Pre-Cut Checks, Sequential 8-Cut Plan (Zero 244 cm Strips) & Short Home Cuts",
+        "summary": "Budget 6.0 mm per cut; Unified Carcass-First sequential cuts 1→8 on 4×16 mm sheets leave ZERO 244 cm strips (max non-C1 <= 150.6 cm), finish 15/46 parts (16/48 incl. B1b), and let you optionally DIY Sheet 3 from 0 at home (saving 80 ₪)!",
         "steps": [
           "PRE-CUT CHECKS: Buy your Ø5 mm locking shelf pins, hinges (check cup depth datasheet!), and magnetic locks first; measure real plywood thickness t (~15.5–15.8 mm) and real 500 mm rail thickness (~13.0 mm/side) + rail hole patterns.",
-          "EGOZ WOOD 32-CUT ORDER (8 cuts/sheet × 4 + 100 ₪ delivery = 1,140 ₪ ex-VAT / 1,345 ₪ incl. VAT, plus 1×4 mm back +100/+118 ₪): Sh 1 two kerf-independent direct 52.0 cm rips → C1-1/2 & P1-1/2 FINISHED + S1-1/2 strips; Sh 2 → C2-1/2 & DF1-1/2 FINISHED + 28.0 cm DS1 & 33.0 cm DF2 strips; Sh 3 → C3, C4, DR1-1/2 & N1 FINISHED + N2 & 244×10.6 cm P2-1 strip; Sh 4 → D1, D2 & P2-2/3 FINISHED + 25.0 cm DS2 & 43.8 cm DM1/DB1 Cut-Last strip; Sh 5 (2 optional cuts) → B1b FINISHED + B1a blank (or 1-piece 189.6×99.6 cm back w/ delivery!).",
-          "VERIFY TRUCK DELIVERY & PRE-ASSEMBLY SHORT CUTS (<= 49.6 cm): Label all 18 finished pieces off the truck (save Sh 1 42.8×10 cm offcut for hinge test bore!). Cut P2-1 (438×100) from Sh 3 top strip, N2-1/2 (476×70) from 3D, plus optional short crosscuts for DS1 (28 cm), DF2 (33 cm), and DS2 (25 cm) — leaving tails uncut for DB1/DB2!",
-          "STOP — HOLD CUT-LAST STRIPS FOR PHASE 5/6: Do NOT cut DB1, DB2, DM1 (Sh 4 244×43.8 cm strip & tails), S1-1..4 (Sh 1–3 blanks; max cut 53.4 cm on S1-2), or B1a until the carcass is assembled, squared, and wall-anchored!"
+          "UNIFIED SEQUENTIAL 8-CUT ORDER (1→8, ZERO 244 cm strips; 1,140 ₪ ex-VAT for all 4 yard sheets + delivery, or 1,060 ₪ if DIYing Sheet 3, plus 1×4 mm back +100/+118 ₪): Sh 1 (kerf-indep. 52.0 rips → C1-1/2 & P1-1/2 FINISHED, max non-C1 100.0 cm); Sh 2 (kerf-indep. 52.0 rips → C2-1/2, C3, C4 & N1 FINISHED, max 146.6 cm); Sh 3 (→ D1 & D2 FINISHED + strips <=150.6 cm, OR optional DIY-from-0 sheet: max piece 83.5 cm, 1 crosscut @ 152.0 cm = 0 long rips!); Sh 4 (→ matched DR1-1/2 & DF1-1/2 FINISHED + strips <=143.6 cm); Sh 5 (2 optional cuts → B1b FINISHED + B1a blank, or 1-pc 189.6×99.6 back).",
+          "VERIFY FINISHED PIECES & PRE-ASSEMBLY SHORT CUTS (<= 49.6 cm): Label all 16 finished pieces (save Sh 1 42.8×10 cm offcut for hinge test bore!). Cut N2-1/2 (476×70) & P2-1 (438×100) from Sh 2 2D (146.6×16.8 cm), P2-2/3 (438×100) from Sh 3 3B (43.8×26.4 cm), plus optional short crosscuts for DS1 (Sh 4 28 cm strips), DF2 (Sh 4 4E), and DS2 (Sh 3 25 cm strips) — leaving tails uncut for DB1/DB2!",
+          "STOP — HOLD CUT-LAST STRIPS FOR PHASE 5/6: Do NOT cut DB1, DB2, DM1 (Sh 3 3D strips & Sh 3/4 tails), S1-1..4 (Sh 1–2 blanks; max cut 53.4 cm on S1-2), or B1a until the carcass is assembled, squared, and wall-anchored!"
         ]
       },
       {
@@ -5545,7 +5585,7 @@
         "title": "CUT LAST Drawer Parts, 500 mm Slides & Overlay Fronts",
         "summary": "Measure each anchored bay, cut DB1/DB2/DM1 to exact running clearance, fit 500 mm slides (lower tier first), and attach DF1/DF2 with Ø4×25 screws.",
         "steps": [
-          "MEASURE & CUT LAST: Measure each drawer bay (front & back, both slide heights) and real ply t. Cut DB1/DB2 & DM1 width = W_bay_min − 26.5 − 2×t_measured (417.5 mm @ 16.0; 418.5 mm @ 15.6) and DM1 length = DS − 2×t_measured (~458 mm). On Sheet 4's 244×43.8 cm strip (4D), crosscut 4× 45.8 cm (DM1) & 2× 28.0 cm (DB1-3/4) FIRST, then short-trim each piece to measured width — ZERO long rips!",
+          "MEASURE & CUT LAST: Measure each drawer bay (front & back, both slide heights) and real ply t. Cut DB1/DB2 & DM1 width = W_bay_min − 26.5 − 2×t_measured (417.5 mm @ 16.0; 418.5 mm @ 15.6) and DM1 length = DS − 2×t_measured (~458 mm). On Sheet 3's 3D strips (92.8×43.8 & 150.6×43.8 cm), crosscut 4× 45.8 cm (DM1) & 2× 28.0 cm (DB1-3/4) FIRST, then short-trim each piece to measured width — ZERO long rips!",
           "Mount stationary 500 mm outer slide rails (lower tier first! use 150–300 mm bit extension) at z=0–1 mm front setback with Ø4×13–14 mm MAX screws, obeying your verified >=10 mm real-hole stagger on D1.",
           "Assemble all 4 drawer boxes (glue + Ø4×35–40 screws w/ 2.5–2.8 mm pilots, keeping DS–DB screws OUTSIDE the slide band CL ± 25 mm!) with flush inset 16 mm DM1 bottoms. Mount inner drawer rails flush with box front using a rear hole <=475 mm from front. Test-fit ONE drawer first for crisp soft-close engagement!",
           "Attach DF1 (370 H, flush at y=100) and DF2 (330 H, 3 mm shim above DF1) directly against DB sub-fronts using 4× Ø4×25 mm MAX washer-head screws/front (Ø2.5 mm pilot + depth stop — NEVER 30 mm!). Mount the 4 rounded wood pulls in the UPPER DF overhang above DB (DF1 center y=440, DF2 center y=773) w/ standard M4×22–25 mm bolts through 16 mm DF alone (alt: through DF+DB at y<=390/715 w/ M4×40–45). NO stick-on bumpers on toddler drawers!"
