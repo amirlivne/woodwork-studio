@@ -6,15 +6,15 @@ and docs/optimize_cutlist.py.
 
 Locked v4 Highlights:
   - 2000 x 1000 x 524 mm carcass (542 mm overall w/ 16 mm overlay fronts + 2 mm bumpers)
-  - Actual 2440 x 1220 mm birch ply sheets: 4 x 16 mm (89.9% gross / 91.0% usable) + 1 x 4 mm back = 5 sheets total (968 NIS incl. VAT)
-  - Strict 5 mm kerf + 5 mm factory-edge trim on ALL 4 edges (usable 2430 x 1210 mm); ALL 4 x 16 mm sheets start with identical 520 mm rip!
-  - Built for user's existing 500 mm drawer rails (D_int = 520 mm; 30 mm rear margin behind 490 mm boxes; maxTravel = 490 mm)
-  - 4 split drawers (2 per side, all 16 mm ply, y=100..803 mm, 280/250 mm boxes, 370/330 mm fronts)
-  - 2 matched-grain upper doors (1191 x 496 mm, y=807..1998 mm, 3 hinges/door @ y=907/1580/1898, pulls @ y=1250..1378)
+  - Actual 2440 x 1220 mm birch ply sheets: 4 x 16 mm (89.8% gross / 90.9% usable) + 1 x 4 mm back = 5 sheets total (968 NIS incl. VAT)
+  - 6.0 mm cut budget (3 mm blade + 3 mm safety) on ALL cuts + 5 mm outer factory-edge trim (usable 2430 x 1210 mm)
+  - Built for user's existing 500 x 13 mm drawer rails (D_int = 520 mm; 30–32 mm rear box clearance; maxTravel = 490 mm)
+  - 4 split drawers (2 per side, all 16 mm ply, y=100..803 mm, 280/250 mm boxes, 370/330 mm fronts; DB/DM1 nominal 417 mm CUT LAST!)
+  - 2 matched-grain upper doors (1191 x 496 mm, y=807..1998 mm, 3 hinges/door @ y=907/1580/1898, pulls @ y=1250..1378, magnetic locks REQUIRED)
   - Fixed C4 upper-top shelf (y=1648..1664 -> 968 x 320 mm full-width penthouse bay)
-  - 4 removable upper shelves S1 (474 x 465 mm, 2 per bay @ y=1081/1365 on 16x Ø5 mm anti-tip locking pins)
-  - 2-piece horizontal split 4 mm back panel (B1a 703x996 y=102..805 + B1b 1193x996 y=805..1998; meets on C3 centerline)
-  - 14-cut Kia Sportage 2021 rough-breakdown layout (2-3 straight lumberyard cuts per sheet, uniform 530 mm rough rip / 520 mm exact option)
+  - 4 removable upper shelves S1 (473 x 465 mm CUT LAST, 2 per bay @ y=1091/1379 on 16x Ø5 mm anti-tip locking pins)
+  - 2-piece horizontal split 4 mm back panel (B1a 711x996 y=102..813 + B1b 1185x996 y=813..1998; meets at C3 top face y=813)
+  - 14-cut Kia Sportage 2021 rough-breakdown layout (2-3 straight lumberyard cuts per sheet, 53.5/53.0/101.0 cm rips)
 """
 
 from __future__ import annotations
@@ -191,15 +191,15 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
             "notes": notes,
         })
 
-    # --- 1. 2-Piece Split Back Panel (4 mm surface-mounted at z=0..4, hidden seam on C3 centerline y=805!) ---
-    y_c3_mid = y_mid0 + t // 2              # 805 mm
-    b1a_h = y_c3_mid - (y_plinth + 2)       # 703 mm (y=102..805)
-    b1b_h = (H - 2) - y_c3_mid              # 1193 mm (y=805..1998)
-    add_wood("B1a", "B1a", "Lower Back Panel (4 mm, y=102–805)",
+    # --- 1. 2-Piece Split Back Panel (4 mm surface-mounted at z=0..4, seam on C3 top face y=813!) ---
+    y_c3_top = y_mid1                       # 813 mm
+    b1a_h = y_c3_top - (y_plinth + 2)       # 711 mm (y=102..813; cut to measured C3 top - 102!)
+    b1b_h = (H - 2) - y_c3_top              # 1185 mm (y=813..1998; screws into N2 y~845 & D2!)
+    add_wood("B1a", "B1a", "Lower Back Panel (4 mm, y=102–813)",
              [2, y_plinth + 2, 0, W - 4, b1a_h, bt],
              grain_axis="y", opacity_group="body", explode_dir=[0, -0.15, -1.4])
-    add_wood("B1b", "B1b", "Upper Back Panel (4 mm, y=805–1998)",
-             [2, y_c3_mid, 0, W - 4, b1b_h, bt],
+    add_wood("B1b", "B1b", "Upper Back Panel (4 mm, y=813–1998)",
+             [2, y_c3_top, 0, W - 4, b1b_h, bt],
              grain_axis="y", opacity_group="body", explode_dir=[0, 0.15, -1.4])
 
     # --- 2. Plinth Base (y=0..100, z=4..474, 50 mm front toe-kick recess) ---
@@ -245,19 +245,19 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
              [x_bayR, y_mid1, z_carc0, bay_w, p.mid_nailer_h, t],
              grain_axis="x", explode_dir=[0.3, 0.1, -0.7])
 
-    # --- 5. 4 Removable Upper Shelves (S1-1..4, 2 per bay at y=1081, 1365 mm) ---
+    # --- 5. 4 Removable Upper Shelves (S1-1..4, 2 per bay at y=1091, 1379 mm on 32 mm grid; CUT LAST!) ---
     z_shelf0 = z_carc1 - 20 - p.adj_shelf_depth  # 524 - 20 - 465 = 39 (19 mm clear of N2 at z=4..20!)
-    shelf_w = bay_w - 2  # 474
+    shelf_w = bay_w - 3  # 473 (nominal bay - 3 mm; buy pins first & cut last!)
     shelf_specs = [
-        ("S1-1", "Removable Shelf (Left Lower)",  t + 1,      p.adj_shelf_ys[0], [-0.4, 0.10, 0.5]),
-        ("S1-2", "Removable Shelf (Left Upper)",  t + 1,      p.adj_shelf_ys[1], [-0.4, 0.30, 0.5]),
-        ("S1-3", "Removable Shelf (Right Lower)", x_bayR + 1, p.adj_shelf_ys[0], [0.4,  0.10, 0.5]),
-        ("S1-4", "Removable Shelf (Right Upper)", x_bayR + 1, p.adj_shelf_ys[1], [0.4,  0.30, 0.5]),
+        ("S1-1", "Removable Shelf (Left Lower)",  t + 1.5,      p.adj_shelf_ys[0], [-0.4, 0.10, 0.5]),
+        ("S1-2", "Removable Shelf (Left Upper)",  t + 1.5,      p.adj_shelf_ys[1], [-0.4, 0.30, 0.5]),
+        ("S1-3", "Removable Shelf (Right Lower)", x_bayR + 1.5, p.adj_shelf_ys[0], [0.4,  0.10, 0.5]),
+        ("S1-4", "Removable Shelf (Right Upper)", x_bayR + 1.5, p.adj_shelf_ys[1], [0.4,  0.30, 0.5]),
     ]
     for uid, name, sx, sy, edir in shelf_specs:
         add_wood(uid, "S1", name, [sx, sy, z_shelf0, shelf_w, t, p.adj_shelf_depth],
                  grain_axis="x", explode_dir=edir,
-                 notes="Removable shelf on 4× Ø5 mm anti-tip locking pins (268/268/267 mm cubbies)")
+                 notes="CUT LAST after carcass assembly (buy Ø5 mm locking pins first; 278/272/253 mm cubbies on 32 mm grid)")
 
     # --- 6. Upper Doors (DR1-1 & DR1-2, 1191 x 496 mm, y=807..1998) + Pulls + 6 Hinges + 4 Bumpers ---
     mechanisms: List[Dict[str, Any]] = []
@@ -284,20 +284,26 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                opacity_group="front", mechanism_id=mid, explode_dir=[edir[0], edir[1], edir[2] + 0.3],
                notes="128 mm rounded solid birch D-pull mounted high at y=1250–1378 mm (above 3yo reach)")
         m_parts.append(pull_id)
-        bump_x = (dx0 + fw - 18) if side_tag == "L" else (dx0 + 8)
-        for bi, by_pos in enumerate((y_door0 + 18, y_door0 + dh - 28), start=1):
+        # Press-in door bumpers ONLY on the LATCH edge (top-latch C2 @ y=1988, bottom-latch C3 @ y=809.5; NEVER on hinge stile C1!)
+        latch_x_top = 476.0 if side_tag == "L" else 516.0  # center x = 480 / 520 on C2 14 mm top land
+        latch_x_bot = 477.5 if side_tag == "L" else 517.5  # center x = 480 / 520 on C3 front edge
+        door_bumpers = [
+            (1, latch_x_bot, 807.0, 5, 5, "Press-in Ø5×2 mm door bumper at bottom-latch corner on C3 front edge (x=480/520, y=809.5; optional w/ soft-close)"),
+            (2, latch_x_top, 1984.0, 8, 8, "Press-in Ø6–8×2 mm door bumper at top-latch corner on C2 14 mm land (x=480/520, y=1988)"),
+        ]
+        for bi, bx_pos, by_pos, bw, bh, bnote in door_bumpers:
             bid = f"HW-BMP-D{side_tag}{bi}"
-            add_hw(bid, "HW-BMP", f"Silicone Bumper ({label} #{bi})",
-                   "hardware_bumper", "silicone_bumper", [bump_x, by_pos, z_carc1, 10, 10, 2],
+            add_hw(bid, "HW-BMP", f"Press-In Latch Door Bumper ({label} #{bi})",
+                   "hardware_bumper", "silicone_bumper", [bx_pos, by_pos, z_carc1, bw, bh, 2],
                    opacity_group="front", mechanism_id=mid, explode_dir=edir,
-                   notes="2 mm clear silicone soft-stop bumper")
+                   notes=bnote)
             m_parts.append(bid)
         for hi, hy in enumerate(p.hinge_ys, start=1):
             hid = f"HW-HNG-{side_tag}{hi}"
             add_hw(hid, "HW-HNG", f"35 mm Soft-Close Cup Hinge ({side_tag}#{hi}, y={hy})",
                    "hardware_hinge", "hinge_steel", [plate_x, hy - 24, z_carc1 - 60, 12, 48, 54],
                    opacity_group="body", mechanism_id=None, explode_dir=[-0.6 if side_tag == "L" else 0.6, 0, 0.2],
-                   notes="Full-overlay 110° soft-close hinge, 0 mm plate, 37 mm setback")
+                   notes="Full-overlay 110° soft-close hinge, 0 mm plate (Euro plates: 6.3×13 in Ø5<=11 mm pilot; slotted plates: Ø4×13), 37 mm setback")
 
         mechanisms.append({
             "id": mid,
@@ -325,12 +331,13 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
     df_cnt = {"DF1": 0, "DF2": 0}
     dm_cnt = 0
 
-    side_gap = p.drawer_side_deduction // 2  # 13 mm
-    box_w = p.drawer_box_outer_width         # 450 mm
-    in_w = p.drawer_inner_width              # 418 mm
-    box_l = p.drawer_box_length              # 490 mm
-    in_l = p.drawer_inner_length             # 458 mm
-    z_box0 = z_carc1 - box_l                 # 524 - 490 = 34 (exact 30 mm rear gap from z=4!)
+    side_gap = p.drawer_side_deduction / 2.0  # 13.5 mm (13.0 mm rail + 0.5 mm running clearance/side!)
+    box_w = p.drawer_box_outer_width          # 449 mm (nominal; CUT DB/DM1 LAST!)
+    in_w = p.drawer_inner_width               # 417 mm
+    box_l = p.drawer_box_length               # 490 mm
+    in_l = p.drawer_inner_length              # 458 mm
+    z_box1 = z_front0                         # 526 (DB sub-front sits FLUSH against DF back face — zero air gap!)
+    z_box0 = z_box1 - box_l                   # 526 - 490 = 36 (32 mm rear gap from back panel z=4!)
 
     for t_idx, t_key, t_label, df_c, ds_c, db_c, df_y0, df_h, box_y0, box_h, slide_cy in tier_defs:
         for b_key, b_tag, b_label, bay_x0, front_x0, exp_x in bay_defs:
@@ -372,7 +379,7 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                      grain_axis="x", opacity_group="body", mechanism_id=mech_id,
                      explode_dir=[exp_x, exp_y, 0.45])
             add_wood(db_fr_uid, db_c, f"{tier_word} Drawer Sub-Front ({b_label})",
-                     [bx_in0, box_y0, z_carc1 - t, in_w, box_h, t],
+                     [bx_in0, box_y0, z_box1 - t, in_w, box_h, t],
                      grain_axis="x", opacity_group="body", mechanism_id=mech_id,
                      explode_dir=[exp_x, exp_y, 1.15])
             add_wood(dm_uid, "DM1", f"Drawer Bottom ({b_label} {tier_word})",
@@ -381,32 +388,23 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                      explode_dir=[exp_x, exp_y - 0.25, 0.8])
 
             pull_id = f"HW-PULL-{b_tag}{t_idx}"
+            # Mount drawer pulls cleanly in the UPPER DF overhang ABOVE DB (DF1 center y=440, DF2 center y=773 -> standard M4×22–25 bolts through 16 mm DF alone!)
+            pull_cy = 440 if t_idx == 1 else 773
             add_hw(pull_id, "HW-PULL", f"Toddler-Safe Wood Pull ({mech_label})",
                    "hardware_pull", "wood_pull",
-                   [front_x0 + (fw - 128) // 2, df_y0 + df_h - 60 - 9, z_front1, 128, 18, 22],
+                   [front_x0 + (fw - 128) // 2, pull_cy - 9, z_front1, 128, 18, 22],
                    opacity_group="front", mechanism_id=mech_id,
                    explode_dir=[exp_x, exp_y, 1.75],
-                   notes="Rounded solid birch wood pull (zero sharp metal corners at toddler eye level)")
+                   notes=f"Mounted in upper DF overhang above DB (center y={pull_cy} mm) w/ standard M4×22–25 mm bolts through 16 mm DF alone (alt: through DF+DB at y<=390/715 w/ M4×40–45)")
 
-            bmp_ids = []
-            for bi, (bx_bmp, by_bmp) in enumerate([
-                (front_x0 + 6, df_y0 + 12),
-                (front_x0 + fw - 16, df_y0 + 12),
-            ], start=1):
-                bid = f"HW-BMP-{b_tag}{t_idx}-{bi}"
-                add_hw(bid, "HW-BMP", f"Silicone Bumper ({mech_label} #{bi})",
-                       "hardware_bumper", "silicone_bumper", [bx_bmp, by_bmp, z_carc1, 10, 10, 2],
-                       opacity_group="front", mechanism_id=mech_id, explode_dir=[exp_x, exp_y, 1.4],
-                       notes="2 mm clear silicone bumper")
-                bmp_ids.append(bid)
-
+            # NO stick-on bumpers on toddler drawer fronts (choking hazard; soft-close slides cushion closing!)
             inner_rail_ids = []
             mid_rail_ids = []
             for side_name, gap_x0, is_left in [("L", bay_x0, True), ("R", bx0 + box_w, False)]:
                 if is_left:
-                    x_out, x_mid, x_in = gap_x0 + 0.5, gap_x0 + 4.75, gap_x0 + 8.5
+                    x_out, x_mid, x_in = gap_x0 + 0.5, gap_x0 + 5.0, gap_x0 + 9.0
                 else:
-                    x_in, x_mid, x_out = gap_x0 + 1.0, gap_x0 + 4.75, gap_x0 + 8.5
+                    x_in, x_mid, x_out = gap_x0 + 1.0, gap_x0 + 5.0, gap_x0 + 9.0
 
                 out_id = f"HW-SLIDE-{b_tag}{t_idx}-{side_name}-OUT"
                 mid_id = f"HW-SLIDE-{b_tag}{t_idx}-{side_name}-MID"
@@ -414,19 +412,19 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
 
                 add_hw(out_id, "HW-SLIDE", f"500 mm Slide Outer Member ({mech_label} {side_name})",
                        "hardware_slide", "steel_slide",
-                       [x_out, slide_cy - 22.5, z_carc1 - 2 - 500, 4.0, 45.0, 500.0],
+                       [x_out, slide_cy - 22.5, z_carc1 - 500, 4.0, 45.0, 500.0],
                        opacity_group="body", mechanism_id=None, explode_dir=[exp_x, exp_y, 0.2],
-                       notes="Stationary 500 mm outer rail mounted to carcass wall (2 mm front setback; 18 mm rear gap)")
+                       notes="Stationary 500×13 mm outer rail flush at carcass front (z=0–1 mm setback; 20 mm rear gap)")
                 add_hw(mid_id, "HW-SLIDE", f"500 mm Slide Telescoping Member ({mech_label} {side_name})",
                        "hardware_slide", "steel_slide",
-                       [x_mid, slide_cy - 18.0, z_carc1 - 22 - 460, 3.5, 36.0, 460.0],
+                       [x_mid, slide_cy - 18.0, z_carc1 - 20 - 460, 3.5, 36.0, 460.0],
                        opacity_group="body", mechanism_id=mech_id, explode_dir=[exp_x, exp_y, 0.5],
                        notes="Ball-bearing intermediate member (travels 0.5× drawer extension)")
                 add_hw(in_id, "HW-SLIDE", f"500 mm Slide Inner Member ({mech_label} {side_name})",
                        "hardware_slide", "steel_slide",
-                       [x_in, slide_cy - 14.0, z_carc1 - 4 - 480, 3.5, 28.0, 480.0],
+                       [x_in, slide_cy - 14.0, z_box1 - 480, 3.5, 28.0, 480.0],
                        opacity_group="body", mechanism_id=mech_id, explode_dir=[exp_x, exp_y, 0.8],
-                       notes="Drawer-mounted inner rail member (travels 1.0× drawer extension)")
+                       notes="Drawer-mounted inner rail flush with box front (use screw hole <=475 mm from front!)")
                 mid_rail_ids.append(mid_id)
                 inner_rail_ids.append(in_id)
 
@@ -438,7 +436,7 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                 "maxTravel": 490,
                 "tier": t_key,
                 "bay": b_key,
-                "partIds": [df_uid, ds_l_uid, ds_r_uid, db_bk_uid, db_fr_uid, dm_uid, pull_id] + bmp_ids + inner_rail_ids,
+                "partIds": [df_uid, ds_l_uid, ds_r_uid, db_bk_uid, db_fr_uid, dm_uid, pull_id] + inner_rail_ids,
                 "halfTravelPartIds": mid_rail_ids,
             })
 
@@ -498,7 +496,7 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
             "width": sh.sheet_width,
             "kerf": sh.kerf,
             "edgeTrim": sh.edge_trim,
-            "primaryRip": 530 if sh.thickness == 16 else 1005,
+            "primaryRip": next((rc.pos_mm for rc in sh.rough_cuts if rc.axis == "y"), 530 if sh.thickness == 16 else 1010),
             "utilizationGrossPct": round(sh.utilization_gross() * 100.0, 1),
             "utilizationUsablePct": round(sh.utilization_usable() * 100.0, 1),
             "partCount": len(sh.placements),
@@ -613,20 +611,20 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                 "callouts": [
                     {"x": 500, "y": 1944, "text": "Top Wall Nailer (N1 · 968×80)", "color": "#B91C1C"},
                     {"x": 500, "y": 1800, "text": "Fixed Top Shelf Penthouse (C4 · 968×320)", "color": "#1E3A8A"},
-                    {"x": 254, "y": 1235, "text": "2× Removable Shelves (S1 · 474×465)", "color": "#166534"},
-                    {"x": 746, "y": 1235, "text": "2× Removable Shelves (S1 · 474×465)", "color": "#166534"},
+                    {"x": 254, "y": 1235, "text": "2× Removable Shelves (S1 · 473×465)", "color": "#166534"},
+                    {"x": 746, "y": 1235, "text": "2× Removable Shelves (S1 · 473×465)", "color": "#166534"},
                     {"x": 254, "y": 848, "text": "Mid Wall Nailer (N2 · 476×70)", "color": "#B91C1C"},
                     {"x": 746, "y": 848, "text": "Mid Wall Nailer (N2 · 476×70)", "color": "#B91C1C"},
-                    {"x": 254, "y": 276, "text": "Bottom Drawer Box 450×280 (50.5 L)", "color": "#92400E"},
-                    {"x": 746, "y": 276, "text": "Bottom Drawer Box 450×280 (50.5 L)", "color": "#92400E"},
+                    {"x": 254, "y": 276, "text": "Bottom Drawer Box 449×280 (50.4 L)", "color": "#92400E"},
+                    {"x": 746, "y": 276, "text": "Bottom Drawer Box 449×280 (50.4 L)", "color": "#92400E"},
                 ],
             },
             "side_section": {
                 "title": "Side Section v4 (520 D_int, 500 mm Rails & Anchors)",
                 "plane": {"axis": "x", "offsetMm": W + 3, "widthMm": p.overall_depth, "heightMm": H},
                 "zones": [
-                    {"label": "30 mm Rear Rail Clearance", "x": 4, "y": 116, "w": 30, "h": 681, "color": "#059669"},
-                    {"label": "490 mm Drawer Boxes / 500 mm Slides", "x": 34, "y": 116, "w": 490, "h": 681, "color": "#D97706"},
+                    {"label": "30–32 mm Rear Box Clearance", "x": 4, "y": 116, "w": 32, "h": 681, "color": "#059669"},
+                    {"label": "490 mm Drawer Boxes / 500 mm Slides", "x": 36, "y": 116, "w": 490, "h": 681, "color": "#D97706"},
                     {"label": "4× Removable S1 Shelves (465 D)", "x": 39, "y": 813, "w": 465, "h": 835, "color": "#16A34A"},
                 ],
                 "referenceLines": [
@@ -634,13 +632,13 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                     {"y": 848, "label": "Anti-Tip Anchor N2", "color": "#DC2626", "dashed": False},
                 ],
                 "dimensions": [
-                    {"x1": 0, "y1": 2000, "x2": 542, "y2": 2000, "label": "542 mm OVERALL", "offset": 84},
+                    {"x1": 0, "y1": 2000, "x2": 542, "y2": 2000, "label": "542 mm OVERALL (excl. pulls)", "offset": 84},
                     {"x1": 0, "y1": 2000, "x2": 524, "y2": 2000, "label": "524 (4 Back + 520 Carcass)", "offset": 42},
-                    {"x1": 34, "y1": 0, "x2": 524, "y2": 0, "label": "490 Box (500 Rail)", "offset": -36},
+                    {"x1": 36, "y1": 0, "x2": 526, "y2": 0, "label": "490 Box (500 Rail)", "offset": -36},
                     {"x1": 474, "y1": 0, "x2": 524, "y2": 0, "label": "50 Toe-Kick", "offset": -74},
                 ],
                 "callouts": [
-                    {"x": 279, "y": 618, "text": "500 mm Slide / 490 Drawer Box (30 mm gap)", "color": "#92400E"},
+                    {"x": 281, "y": 618, "text": "500 mm Slide / 490 Drawer Box (30–32 mm gap)", "color": "#92400E"},
                     {"x": 272, "y": 1235, "text": "4× Removable Shelves (S1 · 465 D)", "color": "#166534"},
                     {"x": 239, "y": 50, "text": "Plinth Base 470 D × 100 H", "color": "#6B21A8"},
                 ],
@@ -650,29 +648,30 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
 
     hardware_data = {
         "bom": [
-            {"category": "To Buy — Hinges", "item": "35 mm Soft-Close Cup Hinges + 0 mm Plates", "spec": "Full-overlay (0 mm crank), 110°, Ø35 mm cup (11.5–12.0 mm preferred: Blum 71T3550 + 973A or Salice Silentia 200)", "qty": "6 (3/door)", "unit": "pcs", "notes": "1191×496 mm doors (6.62 kg each); y = 907 / 1580 / 1898 mm; ≤0.8 mm low-spur hinge bit!"},
-            {"category": "To Buy — Shelves", "item": "Anti-Tip Locking Shelf Pins", "spec": "Ø5 mm locking shelf supports for 16 mm ply (spring-clip polycarbonate/nylon or locking-tooth spoon pins, 8–9 mm shank)", "qty": "16 (buy 20-pack)", "unit": "pcs", "notes": "Supports all 4 removable S1 shelves; stagger z-columns on 16 mm D2 (60/430 vs 92/450 mm)"},
-            {"category": "To Buy — Pulls", "item": "Kid-Drawer Pulls (DF1–DF2)", "spec": "Rounded solid birch/beech knobs (Ø35–40 mm) or flush recessed wood cups", "qty": "4", "unit": "pcs", "notes": "Rounded, zero sharp metal edges at toddler eye height"},
-            {"category": "To Buy — Pulls", "item": "Upper-Door Pulls (DR1)", "spec": "Matching rounded solid wood D-pulls (128 mm C-to-C)", "qty": "2", "unit": "pcs", "notes": "Mounted high at y=1250–1378 mm (above 3yo standing reach)"},
-            {"category": "To Buy — Safety", "item": "Silicone Bumpers", "spec": "Clear 2 mm thick × Ø8–10 mm self-adhesive silicone pads", "qty": "12 (buy 24-pack)", "unit": "pcs", "notes": "2/door (4) + 2/drawer (8); sets exact 2 mm front gap"},
-            {"category": "To Buy — Anchoring", "item": "Primary Anti-Tip Wall Anchors", "spec": "Studs: Ø6×80 mm structural washer-head screws OR Masonry: Fischer DuoPower 8×65 + Ø6×85 screws + M6 fender washers", "qty": "4+ (2 in N1, 2 in N2)", "unit": "pcs", "notes": "MANDATORY! Drive through 16 mm N1 (y=1904..1984) & N2 (y=813..883) + 4 mm B1 into wall"},
+            {"category": "To Buy — Hinges", "item": "35 mm Soft-Close Cup Hinges + 0 mm Plates", "spec": "Full-overlay (0 mm crank), 110°, Ø35 mm cup; set bore depth from bought hinge datasheet (prefer 11–12 mm; Blum Clip Top 71T3550 = 13.0 mm; keep ≥3.0 mm cover in measured 15.5–15.8 mm ply!)", "qty": "6 (3/door)", "unit": "pcs", "notes": "1191×496 mm doors (6.62 kg each); y = 907 / 1580 / 1898 mm; Euro-screw plates use Ø6.3×13 in Ø5<=11 mm pilot (incl. spur), slotted retail plates use Ø4×13 in Ø2.5<=11 mm pilot; test-bore scrap; switch off middle damper if over-damped; ≥30 mm side-wall clearance"},
+            {"category": "To Buy — Shelves", "item": "Anti-Tip Locking Shelf Pins", "spec": "Ø5 mm locking shelf supports for 16 mm ply (spoon / underside-peg locking pins preferred, 8–9 mm shank)", "qty": "16 (buy 20-pack)", "unit": "pcs", "notes": "BUY PINS FIRST before cutting S1 (cut S1 LAST: W_bay−3 for spoon/peg, −4..6 for wrap-around clips)! Stagger D2 z-columns (60/430 vs 92/450 mm); drill ≤10 mm incl. brad spur"},
+            {"category": "To Buy — Safety (REQUIRED)", "item": "Hidden Magnetic Child Door Locks", "spec": "Adhesive/screw-on magnetic tot-locks with external key (mounted high near y≈1600 mm or on C4 underside)", "qty": "2 (1/door)", "unit": "pcs", "notes": "REQUIRED for 3yo safety! Door bottom sits at y=807 mm (toddler chest height); high pulls alone do not stop a child pulling the door bottom edge"},
+            {"category": "To Buy — Pulls", "item": "Kid-Drawer Pulls (DF1–DF2)", "spec": "Rounded solid birch/beech knobs (Ø35–40 mm) or flush recessed wood cups + standard M4×22–25 mm bolts (mounted in upper DF overhang above DB: DF1 y=440, DF2 y=773!)", "qty": "4", "unit": "pcs", "notes": "Mounted cleanly through 16 mm DF alone (alt: through DF+DB at y<=390/715 w/ M4×40–45); zero sharp metal corners at toddler eye height"},
+            {"category": "To Buy — Pulls", "item": "Upper-Door Pulls (DR1)", "spec": "Matching rounded solid wood D-pulls (128 mm C-to-C)", "qty": "2", "unit": "pcs", "notes": "Mounted high at y=1250–1378 mm (paired with mandatory magnetic locks)"},
+            {"category": "To Buy — Safety", "item": "Press-In Door Bumpers (Latch Edge ONLY)", "spec": "2× Ø6–8×2 mm press-in bumpers at top-latch corners on C2 (x=480/520, y=1988) + 2× Ø5×2 mm press-in bumpers at bottom-latch corners on C3 front edge (x=480/520, y=809; optional w/ soft-close) — NEVER on hinge stile C1 or toddler drawers!", "qty": "2–4 (1–2/door)", "unit": "pcs", "notes": "Cushions the latch edge where doors close; eliminates toddler choking hazard on drawers"},
+            {"category": "To Buy — Anchoring", "item": "Primary Anti-Tip Wall Anchors (Phase 4!)", "spec": "Studs: Ø6×80+ mm washer-head screws OR Masonry: Fischer DuoPower 8×65 + Ø6×100 mm MIN screws (110–120 mm w/ plaster/spacer) + M6 fender washers (push-through install)", "qty": "4+ (2 in N1, 2 in N2)", "unit": "pcs", "notes": "MANDATORY IN PHASE 4 BEFORE ANY SLIDES/DRAWERS/DOORS! Place N1 anchors within ~100 mm of C1 sides; drive through 16 mm N1/N2 + 4 mm B1b into wall"},
             {"category": "To Buy — Anchoring", "item": "Backup Top Anti-Tip Brackets", "spec": "Galvanized steel L-brackets (40×40×3 mm) + fasteners", "qty": "2", "unit": "pcs", "notes": "Hidden on top of C2 (y=2000 mm)"},
-            {"category": "Conditional / Optional", "item": "Add-On Drawer Dampers & Magnetic Child Locks", "spec": "4× universal screw-on drawer dampers (if existing 500 mm rails lack soft-close) + 2× hidden magnetic tot-locks", "qty": "0–4 / 2", "unit": "pcs", "notes": "Recommended for 3yo finger & adult-zone safety"},
-            {"category": "Already Owned", "item": "Drawer Slides (500 mm)", "spec": "45 mm full-extension side-mount ball-bearing, 500 mm NL (12.7 mm/side → 26 mm deduction; D_int=520 covers ALL 500 mm rail families!)", "qty": "4 pairs (8 rails)", "unit": "Owned", "notes": "30 mm rear margin behind 490 mm boxes; confirms pair count, family & soft-close before cutting DB1/DB2/DM1"},
-            {"category": "Already Owned", "item": "Wood Screws & PVA Wood Glue", "spec": "Carcass Ø4.5×45–50; Drawer box Ø4×35–40; Fronts Ø4×28–30 (16); Slides Ø4×13–14 MAX (72–80); Back Ø3.5×20 (~80)", "qty": "On hand", "unit": "set", "notes": "STRICT MAX 14 mm screws for slides & hinges into 16 mm ply!"},
+            {"category": "Conditional", "item": "Add-On Drawer Dampers", "spec": "Universal screw-on drawer soft-close dampers (ONLY if existing 500 mm rails lack integrated soft-close)", "qty": "0–4", "unit": "pcs", "notes": "Required for 3yo finger safety if existing rails are non-soft-close"},
+            {"category": "Already Owned", "item": "Drawer Slides (500 mm × 13 mm/side)", "spec": "45 mm full-extension side-mount ball-bearing, 500 mm NL, 13.0 mm/side (CUT DB1/DB2/DM1 LAST: W_bay_min − 26.5 − 2×t_measured -> 417.5 @ 16.0 / 418.5 @ 15.6!)", "qty": "4 pairs (8 rails)", "unit": "Owned", "notes": "Mount cabinet member at z=0–1 mm, drawer member flush w/ DB front, rear screw hole <=475 mm from front, real D1 hole stagger >=10 mm C-to-C"},
+            {"category": "Already Owned", "item": "Wood Screws & PVA Glue", "spec": "Carcass 7×50 Confirmat or Ø4.5×50 (5 mm clr + 3×45 pilot); Box Ø4×35–40 (2.5–2.8 pilot, outside CL±25 mm); Fronts Ø4×25 MAX (2.5 pilot + stop!); Slides Ø4×13–14 MAX; Hinges 12× cup + 12× plate (Ø6.3×13 Euro OR Ø4×13 slotted, <=11 mm pilot!); Back Ø3.5×20 / 18ga staples", "qty": "On hand", "unit": "set", "notes": "CRITICAL: Ø4×25 MAX for DF fronts (prevents piercing 15.5 mm show face); Ø4×13–14 MAX for slides; <=11 mm pilot depth for hinge plates!"},
             {"category": "Skipped by Choice", "item": "Lacquer & Edge Banding", "spec": "Raw natural birch plywood (no finish, no veneer banding)", "qty": "0", "unit": "skipped", "notes": "Sand all exposed toddler-zone edges smooth to R2–3 mm radius (180–220 grit)"},
         ],
         "railChecklist": [
-            {"step": 1, "title": "Pair Count", "target": "4 pairs (8 individual 500 mm rails)", "why": "v4 uses 4 split drawers (2 per side), requiring 4 pairs of 500 mm rails."},
-            {"step": 2, "title": "Rail Family", "target": "45 mm Side-Mount Ball-Bearing (default)", "why": "Side deduction: 26 mm (side-mount → 418 mm DB*/DM1), 25 mm (Euro roller), or 10 mm + 13 mm recess/notch (undermount → 434 mm DB*/DM1, STILL fits 4 sheets w/ 0 mm trim!)."},
-            {"step": 3, "title": "Side Thickness & Closed Length", "target": "t_rail = 12.7 mm/side; L_closed ≤ 518 mm", "why": "D_int = 520 mm natively accommodates ALL 500 mm rail families (side-mount 505–515, Blum Tandem/Movento 500 mm, Hettich Quadro 513, Euro 505, imperial 20\" 508 mm) with room to spare!"},
-            {"step": 4, "title": "Soft-Close Action", "target": "Integrated piston catches last 30–50 mm", "why": "If non-soft-close, add 4× universal screw-on drawer dampers for 3yo finger safety."},
+            {"step": 1, "title": "Pair Count & Real Thickness", "target": "4 pairs of 500 mm rails; measure real t_rail (~13.0 mm/side) & real ply t (~15.5–15.8 mm)", "why": "At t=16.0 mm and 13.0 mm rails, 418 mm DB gives 0.0 mm clearance (binds!). Cut DB1/DB2/DM1 LAST using W_bay_min − 26.5 − 2×t_measured (~417 mm nominal)."},
+            {"step": 2, "title": "Real D1 Hole Pattern Stagger", "target": "Verify left vs right slide screws on 16 mm D1 are >=10 mm C-to-C apart", "why": "Two opposing 14 mm screws in a 15.6 mm divider collide face-to-face! Lay actual rails on D1 to pick staggered holes (or raise right-bay cabinet + drawer rails 10 mm)."},
+            {"step": 3, "title": "Rear Box Hole Check (<=475 mm)", "target": "Use a drawer-member screw hole <=475 mm from front (>=15 mm from 490 mm box rear end)", "why": "A 500 mm drawer member overhangs a 490 mm box by 10 mm; placing a screw within 3 mm of DS rear end splits the plywood."},
+            {"step": 4, "title": "Soft-Close & Flush Test Fit", "target": "Cabinet member z=0–1 mm, drawer member flush w/ DB; test-fit ONE drawer first", "why": "Confirms firm soft-close engagement and zero bind before drilling all 4 drawers (add 4× universal dampers if rails lack soft-close)."},
         ],
         "railAdjustments": [
-            {"railType": "45 mm Side-Mount Ball-Bearing (500 mm — DEFAULT)", "sideDeductionMm": "26 (12.7/side)", "boxOuterW": "450 mm", "boxInnerW": "418 mm", "boxLength": "490 mm", "bottomRecess": "Flush (0 mm)", "sheetImpact": "Locked 4× 16 mm sheets (89.9% gross, 5 mm kerf + 5 mm trim)"},
-            {"railType": "Imperial 20\" Side-Mount (508 mm)", "sideDeductionMm": "26 (12.7/side)", "boxOuterW": "450 mm", "boxInnerW": "418 mm", "boxLength": "490 mm", "bottomRecess": "Flush (0 mm)", "sheetImpact": "Zero changes — fits 520 mm D_int with 10 mm rear clearance!"},
-            {"railType": "Euro Epoxy Roller (500 mm)", "sideDeductionMm": "25–26 (12.5/side)", "boxOuterW": "450 mm (+0.5 mm shim)", "boxInnerW": "418 mm", "boxLength": "490 mm", "bottomRecess": "Flush (0 mm)", "sheetImpact": "Zero changes — still 4× 16 mm sheets (5 mm kerf + 5 mm trim)"},
-            {"railType": "Concealed Undermount (Blum/Hettich 500 mm)", "sideDeductionMm": "10 (outer W = bay − 10)", "boxOuterW": "466 mm (ply ≤16.0 mm!)", "boxInnerW": "434 mm", "boxLength": "490 mm (exact NL−10!)", "bottomRecess": "13 mm recessed up + rear notch", "sheetImpact": "STILL 4× 16 mm sheets (90.4% gross) when keeping 0 mm factory-edge trim!"},
+            {"railType": "45 mm Side-Mount Ball-Bearing (500 × 13 mm — DEFAULT)", "sideDeductionMm": "26.5 (2×13 + 0.5 clr)", "boxOuterW": "449 mm (nominal, CUT LAST)", "boxInnerW": "417 mm (W_bay−26.5−2t)", "boxLength": "490 mm", "bottomRecess": "Flush (0 mm)", "sheetImpact": "Locked 4× 16 mm sheets (89.8% gross, 6 mm cut budget + 5 mm trim)"},
+            {"railType": "Imperial 20\" Side-Mount (508 × 13 mm)", "sideDeductionMm": "26.5 (2×13 + 0.5 clr)", "boxOuterW": "449 mm (CUT LAST)", "boxInnerW": "417 mm", "boxLength": "490 mm", "bottomRecess": "Flush (0 mm)", "sheetImpact": "Zero changes — fits 520 mm D_int with 12 mm rear clearance!"},
+            {"railType": "Euro Epoxy Roller (500 × 12.5 mm)", "sideDeductionMm": "25.5 (2×12.5 + 0.5 clr)", "boxOuterW": "450 mm (CUT LAST)", "boxInnerW": "418 mm", "boxLength": "490 mm", "bottomRecess": "Flush (0 mm)", "sheetImpact": "Zero changes — still 4× 16 mm sheets (6 mm cut budget + 5 mm trim)"},
+            {"railType": "Concealed Undermount (Blum/Hettich 500 mm)", "sideDeductionMm": "10 (outer W = bay − 10)", "boxOuterW": "466 mm (ply <=16.0 mm!)", "boxInnerW": "434 mm", "boxLength": "490 mm (exact NL−10!)", "bottomRecess": "13 mm recessed up + rear notch", "sheetImpact": "STILL 4× 16 mm sheets (90.4% gross) at 5 mm kerf + 0 mm factory trim!"},
         ],
     }
 
@@ -680,24 +679,24 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
         "phases": [
             {
                 "phase": 1,
-                "title": "Pre-Cut 500 mm Rail Check & 14-Cut Kia Sportage Breakdown",
-                "summary": "Confirm 500 mm rail family, have the lumberyard make ONLY 2–3 straight rough cuts per sheet (14 total) for Kia Sportage 2021 transport, then finish-cut cleanly at home.",
+                "title": "Pre-Cut Checks, 14-Cut Kia Sportage Breakdown & Stage-A Cuts",
+                "summary": "Budget 6.0 mm per cut (3 mm blade + 3 mm safety) + 5 mm outer factory trim; have the lumberyard make 14 rough cuts (2–3/sheet), then cut carcass/plinth/nailers first while holding DB1/DB2/DM1/S1/B1a to CUT LAST!",
                 "steps": [
-                    "PRE-CUT CHECK: Confirm your 4 pairs of 500 mm rails are 45 mm side-mount (12.7 mm/side → 418 mm DB1/DB2/DM1). If concealed undermount, use 434 mm DB1/DB2/DM1 and keep 0 mm factory-edge trim to stay on 4 sheets!",
-                    "LUMBERYARD 14-CUT ROUGH BREAKDOWN (uniform 53.0 cm rough rip, OR ask panel saw for exact 52.0 cm rip!): Sh 1 (3 cuts: X=193.0, Y=53.0 & 106.5); Sh 2 (3 cuts: Y=53.0, X=97.8 & 100.6); Sh 3 (3 cuts: Y=53.0, X=97.8 & 121.7); Sh 4 (3 cuts: Y=53.0, X=154.5 & 93.2); Sh 5 4 mm back (2 cuts: Y=100.5, X=121.0).",
-                    "LOAD KIA SPORTAGE 2021: Stack 15 flat chunks (<= 154.5 × 100.5 cm, 21.6 cm tall) behind normal front seats; slide only the 3 narrow Sheet 1 strips (193 × 53/15 cm, 4.8 cm thick) on the passenger side.",
-                    "HOME FINISH-CUTS: Trim 5 mm factory edges and finish-cut all 46 × 16 mm panels + 2 × 4 mm back halves (B1a 703×996 & B1b 1193×996) following the Sheet Nesting tab!"
+                    "PRE-CUT CHECKS: Buy your Ø5 mm locking shelf pins, hinges (check cup depth datasheet!), and magnetic locks first; measure real plywood thickness t (~15.5–15.8 mm) and real rail thickness (~13.0 mm/side) + rail hole patterns.",
+                    "LUMBERYARD 14-CUT ROUGH BREAKDOWN (6 mm cut budget; use lumberyard edges as clean reference edges!): Sh 1 (X=193.0, Y=53.5 & 107.6 cm); Sh 2 (Y=53.5, X=97.8 & 100.6 cm); Sh 3 (Y=53.5, X=97.8 & 121.7 cm); Sh 4 (Y=53.0, X=154.5 & 93.1 cm); Sh 5 4 mm back (Y=101.0, X=121.0 cm).",
+                    "LOAD KIA SPORTAGE 2021 (18 chunks): 15 flat chunks (<= 154.5 × 101.0 cm, 21.6 cm stack) behind normal front seats; 3 narrow Sheet 1 strips (193 × 53.5/13.8 cm, 4.8 cm stack) on passenger side.",
+                    "STAGE A HOME CUTS: Cut carcass (C1–C4, D1–D2), nailers (N1, N2), plinth (P1, P2), and B1b (1185×996). HOLD DB1, DB2, DM1, S1, B1a (and optionally DR1/DF) to CUT LAST after the carcass is assembled, squared, and anchored!"
                 ],
             },
             {
                 "phase": 2,
-                "title": "Edge Rounding, Staggered Shelf-Pin Grid & Hinge Boring",
-                "summary": "Sand all toddler-zone edges smooth to R2–3 mm and drill all blind holes flat on the bench.",
+                "title": "Edge Rounding, Part-Relative Marks & Shelf-Pin Grid",
+                "summary": "Sand exposed edges smooth to R2–3 mm and mark/drill all blind holes using PART-RELATIVE dimensions (never floor heights!).",
                 "steps": [
                     "Sand all exposed raw birch edges smooth to R2–3 mm radius (180–220 grit; edge banding & lacquer skipped).",
-                    "Drill staggered Ø5 mm × 10 mm blind shelf-pin columns across D2 (18 holes on 32 mm pitch from y=963 to y=1507 mm): Left bay at z=60 & 430 mm; Right bay at z=92 & 450 mm (zero blow-through in 16 mm D2!).",
-                    "Strike horizontal drawer slide centerlines on C1-1, C1-2, and both faces of D1 at Δy = 160 mm (y=276) and Δy = 502 mm (y=618) above C2 top, with 2 mm front setback.",
-                    "TEST-BORE one Ø35 mm cup on the Sheet 1 offcut first! Bore 3 cups per DR1 (20.5 mm from outer edge; 100, 773, and 1091 mm from DR1 bottom = y=907, 1580, 1898 mm) to 11.5–12.0 mm depth (max 13.0 mm ONLY w/ ≤0.8 mm low-spur bit + depth stop)."
+                    "Drill staggered Ø5 mm blind shelf-pin columns (total depth <=10 mm INCLUDING brad spur — test on scrap!) using ONE jig referenced to C3 top face: on C1-1/C1-2 mark 863..1407 mm from C1 bottom edge (32 mm pitch); on D2 mark 150..694 mm from D2 bottom edge (stagger z = 60/430 Left vs 92/450 Right).",
+                    "Mark PART-RELATIVE drawer slide centerlines (or cut exact spacer boards using formula 160 − slide_height/2 and 502 − slide_height/2 -> 137.5 / 479.5 mm for a 45 mm rail!): on C1-1 & C1-2 mark 176 & 518 mm from C1 bottom edge; on D1 mark 160 & 502 mm from D1 bottom edge. Lay actual rails on D1 to confirm >=10 mm C-to-C screw stagger (or raise right-bay rails +10 mm).",
+                    "TEST-BORE one Ø35 mm hinge cup on the Sheet 1 offcut first! Set depth stop strictly from your bought hinge datasheet (keep >=3.0 mm cover in measured ply; Blum Clip Top = 13.0 mm!). Bore 3 cups/DR1 (20.5 mm from outer edge; 100, 773, 1091 mm from DR1 bottom)."
                 ],
             },
             {
@@ -705,53 +704,52 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                 "title": "Plinth Base Assembly & Leveling",
                 "summary": "Build and level the 100 × 1000 × 470 mm recessed plinth in its final room spot.",
                 "steps": [
-                    "Glue and screw P1 front/back rails (1000×100) into the three P2 stretchers (438×100) flush left (x=0..16), flush right (x=984..1000), and center (x=492..508 under D1).",
-                    "If clearing a rear wall baseboard, notch rear bottom corners of P2 and shift rear P1 forward by baseboard thickness.",
-                    "Level plinth front-to-back and side-to-side in final room location."
+                    "Glue and screw P1 front/back rails (1000×100) into the three P2 braces (438×100) flush left (x=0..16), flush right (x=984..1000), and center (x=492..508 under D1).",
+                    "If clearing a rear wall baseboard, shorten P2 by the baseboard thickness when shifting rear P1 forward (and shift the rear C2->P1 screws forward to match!), OR keep plinth full depth and use solid rear spacer blocks behind N1/N2.",
+                    "Level plinth front-to-back and side-to-side in final room location (note: leave >=30 mm side-wall clearance so 110° full-overlay doors open freely)."
                 ],
             },
             {
                 "phase": 4,
-                "title": "Main Carcass, Wall Nailers & Squaring with 4 mm Back (B1)",
-                "summary": "Assemble face-down, install N1/N2 nailers, and permanently square the carcass with B1.",
+                "title": "Carcass Assembly, 2-Piece Split Back & MANDATORY Wall Anchoring",
+                "summary": "Assemble carcass (solving D1/D2 screw path), square with B1a/B1b meeting at C3 top (y=813), mount on plinth, and ANCHOR TO WALL BEFORE any drawers or doors!",
                 "steps": [
-                    "Build center spine first: glue and screw C2 (bottom) → D1 (681) → C3 (y=797..813) → D2 (835) → C4 (y=1648..1664) centered at x=492..508 mm.",
-                    "Attach outer sides C1-1 and C1-2 across C2 (bottom), C3, C4, and C2 (top); verify internal bays measure 476 ± 0.5 mm.",
-                    "Glue and screw N1 (968×80, y=1904..1984) tight under top panel C2 and 2× N2 (476×70, y=813..883) tight above C3, strictly flush at the rear.",
-                    "Square rear outer diagonals (2147.1 mm ± 1 mm), glue rear edges, and fasten the 2-piece 4 mm back (B1a 703×996 lower + B1b 1193×996 upper, 2 mm inset) so their horizontal seam meets cleanly along fixed mid-shelf C3 centerline (y=805 mm, 8 mm glue+screw bearing per half, staggered fasteners at y=801 / 809) + perimeter & D1/D2/C4/N1/N2 every 120–150 mm.",
-                    "Stand carcass onto leveled plinth (50 mm front toe-kick) and screw down through C2 into P1/P2."
+                    "Center spine (correct screw sequence!): glue & screw C2 (bottom) -> D1 (681), then screw DOWN through C3 into D1's top end FIRST (7×50 Confirmat or Ø4.5×50 w/ 5 mm clearance + 3×45 pilot). Fix D2's bottom onto C3 via 3–4 pocket screws into D2's side faces near the rear (below y=963 pin holes), Ø8 dowels, or 2 rear angle brackets (NOT up through C3!). Screw D2's top down through C4.",
+                    "Attach outer sides C1-1 & C1-2 across C2 (bottom), C3, C4, and C2 (top). Install N1 (968×80) flush rear under C2; fasten BOTH N2s (476×70) up through C3 (from the open back before B1a/B1b, 3 screws each) + through outer C1 + glue.",
+                    "Square rear diagonals (2147.1 mm ± 1 mm). Measure actual C3 top height minus 102 mm (~711 mm) and cut B1a! Glue rear edges and fasten B1a (y=102..813, screws into C3 center y≈805 — full 16 mm bearing!) and B1b (1185×996, y=813..1998, screws into N2 at y≈845 + D2 + perimeter) every 120–150 mm w/ Ø3.5×20 screws or 18ga staples.",
+                    "Stand carcass onto leveled plinth (50 mm front toe-kick) and screw down through C2 into front P1 (z=58 mm) and rear P1 (z=512 mm) ONLY (3–4× Ø4.5×35 per rail, avoiding x=492..508 — left/right P2 sit under C1 and center P2 sits under D1!; optional internal brackets inside plinth into C1).",
+                    "MANDATORY WALL ANCHORING (NOW — BEFORE SLIDES/DRAWERS/DOORS!): Push-through drill Ø8 mm through N1 (×2, within ~100 mm of C1 sides) and N2 (×2) + 4 mm B1b into wall; anchor w/ Ø6×100 mm MIN masonry screws (110–120 mm w/ plaster/spacer) + Fischer DuoPower 8×65 + M6 fender washers (or Ø6×80+ into studs), PLUS 2 hidden steel L-brackets on top of C2!"
                 ],
             },
             {
                 "phase": 5,
-                "title": "500 mm Drawer Slides, 4 Split Drawer Boxes & Overlay Fronts",
-                "summary": "Mount 4 pairs of 500 mm slides, build zero-sag 16 mm boxes (450×490 mm), and align DF1/DF2 fronts.",
+                "title": "CUT LAST Drawer Parts, 500 mm Slides & Overlay Fronts",
+                "summary": "Measure each anchored bay, cut DB1/DB2/DM1 to exact running clearance, fit 500 mm slides (lower tier first), and attach DF1/DF2 with Ø4×25 screws.",
                 "steps": [
-                    "Mount outer 500 mm slide rails at Δy=160 & 502 mm (2 mm front setback) with Ø4×13–14 mm screws (MAX 14 mm!), staggering 5 screws/rail on opposite faces of 16 mm D1 (z=37/133/229/325/453 Left vs 69/165/261/357/485 Right).",
-                    "Assemble all 4 drawer boxes (450×490 mm outer; 280 & 250 mm H) with glue + countersunk Ø4×35–40 mm screws and flush inset 16 mm DM1 bottoms (458×418).",
-                    "Mount inner slide rails centered on DS* faces (140 / 125 mm from box bottom), click boxes in, and test smooth 490 mm full extension.",
-                    "Attach DF1 (370 H, flush at y=100) and DF2 (330 H, 3 mm shim above DF1) with 27 mm outer / 19 mm inner overhang, 2 mm bumpers, 4× Ø4×28–30 mm washer-head screws/front, and 4 toddler-safe wood pulls."
+                    "MEASURE & CUT LAST: Measure each drawer bay (front & back, both slide heights) and real ply t. Cut DB1/DB2 & DM1 width = W_bay_min − 26.5 − 2×t_measured (417.5 mm @ 16.0; 418.5 mm @ 15.6) and DM1 length = DS − 2×t_measured (~458 mm). On thin 15.5–15.8 mm ply in chunks 2D/4C/4D, use your actual 3 mm blade (~3.5–4 mm kerf) for 5–7 mm spare margin (or keep DM1_L = 458 mm).",
+                    "Mount stationary 500 mm outer slide rails (lower tier first! use 150–300 mm bit extension) at z=0–1 mm front setback with Ø4×13–14 mm MAX screws, obeying your verified >=10 mm real-hole stagger on D1.",
+                    "Assemble all 4 drawer boxes (glue + Ø4×35–40 screws w/ 2.5–2.8 mm pilots, keeping DS–DB screws OUTSIDE the slide band CL ± 25 mm!) with flush inset 16 mm DM1 bottoms. Mount inner drawer rails flush with box front using a rear hole <=475 mm from front. Test-fit ONE drawer first for crisp soft-close engagement!",
+                    "Attach DF1 (370 H, flush at y=100) and DF2 (330 H, 3 mm shim above DF1) directly against DB sub-fronts using 4× Ø4×25 mm MAX washer-head screws/front (Ø2.5 mm pilot + depth stop — NEVER 30 mm!). Mount the 4 rounded wood pulls in the UPPER DF overhang above DB (DF1 center y=440, DF2 center y=773) w/ standard M4×22–25 mm bolts through 16 mm DF alone (alt: through DF+DB at y<=390/715 w/ M4×40–45). NO stick-on bumpers on toddler drawers!"
                 ],
             },
             {
                 "phase": 6,
-                "title": "Door Hanging, Mandatory Wall Anchoring & 4 Removable Shelves",
-                "summary": "Hang soft-close doors, anchor structurally to the wall, and install 4 removable shelves on anti-tip locking pins.",
+                "title": "Door Hanging, Mandatory Magnetic Locks & CUT LAST Shelves",
+                "summary": "Hang soft-close doors, install required hidden magnetic child locks + latch-edge press-in door bumpers, and drop in measured S1 shelves.",
                 "steps": [
-                    "Mount 0 mm hinge plates on C1 (z=37 mm; y=907, 1580, 1898 mm), snap on DR1-1 & DR1-2 (1191×496), and adjust 3-way cams to 2 mm outer/top reveals and 4 mm center & zone gaps.",
-                    "Install 2 mm bumpers, adult door pulls high at y=1250–1378 mm, and optional hidden magnetic child locks.",
-                    "MANDATORY ANTI-TIP ANCHORING: Before loading toys, drive ≥4 primary structural anchors through 16 mm N1 (×2) and N2 (×2) + 4 mm B1 into wall studs or masonry plugs, plus 2 hidden steel L-brackets on top of C2.",
-                    "Snap in 16× Ø5 mm anti-tip locking shelf pins (default equal heights y=1081 & 1365 mm, or closest 32 mm grid slots 1091 & 1379 mm) and drop in all 4 removable S1 shelves."
+                    "Mount 0 mm hinge plates on C1 (z=37 mm; 807, 1480, 1798 mm from C1 bottom): Euro-screw plates use Ø6.3×13 Euro screws in Ø5<=11 mm pilots (incl. tip/spur); standard retail slotted plates use Ø4×13 in Ø2.5<=11 mm pilots. Snap on DR1-1 & DR1-2 (1191×496) and adjust 3-way cams (2 mm outer/top reveals, 4 mm center & zone gaps; switch off middle hinge soft-close damper if over-damped).",
+                    "Install latch-edge press-in door bumpers (2× Ø6–8×2 mm at top-latch corners on C2 @ x=480/520, y=1988 + optional 2× Ø5×2 mm at bottom-latch corners on C3 front edge @ x=480/520, y=809 — NEVER on hinge stile C1!), high adult door pulls (y=1250–1378 mm), and REQUIRED hidden magnetic child locks (1/door, catch near y≈1600 or C4 underside).",
+                    "MEASURE & CUT LAST S1 SHELVES: Measure actual upper bay widths and cut all 4 S1 shelves to match your bought Ø5 mm locking pins (W_bay − 3 ≈ 473×465 mm for spoon/peg pins, or −4..6 mm for wrap-around clips). Snap in 16× locking pins on the 32 mm grid (default y=1091 & 1379 mm -> 278/272/253 mm cubbies) and drop in all 4 shelves!"
                 ],
             },
         ],
         "safetyChecklist": [
-            "Pre-cut check: confirm existing 500 mm rails are 4 pairs side-mount (12.7 mm/side) vs concealed undermount.",
-            "Minimum 4 primary wall anchors driven through 16 mm birch nailers N1 (y=1904..1984) & N2 (y=813..883) + 4 mm B1 into studs or masonry.",
-            "2 backup steel L-brackets anchored on top of C2 (y=2000 mm).",
-            "16× Ø5 mm anti-tip locking shelf pins securing all 4 removable S1 shelves against accidental pull-out.",
-            "Soft-close dampers active on ALL 4 drawers and BOTH upper doors to protect 3-year-old fingers.",
-            "All 4 toddler-zone pulls are rounded wood/recessed; upper adult door pulls mounted high at y=1250–1378 mm; all raw birch edges sanded smooth to R2–3 mm.",
+            "Wall anchoring completed in Phase 4 BEFORE installing slides, drawers, or doors: >=4 push-through structural anchors (Ø6×100 mm MIN masonry / 110–120 w/ plaster or Ø6×80+ stud screws) through N1 (within ~100 mm of C1) & N2 + 4 mm B1b, PLUS 2 top steel L-brackets.",
+            "REQUIRED hidden magnetic child locks installed on BOTH upper doors (catch high near y≈1600 or C4 underside) — high door pulls alone do not block a 3yo pulling the y=807 mm bottom edge.",
+            "NO stick-on bumpers on toddler drawer fronts (choking hazard); press-in bumpers used on upper door LATCH edges only (C2 top-latch y=1988 + optional C3 bottom-latch y=809 — never on hinge stile C1).",
+            "Ø4×25 mm MAX screws (with depth stop) used on DF drawer fronts, Ø4×13–14 mm MAX on slides, and <=11 mm total pilot depth for hinge plates — zero protruding tips in 15.5–15.8 mm birch ply.",
+            "16× Ø5 mm anti-tip locking shelf pins securing all 4 CUT-LAST removable S1 shelves on the 32 mm grid (default y=1091 & 1379 mm).",
+            "Soft-close active on ALL 4 drawers and BOTH upper doors; rounded solid wood drawer pulls in upper DF overhang (DF1 y=440 / DF2 y=773, M4×22–25 bolts); all raw birch edges sanded smooth to R2–3 mm.",
         ],
     }
 
@@ -760,15 +758,15 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
         "meta": {
             "slug": "birch-toy-cabinet-v4",
             "title": "Birch Toy Cabinet v4 (Full-Size 200×100 cm, 500 mm Rails, 4-Sheet)",
-            "subtitle": "2000 × 1000 × 524 mm Carcass (542 mm Overall) · 4×16 mm + 1×4 mm (2440×1220) · 968 ₪",
+            "subtitle": "2000 × 1000 × 524 mm Carcass (542 mm Overall excl. Pulls) · 4×16 mm + 1×4 mm (2440×1220) · 968 ₪",
             "summary": (
-                "Best-of-both-worlds v4 birch plywood cabinet built for your existing 500 mm drawer rails and "
+                "Pre-build audited v4 birch plywood cabinet built for your existing 500 × 13 mm drawer rails and "
                 "Kia Sportage 2021 transport: restores the full 200 × 100 cm target height & width on just 4 × 16 mm "
-                "sheets (89.9% gross / 91.0% usable, 968 ₪ total wood incl. 18% VAT) with strict 5 mm kerf + 5 mm "
-                "factory-edge trim and ONLY 2–3 straight lumberyard rough cuts per sheet (14 cuts total, 2-piece "
-                "split 4 mm back meeting invisibly on fixed shelf C3)! Features 4 spacious split 16 mm drawers "
-                "(y=100..803 mm, 50.5 L / 44.8 L), 2 matched-grain 1191 mm doors, 4 removable upper shelves on "
-                "Ø5 mm anti-tip locking pins, and a fixed C4 full-width penthouse bay (968 × 320 mm)."
+                "sheets (89.8% gross / 90.9% usable, 968 ₪ total wood incl. 18% VAT) budgeting 6.0 mm on EVERY cut "
+                "(3 mm blade + 3 mm safety) + 5 mm outer factory trim and ONLY 2–3 straight lumberyard rough cuts per "
+                "sheet (14 cuts total, 2-piece split 4 mm back meeting at C3 top y=813 mm)! Features 4 split 16 mm "
+                "drawers (CUT-LAST 417 mm nominal DB/DM1), 2 matched-grain 1191 mm doors w/ mandatory magnetic locks, "
+                "4 CUT-LAST removable shelves (473×465 mm @ y=1091/1379 mm), and a fixed C4 penthouse bay (968×320 mm)."
             ),
             "units": "mm",
             "dimensions": {

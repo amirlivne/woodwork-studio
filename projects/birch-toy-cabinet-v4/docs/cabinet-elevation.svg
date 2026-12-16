@@ -69,19 +69,19 @@
   <rect x="371.5" y="257.0" width="4" height="6" fill="none" stroke="#6B7280" stroke-width="0.9"/>
   <rect x="371.5" y="177.5" width="4" height="6" fill="none" stroke="#6B7280" stroke-width="0.9"/>
   <rect x="130.5" y="454.2" width="124.0" height="82.5" class="drawer-front"/>
-  <rect x="178.5" y="470.5" width="28" height="4.5" rx="2.2" fill="#92400E"/>
+  <rect x="178.5" y="459.5" width="28" height="4.5" rx="2.2" fill="#92400E"/>
   <text x="192.5" y="491.0" text-anchor="middle" class="lbl-bold">Top Drawer Front</text>
   <text x="192.5" y="504.5" text-anchor="middle" class="lbl-sm">DF2-1 · 330 H · Games</text>
   <rect x="255.5" y="454.2" width="124.0" height="82.5" class="drawer-front"/>
-  <rect x="303.5" y="470.5" width="28" height="4.5" rx="2.2" fill="#92400E"/>
+  <rect x="303.5" y="459.5" width="28" height="4.5" rx="2.2" fill="#92400E"/>
   <text x="317.5" y="491.0" text-anchor="middle" class="lbl-bold">Top Drawer Front</text>
   <text x="317.5" y="504.5" text-anchor="middle" class="lbl-sm">DF2-2 · 330 H · Games</text>
   <rect x="130.5" y="537.5" width="124.0" height="92.5" class="drawer-front"/>
-  <rect x="178.5" y="553.8" width="28" height="4.5" rx="2.2" fill="#92400E"/>
+  <rect x="178.5" y="542.8" width="28" height="4.5" rx="2.2" fill="#92400E"/>
   <text x="192.5" y="579.2" text-anchor="middle" class="lbl-bold">Bot Drawer Front</text>
   <text x="192.5" y="592.8" text-anchor="middle" class="lbl-sm">DF1-1 · 370 H · Blocks</text>
   <rect x="255.5" y="537.5" width="124.0" height="92.5" class="drawer-front"/>
-  <rect x="303.5" y="553.8" width="28" height="4.5" rx="2.2" fill="#92400E"/>
+  <rect x="303.5" y="542.8" width="28" height="4.5" rx="2.2" fill="#92400E"/>
   <text x="317.5" y="579.2" text-anchor="middle" class="lbl-bold">Bot Drawer Front</text>
   <text x="317.5" y="592.8" text-anchor="middle" class="lbl-sm">DF1-2 · 370 H · Blocks</text>
   <line x1="108.0" y1="410.0" x2="402.0" y2="410.0" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5,3"/>
@@ -139,36 +139,36 @@
   <text x="711.5" y="445.0" text-anchor="middle" class="lbl-sm" style="fill:#991B1B;font-weight:700;">Wall Nailer (N2)</text>
   <text x="650.0" y="211.2" text-anchor="middle" class="lbl-bold">FIXED TOP SHELF (C4) · 968×320</text>
   <text x="650.0" y="226.2" text-anchor="middle" class="lbl-sm">Full-width penthouse bay for oversized boxes</text>
-  <rect x="529.2" y="380.8" width="118.5" height="4.0" class="shelf-adj"/>
-  <rect x="529.2" y="309.8" width="118.5" height="4.0" class="shelf-adj"/>
-  <text x="588.5" y="276.2" text-anchor="middle" class="lbl-sm" style="fill:#166534;font-weight:700;">Removable Shelves</text>
-  <text x="588.5" y="346.2" text-anchor="middle" class="lbl-sm">2× S1 (474×465)</text>
+  <rect x="529.4" y="378.2" width="118.2" height="4.0" class="shelf-adj"/>
+  <rect x="529.4" y="306.2" width="118.2" height="4.0" class="shelf-adj"/>
+  <text x="588.5" y="273.8" text-anchor="middle" class="lbl-sm" style="fill:#166534;font-weight:700;">Removable Shelves</text>
+  <text x="588.5" y="343.8" text-anchor="middle" class="lbl-sm">2× S1 (473×465)</text>
   <text x="588.5" y="410.0" text-anchor="middle" class="lbl-sm">(Ø5 anti-tip pins)</text>
-  <rect x="652.2" y="380.8" width="118.5" height="4.0" class="shelf-adj"/>
-  <rect x="652.2" y="309.8" width="118.5" height="4.0" class="shelf-adj"/>
-  <text x="711.5" y="276.2" text-anchor="middle" class="lbl-sm" style="fill:#166534;font-weight:700;">Removable Shelves</text>
-  <text x="711.5" y="346.2" text-anchor="middle" class="lbl-sm">2× S1 (474×465)</text>
+  <rect x="652.4" y="378.2" width="118.2" height="4.0" class="shelf-adj"/>
+  <rect x="652.4" y="306.2" width="118.2" height="4.0" class="shelf-adj"/>
+  <text x="711.5" y="273.8" text-anchor="middle" class="lbl-sm" style="fill:#166534;font-weight:700;">Removable Shelves</text>
+  <text x="711.5" y="343.8" text-anchor="middle" class="lbl-sm">2× S1 (473×465)</text>
   <text x="711.5" y="410.0" text-anchor="middle" class="lbl-sm">(Ø5 anti-tip pins)</text>
-  <rect x="532.2" y="551.0" width="112.5" height="70.0" class="drawer-box"/>
+  <rect x="532.4" y="551.0" width="112.2" height="70.0" class="drawer-box"/>
   <rect x="529.5" y="580.5" width="2.5" height="11.0" class="slide"/>
   <rect x="645.0" y="580.5" width="2.5" height="11.0" class="slide"/>
   <text x="588.5" y="583.0" text-anchor="middle" class="lbl-sm" style="font-weight:700;">Bot Drawer Box</text>
-  <text x="588.5" y="595.0" text-anchor="middle" class="lbl-sm">450×280 (DS1/DB1)</text>
-  <rect x="532.2" y="469.2" width="112.5" height="62.5" class="drawer-box"/>
+  <text x="588.5" y="595.0" text-anchor="middle" class="lbl-sm">449×280 (DS1/DB1)</text>
+  <rect x="532.4" y="469.2" width="112.2" height="62.5" class="drawer-box"/>
   <rect x="529.5" y="495.0" width="2.5" height="11.0" class="slide"/>
   <rect x="645.0" y="495.0" width="2.5" height="11.0" class="slide"/>
   <text x="588.5" y="497.5" text-anchor="middle" class="lbl-sm" style="font-weight:700;">Top Drawer Box</text>
-  <text x="588.5" y="509.5" text-anchor="middle" class="lbl-sm">450×250 (DS2/DB2)</text>
-  <rect x="655.2" y="551.0" width="112.5" height="70.0" class="drawer-box"/>
+  <text x="588.5" y="509.5" text-anchor="middle" class="lbl-sm">449×250 (DS2/DB2)</text>
+  <rect x="655.4" y="551.0" width="112.2" height="70.0" class="drawer-box"/>
   <rect x="652.5" y="580.5" width="2.5" height="11.0" class="slide"/>
   <rect x="768.0" y="580.5" width="2.5" height="11.0" class="slide"/>
   <text x="711.5" y="583.0" text-anchor="middle" class="lbl-sm" style="font-weight:700;">Bot Drawer Box</text>
-  <text x="711.5" y="595.0" text-anchor="middle" class="lbl-sm">450×280 (DS1/DB1)</text>
-  <rect x="655.2" y="469.2" width="112.5" height="62.5" class="drawer-box"/>
+  <text x="711.5" y="595.0" text-anchor="middle" class="lbl-sm">449×280 (DS1/DB1)</text>
+  <rect x="655.4" y="469.2" width="112.2" height="62.5" class="drawer-box"/>
   <rect x="652.5" y="495.0" width="2.5" height="11.0" class="slide"/>
   <rect x="768.0" y="495.0" width="2.5" height="11.0" class="slide"/>
   <text x="711.5" y="497.5" text-anchor="middle" class="lbl-sm" style="font-weight:700;">Top Drawer Box</text>
-  <text x="711.5" y="509.5" text-anchor="middle" class="lbl-sm">450×250 (DS2/DB2)</text>
+  <text x="711.5" y="509.5" text-anchor="middle" class="lbl-sm">449×250 (DS2/DB2)</text>
   <line x1="775.0" y1="626.0" x2="803.0" y2="626.0" class="ext-line"/>
   <line x1="775.0" y1="455.8" x2="803.0" y2="455.8" class="ext-line"/>
   <line x1="803.0" y1="626.0" x2="803.0" y2="455.8" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
@@ -190,24 +190,24 @@
   <line x1="652.0" y1="133.0" x2="771.0" y2="133.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
   <text x="711.5" y="127.0" text-anchor="middle" class="dim-txt">476 bay</text>
   <text x="650.0" y="683.0" text-anchor="middle" class="lbl-sm">16 + 476 + 16 (Dividers D1/D2) + 476 + 16 = 1000 mm</text>
-  <text x="650.0" y="699.0" text-anchor="middle" class="lbl-sm">4 Split 16 mm Drawers | 450×490 Box on 500 mm Rails</text>
+  <text x="650.0" y="699.0" text-anchor="middle" class="lbl-sm">4 Split 16 mm Drawers | 449×490 Box (CUT LAST) on 500 mm Rails</text>
   <text x="1022.8" y="84" text-anchor="middle" class="vtitle">3. SIDE SECTION (500 mm Rails)</text>
   <rect x="1090.5" y="130.0" width="24" height="525.0" fill="url(#wallHatch)" stroke="#6B7280" stroke-width="1"/>
   <text x="1126.5" y="292.5" transform="rotate(-90 1126.5 292.5)" text-anchor="middle" class="lbl-bold" style="fill:#4B5563;">STRUCTURAL WALL</text>
   <rect x="959.5" y="155.0" width="130.0" height="475.0" fill="#F8F5EE" stroke="#7C5A34" stroke-width="1.2"/>
   <rect x="959.5" y="159.0" width="130.0" height="292.8" class="adult-zone"/>
   <rect x="959.5" y="455.8" width="130.0" height="170.2" class="kid-zone"/>
-  <rect x="1089.5" y="155.5" width="1.0" height="298.2" class="back4"/>
-  <rect x="1089.5" y="453.8" width="1.0" height="175.8" class="back4"/>
-  <line x1="1086.5" y1="453.8" x2="1095.5" y2="453.8" stroke="#D97706" stroke-width="1.6"/>
+  <rect x="1089.5" y="155.5" width="1.0" height="296.2" class="back4"/>
+  <rect x="1089.5" y="451.8" width="1.0" height="177.8" class="back4"/>
+  <line x1="1086.5" y1="451.8" x2="1095.5" y2="451.8" stroke="#D97706" stroke-width="1.6"/>
   <rect x="972.0" y="630.0" width="117.5" height="25.0" class="plinth"/>
   <text x="1030.8" y="644.5" text-anchor="middle" class="lbl-sm">Plinth 470 D</text>
   <rect x="959.5" y="626.0" width="130.0" height="4.0" class="ply-cut"/>
   <rect x="959.5" y="451.8" width="130.0" height="4.0" class="ply-cut"/>
   <rect x="959.5" y="239.0" width="130.0" height="4.0" class="ply-cut"/>
   <rect x="959.5" y="155.0" width="130.0" height="4.0" class="ply-cut"/>
-  <rect x="964.5" y="380.8" width="116.2" height="4.0" class="shelf-adj"/>
-  <rect x="964.5" y="309.8" width="116.2" height="4.0" class="shelf-adj"/>
+  <rect x="964.5" y="378.2" width="116.2" height="4.0" class="shelf-adj"/>
+  <rect x="964.5" y="306.2" width="116.2" height="4.0" class="shelf-adj"/>
   <text x="1022.0" y="276.2" text-anchor="middle" class="lbl-sm" style="fill:#166534;font-weight:700;">Removable Shelves (S1)</text>
   <rect x="1085.5" y="159.0" width="4.0" height="20.0" class="nailer"/>
   <rect x="1085.5" y="434.2" width="4.0" height="17.5" class="nailer"/>
@@ -226,11 +226,11 @@
   <rect x="959.5" y="495.0" width="125.0" height="11.0" class="slide" fill-opacity="0.75"/>
   <text x="1020.8" y="501.5" text-anchor="middle" class="lbl-sm" style="fill:#FFFFFF;font-weight:700;">500 Slide / 490 Box</text>
   <rect x="1082.0" y="456.8" width="7.5" height="168.2" fill="#10B981" fill-opacity="0.22"/>
-  <text x="1085.8" y="565.0" transform="rotate(-90 1085.8 565.0)" text-anchor="middle" class="lbl-sm" style="fill:#047857;font-weight:700;">30 mm gap</text>
+  <text x="1085.8" y="565.0" transform="rotate(-90 1085.8 565.0)" text-anchor="middle" class="lbl-sm" style="fill:#047857;font-weight:700;">30–32 mm</text>
   <line x1="955.0" y1="155.0" x2="955.0" y2="113.0" class="ext-line"/>
   <line x1="1090.5" y1="155.0" x2="1090.5" y2="113.0" class="ext-line"/>
   <line x1="955.0" y1="113.0" x2="1090.5" y2="113.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
-  <text x="1022.8" y="108.0" text-anchor="middle" class="dim-txt">542 mm OVERALL</text>
+  <text x="1022.8" y="108.0" text-anchor="middle" class="dim-txt">542 mm OVERALL (excl. pulls)</text>
   <line x1="959.5" y1="155.0" x2="959.5" y2="135.0" class="ext-line"/>
   <line x1="1090.5" y1="155.0" x2="1090.5" y2="135.0" class="ext-line"/>
   <line x1="959.5" y1="135.0" x2="1090.5" y2="135.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
@@ -243,11 +243,11 @@
   <line x1="972.0" y1="655.0" x2="972.0" y2="701.0" class="ext-line"/>
   <line x1="959.5" y1="701.0" x2="972.0" y2="701.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
   <text x="965.8" y="713.0" text-anchor="middle" class="dim-txt">50</text>
-  <text x="1022.8" y="727.0" text-anchor="middle" class="lbl-sm">4 mm Back Split on C3 (B1a 703 + B1b 1193 × 996)</text>
+  <text x="1022.8" y="727.0" text-anchor="middle" class="lbl-sm">4 mm Back Split @ C3 Top y=813 (B1a 711 + B1b 1185)</text>
   <rect x="36.0" y="734.0" width="13" height="11" rx="2" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
   <text x="53.0" y="743.0" class="lbl-sm">Kid Zone (y=100–803 mm, 4 split drawers)</text>
   <rect x="271.0" y="734.0" width="13" height="11" rx="2" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1"/>
-  <text x="288.0" y="743.0" class="lbl-sm">Adult Zone (y=807–2000 mm, Doors / Top Shelf C4)</text>
+  <text x="288.0" y="743.0" class="lbl-sm">Adult Zone (y=807–1998 mm, Doors / Top Shelf C4)</text>
   <rect x="546.0" y="734.0" width="13" height="11" rx="2" fill="#CFE3C8" stroke="#2E6B3E" stroke-width="1"/>
   <text x="563.0" y="743.0" class="lbl-sm">4× Removable Shelves (S1)</text>
   <rect x="706.0" y="734.0" width="13" height="11" rx="2" fill="#FCA5A5" stroke="#B91C1C" stroke-width="1"/>
