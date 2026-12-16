@@ -219,9 +219,21 @@ Verified 2D guillotine sheet layouts powering the interactive Sheet Nesting tab:
     { "orientation": "H", "pos": 625, "spanStart": 5, "spanEnd": 2395, "stage": 1, "label": "Primary Rip @ 620 mm" }
   ],
   "offcuts": [{ "x": 1910, "y": 575, "w": 474, "h": 50 }],
-  "shopSteps": ["..."]
+  "shopSteps": ["..."],
+  "roughCuts": [
+    { "step": 1, "axis": "x", "posMm": 1930, "fromMm": 0, "toMm": 1220, "label": "Cut 1 · 193.0 cm" }
+  ],
+  "transportSummary": "Optional 1-line car-fit summary for this sheet.",
+  "transportChunks": [
+    { "id": "1A", "sizeCm": "193.0 × 53.0 cm", "fit": "passenger", "contents": "Outer Side Left (C1-1)" }
+  ]
 }
 ```
+
+- `roughCuts`, `transportSummary`, and `transportChunks` are **optional** per-sheet fields for projects that include a lumberyard rough-breakdown / vehicle-transport plan:
+  - `roughCuts[].axis`: `"x"` draws a vertical crosscut segment at `x = posMm` from `y = fromMm` to `toMm`; `"y"` draws a horizontal rip segment at `y = posMm` from `x = fromMm` to `toMm`.
+  - `transportChunks[].fit`: `"flat"` (lies flat in trunk) or `"passenger"` (narrow long strip riding along the passenger side).
+  - When omitted (e.g. v1, v2, v3, or projects without rough-cut breakdowns), the UI cleanly hides the Lumberyard Rough Cuts toggle and sidebar card.
 
 ### 3.7 `edgeBandingSummary`, `hardware`, and `assembly`
 

@@ -4,7 +4,7 @@
     "slug": "birch-toy-cabinet-v4",
     "title": "Birch Toy Cabinet v4 (Full-Size 200×100 cm, 500 mm Rails, 4-Sheet)",
     "subtitle": "2000 × 1000 × 524 mm Carcass (542 mm Overall) · 4×16 mm + 1×4 mm (2440×1220) · 968 ₪",
-    "summary": "Best-of-both-worlds v4 birch plywood cabinet built for your existing 500 mm drawer rails: restores the full 200 × 100 cm target height & width on just 4 × 16 mm sheets (89.9% gross / 91.0% usable, 968 ₪ total wood incl. 18% VAT) with strict 5 mm kerf + 5 mm factory-edge trim on ALL 4 edges and an identical 520 mm primary rip across all 4 sheets! Features 4 spacious split 16 mm drawers (y=100..803 mm, 50.5 L / 44.8 L), 2 matched-grain 1191 mm doors, 4 removable upper shelves on Ø5 mm anti-tip locking pins, and a fixed C4 full-width penthouse bay (968 × 320 mm).",
+    "summary": "Best-of-both-worlds v4 birch plywood cabinet built for your existing 500 mm drawer rails and Kia Sportage 2021 transport: restores the full 200 × 100 cm target height & width on just 4 × 16 mm sheets (89.9% gross / 91.0% usable, 968 ₪ total wood incl. 18% VAT) with strict 5 mm kerf + 5 mm factory-edge trim and ONLY 2–3 straight lumberyard rough cuts per sheet (14 cuts total, 2-piece split 4 mm back meeting invisibly on fixed shelf C3)! Features 4 spacious split 16 mm drawers (y=100..803 mm, 50.5 L / 44.8 L), 2 matched-grain 1191 mm doors, 4 removable upper shelves on Ø5 mm anti-tip locking pins, and a fixed C4 full-width penthouse bay (968 × 320 mm).",
     "units": "mm",
     "dimensions": {
       "width": 1000,
@@ -165,9 +165,9 @@
   },
   "parts": [
     {
-      "id": "B1",
-      "code": "B1",
-      "name": "Back Panel (4 mm Surface-Mounted)",
+      "id": "B1a",
+      "code": "B1a",
+      "name": "Lower Back Panel (4 mm, y=102–805)",
       "category": "back",
       "material": "birch_4mm",
       "isHardware": false,
@@ -177,10 +177,10 @@
         102,
         0,
         996,
-        1896,
+        703,
         4
       ],
-      "cutL": 1896,
+      "cutL": 703,
       "cutW": 996,
       "thickness": 4,
       "grainAxis": "y",
@@ -193,10 +193,44 @@
       "mechanismId": null,
       "explodeDir": [
         0,
-        0,
+        -0.15,
         -1.4
       ],
-      "notes": "Separate 4 mm birch ply sheet (2440×1220); glued + fastened to carcass rear"
+      "notes": "Lower half of 2-pc 4 mm back (y=102..805); meets B1b cleanly on C3 centerline (8 mm bearing)"
+    },
+    {
+      "id": "B1b",
+      "code": "B1b",
+      "name": "Upper Back Panel (4 mm, y=805–1998)",
+      "category": "back",
+      "material": "birch_4mm",
+      "isHardware": false,
+      "opacityGroup": "body",
+      "box": [
+        2,
+        805,
+        0,
+        996,
+        1193,
+        4
+      ],
+      "cutL": 1193,
+      "cutW": 996,
+      "thickness": 4,
+      "grainAxis": "y",
+      "sheet": 5,
+      "edgeBanding": {
+        "edges": "None",
+        "lengthMm": 0,
+        "optional": true
+      },
+      "mechanismId": null,
+      "explodeDir": [
+        0,
+        0.15,
+        -1.4
+      ],
+      "notes": "Upper half of 2-pc 4 mm back (y=805..1998); meets B1a cleanly on C3 centerline (8 mm bearing)"
     },
     {
       "id": "P1-1",
@@ -218,7 +252,7 @@
       "cutW": 100,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 1,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -252,7 +286,7 @@
       "cutW": 100,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 1,
+      "sheet": 3,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -286,7 +320,7 @@
       "cutW": 100,
       "thickness": 16,
       "grainAxis": "z",
-      "sheet": 3,
+      "sheet": 1,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -660,7 +694,7 @@
       "cutW": 80,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 3,
+      "sheet": 1,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -694,7 +728,7 @@
       "cutW": 70,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 3,
+      "sheet": 1,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -728,7 +762,7 @@
       "cutW": 70,
       "thickness": 16,
       "grainAxis": "x",
-      "sheet": 3,
+      "sheet": 1,
       "edgeBanding": {
         "edges": "None",
         "lengthMm": 0,
@@ -3763,17 +3797,70 @@
   "sheets": [
     {
       "sheetNumber": 1,
-      "title": "Sheet 1 (16 mm) — Outer Sides (C1), Removable Shelves (S1), Plinth Rails (P1)",
+      "title": "Sheet 1 (16 mm) — Outer Sides (C1), Shelves (S1), Wall Nailers (N1/N2), Brace (P2)",
       "material": "birch_16mm",
       "thickness": 16,
       "length": 2440,
       "width": 1220,
       "kerf": 5,
       "edgeTrim": 5,
-      "primaryRip": 520,
-      "utilizationGrossPct": 87.9,
-      "utilizationUsablePct": 89.0,
-      "partCount": 6,
+      "primaryRip": 530,
+      "utilizationGrossPct": 87.5,
+      "utilizationUsablePct": 88.6,
+      "partCount": 8,
+      "roughCuts": [
+        {
+          "step": 1,
+          "axis": "x",
+          "posMm": 1930,
+          "fromMm": 0,
+          "toMm": 1220,
+          "label": "Cut 1 · 193.0 cm"
+        },
+        {
+          "step": 2,
+          "axis": "y",
+          "posMm": 530,
+          "fromMm": 0,
+          "toMm": 1930,
+          "label": "Cut 2 · 53.0 cm"
+        },
+        {
+          "step": 3,
+          "axis": "y",
+          "posMm": 1065,
+          "fromMm": 0,
+          "toMm": 1930,
+          "label": "Cut 3 · 106.5 cm"
+        }
+      ],
+      "transportSummary": "3 narrow strips (193×53/15 cm, 4.8 cm stack) on passenger side; 1D (122×50.5 cm) flat in trunk.",
+      "transportChunks": [
+        {
+          "id": "1A",
+          "sizeCm": "193.0 × 53.0 cm",
+          "fit": "passenger",
+          "contents": "Outer Side Left (C1-1)"
+        },
+        {
+          "id": "1B",
+          "sizeCm": "193.0 × 53.0 cm",
+          "fit": "passenger",
+          "contents": "Outer Side Right (C1-2)"
+        },
+        {
+          "id": "1C",
+          "sizeCm": "193.0 × 15.0 cm",
+          "fit": "passenger",
+          "contents": "Top/Mid Wall Nailers (N1, N2-1) & Plinth Brace (P2-1)"
+        },
+        {
+          "id": "1D",
+          "sizeCm": "122.0 × 50.5 cm",
+          "fit": "flat",
+          "contents": "Removable Shelves (S1-1, S1-2) & Mid Wall Nailer (N2-2)"
+        }
+      ],
       "placements": [
         {
           "id": "C1-1",
@@ -3789,28 +3876,67 @@
           "grainLocked": true
         },
         {
-          "id": "S1-1",
-          "code": "S1",
-          "label": "S1-1",
-          "name": "Removable Shelf",
-          "category": "shelf",
-          "x": 1910,
-          "y": 5,
-          "w": 474,
-          "h": 465,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
           "id": "C1-2",
           "code": "C1",
           "label": "C1-2",
           "name": "Outer Side Panel",
           "category": "carcass",
           "x": 5,
-          "y": 530,
+          "y": 535,
           "w": 1900,
           "h": 520,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "N1",
+          "code": "N1",
+          "label": "N1",
+          "name": "Top Wall Nailer",
+          "category": "nailer",
+          "x": 5,
+          "y": 1070,
+          "w": 968,
+          "h": 80,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "N2-1",
+          "code": "N2",
+          "label": "N2-1",
+          "name": "Mid Wall Nailer",
+          "category": "nailer",
+          "x": 978,
+          "y": 1070,
+          "w": 476,
+          "h": 70,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "P2-1",
+          "code": "P2",
+          "label": "P2-1",
+          "name": "Plinth Side / Center Brace",
+          "category": "plinth",
+          "x": 1459,
+          "y": 1070,
+          "w": 438,
+          "h": 100,
+          "rotated": false,
+          "grainLocked": false
+        },
+        {
+          "id": "S1-1",
+          "code": "S1",
+          "label": "S1-1",
+          "name": "Removable Shelf",
+          "category": "shelf",
+          "x": 1935,
+          "y": 5,
+          "w": 474,
+          "h": 465,
           "rotated": false,
           "grainLocked": true
         },
@@ -3820,173 +3946,166 @@
           "label": "S1-2",
           "name": "Removable Shelf",
           "category": "shelf",
-          "x": 1910,
-          "y": 530,
+          "x": 1935,
+          "y": 475,
           "w": 474,
           "h": 465,
           "rotated": false,
           "grainLocked": true
         },
         {
-          "id": "P1-1",
-          "code": "P1",
-          "label": "P1-1",
-          "name": "Plinth Front / Back Rail",
-          "category": "plinth",
-          "x": 5,
-          "y": 1055,
-          "w": 1000,
-          "h": 100,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "P1-2",
-          "code": "P1",
-          "label": "P1-2",
-          "name": "Plinth Front / Back Rail",
-          "category": "plinth",
-          "x": 1010,
-          "y": 1055,
-          "w": 1000,
-          "h": 100,
+          "id": "N2-2",
+          "code": "N2",
+          "label": "N2-2",
+          "name": "Mid Wall Nailer",
+          "category": "nailer",
+          "x": 1935,
+          "y": 945,
+          "w": 476,
+          "h": 70,
           "rotated": false,
           "grainLocked": true
         }
       ],
       "cuts": [
         {
-          "orientation": "H",
-          "pos": 525,
-          "spanStart": 5,
-          "spanEnd": 2435,
+          "orientation": "V",
+          "pos": 1930,
+          "spanStart": 0,
+          "spanEnd": 1220,
           "stage": 1,
-          "label": "Primary Rip 1 @ 520 mm"
+          "label": "Rough Cut 1 @ 1930 mm"
         },
         {
           "orientation": "H",
-          "pos": 1050,
-          "spanStart": 5,
-          "spanEnd": 2435,
-          "stage": 1,
-          "label": "Primary Rip 2 @ 520 mm"
+          "pos": 530,
+          "spanStart": 0,
+          "spanEnd": 1930,
+          "stage": 2,
+          "label": "Rough Cut 2 @ 530 mm"
+        },
+        {
+          "orientation": "H",
+          "pos": 1065,
+          "spanStart": 0,
+          "spanEnd": 1930,
+          "stage": 2,
+          "label": "Rough Cut 3 @ 1065 mm"
         },
         {
           "orientation": "V",
           "pos": 1905,
           "spanStart": 5,
-          "spanEnd": 525,
-          "stage": 2,
+          "spanEnd": 530,
+          "stage": 3,
           "label": ""
         },
         {
           "orientation": "V",
-          "pos": 2384,
-          "spanStart": 5,
-          "spanEnd": 525,
+          "pos": 1905,
+          "spanStart": 535,
+          "spanEnd": 1065,
           "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 973,
+          "spanStart": 1070,
+          "spanEnd": 1215,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1150,
+          "spanStart": 5,
+          "spanEnd": 973,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1454,
+          "spanStart": 1070,
+          "spanEnd": 1215,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1140,
+          "spanStart": 978,
+          "spanEnd": 1454,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1897,
+          "spanStart": 1070,
+          "spanEnd": 1215,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1170,
+          "spanStart": 1459,
+          "spanEnd": 1897,
+          "stage": 4,
           "label": ""
         },
         {
           "orientation": "H",
           "pos": 470,
-          "spanStart": 1910,
-          "spanEnd": 2384,
-          "stage": 4,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1905,
-          "spanStart": 530,
-          "spanEnd": 1050,
-          "stage": 2,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 2384,
-          "spanStart": 530,
-          "spanEnd": 1050,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "H",
-          "pos": 995,
-          "spanStart": 1910,
-          "spanEnd": 2384,
-          "stage": 4,
-          "label": ""
-        },
-        {
-          "orientation": "H",
-          "pos": 1155,
-          "spanStart": 5,
+          "spanStart": 1935,
           "spanEnd": 2435,
-          "stage": 2,
-          "label": "Trim P1 @ 100 mm"
-        },
-        {
-          "orientation": "V",
-          "pos": 1005,
-          "spanStart": 1055,
-          "spanEnd": 1155,
           "stage": 3,
           "label": ""
         },
         {
-          "orientation": "V",
-          "pos": 2010,
-          "spanStart": 1055,
-          "spanEnd": 1155,
+          "orientation": "H",
+          "pos": 940,
+          "spanStart": 1935,
+          "spanEnd": 2435,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1015,
+          "spanStart": 1935,
+          "spanEnd": 2435,
           "stage": 3,
           "label": ""
         }
       ],
       "offcuts": [
         {
-          "x": 1910,
-          "y": 475,
-          "w": 474,
-          "h": 50
-        },
-        {
-          "x": 2389,
-          "y": 5,
-          "w": 46,
-          "h": 520
-        },
-        {
-          "x": 1910,
-          "y": 1000,
-          "w": 474,
-          "h": 50
-        },
-        {
-          "x": 2389,
-          "y": 530,
-          "w": 46,
-          "h": 520
-        },
-        {
-          "x": 2015,
-          "y": 1055,
-          "w": 420,
-          "h": 100
-        },
-        {
           "x": 5,
-          "y": 1160,
-          "w": 2430,
-          "h": 55
+          "y": 1155,
+          "w": 968,
+          "h": 60
+        },
+        {
+          "x": 978,
+          "y": 1145,
+          "w": 476,
+          "h": 70
+        },
+        {
+          "x": 1935,
+          "y": 1020,
+          "w": 500,
+          "h": 195
         }
       ],
       "shopSteps": [
-        "Trim `5 mm` off all 4 factory edges (usable `2430 × 1210 mm`).",
-        "**Two Identical `520 mm` Primary Rips**: Rip two full-length `520 mm` strips (`Strip A`, `Strip B`) + a `160 mm` `Strip C`.",
-        "**Strip A & Strip B (`520 mm` each)**: Crosscut **C1-1 & C1-2** (`1900 mm`), then crosscut **S1-1 & S1-2** (`474 mm`, rip `55 mm` off width to `465 mm`).",
-        "**Strip C (`160 mm`)**: Rip to `100 mm` wide and crosscut **P1-1 & P1-2** (`1000 × 100 mm`)."
+        "**Lumberyard Rough Cuts (3 cuts):** Cut 1 full crosscut at **`193.0 cm`** → Chunk `1D` (`122.0 × 50.5 cm`, flat in trunk). Cut 2 & Cut 3 rip the `193.0 cm` block at **`53.0 cm`** and **`106.5 cm`** (or exact `52.0 cm` on panel saw!) → `1A`, `1B`, `1C`.",
+        "**Home Finish — Chunks `1A` & `1B` (`193.0 × 53.0 cm`):** Trim factory edges (`5 mm`) and finish-cut **C1-1 & C1-2** (`1900 × 520 mm`, `+25 mm` length margin!).",
+        "**Home Finish — Chunk `1C` (`193.0 × 15.0 cm`):** Crosscut & rip **N1** (`968×80`), **N2-1** (`476×70`), and **P2-1** (`438×100`).",
+        "**Home Finish — Chunk `1D` (`50.5 × 122.0 cm`):** Crosscut **S1-1 & S1-2** (`474 × 465 mm`) and **N2-2** (`476 × 70 mm`); leaves a generous `500 × 195 mm` spare offcut for hinge-cup test bores!"
       ]
     },
     {
@@ -3998,10 +4117,63 @@
       "width": 1220,
       "kerf": 5,
       "edgeTrim": 5,
-      "primaryRip": 520,
+      "primaryRip": 530,
       "utilizationGrossPct": 90.8,
       "utilizationUsablePct": 92.0,
       "partCount": 13,
+      "roughCuts": [
+        {
+          "step": 1,
+          "axis": "y",
+          "posMm": 530,
+          "fromMm": 0,
+          "toMm": 2440,
+          "label": "Cut 1 · 53.0 cm"
+        },
+        {
+          "step": 2,
+          "axis": "x",
+          "posMm": 978,
+          "fromMm": 0,
+          "toMm": 530,
+          "label": "Cut 2 · 97.8 cm"
+        },
+        {
+          "step": 3,
+          "axis": "x",
+          "posMm": 1006,
+          "fromMm": 535,
+          "toMm": 1220,
+          "label": "Cut 3 · 100.6 cm"
+        }
+      ],
+      "transportSummary": "All 4 chunks <= 145.7 × 68.5 cm — 100% FLAT in Sportage trunk behind front seats.",
+      "transportChunks": [
+        {
+          "id": "2A",
+          "sizeCm": "97.8 × 53.0 cm",
+          "fit": "flat",
+          "contents": "Bottom Carcass Panel (C2-1)"
+        },
+        {
+          "id": "2B",
+          "sizeCm": "145.7 × 53.0 cm",
+          "fit": "flat",
+          "contents": "Top Carcass Panel (C2-2) & Removable Shelf (S1-3)"
+        },
+        {
+          "id": "2C",
+          "sizeCm": "100.6 × 68.5 cm",
+          "fit": "flat",
+          "contents": "Bot Drawer Sides (DS1-1/2) & Matched Fronts (DF1-1/2)"
+        },
+        {
+          "id": "2D",
+          "sizeCm": "142.9 × 68.5 cm",
+          "fit": "flat",
+          "contents": "Bot Drawer Sides (DS1-3/4), Ends (DB1-1/2) & Fronts (DF2-1/2)"
+        }
+      ],
       "placements": [
         {
           "id": "C2-1",
@@ -4022,7 +4194,7 @@
           "label": "C2-2",
           "name": "Top / Bottom Panel",
           "category": "carcass",
-          "x": 978,
+          "x": 983,
           "y": 5,
           "w": 968,
           "h": 520,
@@ -4035,7 +4207,7 @@
           "label": "S1-3",
           "name": "Removable Shelf",
           "category": "shelf",
-          "x": 1951,
+          "x": 1956,
           "y": 5,
           "w": 474,
           "h": 465,
@@ -4049,7 +4221,7 @@
           "name": "Bottom Drawer Side (280 mm)",
           "category": "drawer_box",
           "x": 5,
-          "y": 530,
+          "y": 535,
           "w": 490,
           "h": 280,
           "rotated": false,
@@ -4062,50 +4234,11 @@
           "name": "Bottom Drawer Side (280 mm)",
           "category": "drawer_box",
           "x": 500,
-          "y": 530,
+          "y": 535,
           "w": 490,
           "h": 280,
           "rotated": false,
           "grainLocked": true
-        },
-        {
-          "id": "DS1-3",
-          "code": "DS1",
-          "label": "DS1-3",
-          "name": "Bottom Drawer Side (280 mm)",
-          "category": "drawer_box",
-          "x": 995,
-          "y": 530,
-          "w": 490,
-          "h": 280,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DS1-4",
-          "code": "DS1",
-          "label": "DS1-4",
-          "name": "Bottom Drawer Side (280 mm)",
-          "category": "drawer_box",
-          "x": 1490,
-          "y": 530,
-          "w": 490,
-          "h": 280,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DB1-1",
-          "code": "DB1",
-          "label": "DB1-1",
-          "name": "Bottom Drawer End (280 mm)",
-          "category": "drawer_box",
-          "x": 1985,
-          "y": 530,
-          "w": 418,
-          "h": 280,
-          "rotated": false,
-          "grainLocked": false
         },
         {
           "id": "DF1-1",
@@ -4114,7 +4247,7 @@
           "name": "Bottom Drawer Front (370 mm)",
           "category": "drawer_front",
           "x": 5,
-          "y": 815,
+          "y": 820,
           "w": 496,
           "h": 370,
           "rotated": false,
@@ -4127,11 +4260,50 @@
           "name": "Bottom Drawer Front (370 mm)",
           "category": "drawer_front",
           "x": 506,
-          "y": 815,
+          "y": 820,
           "w": 496,
           "h": 370,
           "rotated": false,
           "grainLocked": true
+        },
+        {
+          "id": "DS1-3",
+          "code": "DS1",
+          "label": "DS1-3",
+          "name": "Bottom Drawer Side (280 mm)",
+          "category": "drawer_box",
+          "x": 1011,
+          "y": 535,
+          "w": 490,
+          "h": 280,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS1-4",
+          "code": "DS1",
+          "label": "DS1-4",
+          "name": "Bottom Drawer Side (280 mm)",
+          "category": "drawer_box",
+          "x": 1506,
+          "y": 535,
+          "w": 490,
+          "h": 280,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DB1-1",
+          "code": "DB1",
+          "label": "DB1-1",
+          "name": "Bottom Drawer End (280 mm)",
+          "category": "drawer_box",
+          "x": 2001,
+          "y": 535,
+          "w": 418,
+          "h": 280,
+          "rotated": false,
+          "grainLocked": false
         },
         {
           "id": "DF2-1",
@@ -4139,8 +4311,8 @@
           "label": "DF2-1",
           "name": "Upper Drawer Front (330 mm)",
           "category": "drawer_front",
-          "x": 1007,
-          "y": 815,
+          "x": 1011,
+          "y": 820,
           "w": 496,
           "h": 330,
           "rotated": false,
@@ -4152,8 +4324,8 @@
           "label": "DF2-2",
           "name": "Upper Drawer Front (330 mm)",
           "category": "drawer_front",
-          "x": 1508,
-          "y": 815,
+          "x": 1512,
+          "y": 820,
           "w": 496,
           "h": 330,
           "rotated": false,
@@ -4165,8 +4337,8 @@
           "label": "DB1-2",
           "name": "Bottom Drawer End (280 mm)",
           "category": "drawer_box",
-          "x": 2009,
-          "y": 815,
+          "x": 2013,
+          "y": 820,
           "w": 418,
           "h": 280,
           "rotated": false,
@@ -4176,136 +4348,136 @@
       "cuts": [
         {
           "orientation": "H",
-          "pos": 525,
-          "spanStart": 5,
-          "spanEnd": 2435,
+          "pos": 530,
+          "spanStart": 0,
+          "spanEnd": 2440,
           "stage": 1,
-          "label": "Primary Rip @ 520 mm"
+          "label": "Rough Cut 1 @ 530 mm"
         },
         {
           "orientation": "V",
-          "pos": 973,
-          "spanStart": 5,
-          "spanEnd": 525,
+          "pos": 978,
+          "spanStart": 0,
+          "spanEnd": 530,
           "stage": 2,
-          "label": ""
+          "label": "Rough Cut 2 @ 978 mm"
         },
         {
           "orientation": "V",
-          "pos": 1946,
-          "spanStart": 5,
-          "spanEnd": 525,
+          "pos": 1006,
+          "spanStart": 535,
+          "spanEnd": 1220,
           "stage": 2,
+          "label": "Rough Cut 3 @ 1006 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1951,
+          "spanStart": 5,
+          "spanEnd": 530,
+          "stage": 3,
           "label": ""
         },
         {
           "orientation": "H",
           "pos": 470,
-          "spanStart": 1951,
+          "spanStart": 1956,
           "spanEnd": 2435,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "H",
-          "pos": 810,
-          "spanStart": 5,
-          "spanEnd": 2435,
-          "stage": 2,
-          "label": "Sub-rip DS1 @ 280 mm"
-        },
-        {
-          "orientation": "V",
-          "pos": 495,
-          "spanStart": 530,
-          "spanEnd": 810,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 990,
-          "spanStart": 530,
-          "spanEnd": 810,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1485,
-          "spanStart": 530,
-          "spanEnd": 810,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1980,
-          "spanStart": 530,
-          "spanEnd": 810,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 2403,
-          "spanStart": 530,
-          "spanEnd": 810,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "H",
-          "pos": 1185,
-          "spanStart": 5,
-          "spanEnd": 2435,
-          "stage": 2,
-          "label": "Sub-rip DF1/DF2 @ 370 mm"
-        },
-        {
-          "orientation": "V",
-          "pos": 501,
-          "spanStart": 815,
-          "spanEnd": 1185,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1002,
-          "spanStart": 815,
-          "spanEnd": 1185,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1503,
-          "spanStart": 815,
-          "spanEnd": 1185,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 2004,
-          "spanStart": 815,
-          "spanEnd": 1185,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "H",
-          "pos": 1145,
-          "spanStart": 1007,
-          "spanEnd": 2004,
           "stage": 4,
           "label": ""
         },
         {
           "orientation": "H",
-          "pos": 1095,
-          "spanStart": 2009,
+          "pos": 815,
+          "spanStart": 5,
+          "spanEnd": 1006,
+          "stage": 3,
+          "label": "Sub-rip DS1 @ 280 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 495,
+          "spanStart": 535,
+          "spanEnd": 815,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 990,
+          "spanStart": 535,
+          "spanEnd": 815,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1190,
+          "spanStart": 5,
+          "spanEnd": 1006,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 501,
+          "spanStart": 820,
+          "spanEnd": 1190,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 815,
+          "spanStart": 1011,
+          "spanEnd": 2435,
+          "stage": 3,
+          "label": "Sub-rip DS1 @ 280 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1501,
+          "spanStart": 535,
+          "spanEnd": 815,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1996,
+          "spanStart": 535,
+          "spanEnd": 815,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1150,
+          "spanStart": 1011,
+          "spanEnd": 2435,
+          "stage": 3,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 1507,
+          "spanStart": 820,
+          "spanEnd": 1150,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "V",
+          "pos": 2008,
+          "spanStart": 820,
+          "spanEnd": 1150,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1100,
+          "spanStart": 2013,
           "spanEnd": 2435,
           "stage": 4,
           "label": ""
@@ -4313,38 +4485,97 @@
       ],
       "offcuts": [
         {
-          "x": 1951,
+          "x": 1956,
           "y": 475,
-          "w": 484,
-          "h": 50
+          "w": 479,
+          "h": 55
         },
         {
-          "x": 2009,
-          "y": 1100,
-          "w": 426,
-          "h": 85
+          "x": 2013,
+          "y": 1105,
+          "w": 422,
+          "h": 110
+        },
+        {
+          "x": 1011,
+          "y": 1155,
+          "w": 997,
+          "h": 60
         }
       ],
       "shopSteps": [
-        "Trim `5 mm` off all 4 factory edges (usable `2430 × 1210 mm`).",
-        "**Primary Rip**: Rip full length at **`520 mm`** → `Strip A` (`520 mm`) & `Strip B` (`685 mm`).",
-        "**Strip A (`520 mm`)**: Crosscut **C2-1 & C2-2** (`968 mm` each) and **S1-3** (`474 × 465 mm`).",
-        "**Strip B (`685 mm`)**: Sub-rip `280 mm` (**4× DS1** `490×280` + **DB1-1** `418×280`) and `370 mm` (**DF1-1, DF1-2** grain-matched + **DF2-1, DF2-2** trimmed to `330 mm` + **DB1-2** `418×280`)."
+        "**Lumberyard Rough Cuts (3 cuts):** Cut 1 full rip at **`53.0 cm`** (or exact `52.0 cm`!). Cut 2 crosscut Strip A at **`97.8 cm`** → `2A`, `2B`. Cut 3 crosscut Strip B at **`100.6 cm`** → `2C`, `2D` (all 4 flat in trunk!).",
+        "**Home Finish — Chunks `2A` & `2B` (`53.0 cm` wide):** Trim to `520 mm` wide and crosscut **C2-1 & C2-2** (`968 mm` each) + **S1-3** (`474 × 465 mm`).",
+        "**Home Finish — Chunk `2C` (`100.6 × 68.5 cm`):** Sub-rip `280 mm` (**DS1-1 & DS1-2**) and `370 mm` (**DF1-1 & DF1-2** grain-matched horizontal pair!).",
+        "**Home Finish — Chunk `2D` (`142.9 × 68.5 cm`):** Sub-rip `280 mm` (**DS1-3, DS1-4, DB1-1**) and `330 mm` (**DF2-1 & DF2-2** grain-matched pair + **DB1-2** trimmed to `280 mm`)."
       ]
     },
     {
       "sheetNumber": 3,
-      "title": "Sheet 3 (16 mm) — Mid/Top Shelves (C3/C4), Doors (DR1), Nailers (N1/N2)",
+      "title": "Sheet 3 (16 mm) — Fixed Shelves (C3/C4), Shelf (S1), Doors (DR1) & Plinth Rails (P1)",
       "material": "birch_16mm",
       "thickness": 16,
       "length": 2440,
       "width": 1220,
       "kerf": 5,
       "edgeTrim": 5,
-      "primaryRip": 520,
-      "utilizationGrossPct": 87.2,
-      "utilizationUsablePct": 88.3,
-      "partCount": 9,
+      "primaryRip": 530,
+      "utilizationGrossPct": 87.6,
+      "utilizationUsablePct": 88.7,
+      "partCount": 7,
+      "roughCuts": [
+        {
+          "step": 1,
+          "axis": "y",
+          "posMm": 530,
+          "fromMm": 0,
+          "toMm": 2440,
+          "label": "Cut 1 · 53.0 cm"
+        },
+        {
+          "step": 2,
+          "axis": "x",
+          "posMm": 978,
+          "fromMm": 0,
+          "toMm": 530,
+          "label": "Cut 2 · 97.8 cm"
+        },
+        {
+          "step": 3,
+          "axis": "x",
+          "posMm": 1217,
+          "fromMm": 535,
+          "toMm": 1220,
+          "label": "Cut 3 · 121.7 cm"
+        }
+      ],
+      "transportSummary": "All 4 chunks <= 145.7 × 68.5 cm — 100% FLAT in Sportage trunk (+21 mm door margin!).",
+      "transportChunks": [
+        {
+          "id": "3A",
+          "sizeCm": "97.8 × 53.0 cm",
+          "fit": "flat",
+          "contents": "Fixed Mid Shelf (C3)"
+        },
+        {
+          "id": "3B",
+          "sizeCm": "145.7 × 53.0 cm",
+          "fit": "flat",
+          "contents": "Fixed Top Shelf (C4) & Removable Shelf (S1-4)"
+        },
+        {
+          "id": "3C",
+          "sizeCm": "121.7 × 68.5 cm",
+          "fit": "flat",
+          "contents": "Upper Door Left (DR1-1) & Plinth Rail (P1-1)"
+        },
+        {
+          "id": "3D",
+          "sizeCm": "121.8 × 68.5 cm",
+          "fit": "flat",
+          "contents": "Upper Door Right (DR1-2) & Plinth Rail (P1-2)"
+        }
+      ],
       "placements": [
         {
           "id": "C3",
@@ -4365,7 +4596,7 @@
           "label": "C4",
           "name": "Fixed Top Shelf",
           "category": "carcass",
-          "x": 978,
+          "x": 983,
           "y": 5,
           "w": 968,
           "h": 520,
@@ -4378,7 +4609,7 @@
           "label": "S1-4",
           "name": "Removable Shelf",
           "category": "shelf",
-          "x": 1951,
+          "x": 1956,
           "y": 5,
           "w": 474,
           "h": 465,
@@ -4392,9 +4623,22 @@
           "name": "Upper Door (Full Overlay)",
           "category": "door",
           "x": 5,
-          "y": 530,
+          "y": 535,
           "w": 1191,
           "h": 496,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "P1-1",
+          "code": "P1",
+          "label": "P1-1",
+          "name": "Plinth Front / Back Rail",
+          "category": "plinth",
+          "x": 5,
+          "y": 1036,
+          "w": 1000,
+          "h": 100,
           "rotated": false,
           "grainLocked": true
         },
@@ -4404,217 +4648,169 @@
           "label": "DR1-2",
           "name": "Upper Door (Full Overlay)",
           "category": "door",
-          "x": 1201,
-          "y": 530,
+          "x": 1222,
+          "y": 535,
           "w": 1191,
           "h": 496,
           "rotated": false,
           "grainLocked": true
         },
         {
-          "id": "N1",
-          "code": "N1",
-          "label": "N1",
-          "name": "Top Wall Nailer",
-          "category": "nailer",
-          "x": 5,
-          "y": 1031,
-          "w": 968,
-          "h": 80,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "N2-1",
-          "code": "N2",
-          "label": "N2-1",
-          "name": "Mid Wall Nailer",
-          "category": "nailer",
-          "x": 978,
-          "y": 1031,
-          "w": 476,
-          "h": 70,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "N2-2",
-          "code": "N2",
-          "label": "N2-2",
-          "name": "Mid Wall Nailer",
-          "category": "nailer",
-          "x": 1459,
-          "y": 1031,
-          "w": 476,
-          "h": 70,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "P2-1",
-          "code": "P2",
-          "label": "P2-1",
-          "name": "Plinth Side / Center Brace",
+          "id": "P1-2",
+          "code": "P1",
+          "label": "P1-2",
+          "name": "Plinth Front / Back Rail",
           "category": "plinth",
-          "x": 1940,
-          "y": 1031,
-          "w": 438,
+          "x": 1222,
+          "y": 1036,
+          "w": 1000,
           "h": 100,
           "rotated": false,
-          "grainLocked": false
+          "grainLocked": true
         }
       ],
       "cuts": [
         {
           "orientation": "H",
-          "pos": 525,
-          "spanStart": 5,
-          "spanEnd": 2435,
+          "pos": 530,
+          "spanStart": 0,
+          "spanEnd": 2440,
           "stage": 1,
-          "label": "Primary Rip @ 520 mm"
+          "label": "Rough Cut 1 @ 530 mm"
         },
         {
           "orientation": "V",
-          "pos": 973,
-          "spanStart": 5,
-          "spanEnd": 525,
+          "pos": 978,
+          "spanStart": 0,
+          "spanEnd": 530,
           "stage": 2,
-          "label": ""
+          "label": "Rough Cut 2 @ 978 mm"
         },
         {
           "orientation": "V",
-          "pos": 1946,
-          "spanStart": 5,
-          "spanEnd": 525,
+          "pos": 1217,
+          "spanStart": 535,
+          "spanEnd": 1220,
           "stage": 2,
+          "label": "Rough Cut 3 @ 1217 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1951,
+          "spanStart": 5,
+          "spanEnd": 530,
+          "stage": 3,
           "label": ""
         },
         {
           "orientation": "H",
           "pos": 470,
-          "spanStart": 1951,
+          "spanStart": 1956,
           "spanEnd": 2435,
-          "stage": 3,
+          "stage": 4,
           "label": ""
         },
         {
           "orientation": "H",
-          "pos": 1026,
+          "pos": 1031,
           "spanStart": 5,
-          "spanEnd": 2435,
-          "stage": 2,
+          "spanEnd": 1217,
+          "stage": 3,
           "label": "Sub-rip DR1 @ 496 mm"
         },
         {
           "orientation": "V",
           "pos": 1196,
-          "spanStart": 530,
-          "spanEnd": 1026,
-          "stage": 3,
+          "spanStart": 535,
+          "spanEnd": 1031,
+          "stage": 4,
           "label": ""
         },
         {
           "orientation": "V",
-          "pos": 2392,
-          "spanStart": 530,
-          "spanEnd": 1026,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 973,
-          "spanStart": 1031,
+          "pos": 1005,
+          "spanStart": 1036,
           "spanEnd": 1215,
-          "stage": 3,
+          "stage": 4,
           "label": ""
         },
         {
           "orientation": "H",
-          "pos": 1111,
+          "pos": 1136,
           "spanStart": 5,
-          "spanEnd": 973,
+          "spanEnd": 1005,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 1031,
+          "spanStart": 1222,
+          "spanEnd": 2435,
+          "stage": 3,
+          "label": "Sub-rip DR1 @ 496 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 2413,
+          "spanStart": 535,
+          "spanEnd": 1031,
           "stage": 4,
           "label": ""
         },
         {
           "orientation": "V",
-          "pos": 1454,
-          "spanStart": 1031,
+          "pos": 2222,
+          "spanStart": 1036,
           "spanEnd": 1215,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1935,
-          "spanStart": 1031,
-          "spanEnd": 1215,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "H",
-          "pos": 1101,
-          "spanStart": 978,
-          "spanEnd": 1935,
           "stage": 4,
           "label": ""
         },
         {
-          "orientation": "V",
-          "pos": 2378,
-          "spanStart": 1031,
-          "spanEnd": 1215,
-          "stage": 3,
-          "label": ""
-        },
-        {
           "orientation": "H",
-          "pos": 1131,
-          "spanStart": 1940,
-          "spanEnd": 2378,
+          "pos": 1136,
+          "spanStart": 1222,
+          "spanEnd": 2222,
           "stage": 4,
           "label": ""
         }
       ],
       "offcuts": [
         {
-          "x": 1951,
+          "x": 1956,
           "y": 475,
-          "w": 484,
-          "h": 50
+          "w": 479,
+          "h": 55
         },
         {
-          "x": 2397,
-          "y": 530,
-          "w": 38,
-          "h": 496
+          "x": 1010,
+          "y": 1036,
+          "w": 207,
+          "h": 179
         },
         {
           "x": 5,
-          "y": 1116,
-          "w": 968,
-          "h": 99
+          "y": 1141,
+          "w": 1000,
+          "h": 74
         },
         {
-          "x": 978,
-          "y": 1106,
-          "w": 957,
-          "h": 109
+          "x": 2227,
+          "y": 1036,
+          "w": 208,
+          "h": 179
         },
         {
-          "x": 1940,
-          "y": 1136,
-          "w": 438,
-          "h": 79
+          "x": 1222,
+          "y": 1141,
+          "w": 1000,
+          "h": 74
         }
       ],
       "shopSteps": [
-        "Trim `5 mm` off all 4 factory edges (usable `2430 × 1210 mm`).",
-        "**Primary Rip**: Rip full length at **`520 mm`** → `Strip A` (`520 mm`) & `Strip B` (`685 mm`).",
-        "**Strip A (`520 mm`)**: Crosscut **C3 & C4** (`968 mm` each) and **S1-4** (`474 × 465 mm`).",
-        "**Strip B (`685 mm`)**: Sub-rip `496 mm` → crosscut **DR1-1 & DR1-2** (`1191 × 496 mm`, matched vertical grain pair, `43 mm` spare!). From the `184 mm` top strip, crosscut **N1** (`968×80`), **N2-1 & N2-2** (`476×70`), and **P2-1** (`438×100`)."
+        "**Lumberyard Rough Cuts (3 cuts):** Cut 1 full rip at **`53.0 cm`** (or exact `52.0 cm`!). Cut 2 crosscut Strip A at **`97.8 cm`** → `3A`, `3B`. Cut 3 crosscut Strip B right in half at **`121.7 cm`** → `3C`, `3D` (doors stay vertical-grain matched across the center seam!).",
+        "**Home Finish — Chunks `3A` & `3B` (`53.0 cm` wide):** Trim to `520 mm` wide and crosscut **C3 & C4** (`968 mm` each) + **S1-4** (`474 × 465 mm`).",
+        "**Home Finish — Chunks `3C` & `3D` (`121.7 × 68.5 cm` each):** Sub-rip `496 mm` → **DR1-1 & DR1-2** (`1191 × 496 mm`, `+21 mm` length margin!) and rip `100 mm` from the top strip → **P1-1 & P1-2** (`1000 × 100 mm`)."
       ]
     },
     {
@@ -4626,10 +4822,63 @@
       "width": 1220,
       "kerf": 5,
       "edgeTrim": 5,
-      "primaryRip": 520,
+      "primaryRip": 530,
       "utilizationGrossPct": 93.5,
       "utilizationUsablePct": 94.7,
       "partCount": 18,
+      "roughCuts": [
+        {
+          "step": 1,
+          "axis": "y",
+          "posMm": 530,
+          "fromMm": 0,
+          "toMm": 2440,
+          "label": "Cut 1 · 53.0 cm"
+        },
+        {
+          "step": 2,
+          "axis": "x",
+          "posMm": 1545,
+          "fromMm": 0,
+          "toMm": 530,
+          "label": "Cut 2 · 154.5 cm"
+        },
+        {
+          "step": 3,
+          "axis": "x",
+          "posMm": 932,
+          "fromMm": 535,
+          "toMm": 1220,
+          "label": "Cut 3 · 93.2 cm"
+        }
+      ],
+      "transportSummary": "All 4 chunks <= 154.5 × 68.5 cm — 100% FLAT in Sportage trunk behind front seats.",
+      "transportChunks": [
+        {
+          "id": "4A",
+          "sizeCm": "154.5 × 53.0 cm",
+          "fit": "flat",
+          "contents": "Lower & Upper Center Dividers (D1, D2)"
+        },
+        {
+          "id": "4B",
+          "sizeCm": "89.0 × 53.0 cm",
+          "fit": "flat",
+          "contents": "Upper Drawer Ends (DB2-1..3) & Plinth Braces (P2-2/3)"
+        },
+        {
+          "id": "4C",
+          "sizeCm": "93.2 × 68.5 cm",
+          "fit": "flat",
+          "contents": "Upper Drawer Side/End (DS2-1, DB2-4) & Bottoms (DM1-1/2)"
+        },
+        {
+          "id": "4D",
+          "sizeCm": "150.3 × 68.5 cm",
+          "fit": "flat",
+          "contents": "Upper Drawer Sides (DS2-2..4), Bottoms (DM1-3/4) & Bot Ends (DB1-3/4)"
+        }
+      ],
       "placements": [
         {
           "id": "D1",
@@ -4663,7 +4912,7 @@
           "label": "DB2-1",
           "name": "Upper Drawer End (250 mm)",
           "category": "drawer_box",
-          "x": 1531,
+          "x": 1550,
           "y": 5,
           "w": 418,
           "h": 250,
@@ -4676,7 +4925,7 @@
           "label": "DB2-2",
           "name": "Upper Drawer End (250 mm)",
           "category": "drawer_box",
-          "x": 1954,
+          "x": 1973,
           "y": 5,
           "w": 418,
           "h": 250,
@@ -4689,7 +4938,7 @@
           "label": "DB2-3",
           "name": "Upper Drawer End (250 mm)",
           "category": "drawer_box",
-          "x": 1531,
+          "x": 1550,
           "y": 260,
           "w": 418,
           "h": 250,
@@ -4702,7 +4951,7 @@
           "label": "P2-2",
           "name": "Plinth Side / Center Brace",
           "category": "plinth",
-          "x": 1954,
+          "x": 1973,
           "y": 260,
           "w": 438,
           "h": 100,
@@ -4715,7 +4964,7 @@
           "label": "P2-3",
           "name": "Plinth Side / Center Brace",
           "category": "plinth",
-          "x": 1954,
+          "x": 1973,
           "y": 365,
           "w": 438,
           "h": 100,
@@ -4729,46 +4978,7 @@
           "name": "Upper Drawer Side (250 mm)",
           "category": "drawer_box",
           "x": 5,
-          "y": 530,
-          "w": 490,
-          "h": 250,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DS2-2",
-          "code": "DS2",
-          "label": "DS2-2",
-          "name": "Upper Drawer Side (250 mm)",
-          "category": "drawer_box",
-          "x": 500,
-          "y": 530,
-          "w": 490,
-          "h": 250,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DS2-3",
-          "code": "DS2",
-          "label": "DS2-3",
-          "name": "Upper Drawer Side (250 mm)",
-          "category": "drawer_box",
-          "x": 995,
-          "y": 530,
-          "w": 490,
-          "h": 250,
-          "rotated": false,
-          "grainLocked": true
-        },
-        {
-          "id": "DS2-4",
-          "code": "DS2",
-          "label": "DS2-4",
-          "name": "Upper Drawer Side (250 mm)",
-          "category": "drawer_box",
-          "x": 1490,
-          "y": 530,
+          "y": 535,
           "w": 490,
           "h": 250,
           "rotated": false,
@@ -4780,8 +4990,8 @@
           "label": "DB2-4",
           "name": "Upper Drawer End (250 mm)",
           "category": "drawer_box",
-          "x": 1985,
-          "y": 530,
+          "x": 500,
+          "y": 535,
           "w": 418,
           "h": 250,
           "rotated": false,
@@ -4794,7 +5004,7 @@
           "name": "Drawer Bottom (16 mm Inset)",
           "category": "drawer_box",
           "x": 5,
-          "y": 785,
+          "y": 790,
           "w": 458,
           "h": 418,
           "rotated": false,
@@ -4807,11 +5017,50 @@
           "name": "Drawer Bottom (16 mm Inset)",
           "category": "drawer_box",
           "x": 468,
-          "y": 785,
+          "y": 790,
           "w": 458,
           "h": 418,
           "rotated": false,
           "grainLocked": false
+        },
+        {
+          "id": "DS2-2",
+          "code": "DS2",
+          "label": "DS2-2",
+          "name": "Upper Drawer Side (250 mm)",
+          "category": "drawer_box",
+          "x": 937,
+          "y": 535,
+          "w": 490,
+          "h": 250,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS2-3",
+          "code": "DS2",
+          "label": "DS2-3",
+          "name": "Upper Drawer Side (250 mm)",
+          "category": "drawer_box",
+          "x": 1432,
+          "y": 535,
+          "w": 490,
+          "h": 250,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "DS2-4",
+          "code": "DS2",
+          "label": "DS2-4",
+          "name": "Upper Drawer Side (250 mm)",
+          "category": "drawer_box",
+          "x": 1927,
+          "y": 535,
+          "w": 490,
+          "h": 250,
+          "rotated": false,
+          "grainLocked": true
         },
         {
           "id": "DM1-3",
@@ -4819,8 +5068,8 @@
           "label": "DM1-3",
           "name": "Drawer Bottom (16 mm Inset)",
           "category": "drawer_box",
-          "x": 931,
-          "y": 785,
+          "x": 937,
+          "y": 790,
           "w": 458,
           "h": 418,
           "rotated": false,
@@ -4832,8 +5081,8 @@
           "label": "DM1-4",
           "name": "Drawer Bottom (16 mm Inset)",
           "category": "drawer_box",
-          "x": 1394,
-          "y": 785,
+          "x": 1400,
+          "y": 790,
           "w": 458,
           "h": 418,
           "rotated": false,
@@ -4845,8 +5094,8 @@
           "label": "DB1-3",
           "name": "Bottom Drawer End (280 mm)",
           "category": "drawer_box",
-          "x": 1857,
-          "y": 785,
+          "x": 1863,
+          "y": 790,
           "w": 280,
           "h": 418,
           "rotated": true,
@@ -4858,8 +5107,8 @@
           "label": "DB1-4",
           "name": "Bottom Drawer End (280 mm)",
           "category": "drawer_box",
-          "x": 2142,
-          "y": 785,
+          "x": 2148,
+          "y": 790,
           "w": 280,
           "h": 418,
           "rotated": true,
@@ -4869,39 +5118,47 @@
       "cuts": [
         {
           "orientation": "H",
-          "pos": 525,
-          "spanStart": 5,
-          "spanEnd": 2435,
+          "pos": 530,
+          "spanStart": 0,
+          "spanEnd": 2440,
           "stage": 1,
-          "label": "Primary Rip @ 520 mm"
+          "label": "Rough Cut 1 @ 530 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1545,
+          "spanStart": 0,
+          "spanEnd": 530,
+          "stage": 2,
+          "label": "Rough Cut 2 @ 1545 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 932,
+          "spanStart": 535,
+          "spanEnd": 1220,
+          "stage": 2,
+          "label": "Rough Cut 3 @ 932 mm"
         },
         {
           "orientation": "V",
           "pos": 686,
           "spanStart": 5,
-          "spanEnd": 525,
-          "stage": 2,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1526,
-          "spanStart": 5,
-          "spanEnd": 525,
-          "stage": 2,
+          "spanEnd": 530,
+          "stage": 3,
           "label": ""
         },
         {
           "orientation": "H",
           "pos": 255,
-          "spanStart": 1531,
+          "spanStart": 1550,
           "spanEnd": 2435,
           "stage": 3,
           "label": ""
         },
         {
           "orientation": "V",
-          "pos": 1949,
+          "pos": 1968,
           "spanStart": 5,
           "spanEnd": 255,
           "stage": 4,
@@ -4909,7 +5166,7 @@
         },
         {
           "orientation": "V",
-          "pos": 2372,
+          "pos": 2391,
           "spanStart": 5,
           "spanEnd": 255,
           "stage": 4,
@@ -4917,16 +5174,16 @@
         },
         {
           "orientation": "V",
-          "pos": 1949,
+          "pos": 1968,
           "spanStart": 260,
-          "spanEnd": 525,
+          "spanEnd": 530,
           "stage": 4,
           "label": ""
         },
         {
           "orientation": "H",
           "pos": 360,
-          "spanStart": 1954,
+          "spanStart": 1973,
           "spanEnd": 2435,
           "stage": 4,
           "label": ""
@@ -4934,154 +5191,168 @@
         {
           "orientation": "H",
           "pos": 465,
-          "spanStart": 1954,
+          "spanStart": 1973,
           "spanEnd": 2435,
           "stage": 4,
           "label": ""
         },
         {
           "orientation": "H",
-          "pos": 780,
+          "pos": 785,
           "spanStart": 5,
-          "spanEnd": 2435,
-          "stage": 2,
+          "spanEnd": 932,
+          "stage": 3,
           "label": "Sub-rip DS2 @ 250 mm"
         },
         {
           "orientation": "V",
           "pos": 495,
-          "spanStart": 530,
-          "spanEnd": 780,
-          "stage": 3,
+          "spanStart": 535,
+          "spanEnd": 785,
+          "stage": 4,
           "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 990,
-          "spanStart": 530,
-          "spanEnd": 780,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1485,
-          "spanStart": 530,
-          "spanEnd": 780,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 1980,
-          "spanStart": 530,
-          "spanEnd": 780,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 2403,
-          "spanStart": 530,
-          "spanEnd": 780,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "H",
-          "pos": 1203,
-          "spanStart": 5,
-          "spanEnd": 2435,
-          "stage": 2,
-          "label": "Trim DM1/DB1 @ 418 mm"
         },
         {
           "orientation": "V",
           "pos": 463,
-          "spanStart": 785,
-          "spanEnd": 1203,
+          "spanStart": 790,
+          "spanEnd": 1208,
+          "stage": 4,
+          "label": ""
+        },
+        {
+          "orientation": "H",
+          "pos": 785,
+          "spanStart": 937,
+          "spanEnd": 2435,
           "stage": 3,
+          "label": "Sub-rip DS2 @ 250 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1427,
+          "spanStart": 535,
+          "spanEnd": 785,
+          "stage": 4,
           "label": ""
         },
         {
           "orientation": "V",
-          "pos": 926,
-          "spanStart": 785,
-          "spanEnd": 1203,
-          "stage": 3,
+          "pos": 1922,
+          "spanStart": 535,
+          "spanEnd": 785,
+          "stage": 4,
           "label": ""
         },
         {
           "orientation": "V",
-          "pos": 1389,
-          "spanStart": 785,
-          "spanEnd": 1203,
-          "stage": 3,
+          "pos": 1395,
+          "spanStart": 790,
+          "spanEnd": 1208,
+          "stage": 4,
           "label": ""
         },
         {
           "orientation": "V",
-          "pos": 1852,
-          "spanStart": 785,
-          "spanEnd": 1203,
-          "stage": 3,
+          "pos": 1858,
+          "spanStart": 790,
+          "spanEnd": 1208,
+          "stage": 4,
           "label": ""
         },
         {
           "orientation": "V",
-          "pos": 2137,
-          "spanStart": 785,
-          "spanEnd": 1203,
-          "stage": 3,
-          "label": ""
-        },
-        {
-          "orientation": "V",
-          "pos": 2422,
-          "spanStart": 785,
-          "spanEnd": 1203,
-          "stage": 3,
+          "pos": 2143,
+          "spanStart": 790,
+          "spanEnd": 1208,
+          "stage": 4,
           "label": ""
         }
       ],
       "offcuts": [
         {
-          "x": 1954,
+          "x": 1973,
           "y": 470,
-          "w": 481,
-          "h": 55
+          "w": 462,
+          "h": 60
         }
       ],
       "shopSteps": [
-        "Trim `5 mm` off all 4 factory edges (usable `2430 × 1210 mm`).",
-        "**Primary Rip**: Rip full length at **`520 mm`** → `Strip A` (`520 mm`) & `Strip B` (`685 mm`).",
-        "**Strip A (`520 mm`)**: Crosscut **D1** (`681`) & **D2** (`835`); sub-rip remaining `904 × 520 mm` block at `250 mm` → **DB2-1, DB2-2, DB2-3** (`418×250`) and **P2-2, P2-3** (`438×100`).",
-        "**Strip B (`685 mm`)**: Sub-rip `250 mm` (**4× DS2** `490×250` + **DB2-4** `418×250`) and `418 mm` (**4× DM1** `458×418` + **DB1-3, DB1-4** `280×418` rotated)."
+        "**Lumberyard Rough Cuts (3 cuts):** Cut 1 full rip at **`53.0 cm`** (or exact `52.0 cm`!). Cut 2 crosscut Strip A at **`154.5 cm`** → `4A`, `4B`. Cut 3 crosscut Strip B at **`93.2 cm`** → `4C`, `4D` (all 4 flat in trunk!).",
+        "**Home Finish — Chunk `4A` (`154.5 × 53.0 cm`):** Trim to `520 mm` wide and crosscut **D1** (`681`) & **D2** (`835`, `+19 mm` spare!).",
+        "**Home Finish — Chunk `4B` (`89.0 × 53.0 cm`):** Sub-rip `250 mm` → **DB2-1 & DB2-2** (`418×250`), and from top half cut **DB2-3** (`418×250`) + **P2-2 & P2-3** (`438×100`).",
+        "**Home Finish — Chunks `4C` & `4D` (`68.5 cm` wide):** Sub-rip `250 mm` (**4× DS2** + **DB2-4**) and `418 mm` (**4× DM1** + **DB1-3, DB1-4** rotated `280×418`)."
       ]
     },
     {
       "sheetNumber": 5,
-      "title": "Sheet 5 (4 mm Plywood) — Surface-Mounted Back Panel (B1)",
+      "title": "Sheet 5 (4 mm Plywood) — 2-Piece Split Back Panel (B1b Upper + B1a Lower)",
       "material": "birch_4mm",
       "thickness": 4,
       "length": 2440,
       "width": 1220,
       "kerf": 5,
       "edgeTrim": 5,
-      "primaryRip": 996,
+      "primaryRip": 1005,
       "utilizationGrossPct": 63.4,
       "utilizationUsablePct": 64.2,
-      "partCount": 1,
+      "partCount": 2,
+      "roughCuts": [
+        {
+          "step": 1,
+          "axis": "y",
+          "posMm": 1005,
+          "fromMm": 0,
+          "toMm": 2440,
+          "label": "Cut 1 · 100.5 cm"
+        },
+        {
+          "step": 2,
+          "axis": "x",
+          "posMm": 1210,
+          "fromMm": 0,
+          "toMm": 1005,
+          "label": "Cut 2 · 121.0 cm"
+        }
+      ],
+      "transportSummary": "Both 4 mm back halves <= 122.5 × 100.5 cm — 100% FLAT in Sportage trunk (seam hides on C3!).",
+      "transportChunks": [
+        {
+          "id": "5A",
+          "sizeCm": "121.0 × 100.5 cm",
+          "fit": "flat",
+          "contents": "Upper Back Panel (B1b · 1193×996 mm)"
+        },
+        {
+          "id": "5B",
+          "sizeCm": "122.5 × 100.5 cm",
+          "fit": "flat",
+          "contents": "Lower Back Panel (B1a · 703×996 mm)"
+        }
+      ],
       "placements": [
         {
-          "id": "B1",
-          "code": "B1",
-          "label": "B1",
-          "name": "Back Panel (4 mm Surface-Mounted)",
+          "id": "B1b",
+          "code": "B1b",
+          "label": "B1b",
+          "name": "Upper Back Panel (4 mm)",
           "category": "back",
           "x": 5,
           "y": 5,
-          "w": 1896,
+          "w": 1193,
+          "h": 996,
+          "rotated": false,
+          "grainLocked": true
+        },
+        {
+          "id": "B1a",
+          "code": "B1a",
+          "label": "B1a",
+          "name": "Lower Back Panel (4 mm)",
+          "category": "back",
+          "x": 1215,
+          "y": 5,
+          "w": 703,
           "h": 996,
           "rotated": false,
           "grainLocked": true
@@ -5090,39 +5361,47 @@
       "cuts": [
         {
           "orientation": "H",
-          "pos": 1001,
-          "spanStart": 5,
-          "spanEnd": 2435,
+          "pos": 1005,
+          "spanStart": 0,
+          "spanEnd": 2440,
           "stage": 1,
-          "label": "Rip B1 width @ 996 mm"
+          "label": "Rough Cut 1 @ 1005 mm"
         },
         {
           "orientation": "V",
-          "pos": 1901,
-          "spanStart": 5,
-          "spanEnd": 1001,
+          "pos": 1210,
+          "spanStart": 0,
+          "spanEnd": 1005,
           "stage": 2,
-          "label": "Crosscut B1 length @ 1896 mm"
+          "label": "Rough Cut 2 @ 1210 mm"
+        },
+        {
+          "orientation": "V",
+          "pos": 1918,
+          "spanStart": 5,
+          "spanEnd": 1005,
+          "stage": 3,
+          "label": ""
         }
       ],
       "offcuts": [
         {
           "x": 5,
-          "y": 1006,
+          "y": 1010,
           "w": 2430,
-          "h": 209
+          "h": 205
         },
         {
-          "x": 1906,
+          "x": 1923,
           "y": 5,
-          "w": 529,
-          "h": 996
+          "w": 512,
+          "h": 1000
         }
       ],
       "shopSteps": [
-        "Optional `5 mm` factory-edge trim on all 4 edges (usable `2430 × 1210 mm`).",
-        "**Rip**: Rip full length at **`996 mm`** (leaves a clean `2430 × 209 mm` offcut strip).",
-        "**Crosscut**: Crosscut at **`1896 mm`** → **B1** (`1896 × 996 × 4 mm`), leaving a `529 × 996 mm` spare sheet."
+        "**Lumberyard Rough Cuts (2 cuts):** Cut 1 full rip at **`100.5 cm`** (or exact finish-rip `99.6 cm` at warehouse; discard/snap the `21 cm` scrap strip). Cut 2 crosscut at **`121.0 cm`** → `5A` (`121.0 × 100.5 cm`) & `5B` (`122.5 × 100.5 cm`, both 100% flat in trunk!).",
+        "**Home Finish — Chunk `5A`:** Trim to **B1b Upper Back** (`1193 × 996 × 4 mm`, covers `y = 805..1998 mm`).",
+        "**Home Finish — Chunk `5B`:** Trim to **B1a Lower Back** (`703 × 996 × 4 mm`, covers `y = 102..805 mm`), leaving a `512 × 1000 mm` spare 4 mm sheet. Both halves meet cleanly along the centerline of fixed mid-shelf `C3` (`y = 805 mm`, `8 mm` glue+screw bearing each!)."
       ]
     }
   ],
@@ -5292,13 +5571,13 @@
     "phases": [
       {
         "phase": 1,
-        "title": "Pre-Cut 500 mm Rail Check & Uniform 520 mm Rip Breakdown",
-        "summary": "Confirm 500 mm rail family, trim 5 mm off all 4 factory edges, and rip ALL 4 structural 16 mm sheets at the EXACT SAME 520 mm fence setting.",
+        "title": "Pre-Cut 500 mm Rail Check & 14-Cut Kia Sportage Breakdown",
+        "summary": "Confirm 500 mm rail family, have the lumberyard make ONLY 2–3 straight rough cuts per sheet (14 total) for Kia Sportage 2021 transport, then finish-cut cleanly at home.",
         "steps": [
           "PRE-CUT CHECK: Confirm your 4 pairs of 500 mm rails are 45 mm side-mount (12.7 mm/side → 418 mm DB1/DB2/DM1). If concealed undermount, use 434 mm DB1/DB2/DM1 and keep 0 mm factory-edge trim to stay on 4 sheets!",
-          "Trim 5 mm off all 4 factory edges of each 2440 × 1220 mm sheet (usable 2430 × 1210 mm), then lock your rip fence ONCE at 520 mm for ALL 4 × 16 mm sheets (Sheet 1 takes two 520 mm rips!).",
-          "Sheet 1: C1-1/2 (1900×520), S1-1/2 (474×465), P1-1/2 (1000×100). Sheet 2: C2-1/2, S1-3, 4× DS1 (490×280), matched DF1/DF2, DB1-1/2. Sheet 3: C3, C4, S1-4, matched DR1-1/2 (1191×496), N1, N2-1/2, P2-1. Sheet 4: D1, D2, P2-2/3, 4× DS2 (490×250), all 4 DM1 (458×418), DB1-3/4, DB2-1..4.",
-          "Sheet 5 (4 mm ply): Rip at 996 mm and crosscut at 1896 mm → B1 surface-mounted back panel."
+          "LUMBERYARD 14-CUT ROUGH BREAKDOWN (uniform 53.0 cm rough rip, OR ask panel saw for exact 52.0 cm rip!): Sh 1 (3 cuts: X=193.0, Y=53.0 & 106.5); Sh 2 (3 cuts: Y=53.0, X=97.8 & 100.6); Sh 3 (3 cuts: Y=53.0, X=97.8 & 121.7); Sh 4 (3 cuts: Y=53.0, X=154.5 & 93.2); Sh 5 4 mm back (2 cuts: Y=100.5, X=121.0).",
+          "LOAD KIA SPORTAGE 2021: Stack 15 flat chunks (<= 154.5 × 100.5 cm, 21.6 cm tall) behind normal front seats; slide only the 3 narrow Sheet 1 strips (193 × 53/15 cm, 4.8 cm thick) on the passenger side.",
+          "HOME FINISH-CUTS: Trim 5 mm factory edges and finish-cut all 46 × 16 mm panels + 2 × 4 mm back halves (B1a 703×996 & B1b 1193×996) following the Sheet Nesting tab!"
         ]
       },
       {
@@ -5330,7 +5609,7 @@
           "Build center spine first: glue and screw C2 (bottom) → D1 (681) → C3 (y=797..813) → D2 (835) → C4 (y=1648..1664) centered at x=492..508 mm.",
           "Attach outer sides C1-1 and C1-2 across C2 (bottom), C3, C4, and C2 (top); verify internal bays measure 476 ± 0.5 mm.",
           "Glue and screw N1 (968×80, y=1904..1984) tight under top panel C2 and 2× N2 (476×70, y=813..883) tight above C3, strictly flush at the rear.",
-          "Square rear outer diagonals (2147.1 mm ± 1 mm), glue rear edges, center 4 mm B1 (1896×996, 2 mm inset), and fasten every 120–150 mm along perimeter + C3/C4/D1/D2/N1/N2.",
+          "Square rear outer diagonals (2147.1 mm ± 1 mm), glue rear edges, and fasten the 2-piece 4 mm back (B1a 703×996 lower + B1b 1193×996 upper, 2 mm inset) so their horizontal seam meets cleanly along fixed mid-shelf C3 centerline (y=805 mm, 8 mm glue+screw bearing per half, staggered fasteners at y=801 / 809) + perimeter & D1/D2/C4/N1/N2 every 120–150 mm.",
           "Stand carcass onto leveled plinth (50 mm front toe-kick) and screw down through C2 into P1/P2."
         ]
       },

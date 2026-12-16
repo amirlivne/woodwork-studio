@@ -13,6 +13,8 @@ Locked v4 Highlights:
   - 2 matched-grain upper doors (1191 x 496 mm, y=807..1998 mm, 3 hinges/door @ y=907/1580/1898, pulls @ y=1250..1378)
   - Fixed C4 upper-top shelf (y=1648..1664 -> 968 x 320 mm full-width penthouse bay)
   - 4 removable upper shelves S1 (474 x 465 mm, 2 per bay @ y=1081/1365 on 16x Ø5 mm anti-tip locking pins)
+  - 2-piece horizontal split 4 mm back panel (B1a 703x996 y=102..805 + B1b 1193x996 y=805..1998; meets on C3 centerline)
+  - 14-cut Kia Sportage 2021 rough-breakdown layout (2-3 straight lumberyard cuts per sheet, uniform 530 mm rough rip / 520 mm exact option)
 """
 
 from __future__ import annotations
@@ -189,10 +191,16 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
             "notes": notes,
         })
 
-    # --- 1. Back Panel (4 mm surface-mounted at z=0..4) ---
-    add_wood("B1", "B1", "Back Panel (4 mm Surface-Mounted)",
-             [2, y_plinth + 2, 0, W - 4, p.carcass_height - 4, bt],
-             grain_axis="y", opacity_group="body", explode_dir=[0, 0, -1.4])
+    # --- 1. 2-Piece Split Back Panel (4 mm surface-mounted at z=0..4, hidden seam on C3 centerline y=805!) ---
+    y_c3_mid = y_mid0 + t // 2              # 805 mm
+    b1a_h = y_c3_mid - (y_plinth + 2)       # 703 mm (y=102..805)
+    b1b_h = (H - 2) - y_c3_mid              # 1193 mm (y=805..1998)
+    add_wood("B1a", "B1a", "Lower Back Panel (4 mm, y=102–805)",
+             [2, y_plinth + 2, 0, W - 4, b1a_h, bt],
+             grain_axis="y", opacity_group="body", explode_dir=[0, -0.15, -1.4])
+    add_wood("B1b", "B1b", "Upper Back Panel (4 mm, y=805–1998)",
+             [2, y_c3_mid, 0, W - 4, b1b_h, bt],
+             grain_axis="y", opacity_group="body", explode_dir=[0, 0.15, -1.4])
 
     # --- 2. Plinth Base (y=0..100, z=4..474, 50 mm front toe-kick recess) ---
     z_plinth_front = z_carc1 - p.plinth_recess - t  # 524 - 50 - 16 = 458
@@ -439,7 +447,7 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
     # =========================================================================
     wood_parts = [pt for pt in parts_3d if not pt["isHardware"]]
     expected_total_wood = sum(pt.qty for pt in parts_16mm + parts_4mm)
-    assert len(wood_parts) == expected_total_wood == 47, f"Expected 47 wood parts, got {len(wood_parts)}"
+    assert len(wood_parts) == expected_total_wood == 48, f"Expected 48 wood parts, got {len(wood_parts)}"
 
     for wp in wood_parts:
         dims_box = sorted(wp["box"][3:6])
@@ -490,10 +498,31 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
             "width": sh.sheet_width,
             "kerf": sh.kerf,
             "edgeTrim": sh.edge_trim,
-            "primaryRip": p.side_depth if sh.thickness == 16 else (p.width - 4),
+            "primaryRip": 530 if sh.thickness == 16 else 1005,
             "utilizationGrossPct": round(sh.utilization_gross() * 100.0, 1),
             "utilizationUsablePct": round(sh.utilization_usable() * 100.0, 1),
             "partCount": len(sh.placements),
+            "roughCuts": [
+                {
+                    "step": rc.step,
+                    "axis": rc.axis,
+                    "posMm": rc.pos_mm,
+                    "fromMm": rc.from_mm,
+                    "toMm": rc.to_mm,
+                    "label": rc.label,
+                }
+                for rc in sh.rough_cuts
+            ],
+            "transportSummary": sh.transport_summary,
+            "transportChunks": [
+                {
+                    "id": tc.id,
+                    "sizeCm": tc.size_cm,
+                    "fit": tc.fit,
+                    "contents": tc.contents,
+                }
+                for tc in sh.transport_chunks
+            ],
             "placements": [
                 {
                     "id": pp.uid,
@@ -651,13 +680,13 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
         "phases": [
             {
                 "phase": 1,
-                "title": "Pre-Cut 500 mm Rail Check & Uniform 520 mm Rip Breakdown",
-                "summary": "Confirm 500 mm rail family, trim 5 mm off all 4 factory edges, and rip ALL 4 structural 16 mm sheets at the EXACT SAME 520 mm fence setting.",
+                "title": "Pre-Cut 500 mm Rail Check & 14-Cut Kia Sportage Breakdown",
+                "summary": "Confirm 500 mm rail family, have the lumberyard make ONLY 2–3 straight rough cuts per sheet (14 total) for Kia Sportage 2021 transport, then finish-cut cleanly at home.",
                 "steps": [
                     "PRE-CUT CHECK: Confirm your 4 pairs of 500 mm rails are 45 mm side-mount (12.7 mm/side → 418 mm DB1/DB2/DM1). If concealed undermount, use 434 mm DB1/DB2/DM1 and keep 0 mm factory-edge trim to stay on 4 sheets!",
-                    "Trim 5 mm off all 4 factory edges of each 2440 × 1220 mm sheet (usable 2430 × 1210 mm), then lock your rip fence ONCE at 520 mm for ALL 4 × 16 mm sheets (Sheet 1 takes two 520 mm rips!).",
-                    "Sheet 1: C1-1/2 (1900×520), S1-1/2 (474×465), P1-1/2 (1000×100). Sheet 2: C2-1/2, S1-3, 4× DS1 (490×280), matched DF1/DF2, DB1-1/2. Sheet 3: C3, C4, S1-4, matched DR1-1/2 (1191×496), N1, N2-1/2, P2-1. Sheet 4: D1, D2, P2-2/3, 4× DS2 (490×250), all 4 DM1 (458×418), DB1-3/4, DB2-1..4.",
-                    "Sheet 5 (4 mm ply): Rip at 996 mm and crosscut at 1896 mm → B1 surface-mounted back panel."
+                    "LUMBERYARD 14-CUT ROUGH BREAKDOWN (uniform 53.0 cm rough rip, OR ask panel saw for exact 52.0 cm rip!): Sh 1 (3 cuts: X=193.0, Y=53.0 & 106.5); Sh 2 (3 cuts: Y=53.0, X=97.8 & 100.6); Sh 3 (3 cuts: Y=53.0, X=97.8 & 121.7); Sh 4 (3 cuts: Y=53.0, X=154.5 & 93.2); Sh 5 4 mm back (2 cuts: Y=100.5, X=121.0).",
+                    "LOAD KIA SPORTAGE 2021: Stack 15 flat chunks (<= 154.5 × 100.5 cm, 21.6 cm tall) behind normal front seats; slide only the 3 narrow Sheet 1 strips (193 × 53/15 cm, 4.8 cm thick) on the passenger side.",
+                    "HOME FINISH-CUTS: Trim 5 mm factory edges and finish-cut all 46 × 16 mm panels + 2 × 4 mm back halves (B1a 703×996 & B1b 1193×996) following the Sheet Nesting tab!"
                 ],
             },
             {
@@ -689,7 +718,7 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                     "Build center spine first: glue and screw C2 (bottom) → D1 (681) → C3 (y=797..813) → D2 (835) → C4 (y=1648..1664) centered at x=492..508 mm.",
                     "Attach outer sides C1-1 and C1-2 across C2 (bottom), C3, C4, and C2 (top); verify internal bays measure 476 ± 0.5 mm.",
                     "Glue and screw N1 (968×80, y=1904..1984) tight under top panel C2 and 2× N2 (476×70, y=813..883) tight above C3, strictly flush at the rear.",
-                    "Square rear outer diagonals (2147.1 mm ± 1 mm), glue rear edges, center 4 mm B1 (1896×996, 2 mm inset), and fasten every 120–150 mm along perimeter + C3/C4/D1/D2/N1/N2.",
+                    "Square rear outer diagonals (2147.1 mm ± 1 mm), glue rear edges, and fasten the 2-piece 4 mm back (B1a 703×996 lower + B1b 1193×996 upper, 2 mm inset) so their horizontal seam meets cleanly along fixed mid-shelf C3 centerline (y=805 mm, 8 mm glue+screw bearing per half, staggered fasteners at y=801 / 809) + perimeter & D1/D2/C4/N1/N2 every 120–150 mm.",
                     "Stand carcass onto leveled plinth (50 mm front toe-kick) and screw down through C2 into P1/P2."
                 ],
             },
@@ -733,10 +762,11 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
             "title": "Birch Toy Cabinet v4 (Full-Size 200×100 cm, 500 mm Rails, 4-Sheet)",
             "subtitle": "2000 × 1000 × 524 mm Carcass (542 mm Overall) · 4×16 mm + 1×4 mm (2440×1220) · 968 ₪",
             "summary": (
-                "Best-of-both-worlds v4 birch plywood cabinet built for your existing 500 mm drawer rails: restores "
-                "the full 200 × 100 cm target height & width on just 4 × 16 mm sheets (89.9% gross / 91.0% usable, "
-                "968 ₪ total wood incl. 18% VAT) with strict 5 mm kerf + 5 mm factory-edge trim on ALL 4 edges and "
-                "an identical 520 mm primary rip across all 4 sheets! Features 4 spacious split 16 mm drawers "
+                "Best-of-both-worlds v4 birch plywood cabinet built for your existing 500 mm drawer rails and "
+                "Kia Sportage 2021 transport: restores the full 200 × 100 cm target height & width on just 4 × 16 mm "
+                "sheets (89.9% gross / 91.0% usable, 968 ₪ total wood incl. 18% VAT) with strict 5 mm kerf + 5 mm "
+                "factory-edge trim and ONLY 2–3 straight lumberyard rough cuts per sheet (14 cuts total, 2-piece "
+                "split 4 mm back meeting invisibly on fixed shelf C3)! Features 4 spacious split 16 mm drawers "
                 "(y=100..803 mm, 50.5 L / 44.8 L), 2 matched-grain 1191 mm doors, 4 removable upper shelves on "
                 "Ø5 mm anti-tip locking pins, and a fixed C4 full-width penthouse bay (968 × 320 mm)."
             ),

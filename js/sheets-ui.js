@@ -122,6 +122,7 @@ export class SheetsUI {
     this.callbacks = callbacks;
     this.project = null;
     this.activeIdx = 0;
+    this.showRoughCuts = true;
 
     this.els = {
       pills: document.getElementById('sheet-pills'),
@@ -134,7 +135,13 @@ export class SheetsUI {
       partsList: document.getElementById('sheet-parts-list'),
       svgBtn: document.getElementById('btn-view-sheets-svg'),
       tabBadge: document.getElementById('tab-sheets-count'),
+      headerActions: document.querySelector('.sheets-header-actions'),
+      legend: document.querySelector('.sheet-legend'),
+      sidebar: document.querySelector('.sheet-sidebar-card'),
     };
+
+    // Dynamically create project-agnostic Lumberyard Rough Cuts toggle pill & sidebar card
+    this._initRoughCutControls();
 
     this.els.svgBtn?.addEventListener('click', () => {
       const svgPath = this.project?.schematics?.svgFiles?.sheets;
@@ -142,6 +149,48 @@ export class SheetsUI {
         this.callbacks.onOpenSvg(svgPath, 'Sheet Nesting Vector Blueprint');
       }
     });
+  }
+
+  _initRoughCutControls() {
+    if (this.els.headerActions) {
+      const btn = document.createElement('button');
+      btn.id = 'btn-toggle-rough-cuts';
+      btn.className = 'rough-toggle-pill active hidden';
+      btn.type = 'button';
+      btn.innerHTML = '<i class="leg-swatch swatch-rough"></i><span>Lumberyard Rough Cuts</span><span class="rough-toggle-state">ON</span>';
+      btn.addEventListener('click', () => {
+        this.showRoughCuts = !this.showRoughCuts;
+        this._syncRoughToggleBtn();
+        this.renderSheet(this.activeIdx);
+      });
+      this.els.headerActions.prepend(btn);
+      this.els.roughToggleBtn = btn;
+    }
+
+    if (this.els.legend) {
+      const item = document.createElement('span');
+      item.id = 'leg-rough-cut';
+      item.className = 'leg-item hidden';
+      item.innerHTML = '<i class="leg-swatch swatch-rough"></i>Rough Cut';
+      this.els.legend.prepend(item);
+      this.els.roughLegendItem = item;
+    }
+
+    if (this.els.sidebar) {
+      const card = document.createElement('div');
+      card.id = 'sheet-rough-card';
+      card.className = 'rough-cuts-card hidden';
+      this.els.sidebar.prepend(card);
+      this.els.roughCard = card;
+    }
+  }
+
+  _syncRoughToggleBtn() {
+    const btn = this.els.roughToggleBtn;
+    if (!btn) return;
+    btn.classList.toggle('active', this.showRoughCuts);
+    const st = btn.querySelector('.rough-toggle-state');
+    if (st) st.textContent = this.showRoughCuts ? 'ON' : 'OFF';
   }
 
   setProject(project) {
@@ -356,15 +405,31 @@ export class SheetsUI {
     `;
     }).join('');
 
-    // Primary rip line (if present)
+    // Primary rip line (if present; subtly softened if an active lumberyard rough cut overlaps it)
+    const roughCuts = Array.isArray(sheet.roughCuts) ? sheet.roughCuts : [];
+    const hasRoughCuts = roughCuts.length > 0;
+    const hasTransport = Array.isArray(sheet.transportChunks) && sheet.transportChunks.length > 0;
+    const projectHasRoughCuts = (this.project?.sheets || []).some((s) => Array.isArray(s.roughCuts) && s.roughCuts.length > 0);
+
+    if (this.els.roughToggleBtn) {
+      this.els.roughToggleBtn.classList.toggle('hidden', !projectHasRoughCuts);
+      this._syncRoughToggleBtn();
+    }
+    if (this.els.roughLegendItem) {
+      this.els.roughLegendItem.classList.toggle('hidden', !hasRoughCuts);
+    }
+
     let ripSvg = '';
     const rip = sheet.primaryRip;
     if (rip) {
+      const ripOp = hasRoughCuts && this.showRoughCuts ? '0.42' : '1';
       if (typeof rip === 'number') {
         const ripY = trim + rip + kerf / 2;
         ripSvg = `
-          <line x1="-25" y1="${ripY}" x2="${sheetL + 25}" y2="${ripY}" stroke="#38bdf8" stroke-width="5" stroke-dasharray="22 12" />
-          <text x="${sheetL - 16}" y="${ripY - 14}" text-anchor="end" font-family="ui-monospace, monospace" font-size="24" font-weight="700" fill="#38bdf8">PRIMARY RIP @ ${rip} mm</text>
+          <g opacity="${ripOp}">
+            <line x1="-25" y1="${ripY}" x2="${sheetL + 25}" y2="${ripY}" stroke="#38bdf8" stroke-width="5" stroke-dasharray="22 12" />
+            <text x="${sheetL - 16}" y="${ripY - 14}" text-anchor="end" font-family="ui-monospace, monospace" font-size="24" font-weight="700" fill="#38bdf8">PRIMARY RIP @ ${rip} mm</text>
+          </g>
         `;
       } else if (typeof rip === 'object') {
         const pos = rip.pos ?? rip.y ?? rip.x;
@@ -372,17 +437,81 @@ export class SheetsUI {
         if (typeof pos === 'number') {
           if (axis === 'y') {
             ripSvg = `
-              <line x1="-25" y1="${pos}" x2="${sheetL + 25}" y2="${pos}" stroke="#38bdf8" stroke-width="5" stroke-dasharray="22 12" />
-              <text x="${sheetL - 16}" y="${pos - 14}" text-anchor="end" font-family="ui-monospace, monospace" font-size="24" font-weight="700" fill="#38bdf8">${escapeHtml(rip.label || `PRIMARY RIP @ ${pos} mm`)}</text>
+              <g opacity="${ripOp}">
+                <line x1="-25" y1="${pos}" x2="${sheetL + 25}" y2="${pos}" stroke="#38bdf8" stroke-width="5" stroke-dasharray="22 12" />
+                <text x="${sheetL - 16}" y="${pos - 14}" text-anchor="end" font-family="ui-monospace, monospace" font-size="24" font-weight="700" fill="#38bdf8">${escapeHtml(rip.label || `PRIMARY RIP @ ${pos} mm`)}</text>
+              </g>
             `;
           } else {
             ripSvg = `
-              <line x1="${pos}" y1="-25" x2="${pos}" y2="${sheetW + 25}" stroke="#38bdf8" stroke-width="5" stroke-dasharray="22 12" />
-              <text x="${pos + 14}" y="36" text-anchor="start" font-family="ui-monospace, monospace" font-size="24" font-weight="700" fill="#38bdf8">${escapeHtml(rip.label || `PRIMARY RIP @ ${pos} mm`)}</text>
+              <g opacity="${ripOp}">
+                <line x1="${pos}" y1="-25" x2="${pos}" y2="${sheetW + 25}" stroke="#38bdf8" stroke-width="5" stroke-dasharray="22 12" />
+                <text x="${pos + 14}" y="36" text-anchor="start" font-family="ui-monospace, monospace" font-size="24" font-weight="700" fill="#38bdf8">${escapeHtml(rip.label || `PRIMARY RIP @ ${pos} mm`)}</text>
+              </g>
             `;
           }
         }
       }
+    }
+
+    // Lumberyard Rough Cuts overlay (bold dashed amber/orange guillotine segments + non-overlapping badges)
+    let roughCutsSvg = '';
+    if (hasRoughCuts && this.showRoughCuts) {
+      const placedBadges = [];
+      const overlapsBadge = (b) => placedBadges.some((o) => !(b.x2 + 12 < o.x1 || b.x1 - 12 > o.x2 || b.y2 + 10 < o.y1 || b.y1 - 10 > o.y2));
+
+      roughCutsSvg = roughCuts.map((rc, rIdx) => {
+        const axis = (rc.axis || 'x').toLowerCase();
+        const pos = Number(rc.posMm ?? rc.pos ?? 0);
+        const from = Number(rc.fromMm ?? rc.from ?? 0);
+        const to = Number(rc.toMm ?? rc.to ?? (axis === 'x' ? sheetW : sheetL));
+        const label = rc.label || `Cut ${rc.step ?? rIdx + 1} · ${(pos / 10).toFixed(1)} cm`;
+
+        const x1 = axis === 'x' ? pos : from;
+        const y1 = axis === 'x' ? from : pos;
+        const x2 = axis === 'x' ? pos : to;
+        const y2 = axis === 'x' ? to : pos;
+
+        // Compute clean, non-overlapping pill coordinates inside the sheet viewBox
+        const fontSize = 23;
+        const badgeW = Math.max(170, label.length * fontSize * 0.60 + 28);
+        const badgeH = 38;
+        let bx;
+        let by;
+
+        if (axis === 'x') {
+          // Vertical crosscut: anchor near top end if cut starts near 0, or near bottom end if lower half
+          bx = Math.max(12, Math.min(sheetL - badgeW - 12, pos - badgeW / 2));
+          by = from <= 40 ? from + 18 : Math.max(from + 18, to - badgeH - 18);
+        } else {
+          // Horizontal rip: anchor neatly inside left end of the cut segment
+          bx = Math.max(16, Math.min(sheetL - badgeW - 16, from + 20));
+          by = Math.max(10, Math.min(sheetW - badgeH - 10, pos - badgeH / 2));
+        }
+
+        // Nudge cleanly along the cut line if another rough-cut badge already occupies this spot
+        let candidate = { x1: bx, y1: by, x2: bx + badgeW, y2: by + badgeH };
+        if (overlapsBadge(candidate)) {
+          if (axis === 'x') {
+            by = Math.max(from + 18, Math.min(to - badgeH - 18, (from + to) / 2 - badgeH / 2));
+          } else {
+            bx = Math.max(from + 20, Math.min(to - badgeW - 20, (from + to) / 2 - badgeW / 2));
+          }
+          candidate = { x1: bx, y1: by, x2: bx + badgeW, y2: by + badgeH };
+        }
+        placedBadges.push(candidate);
+
+        return `
+          <g class="rough-cut-group" data-rough-step="${escapeHtml(rc.step ?? rIdx + 1)}">
+            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0e1116" stroke-width="11" stroke-linecap="butt" opacity="0.82" />
+            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f97316" stroke-width="6.5" stroke-dasharray="28 14" stroke-linecap="butt" />
+            <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${badgeW.toFixed(1)}" height="${badgeH}" rx="7"
+                  fill="#18120c" stroke="#fb923c" stroke-width="3" />
+            <text x="${(bx + badgeW / 2).toFixed(1)}" y="${(by + badgeH / 2 + 8).toFixed(1)}" text-anchor="middle"
+                  font-family="ui-monospace, monospace" font-size="${fontSize}" font-weight="700" fill="#fed7aa">${escapeHtml(label)}</text>
+          </g>
+        `;
+      }).join('');
     }
 
     // Ruler ticks along top & left
@@ -406,6 +535,7 @@ export class SheetsUI {
         ${offcutsSvg}
         ${partRectsSvg}
         ${ripSvg}
+        ${roughCutsSvg}
         ${rulersSvg}
         <text x="${sheetL / 2}" y="${sheetW + 46}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="24" fill="#94a3b8">
           Sheet Length: ${sheetL} mm (Primary Grain Direction →) · Kerf: ${kerf} mm · Trim: ${trim} mm
@@ -435,6 +565,54 @@ export class SheetsUI {
         if (pid && this.callbacks.onFocusPart3D) this.callbacks.onFocusPart3D(pid);
       });
     });
+
+    // Sidebar Lumberyard Rough Cuts & Car Fit card (shown only when project sheet carries roughCuts/transportChunks)
+    if (this.els.roughCard) {
+      if (!hasRoughCuts && !hasTransport) {
+        this.els.roughCard.classList.add('hidden');
+        this.els.roughCard.innerHTML = '';
+      } else {
+        this.els.roughCard.classList.remove('hidden');
+        const cutsHtml = hasRoughCuts
+          ? `<ol class="rough-cuts-steps">
+              ${roughCuts.map((rc, i) => {
+                const axisLabel = (rc.axis || 'x').toLowerCase() === 'x' ? 'Crosscut' : 'Rip';
+                const txt = rc.label || `Cut ${rc.step ?? i + 1} · ${(Number(rc.posMm || 0) / 10).toFixed(1)} cm`;
+                return `<li><strong>${escapeHtml(txt)}</strong> <span class="muted-meta">(${axisLabel} ${Math.round(rc.fromMm ?? 0)}–${Math.round(rc.toMm ?? 0)} mm)</span></li>`;
+              }).join('')}
+            </ol>`
+          : '';
+
+        const chunksHtml = hasTransport
+          ? `<div class="transport-chunks">
+              ${sheet.transportChunks.map((ch) => {
+                const isPass = String(ch.fit || '').toLowerCase().includes('pass');
+                const fitLabel = isPass ? 'Passenger Side' : 'Flat';
+                return `
+                  <div class="transport-chunk-row">
+                    <div class="transport-chunk-top">
+                      <span class="chunk-id">${escapeHtml(ch.id || '')}</span>
+                      <span class="mono chunk-size">${escapeHtml(ch.sizeCm || '')}</span>
+                      <span class="fit-badge ${isPass ? 'fit-passenger' : 'fit-flat'}">${fitLabel}</span>
+                    </div>
+                    ${ch.contents ? `<div class="chunk-contents">${escapeHtml(ch.contents)}</div>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>`
+          : '';
+
+        this.els.roughCard.innerHTML = `
+          <div class="rough-card-head">
+            <h3>Lumberyard Rough Cuts &amp; Car Fit</h3>
+            ${hasRoughCuts ? `<span class="rough-count-badge">${roughCuts.length} cut${roughCuts.length === 1 ? '' : 's'}</span>` : ''}
+          </div>
+          ${sheet.transportSummary ? `<p class="rough-summary">${escapeHtml(sheet.transportSummary)}</p>` : ''}
+          ${cutsHtml}
+          ${chunksHtml}
+        `;
+      }
+    }
 
     // Cut steps (annotating cryptic codes with explicit human-readable names!)
     const steps = sheet.shopSteps || sheet.cutSequence || [];

@@ -3,7 +3,7 @@
 **Project:** Family & Toddler Storage Cabinet — **v4** (`2000 × 1000 × 524 mm` Carcass / `542 mm` Overall)  
 **Configuration:** **4 Split Drawers (2 per side, for existing 500 mm rails)** + **2 Full-Overlay Doors (`1191 mm`)** + **4 Removable Upper Shelves (`S1`)** + **Fixed Upper-Top Penthouse (`C4`)**  
 **Primary Material:** 16 mm Birch Plywood (**actual `2440 × 1220 mm` sheets — 4 sheets**, strict `5 mm` kerf + `5 mm` factory-edge trim on ALL 4 edges → `2430 × 1210 mm` usable; `180 ₪` ex-VAT / `212.4 ₪` incl. 18% VAT per sheet)  
-**Back Panel Material:** 4 mm Plywood (**`2440 × 1220 mm` sheet — 1 sheet**, surface-mounted; `100 ₪` ex-VAT / `118 ₪` incl. 18% VAT)  
+**Back Panel Material:** 4 mm Plywood (**`2440 × 1220 mm` sheet — 1 sheet**, 2-piece horizontal split `B1a`/`B1b` surface-mounted for flat car transport; `100 ₪` ex-VAT / `118 ₪` incl. 18% VAT)  
 **Total Wood Budget:** **5 sheets total** (`820 ₪` ex-VAT / **`968 ₪`** incl. 18% VAT — full `200 × 100 cm` footprint on just 4 sheets of 16 mm ply, **`0 ₪`** for new slides!)  
 **Status:** LOCKED FINAL SPECIFICATION v4 (stored as an independent snapshot in `birch-cabinet-plan-v4/` alongside untouched v1, v2 & v3; synced with `02-hardware-and-mechanisms.md`, `03-cutlist-and-nesting.md`, `04-verification-and-assembly.md`, and `woodwork-studio/projects/birch-toy-cabinet-v4/`)
 
@@ -23,15 +23,15 @@ Once the user confirmed their existing drawer rails are **`50 cm` (`500 mm`)**, 
 | **Total Outer Height (`H`)** | **2000 mm** | 200.0 cm | 100 mm separate plinth + 1900 mm main carcass |
 | **Total Outer Width (`W`)** | **1000 mm** | 100.0 cm | Two equal 476 mm internal bays separated by 16 mm center divider |
 | **Carcass Side Depth (`D_int`)** | **520 mm** | 52.0 cm | Unobstructed internal clear depth for 500 mm rails (`30 mm` rear margin behind `490 mm` boxes!) |
-| **Carcass Box Depth (`D_carcass`)** | **524 mm** | 52.4 cm | 520 mm carcass sides + 4 mm surface-mounted plywood back (`B1`) |
+| **Carcass Box Depth (`D_carcass`)** | **524 mm** | 52.4 cm | 520 mm carcass sides + 4 mm surface-mounted 2-piece plywood back (`B1a` + `B1b`) |
 | **Overall Depth (`D_total`)** | **542 mm** | 54.2 cm | 524 mm carcass + 16 mm full-overlay doors/drawer fronts + 2 mm silicone bumpers |
 | **Plinth Dimensions (`H × W × D`)** | **100 × 1000 × 470 mm** | 10 × 100 × 47.0 cm | Separate leveled base; 50 mm front toe-kick recess from carcass (68 mm behind drawer fronts) |
-| **Sheet Material (Body & Drawers)** | **16 mm Birch Ply** | 1.6 cm | **4 sheets** of `2440 × 1220 mm` (`10.701 m²`, `89.9%` gross / `91.0%` usable; strict `5 mm` kerf + `5 mm` edge trim all 4 sides; identical `520 mm` primary rip on all 4 sheets) |
-| **Sheet Material (Back Panel)** | **4 mm Plywood** | 0.4 cm | **1 sheet** of `2440 × 1220 mm` (`B1 = 1896 × 996 mm`), backed by 16 mm anti-tip wall nailers (`N1`, `N2`) |
-| **Total Wooden Parts** | **47 parts** | — | 46 parts in 16 mm birch ply + 1 part (`B1`) in 4 mm ply (20 unique part codes) |
+| **Sheet Material (Body & Drawers)** | **16 mm Birch Ply** | 1.6 cm | **4 sheets** of `2440 × 1220 mm` (`10.701 m²`, `89.9%` gross / `91.0%` usable; strict `5 mm` kerf + `5 mm` edge trim all 4 sides; identical `520 mm` primary rip on all 4 sheets; **12 lumberyard rough cuts** for Kia Sportage 2021 transport) |
+| **Sheet Material (Back Panel)** | **4 mm Plywood** | 0.4 cm | **1 sheet** of `2440 × 1220 mm`, split horizontally on `C3` centerline (`y = 805 mm`) into `B1a = 703 × 996 mm` + `B1b = 1193 × 996 mm` (**2 rough cuts**, both halves lie flat in trunk), backed by 16 mm anti-tip wall nailers (`N1`, `N2`) |
+| **Total Wooden Parts** | **48 parts** | — | 46 parts in 16 mm birch ply + 2 parts (`B1a`, `B1b`) in 4 mm ply (21 unique part codes) |
 
-### Why 4 mm Plywood Back + 16 mm Wall Nailers?
-- **Benefits of a 4 mm back (`B1`):** Saves an entire 16 mm sheet and reduces dead weight by ~20 kg. Glued and fastened every 120–150 mm to the carcass perimeter, fixed shelves, and center dividers, 4 mm plywood creates a rigid anti-racking shear diaphragm.
+### Why 2-Piece 4 mm Plywood Back (`B1a` + `B1b`) + 16 mm Wall Nailers?
+- **Benefits of a 4 mm back (`B1a` + `B1b`):** Saves an entire 16 mm sheet and reduces dead weight by ~20 kg. Splitting the back horizontally at the **exact centerline of fixed mid-shelf `C3` (`y = 805 mm`)** into `B1a` (`703 × 996 mm`, `y = 102..805`) and `B1b` (`1193 × 996 mm`, `y = 805..1998`) lets both halves lie **100% flat** in a 2021 Kia Sportage trunk (`≤ 122.5 × 100.5 cm`) with **zero loss of structural racking rigidity** — both halves receive `8 mm` of continuous glue + screw/staple bearing onto the `16 mm` rear edge of `C3`, and the seam is completely invisible behind `C3`!
 - **Structural trade-off solved:** 4 mm plywood alone cannot safely carry anti-tip wall-anchor screws. Three **16 mm birch ply wall-anchoring nailer rails** (`N1` under top `C2`, `2 × N2` just above fixed mid-shelf `C3`) sit inside the upper door zone (`z = 504..520 mm`), carrying all wall-anchor loads with zero impact on the `520 mm` drawer zone below.
 
 ---
@@ -41,7 +41,7 @@ Once the user confirmed their existing drawer rails are **`50 cm` (`500 mm`)**, 
 All elevations, cutlists, and 3D assemblies use a single right-handed coordinate convention:
 - **`x` (Width, Left → Right):** `0` (left outer face) to `1000 mm` (right outer face).
 - **`y` (Height, Floor → Top):** `0` (floor) to `2000 mm` (top surface of carcass).
-- **`z` (Depth, Front → Back):** `0` (front edge of carcass sides) to `520 mm` (rear edge of carcass sides) to `524 mm` (outer rear face of 4 mm back `B1`). Full-overlay doors/drawer fronts occupy `z = -18..0 mm` (2 mm bumper gap at `z = -2..0 mm`, 16 mm front at `z = -18..-2 mm`).
+- **`z` (Depth, Front → Back):** `0` (front edge of carcass sides) to `520 mm` (rear edge of carcass sides) to `524 mm` (outer rear face of 4 mm split back `B1a`/`B1b`). Full-overlay doors/drawer fronts occupy `z = -18..0 mm` (2 mm bumper gap at `z = -2..0 mm`, 16 mm front at `z = -18..-2 mm`).
 
 ### Verified Dimensional Checks (v4)
 
@@ -125,8 +125,8 @@ Every structural joint is a **square 90° butt joint** buildable with wood glue 
 |---|---|---|---|
 | **Outer Carcass (`C1` to `C2`, `C3`, `C4`)** | PVA wood glue (D3) + **Ø4.5×50 mm wood screws** or **Ø5×50 mm Confirmat screws** (pre-drilled & countersunk; *alternative:* pocket screws/dowels for hidden exterior sides) | 4–5 screws per 520 mm joint (~115 mm spacing, ≥50 mm from edges) | Verify carcass diagonals equal within ≤1 mm before driving screws. |
 | **Center Dividers (`D1`, `D2`)** | Glue + screws vertically through `C2` (bottom), `C3` (mid-shelf), and `C4` (upper-top shelf) into ends of `D1` (`681 mm`) and `D2` (`835 mm`) | 4 screws per end (~120 mm spacing) | Keep `D1` and `D2` strictly coplanar at `x = 492..508 mm` directly over center plinth stretcher `P2`. |
-| **Wall Nailers (`N1`, `N2`)** | Glue + screws through outer sides `C1` (and `D2` for `N2`) into nailer ends, plus through `C2` into `N1` and `C3` into `N2` | 2 screws/end + 3 screws along top/bottom edge | Mount **strictly flush** with rear face (`z = 504..520 mm`) so `B1` lies flat across them. |
-| **4 mm Back Panel (`B1`)** | PVA glue + **Ø3.5×20 mm washer-head/pan-head screws** (or 18-gauge narrow-crown staples + glue) into rear face of `C1`, `C2`, `C3`, `C4`, `D1`, `D2`, `N1`, `N2` | Every 120–150 mm along perimeter and every 150 mm along `C3`, `C4`, `D1`, `D2`, `N1`, `N2` | Cut `1896 × 996 mm` (inset 2 mm from all 4 outer carcass edges). Check diagonals square before fastening `B1`! *(Optional hidden-edge rabbet: cut a `4 × 8 mm` rear rabbet on inside rear edges of `C1`/`C2`, increase **only outer panels `C1` and `C2`** depth from `520` to `524 mm` while keeping internal panels **`C3`, `C4`, `D1`, `D2` at `520 mm`** [flush with rabbet shoulder at `z = 520`] and `N1`/`N2` at `z = 504..520`, and cut `B1` to `1882 × 982 mm` [`1884 × 984 mm` nominal pocket minus 2 mm fit clearance] — unlike v3, `524 + 5 + 524 = 1053 ≤ 1210 mm` easily stays on 4 sheets!)* |
+| **Wall Nailers (`N1`, `N2`)** | Glue + screws through outer sides `C1` (and `D2` for `N2`) into nailer ends, plus through `C2` into `N1` and `C3` into `N2` | 2 screws/end + 3 screws along top/bottom edge | Mount **strictly flush** with rear face (`z = 504..520 mm`) so `B1b` lies flat across them. |
+| **4 mm Split Back Panel (`B1a`, `B1b`)** | PVA glue + **Ø3.5×20 mm washer-head/pan-head screws** (or 18-gauge narrow-crown staples + glue) into rear face of `C1`, `C2`, `C3`, `C4`, `D1`, `D2`, `N1`, `N2` | Every 120–150 mm along perimeter and every 150 mm along `C3` (both halves!), `C4`, `D1`, `D2`, `N1`, `N2` | Cut two halves: **`B1a = 703 × 996 mm`** (`y = 102..805`) and **`B1b = 1193 × 996 mm`** (`y = 805..1998`; `703 + 1193 = 1896 mm`, inset 2 mm from all 4 outer carcass edges). The horizontal butt seam lands squarely on the **`C3` centerline (`y = 805 mm`)**, giving `8 mm` of solid glue + fastener bearing per half on the `16 mm` rear edge of `C3` (stagger fasteners slightly along `y = 801` for `B1a` and `y = 809` for `B1b`). Check diagonals square before fastening `B1a`/`B1b`! *(Optional hidden-edge rabbet: cut a `4 × 8 mm` rear rabbet on inside rear edges of `C1`/`C2`, increase **only outer panels `C1` and `C2`** depth from `520` to `524 mm` while keeping internal panels **`C3`, `C4`, `D1`, `D2` at `520 mm`** [flush with rabbet shoulder at `z = 520`] and `N1`/`N2` at `z = 504..520`, and cut `B1a = 697 × 982 mm` + `B1b = 1185 × 982 mm` [`697 + 1185 = 1882 mm` meeting at `y = 805 mm`] — `524 + 5 + 524 = 1053 ≤ 1210 mm` easily stays on 4 sheets!)* |
 | **Plinth Box (`P1`, `P2`)** | Glue + Ø4.5×50 mm screws through `P1` front/back (`1000 mm`) into ends of the 3 `P2` stretchers (`438 mm`: L `x=0..16`, R `x=984..1000`, Center `x=492..508`) | 2–3 screws per corner/T-joint | Level plinth on floor first, then set carcass on top and screw down through `C2` bottom panel into `P1`/`P2` (6–8 × Ø4.5×35 mm screws, hidden under bottom drawers). |
 | **Drawer Boxes (`DS`, `DB`, `DM1`)** | 1. Butt-joint `DS` (`490 mm`) overlapping ends of `DB` (`418 mm`) with glue + Ø4×40 mm countersunk screws.<br>2. Inset `DM1` (`458 × 418 mm`) between all 4 walls, **flush with bottom edge** (default side-mount slides), glue + Ø4×40 mm screws horizontally through all 4 walls (3 per side, 2 per end). | Countersink all screw heads 0.5 mm below outer `DS` face so they never foul drawer slides! | *If using concealed undermount slides:* mount `DM1` **13 mm up** from bottom edge of `DS`/`DB` (see Section 7). |
 | **Drawer Fronts (`DF1`, `DF2`) to Boxes** | Attached from inside `DB` sub-front with 4 × Ø4×30 mm washer-head screws through oversized 6 mm adjustment holes (aligned with double-sided tape + 3 mm spacers) | 4 screws per drawer front | Allows ±2 mm fine alignment in all directions before tightening. |
@@ -134,8 +134,8 @@ Every structural joint is a **square 90° butt joint** buildable with wood glue 
 ### 4.3 Mandatory Anti-Tip Wall Anchoring & 3-Year-Old Safety
 > **CRITICAL SAFETY REQUIREMENT:** A 200 cm tall cabinet with 500 mm full-extension drawers presents a **severe tip-over hazard** around a 3-year-old if left unanchored (especially at `52.4 cm` carcass depth, which has a slightly shorter tipping lever arm than `62.4 cm`!). **Anchor to the wall BEFORE loading or use.**
 
-1. **Primary Wall Anchors (Through `N1` Top Nailer, `y = 1904..1984 mm`):** Drive at least **2** (ideally 3) heavy-duty anchors through `N1` + `B1` into wall studs (**Ø6×80 mm structural screws** + fender washers) or masonry/concrete (**Fischer DuoPower 8×65 mm** plugs + Ø6×80 mm screws).
-2. **Secondary Wall Anchors (Through `N2` Mid Nailers, `y = 813..883 mm`):** Drive **1 anchor per bay** (2 total) through left & right `N2` + `B1` into studs or masonry.
+1. **Primary Wall Anchors (Through `N1` Top Nailer, `y = 1904..1984 mm`):** Drive at least **2** (ideally 3) heavy-duty anchors through `N1` + `B1b` into wall studs (**Ø6×80 mm structural screws** + fender washers) or masonry/concrete (**Fischer DuoPower 8×65 mm** plugs + Ø6×80 mm screws).
+2. **Secondary Wall Anchors (Through `N2` Mid Nailers, `y = 813..883 mm`):** Drive **1 anchor per bay** (2 total) through left & right `N2` + `B1b` into studs or masonry.
 3. **Baseboard / Skirting Board Clearance:** Either notch the rear bottom corners of `P2` **and shift the rear plinth rail `P1` forward by the baseboard thickness** so the carcass sits flush against the wall above the baseboard, **OR** place solid timber spacer blocks of exact baseboard thickness behind `N1` and `N2` before tightening wall anchors.
 4. **Child-Safe Detailing:** Sand/chamfer all exposed raw birch plywood edges & corners to a **2–3 mm radius**, use soft-close hinges (`3/door` for `6.62 kg` doors) + soft-close slides + 4 mm center gap, install rounded toddler-safe pulls on drawers and high adult pulls (`y = 1250–1378 mm`) + optional hidden magnetic locks on upper doors, and use `16× Ø5 mm` anti-tip locking pins on all 4 `S1` shelves.
 
@@ -170,13 +170,13 @@ Each `496 mm` drawer front overhangs its `450 mm` drawer box **asymmetrically**:
 - Anti-clash middle door hinge sits at `y = 1580 mm` (`68 mm` center-to-bottom / `42 mm` plate-edge clearance below `C4` bottom `1648`, and `199 mm` above Shelf 2 top `1381`, completely clear of both default shelves!).
 
 ### Grain Direction Standard
-- **Vertical grain (along height):** Outer sides (`C1`), upper doors (`DR1`, cut end-to-end from the same rip strip `2 × 1191 + 5 = 2387 ≤ 2430 mm` for continuous matched vertical grain!), center dividers (`D1`, `D2`), back panel (`B1`).
+- **Vertical grain (along height):** Outer sides (`C1`), upper doors (`DR1`, cut end-to-end from the same rip strip `2 × 1191 + 5 = 2387 ≤ 2430 mm` for continuous matched vertical grain!), center dividers (`D1`, `D2`), split back panels (`B1a`, `B1b`).
 - **Horizontal grain (along width):** Paired drawer fronts (`DF1`, `DF2`) and plinth front/back (`P1`).
 - **Span-direction grain (maximum bending stiffness):** `C2`, `C3`, `C4`, `S1`, `N1`, `N2`, and drawer box parts (`DS` along 490 mm, `DB` along 418 mm, `DM1` along 458 mm).
 
 ---
 
-## 6. Master Bill of Wooden Parts — v4 (47 Parts Total, 20 Codes)
+## 6. Master Bill of Wooden Parts — v4 (48 Parts Total, 21 Codes)
 
 > **Convention:** `L × W` lists **Length along plywood grain first**, then **Width across grain**, matching `03-cutlist-and-nesting.md` and `optimize_cutlist.py`. *(Edge banding & lacquer are skipped per user preference; birch multi-ply edges simply get a 2–3 mm sanded chamfer.)*
 
@@ -219,13 +219,20 @@ Each `496 mm` drawer front overhangs its `450 mm` drawer box **asymmetrically**:
 | `DB2` | Tier 2 (Upper Kid) Sub-Fronts & Backs | 4 | 16 | 418 | 250 | Captured between `DS2` | 1× Long (top rim) |
 | `DM1` | Drawer Bottoms (Inset 16 mm) | 4 | 16 | 458 | 418 | 1 per drawer; captured between `DS` & `DB` (`490 - 32 = 458`) | None |
 
-### E. Back Panel — 4 mm Plywood (1 Part)
+### E. 2-Piece Split Back Panel — 4 mm Plywood (2 Parts)
 
 | Code | Part Name | Qty | Thick (mm) | Length `L` (mm, grain) | Width `W` (mm) | Location / Functional Notes | Visible Edges |
 |---|---|---:|---:|---:|---:|---|---|
-| `B1` | Surface-Mounted Back Panel | 1 | 4 | 1896 | 996 | `x = 2..998`; `y = 102..1998`; `z = 520..524` (inset 2 mm from outer edges) | None |
+| `B1a` | Lower Back Panel (4 mm Split) | 1 | 4 | 703 | 996 | `x = 2..998`; `y = 102..805`; `z = 520..524` (top seam lands on `C3` centerline `y = 805 mm`, `8 mm` bearing) | None |
+| `B1b` | Upper Back Panel (4 mm Split) | 1 | 4 | 1193 | 996 | `x = 2..998`; `y = 805..1998`; `z = 520..524` (`703 + 1193 = 1896 mm`; bottom seam lands on `C3` centerline `y = 805 mm`, `8 mm` bearing) | None |
 
-**Part Count Audit (v4):** `15 (A) + 5 (B) + 6 (C) + 20 (D)` = **46 parts in 16 mm birch ply** (`10.701 m²`) + `1 (E)` = **47 total wooden parts**.
+**Part Count Audit (v4):** `15 (A) + 5 (B) + 6 (C) + 20 (D)` = **46 parts in 16 mm birch ply** (`10.701 m²`) + `2 (E)` = **48 total wooden parts** (`21` unique part codes).
+
+### 6.1 Transport & Lumberyard 14-Cut Rough-Breakdown Summary (2021 Kia Sportage)
+To avoid hauling full `244 × 122 cm` sheets (and to pay for only **2–3 straight rough cuts per sheet** at the lumberyard before doing precision finish cuts at home), the v4 sheet nesting and `B1a`/`B1b` split back are specifically engineered for a **2021 Kia Sportage (rear seats folded)**:
+- **14 straight rough cuts total** (`3` cuts each on `16 mm` Sheets 1–4 + `2` cuts on `4 mm` Sheet 5; exact coordinates in `03-cutlist-and-nesting.md` and `sheet-layouts.svg`).
+- **100% flat behind front seats:** `13 × 16 mm` chunks + `2 × 4 mm` back halves (`B1a`/`B1b`) are all strictly **`≤ 154.5 × 100.5 cm`** (max single-stack height **`21.6 cm`** vs. `73 cm` tailgate clearance).
+- **Passenger side only (`4.8 cm` thick stack):** Just **3 narrow strips** from Sheet 1 (`2 × 193 × 53 cm` for `C1` outer sides + `1 × 193 × 15 cm` for `N1/N2/P2`) slide cleanly forward on the front passenger side with zero driver interference.
 
 ---
 

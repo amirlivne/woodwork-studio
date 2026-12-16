@@ -197,7 +197,9 @@
   <rect x="959.5" y="155.0" width="130.0" height="475.0" fill="#F8F5EE" stroke="#7C5A34" stroke-width="1.2"/>
   <rect x="959.5" y="159.0" width="130.0" height="292.8" class="adult-zone"/>
   <rect x="959.5" y="455.8" width="130.0" height="170.2" class="kid-zone"/>
-  <rect x="1089.5" y="155.5" width="1.0" height="474.0" class="back4"/>
+  <rect x="1089.5" y="155.5" width="1.0" height="298.2" class="back4"/>
+  <rect x="1089.5" y="453.8" width="1.0" height="175.8" class="back4"/>
+  <line x1="1086.5" y1="453.8" x2="1095.5" y2="453.8" stroke="#D97706" stroke-width="1.6"/>
   <rect x="972.0" y="630.0" width="117.5" height="25.0" class="plinth"/>
   <text x="1030.8" y="644.5" text-anchor="middle" class="lbl-sm">Plinth 470 D</text>
   <rect x="959.5" y="626.0" width="130.0" height="4.0" class="ply-cut"/>
@@ -241,7 +243,7 @@
   <line x1="972.0" y1="655.0" x2="972.0" y2="701.0" class="ext-line"/>
   <line x1="959.5" y1="701.0" x2="972.0" y2="701.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
   <text x="965.8" y="713.0" text-anchor="middle" class="dim-txt">50</text>
-  <text x="1022.8" y="727.0" text-anchor="middle" class="lbl-sm">4 mm Back Panel (B1 · 1896×996) surface-mounted</text>
+  <text x="1022.8" y="727.0" text-anchor="middle" class="lbl-sm">4 mm Back Split on C3 (B1a 703 + B1b 1193 × 996)</text>
   <rect x="36.0" y="734.0" width="13" height="11" rx="2" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
   <text x="53.0" y="743.0" class="lbl-sm">Kid Zone (y=100–803 mm, 4 split drawers)</text>
   <rect x="271.0" y="734.0" width="13" height="11" rx="2" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1"/>
@@ -251,5 +253,5 @@
   <rect x="706.0" y="734.0" width="13" height="11" rx="2" fill="#FCA5A5" stroke="#B91C1C" stroke-width="1"/>
   <text x="723.0" y="743.0" class="lbl-sm">16 mm Wall Nailers (N1/N2)</text>
   <rect x="871.0" y="734.0" width="13" height="11" rx="2" fill="#9CA3AF" stroke="#4B5563" stroke-width="1"/>
-  <text x="888.0" y="743.0" class="lbl-sm">4 mm Back Panel (B1)</text>
+  <text x="888.0" y="743.0" class="lbl-sm">4 mm Back (B1a/B1b)</text>
 </svg>
