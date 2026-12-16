@@ -51,6 +51,7 @@ class WoodworkStudioApp {
       camBtns: document.querySelectorAll('.cam-btn'),
       btnProjection: document.getElementById('btn-projection'),
       btnResetCam: document.getElementById('btn-reset-cam'),
+      btnShowAllHidden: document.getElementById('btn-show-all-hidden'),
       btnToggleZones: document.getElementById('btn-toggle-zones'),
       btnToggleDims: document.getElementById('btn-toggle-dims'),
       btnToggleEdges: document.getElementById('btn-toggle-edges'),
@@ -74,6 +75,8 @@ class WoodworkStudioApp {
       valOpSchem: document.getElementById('val-opacity-schematics'),
       btnResetOpacity: document.getElementById('btn-reset-opacity'),
       chkHardware: document.getElementById('chk-hardware'),
+      btnHideBack: document.getElementById('btn-hide-back'),
+      btnShowAllSidebar: document.getElementById('btn-show-all-sidebar'),
 
       btnOverlayPieces: document.getElementById('btn-overlay-pieces'),
       btnOverlayLevels: document.getElementById('btn-overlay-levels'),
@@ -98,6 +101,7 @@ class WoodworkStudioApp {
       inspGrid: document.getElementById('insp-grid'),
       inspNotes: document.getElementById('insp-notes'),
       inspToggleMech: document.getElementById('insp-toggle-mech'),
+      inspHidePart: document.getElementById('insp-hide-part'),
       inspGotoCutlist: document.getElementById('insp-goto-cutlist'),
 
       // SVG Lightbox Modal
@@ -113,6 +117,7 @@ class WoodworkStudioApp {
     this.scene = new WoodworkScene(this.dom.canvasMount, {
       overlayEl: this.dom.overlayLabels,
       onInspect: (part, mode) => this._renderInspector(part, mode),
+      onHiddenChange: (summary) => this._syncHiddenControls(summary),
     });
 
     this.scene.mechanisms.onChange(() => this._syncMechanismControls());
@@ -298,6 +303,14 @@ class WoodworkStudioApp {
       this.scene.setHardwareVisible(this.dom.chkHardware.checked);
     });
 
+    this.dom.btnHideBack?.addEventListener('click', () => {
+      this.scene.toggleHideBack();
+    });
+
+    const restoreAll = () => this.scene.showAllParts();
+    this.dom.btnShowAllHidden?.addEventListener('click', restoreAll);
+    this.dom.btnShowAllSidebar?.addEventListener('click', restoreAll);
+
     this.dom.btnOpenSvgModal.addEventListener('click', () => {
       const svgPath = this.project?.schematics?.svgFiles?.elevation;
       if (svgPath) this.openSvgModal(svgPath, 'Technical Elevation & Section Blueprint');
@@ -308,6 +321,11 @@ class WoodworkStudioApp {
     this.dom.inspToggleMech.addEventListener('click', () => {
       if (this.inspectedPart?.mechanismId) {
         this.scene.mechanisms.toggle(this.inspectedPart.mechanismId);
+      }
+    });
+    this.dom.inspHidePart?.addEventListener('click', () => {
+      if (this.inspectedPart?.id) {
+        this.scene.hidePart(this.inspectedPart.id);
       }
     });
     this.dom.inspGotoCutlist.addEventListener('click', () => {
@@ -490,6 +508,26 @@ class WoodworkStudioApp {
   _updateAvailableSchematics() {
     const hasSvg = !!this.project?.schematics?.svgFiles?.elevation;
     this.dom.btnOpenSvgModal.classList.toggle('hidden', !hasSvg);
+  }
+
+  _syncHiddenControls(summary) {
+    const { count = 0, hasBackParts = false, allBackHidden = false } = summary || {};
+
+    if (this.dom.btnHideBack) {
+      this.dom.btnHideBack.classList.toggle('hidden', !hasBackParts);
+      this.dom.btnHideBack.classList.toggle('active', allBackHidden);
+      this.dom.btnHideBack.textContent = allBackHidden ? 'Show Back' : 'Hide Back';
+    }
+
+    const label = `Show All (${count})`;
+    if (this.dom.btnShowAllHidden) {
+      this.dom.btnShowAllHidden.classList.toggle('hidden', count === 0);
+      this.dom.btnShowAllHidden.textContent = label;
+    }
+    if (this.dom.btnShowAllSidebar) {
+      this.dom.btnShowAllSidebar.classList.toggle('hidden', count === 0);
+      this.dom.btnShowAllSidebar.textContent = label;
+    }
   }
 
   _renderInspector(part, mode = 'idle') {

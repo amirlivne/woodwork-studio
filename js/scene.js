@@ -28,6 +28,7 @@ export class WoodworkScene {
     this.hardwareVisible = true;
     this.scaleFigureVisible = true;
     this.scaleFigure = null;
+    this.hiddenPartIds = new Set();
     this.bodyOpacity = 1.0;
     this.frontOpacity = 1.0;
 
@@ -181,8 +182,14 @@ export class WoodworkScene {
         return;
       }
 
-      // Clicking a moving door/drawer toggles it smoothly (unless Shift is held to only inspect)
-      if (hit.part.mechanismId && !e.shiftKey) {
+      // Shift+Click or Alt+Click hides the clicked piece immediately without triggering doors/drawers
+      if (e.shiftKey || e.altKey) {
+        this.hidePart(hit.part.id);
+        return;
+      }
+
+      // Clicking a moving door/drawer toggles it smoothly
+      if (hit.part.mechanismId) {
         this.mechanisms.toggle(hit.part.mechanismId);
       }
 
@@ -359,12 +366,14 @@ export class WoodworkScene {
 
     // Apply current opacity/visibility settings & frame camera cleanly
     this._applyOpacityAndVisibility();
+    this._emitHiddenChange();
     this.setCameraPreset('iso', false);
   }
 
   _clearProject() {
     this.hoveredRecord = null;
     this.pinnedRecord = null;
+    this.hiddenPartIds.clear();
     this.mechanisms.clear();
     this.schematics.dispose();
 
@@ -394,8 +403,9 @@ export class WoodworkScene {
 
   _applyOpacityAndVisibility() {
     for (const rec of this.partMap.values()) {
-      if (rec.isHardware && !this.hardwareVisible) {
+      if (this.hiddenPartIds.has(rec.part.id) || (rec.isHardware && !this.hardwareVisible)) {
         rec.mesh.visible = false;
+        rec.edgeLine.visible = false;
         rec.currentOpacity = 0;
         continue;
       }
@@ -487,6 +497,77 @@ export class WoodworkScene {
     this.scaleFigureVisible = !!visible;
     if (this.scaleFigure) this.scaleFigure.group.visible = this.scaleFigureVisible;
     this.schematics.setScaleFigureVisible(this.scaleFigureVisible);
+  }
+
+  getBackPartIds() {
+    const ids = [];
+    for (const rec of this.partMap.values()) {
+      if (!rec.isHardware && String(rec.part.category || '').toLowerCase() === 'back') {
+        ids.push(rec.part.id);
+      }
+    }
+    return ids;
+  }
+
+  getHiddenSummary() {
+    const backIds = this.getBackPartIds();
+    const allBackHidden = backIds.length > 0 && backIds.every((id) => this.hiddenPartIds.has(id));
+    return {
+      count: this.hiddenPartIds.size,
+      hasBackParts: backIds.length > 0,
+      allBackHidden,
+    };
+  }
+
+  _emitHiddenChange() {
+    if (this.callbacks.onHiddenChange) {
+      this.callbacks.onHiddenChange(this.getHiddenSummary());
+    }
+  }
+
+  hidePart(partId) {
+    if (!partId || !this.partMap.has(partId)) return;
+    this.hiddenPartIds.add(partId);
+    if (this.hoveredRecord?.part.id === partId) this.hoveredRecord = null;
+    if (this.pinnedRecord?.part.id === partId) this.pinnedRecord = null;
+    this._applyOpacityAndVisibility();
+    this._refreshHighlights();
+    this._emitInspectState();
+    this._emitHiddenChange();
+  }
+
+  showPart(partId) {
+    if (!partId) return;
+    this.hiddenPartIds.delete(partId);
+    this._applyOpacityAndVisibility();
+    this._emitHiddenChange();
+  }
+
+  showAllParts() {
+    if (this.hiddenPartIds.size === 0) return;
+    this.hiddenPartIds.clear();
+    this._applyOpacityAndVisibility();
+    this._emitHiddenChange();
+  }
+
+  toggleHideBack() {
+    const backIds = this.getBackPartIds();
+    if (!backIds.length) return false;
+    const allHidden = backIds.every((id) => this.hiddenPartIds.has(id));
+    if (allHidden) {
+      for (const id of backIds) this.hiddenPartIds.delete(id);
+    } else {
+      for (const id of backIds) {
+        this.hiddenPartIds.add(id);
+        if (this.hoveredRecord?.part.id === id) this.hoveredRecord = null;
+        if (this.pinnedRecord?.part.id === id) this.pinnedRecord = null;
+      }
+    }
+    this._applyOpacityAndVisibility();
+    this._refreshHighlights();
+    this._emitInspectState();
+    this._emitHiddenChange();
+    return !allHidden;
   }
 
   clearSelection() {
@@ -650,6 +731,7 @@ export class WoodworkScene {
           mechanisms: this.mechanisms,
           frontOpacity: this.frontOpacity,
           bodyOpacity: this.bodyOpacity,
+          hiddenCount: this.hiddenPartIds.size,
           hoveredRecord: this.hoveredRecord,
           pinnedRecord: this.pinnedRecord,
         }

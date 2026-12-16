@@ -631,7 +631,8 @@ export class SchematicsOverlayManager {
     const frontsSeeThrough = ctx.frontOpacity < 0.65;
     const bodySeeThrough = ctx.bodyOpacity < 0.80;
     const isExploded = ctx.mechanisms.currentExplode > 0.05;
-    const revealUpperInternals = anyDoorOpen || frontsSeeThrough || bodySeeThrough || isExploded || isRearView;
+    const hasHiddenParts = (ctx.hiddenCount || 0) > 0;
+    const revealUpperInternals = anyDoorOpen || frontsSeeThrough || bodySeeThrough || isExploded || isRearView || hasHiddenParts;
 
     const candidates = [];
 

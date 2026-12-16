@@ -78,6 +78,7 @@
               <div class="toolbar-sep"></div>
               <button id="btn-projection" class="tool-pill" title="Toggle Perspective / Orthographic camera">Persp</button>
               <button id="btn-reset-cam" class="tool-pill" title="Reset camera framing">Reset</button>
+              <button id="btn-show-all-hidden" class="tool-pill tool-pill-restore hidden" title="Restore all hidden pieces">Show All (0)</button>
             </div>
 
             <!-- Top-right quick toggles -->
@@ -91,11 +92,13 @@
 
             <!-- Bottom-left hint -->
             <div class="viewport-hint">
-              <span><strong>Hover</strong> piece for mm dimensions</span>
+              <span><strong>Hover</strong> piece for dims</span>
               <span>&middot;</span>
               <span><strong>Click</strong> door/drawer to open</span>
               <span>&middot;</span>
-              <span><strong>Drag</strong> orbit &middot; <strong>Scroll</strong> zoom</span>
+              <span><strong>Shift+Click</strong> hide piece</span>
+              <span>&middot;</span>
+              <span><strong>Drag</strong> orbit</span>
             </div>
 
             <!-- Floating Live Part Inspector (Pinned Top-Right inside 3D Viewport) -->
@@ -109,7 +112,7 @@
               </div>
 
               <p id="insp-idle" class="insp-idle-msg">
-                Hover any piece for exact mm dimensions; click doors/drawers to open.
+                Hover any piece for mm dimensions · Click doors/drawers to open · Shift+Click any piece to hide.
               </p>
 
               <div id="insp-active" class="insp-active hidden">
@@ -127,7 +130,8 @@
                 <p id="insp-notes" class="insp-notes hidden"></p>
                 <div class="inspector-footer">
                   <button id="insp-toggle-mech" class="btn-mini hidden">Toggle Open</button>
-                  <button id="insp-goto-cutlist" class="btn-mini">View in Cutlist</button>
+                  <button id="insp-hide-part" class="btn-mini btn-warn-mini" title="Hide this piece (or Shift+Click in 3D)">Hide</button>
+                  <button id="insp-goto-cutlist" class="btn-mini">Cutlist</button>
                 </div>
               </div>
             </aside>
@@ -207,6 +211,11 @@
                 <input id="chk-hardware" type="checkbox" checked />
                 <span>Show Hardware (rails, hinges, pulls)</span>
               </label>
+
+              <div class="visibility-actions-row">
+                <button id="btn-hide-back" class="btn-xs" title="Toggle cabinet back panel visibility">Hide Back</button>
+                <button id="btn-show-all-sidebar" class="btn-xs btn-accent hidden" title="Restore all hidden pieces">Show All (0)</button>
+              </div>
             </div>
 
             <!-- Section: 3D Overlays & Guides -->
