@@ -105,34 +105,34 @@ Refer to [`03-cutlist-and-nesting.md`](./03-cutlist-and-nesting.md) and [`sheet-
   3. CROSSCUT rem Strip A @ **`83.5 cm`** (`x = 1522`, `0..520`) → **`D2` (`835×520` FINISHED)** + `Block 3B` (`912×520`).
   4. CROSSCUT Strip B @ **`92.8 cm`** (`x = 928`, `526..1220`) → Left (`928×694`) + Right (`1506×694`) *(breaks the `244 cm` strip!)*.
   5. RIP Left Strip B @ **`25.0 cm`** (`y = 776`, `0..928`) → `928×250` (`DS2-1` + Cut-Last `DB2-4`) + `928×438` (Cut-Last `DM1-1/2`).
-  6. RIP Right Strip B @ **`25.0 cm`** (`y = 776`, `934..2440`) → `1506×250` (`DS2-2..4`) + `1506×438` (Cut-Last `DM1-3/4` + `DB1-3/4`).
-  7. RIP `Block 3B` @ **`25.0 cm`** (`y = 250`, `1528..2440`) → `912×250` (Cut-Last `DB2-1/2`) + `912×264`.
-  8. CROSSCUT `912×264` @ **`43.8 cm`** (`x = 1966`, `256..520`) → `438×264` (`P2-2/3`) + `468×264` (Cut-Last `DB2-3`).
-- [ ] **Sheet 4 (`16 mm`, 8 seq cuts — Doors, Fronts & Bottom Drawers; max strip = `143.6 cm`):**
+  6. RIP Right Strip B @ **`25.0 cm`** (`y = 776`, `934..2440`) → `1506×250` (`DS2-2..4`, Top Drawer Side) + `1506×438` (Cut-Last `DM1-3/4` Drawer Bottom + `DB1-1/2` Bot Drawer End, rotated).
+  7. RIP `Block 3B` @ **`25.0 cm`** (`y = 250`, `1528..2440`) → `912×250` (Cut-Last `DB2-1/2`, Top Drawer End) + `912×264`.
+  8. CROSSCUT `912×264` @ **`43.8 cm`** (`x = 1966`, `256..520`) → `438×264` (`P2-2/3`, Plinth Brace) + `468×264` (Cut-Last `DB2-3`, Top Drawer End).
+- [ ] **Sheet 4 (`16 mm`, 8 seq cuts — Upper Doors, Drawer Fronts & Bot Drawer Sides/Ends; max strip = `143.6 cm`):**
   1. RIP **`49.6 cm`** (`y = 496`, `0..2440`).
-  2. CROSSCUT Strip A @ **`119.1 cm`** (`x = 1191`, `0..496`) → **`DR1-1` (`1191×496` FINISHED)**.
-  3. CROSSCUT rem Strip A @ **`119.1 cm`** (`x = 2388`, `0..496`) → **`DR1-2` (`1191×496` FINISHED, grain matched)**.
+  2. CROSSCUT Strip A @ **`119.1 cm`** (`x = 1191`, `0..496`) → **`DR1-1` (`1191×496` Upper Door FINISHED)**.
+  3. CROSSCUT rem Strip A @ **`119.1 cm`** (`x = 2388`, `0..496`) → **`DR1-2` (`1191×496` Upper Door FINISHED, grain matched)**.
   4. CROSSCUT Strip B @ **`99.8 cm`** (`x = 998`, `502..1220`) → Left (`998×718`) + Right (`1436×718`) *(breaks the `244 cm` strip!)*.
-  5. RIP Left Strip B @ **`28.0 cm`** (`y = 782`, `0..998`) → `998×280` (`DS1-1/2`).
-  6. RIP Left rem @ **`37.0 cm`** (`y = 1158`, `0..998`) → `998×370` (`DF1-1/2`).
-  7. CROSSCUT `998×370` @ **`49.6 cm`** (`x = 496`, `788..1158`) → **`DF1-1` & `DF1-2` (`496×370` FINISHED, grain matched)**.
-  8. RIP Right Strip B @ **`28.0 cm`** (`y = 782`, `1004..2440`) → `1436×280` (`DS1-3/4` + Cut-Last `DB1-1`) + `1436×432` (matched `DF2-1/2` + Cut-Last `DB1-2`).
+  5. RIP Left Strip B @ **`28.0 cm`** (`y = 782`, `0..998`) → `998×280` (`DS1-1/2`, Bot Drawer Side).
+  6. RIP Left rem @ **`37.0 cm`** (`y = 1158`, `0..998`) → `998×370` (`DF1-1/2`, Bot Drawer Front).
+  7. CROSSCUT `998×370` @ **`49.6 cm`** (`x = 496`, `788..1158`) → **`DF1-1` & `DF1-2` (`496×370` Bot Drawer Front FINISHED, grain matched)**.
+  8. RIP Right Strip B @ **`28.0 cm`** (`y = 782`, `1004..2440`) → `1436×280` (`DS1-3/4` Bot Drawer Side + Cut-Last `DB1-3` Bot Drawer End) + `1436×432` (matched `DF2-1/2` Top Drawer Front + Cut-Last `DB1-4` Bot Drawer End).
 - [ ] **Sheet 5 (`4 mm` back, 2 seq cuts — optional at yard or home):**
   1. RIP **`99.6 cm`** (`y = 996`, `0..2440`).
-  2. CROSSCUT @ **`118.5 cm`** (`x = 1185`, `0..996`) → **`B1b`** Upper Back (`1185 × 996 mm` FINISHED) + `B1a` blank (`1249 × 996 mm`, Cut-Last to measured `C3_top − 102`!). *(With truck delivery, keeping `B1` as a single uncut `1896 × 996 mm` back panel is also completely fine if preferred!)*
+  2. CROSSCUT @ **`118.5 cm`** (`x = 1185`, `0..996`) → **`B1b`** Upper Back (4 mm) (`1185 × 996 mm` FINISHED) + `B1a` Lower Back (4 mm) blank (`1249 × 996 mm`, Cut-Last to measured `C3_top − 102`!). *(With truck delivery, keeping a single uncut `1896 × 996 mm` back panel is also completely fine if preferred!)*
 
 #### Step 1B — Short Home Cuts BEFORE Assembly (**SET ASIDE "CUT LAST" BLANKS!**)
-1. **Verify all 15 finished `16 mm` pieces (+ `B1b`)** (`C1-1/2`, `C2-1/2`, `C3`, `C4`, `D1`, `D2`, `DR1-1/2`, `DF1-1/2`, `P1-1/2`, `N1`) and label every piece with painter's tape.
+1. **Verify all 15 finished `16 mm` pieces (+ `B1b`)** (`C1-1/2` Outer Side, `C2-1/2` Top/Bot Panel, `C3` Fixed Mid Shelf, `C4` Fixed Top Shelf, `D1` Lower Divider, `D2` Upper Divider, `DR1-1/2` Upper Door, `DF1-1/2` Bot Drawer Front, `P1-1/2` Plinth Rail, `N1` Top Wall Nailer) and label every piece with painter's tape.
 2. **Make ONLY the short pre-assembly strip cuts (`≤ 49.6 cm` long):**
-   - `N2-1`, `N2-2` (`476 × 70 mm`) & `P2-1` (`438 × 100 mm`) from Sheet 2's `146.6 × 16.8 cm` strip `2D`.
-   - `P2-2` & `P2-3` (`438 × 100 mm`) from Sheet 3's `43.8 × 26.4 cm` block `3B`.
-   - `DS2-1..4` (`490 × 250 mm`) from Sheet 3's `92.8 × 25.0` & `150.6 × 25.0 cm` strips (**leave `DB2-4` tail uncut for Cut-Last!**).
-   - `DS1-1..4` (`490 × 280 mm`) from Sheet 4's `99.8 × 28.0` & `143.6 × 28.0 cm` strips (**leave `DB1-1` tail uncut for Cut-Last!**).
-   - `DF2-1` & `DF2-2` (`496 × 330 mm`, grain-matched) from Sheet 4's `143.6 × 43.2 cm` strip (**leave `DB1-2` tail uncut for Cut-Last!**).
+   - `N2-1`, `N2-2` Wall Nailer (`476 × 70 mm`) & `P2-1` Plinth Brace (`438 × 100 mm`) from Sheet 2's `146.6 × 16.8 cm` strip `2D`.
+   - `P2-2` & `P2-3` Plinth Brace (`438 × 100 mm`) from Sheet 3's `43.8 × 26.4 cm` block `3B`.
+   - `DS2-1..4` Top Drawer Side (`490 × 250 mm`) from Sheet 3's `92.8 × 25.0` & `150.6 × 25.0 cm` strips (**leave `DB2-4` Top Drawer End tail uncut for Cut-Last!**).
+   - `DS1-1..4` Bot Drawer Side (`490 × 280 mm`) from Sheet 4's `99.8 × 28.0` & `143.6 × 28.0 cm` strips (**leave `DB1-3` Bot Drawer End tail uncut for Cut-Last!**).
+   - `DF2-1` & `DF2-2` Top Drawer Front (`496 × 330 mm`, grain-matched) from Sheet 4's `143.6 × 43.2 cm` strip (**leave `DB1-4` Bot Drawer End tail uncut for Cut-Last!**).
 3. **STOP — DO NOT CUT THESE PARTS YET (CUT LAST IN PHASE 5/6 AFTER CARCASS IS ASSEMBLED, SQUARED & WALL-ANCHORED!):**
-   - **Drawer width blanks (`DB1`, `DB2`, `DM1`)** on Sheet 3 (`91.2×25.0`, `46.8×26.4`, `92.8×25.0` tail, `92.8×43.8` & `150.6×43.8` strips) and Sheet 4 tails (`DB1-1/2`) → cut after measuring real bay widths & ply thickness `t`! *(On the `43.8 cm` `DM1` strips, crosscut into `45.8` & `28.0 cm` pieces first, then short-shave width to measured `DB` — zero long rips!)*
-   - **Removable shelves (`S1-1..4`)** from Sheet 1 (`S1-1` `53.4×46.5`, `S1-2` `53.4×52.0`) and Sheet 2 (`S1-3/4` `49.2×52.0`) → buy pins first, cut after measuring real upper bay widths!
-   - **Lower back (`B1a`)** → cut height from Sheet 5's `124.9 × 99.6 cm` blank to exact measured **`C3_top − 102 mm`** (nominally `711 × 996 mm`)!
+   - **Drawer width blanks (`DB1` Bot Drawer End, `DB2` Top Drawer End, `DM1` Drawer Bottom)** on Sheet 3 (`91.2×25.0` `DB2-1/2`, `46.8×26.4` `DB2-3`, `92.8×25.0` `DB2-4` tail, `92.8×43.8` `DM1-1/2`, `150.6×43.8` `DM1-3/4` & `DB1-1/2`) and Sheet 4 tails (`DB1-3/4`) → cut after measuring real bay widths & ply thickness `t`! *(On the `43.8 cm` `DM1` strips, crosscut into `45.8` & `28.0 cm` pieces first, then short-shave width to measured `DB` — zero long rips!)*
+   - **Removable Shelf blanks (`S1-1..4`)** from Sheet 1 (`S1-1` `53.4×46.5`, `S1-2` `53.4×52.0`) and Sheet 2 (`S1-3/4` `49.2×52.0`) → buy pins first, cut after measuring real upper bay widths!
+   - **Lower Back (4 mm) (`B1a`)** → cut height from Sheet 5's `124.9 × 99.6 cm` blank to exact measured **`C3_top − 102 mm`** (nominally `711 × 996 mm`)!
 
 ### Phase 2 — Raw-Edge Sanding, Part-Relative Pre-Drilling & Hinge Boring (Before Assembly!)
 1. **Raw birch edge prep (lacquer & edge banding skipped):** Sand all exposed plywood edges (`C1–C4`, `D1–D2`, `S1`, `DR1`, `DF1–DF2`, drawer rims) through `120 → 180 → 220 grit`, easing every corner and edge to a smooth **`2–3 mm` toddler-safe radius**.
@@ -183,7 +183,7 @@ Assemble face-down on a flat floor/sawhorses using **`7 × 50 mm` Confirmat scre
 ### Phase 5 — Measure Bays, CUT DRAWER WIDTHS LAST, Slides & 4 Split Drawers (`500 mm × 13 mm` Rails)
 1. **Measure assembled, wall-anchored bays & CUT `DB1`, `DB2`, `DM1` LAST:**
    - Measure BOTH lower bays at BOTH slide heights (`y = 276` & `618`), **front and back**; record `W_bay_min`, actual rail thickness `t_rail` (`13.0 mm`), and actual ply thickness `t_measured` (`15.5–15.8 mm`).
-   - Compute exact drawer end & bottom width: **`DB = DM1_width = W_bay_min − (2 × t_rail) − 0.5 − 2 × t_measured`** (for `13.0 mm` rails: `W_bay_min − 26.5 − 2 × t_measured` → `417.5 mm` at `t = 16.0` / `418.5 mm` at `t = 15.6`, or `417.0 / 418.0 mm` with `1.0 mm` total clearance). Cut **`DM1_length = DS_length − 2 × t_measured`** (`~458 mm`). *(All Cut-Last strips from Egoz Wood carry `+15–72 mm` spare length even at `6.0 mm` kerf; on `Strip_DM1` `2440×438`, crosscut into `45.8` & `28.0 cm` blanks first, then short-shave width to measured `DB`. Shim with cardstock if a hair loose; never force a tight slide!)*
+   - Compute exact drawer end & bottom width: **`DB = DM1_width = W_bay_min − (2 × t_rail) − 0.5 − 2 × t_measured`** (for `13.0 mm` rails: `W_bay_min − 26.5 − 2 × t_measured` → `417.5 mm` at `t = 16.0` / `418.5 mm` at `t = 15.6`, or `417.0 / 418.0 mm` with `1.0 mm` total clearance). Cut **`DM1_length = DS_length − 2 × t_measured`** (`~458 mm`). *(All Cut-Last strips carry `+15–72 mm` spare length even at `6.0 mm` kerf; on Sheet 3's `92.8×43.8` & `150.6×43.8 cm` `DM1`/`DB1-1/2` strips, crosscut into `45.8` & `28.0 cm` blanks first, then short-shave width to measured `DB`. Shim with cardstock if a hair loose; never force a tight slide!)*
 2. **Mount cabinet-side `500 mm` slides (`4 pairs`) — FIT LOWER TIER FIRST w/ `150–300 mm` bit extension:**
    - Set cabinet rail front setback to **`z = 0–1 mm`** (test-fit ONE drawer first for crisp soft-close action!). Rest rails on spacer boards (`160 − slide_height / 2` & `502 − slide_height / 2` → `137.5` & `479.5 mm` off `C2` top for a `45 mm` rail) or align to part-relative marks (`C1: 176 / 518`; `D1: 160 / 502`). Fasten with **`Ø4 × 13–14 mm` screws (STRICT MAX 14 mm!)**.
    - **CRITICAL — REAL `D1` SCREW STAGGER:** Lay both rails on opposite faces of `D1` and mark their **actual punched holes**! Choose holes so left and right screws are **`≥10 mm` center-to-center** (if your rail pattern makes opposing holes collide, raise BOTH right-bay cabinet & drawer rails by `10 mm`).

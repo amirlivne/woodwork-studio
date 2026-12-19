@@ -36,6 +36,14 @@ export function shortPartLabel(rawName) {
     else if (/\bbottom\b/i.test(parenRaw)) tierPrefix = 'Bot ';
   }
 
+  // Preserve a concise thin-sheet thickness tag like "(4 mm)" (<= 12 mm)
+  // while still stripping verbose role/position/height parentheticals like "(Left — Sub-Front)" or "(280 mm)"
+  let thinTag = '';
+  const thinMatch = orig.match(/\(\s*(\d+(?:\.\d+)?)\s*mm(?:\s*[,;—–-][^()]*)?\)/i);
+  if (thinMatch && Number(thinMatch[1]) > 0 && Number(thinMatch[1]) <= 12) {
+    thinTag = ` (${thinMatch[1]} mm)`;
+  }
+
   // Strip parentheticals (including nested ones)
   let s = orig;
   let prev = '';
@@ -96,6 +104,9 @@ export function shortPartLabel(rawName) {
 
   // Final tidy-up
   s = s.replace(/\s+/g, ' ').trim();
+  if (thinTag && s && !s.toLowerCase().includes(thinTag.trim().toLowerCase())) {
+    s = `${s}${thinTag}`;
+  }
   return s || orig;
 }
 
@@ -148,9 +159,13 @@ export function buildPartLabelMap(project) {
 
 /**
  * Resolves the explicit short label for a part or sheet placement.
+ * Honors an explicit `shortLabel`/`shortName` field if provided in `project.json`,
+ * otherwise derives cleanly from `name` / `labelMap`.
  */
 export function resolvePartShortName(item, labelMap) {
   if (!item) return '';
+  if (item.shortLabel) return String(item.shortLabel).trim();
+  if (item.shortName) return String(item.shortName).trim();
   if (item.name) return shortPartLabel(item.name);
   if (labelMap) {
     if (item.id && labelMap.byId.has(item.id)) return labelMap.byId.get(item.id).shortName;

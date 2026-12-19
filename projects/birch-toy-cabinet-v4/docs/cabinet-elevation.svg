@@ -212,9 +212,9 @@
   <rect x="1085.5" y="159.0" width="4.0" height="20.0" class="nailer"/>
   <rect x="1085.5" y="434.2" width="4.0" height="17.5" class="nailer"/>
   <line x1="1081.5" y1="169.0" x2="1108.5" y2="169.0" stroke="#B91C1C" stroke-width="2" marker-end="url(#arr-red)"/>
-  <text x="1015.8" y="172.0" text-anchor="middle" class="lbl-sm" style="fill:#B91C1C;font-weight:700;">Top Nailer (N1)</text>
+  <text x="1015.8" y="172.0" text-anchor="middle" class="lbl-sm" style="fill:#B91C1C;font-weight:700;">Top Wall Nailer (N1)</text>
   <line x1="1081.5" y1="443.0" x2="1108.5" y2="443.0" stroke="#B91C1C" stroke-width="2" marker-end="url(#arr-red)"/>
-  <text x="1015.8" y="446.0" text-anchor="middle" class="lbl-sm" style="fill:#B91C1C;font-weight:700;">Mid Nailer (N2)</text>
+  <text x="1015.8" y="446.0" text-anchor="middle" class="lbl-sm" style="fill:#B91C1C;font-weight:700;">Wall Nailer (N2)</text>
   <rect x="955.0" y="155.5" width="4.0" height="297.8" class="door"/>
   <rect x="955.0" y="537.5" width="4.0" height="92.5" class="drawer-front"/>
   <rect x="955.0" y="454.2" width="4.0" height="82.5" class="drawer-front"/>

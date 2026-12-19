@@ -11,7 +11,7 @@ Locked v4 Highlights:
     * 4-sheet yard cutting + delivery = 1,140 NIS ex-VAT / 1,345 NIS incl. 18% VAT (or 3-sheet yard + Sheet 3 DIY = 1,060 NIS ex-VAT, saving 80 NIS!) + 1x 4 mm back (+100/+118 NIS)
     * 6.0 mm cut budget on ALL cuts; 0 mm outer trim (direct square-edge cuts with >=+12 mm X & >=+21 mm Y spare on every sheet!)
     * Strict sequential guillotine order 1 -> 8; ZERO 244 cm strips remaining (every non-C1 piece/strip <= 150.6 cm!); 15/46 16 mm parts (16/48 incl. B1b) FINISHED!
-    * Sheet 3 (D1, D2, P2-2/3, DS2x4, DB2x4, DM1x4, DB1-3/4, max piece 83.5 cm) doubles as an ideal optional DIY-from-0 home sheet (1 crosscut @ 152.0 cm = 0 long rips!)
+    * Sheet 3 (D1, D2, P2-2/3, DS2x4, DB2x4, DM1x4, DB1-1/2, max piece 83.5 cm) doubles as an ideal optional DIY-from-0 home sheet (1 crosscut @ 152.0 cm = 0 long rips!)
   - Built for user's existing 500 x 13 mm drawer rails (D_int = 520 mm; 30–32 mm rear box clearance; maxTravel = 490 mm)
   - 4 split drawers (2 per side, all 16 mm ply, y=100..803 mm, 280/250 mm boxes, 370/330 mm fronts; DB/DM1 nominal 417 mm CUT LAST!)
   - 2 matched-grain upper doors (1191 x 496 mm, y=807..1998 mm, 3 hinges/door @ y=907/1580/1898, pulls @ y=1250..1378, magnetic locks REQUIRED)
@@ -198,53 +198,53 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
     y_c3_top = y_mid1                       # 813 mm
     b1a_h = y_c3_top - (y_plinth + 2)       # 711 mm (y=102..813; cut to measured C3 top - 102!)
     b1b_h = (H - 2) - y_c3_top              # 1185 mm (y=813..1998; screws into N2 y~845 & D2!)
-    add_wood("B1a", "B1a", "Lower Back Panel (4 mm, y=102–813)",
+    add_wood("B1a", "B1a", "Lower Back (4 mm) (y=102–813)",
              [2, y_plinth + 2, 0, W - 4, b1a_h, bt],
              grain_axis="y", opacity_group="body", explode_dir=[0, -0.15, -1.4])
-    add_wood("B1b", "B1b", "Upper Back Panel (4 mm, y=813–1998)",
+    add_wood("B1b", "B1b", "Upper Back (4 mm) (y=813–1998)",
              [2, y_c3_top, 0, W - 4, b1b_h, bt],
              grain_axis="y", opacity_group="body", explode_dir=[0, 0.15, -1.4])
 
     # --- 2. Plinth Base (y=0..100, z=4..474, 50 mm front toe-kick recess) ---
     z_plinth_front = z_carc1 - p.plinth_recess - t  # 524 - 50 - 16 = 458
     plinth_brace_l = z_plinth_front - (z_carc0 + t)  # 458 - 20 = 438
-    add_wood("P1-1", "P1", "Plinth Back Rail",
+    add_wood("P1-1", "P1", "Plinth Rail (Back)",
              [0, 0, z_carc0, W, y_plinth, t], grain_axis="x", explode_dir=[0, -1.0, -0.4])
-    add_wood("P1-2", "P1", "Plinth Front Toe-Kick Rail",
+    add_wood("P1-2", "P1", "Plinth Rail (Front Toe-Kick)",
              [0, 0, z_plinth_front, W, y_plinth, t], grain_axis="x", explode_dir=[0, -1.0, 0.4])
-    add_wood("P2-1", "P2", "Plinth Side Brace (Left)",
+    add_wood("P2-1", "P2", "Plinth Brace (Left)",
              [0, 0, z_carc0 + t, t, y_plinth, plinth_brace_l], grain_axis="z", explode_dir=[-0.5, -1.0, 0])
-    add_wood("P2-2", "P2", "Plinth Center Brace",
+    add_wood("P2-2", "P2", "Plinth Brace (Center)",
              [x_div, 0, z_carc0 + t, t, y_plinth, plinth_brace_l], grain_axis="z", explode_dir=[0, -1.0, 0])
-    add_wood("P2-3", "P2", "Plinth Side Brace (Right)",
+    add_wood("P2-3", "P2", "Plinth Brace (Right)",
              [W - t, 0, z_carc0 + t, t, y_plinth, plinth_brace_l], grain_axis="z", explode_dir=[0.5, -1.0, 0])
 
     # --- 3. Carcass Fixed Panels & Center Dividers ---
-    add_wood("C1-1", "C1", "Outer Side Panel (Left)",
+    add_wood("C1-1", "C1", "Outer Side (Left)",
              [0, y_plinth, z_carc0, t, p.carcass_height, p.side_depth], grain_axis="y", explode_dir=[-1.3, 0, 0])
-    add_wood("C1-2", "C1", "Outer Side Panel (Right)",
+    add_wood("C1-2", "C1", "Outer Side (Right)",
              [W - t, y_plinth, z_carc0, t, p.carcass_height, p.side_depth], grain_axis="y", explode_dir=[1.3, 0, 0])
-    add_wood("C2-1", "C2", "Bottom Carcass Panel (Fixed)",
+    add_wood("C2-1", "C2", "Top/Bot Panel (Bottom)",
              [t, y_plinth, z_carc0, W_int, t, p.side_depth], grain_axis="x", explode_dir=[0, -0.5, 0])
-    add_wood("C2-2", "C2", "Top Carcass Panel (Fixed)",
+    add_wood("C2-2", "C2", "Top/Bot Panel (Top)",
              [t, y_top0, z_carc0, W_int, t, p.side_depth], grain_axis="x", explode_dir=[0, 1.1, 0])
     add_wood("C3", "C3", "Fixed Mid Shelf (Zone Divider)",
              [t, y_mid0, z_carc0, W_int, t, p.side_depth], grain_axis="x", explode_dir=[0, 0, 0.25])
     add_wood("C4", "C4", "Fixed Top Shelf (Penthouse Floor)",
              [t, y_up0, z_carc0, W_int, t, p.side_depth], grain_axis="x", explode_dir=[0, 0.5, 0.25])
-    add_wood("D1", "D1", "Lower Center Divider",
+    add_wood("D1", "D1", "Lower Divider",
              [x_div, y_bot1, z_carc0, t, p.lower_clear_h, p.side_depth], grain_axis="y", explode_dir=[0, -0.15, 0.15])
-    add_wood("D2", "D2", "Upper Center Divider",
+    add_wood("D2", "D2", "Upper Divider",
              [x_div, y_mid1, z_carc0, t, p.upper_div_height, p.side_depth], grain_axis="y", explode_dir=[0, 0.2, 0.15])
 
     # --- 4. Anti-Tip Wall-Anchoring Nailers (z=4..20) ---
     add_wood("N1", "N1", "Top Wall Nailer",
              [t, y_top0 - p.top_nailer_h, z_carc0, W_int, p.top_nailer_h, t],
              grain_axis="x", explode_dir=[0, 0.8, -0.7])
-    add_wood("N2-1", "N2", "Mid Wall Nailer (Left)",
+    add_wood("N2-1", "N2", "Wall Nailer (Mid Left)",
              [t, y_mid1, z_carc0, bay_w, p.mid_nailer_h, t],
              grain_axis="x", explode_dir=[-0.3, 0.1, -0.7])
-    add_wood("N2-2", "N2", "Mid Wall Nailer (Right)",
+    add_wood("N2-2", "N2", "Wall Nailer (Mid Right)",
              [x_bayR, y_mid1, z_carc0, bay_w, p.mid_nailer_h, t],
              grain_axis="x", explode_dir=[0.3, 0.1, -0.7])
 
@@ -364,7 +364,7 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
             dm_cnt += 1
             dm_uid = f"DM1-{dm_cnt}"
 
-            tier_word = "Bottom" if t_idx == 1 else "Upper"
+            tier_word = "Bot" if t_idx == 1 else "Top"
             add_wood(df_uid, df_c, f"{tier_word} Drawer Front ({b_label})",
                      [front_x0, df_y0, z_front0, fw, df_h, t],
                      grain_axis="x", opacity_group="front", mechanism_id=mech_id,
@@ -377,11 +377,11 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                      [bx_r, box_y0, z_box0, t, box_h, box_l],
                      grain_axis="z", opacity_group="body", mechanism_id=mech_id,
                      explode_dir=[exp_x + 0.25, exp_y, 0.8])
-            add_wood(db_bk_uid, db_c, f"{tier_word} Drawer Back ({b_label})",
+            add_wood(db_bk_uid, db_c, f"{tier_word} Drawer End ({b_label} — Back)",
                      [bx_in0, box_y0, z_box0, in_w, box_h, t],
                      grain_axis="x", opacity_group="body", mechanism_id=mech_id,
                      explode_dir=[exp_x, exp_y, 0.45])
-            add_wood(db_fr_uid, db_c, f"{tier_word} Drawer Sub-Front ({b_label})",
+            add_wood(db_fr_uid, db_c, f"{tier_word} Drawer End ({b_label} — Sub-Front)",
                      [bx_in0, box_y0, z_box1 - t, in_w, box_h, t],
                      grain_axis="x", opacity_group="body", mechanism_id=mech_id,
                      explode_dir=[exp_x, exp_y, 1.15])
@@ -587,10 +587,10 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                 "callouts": [
                     {"x": 250, "y": 1450, "text": "Upper Door L (DR1-1 · 1191×496)", "color": "#1E3A8A"},
                     {"x": 750, "y": 1450, "text": "Upper Door R (DR1-2 · 1191×496)", "color": "#1E3A8A"},
-                    {"x": 250, "y": 638, "text": "Upper Drawer Front L (DF2-1 · 330 H)", "color": "#92400E"},
-                    {"x": 750, "y": 638, "text": "Upper Drawer Front R (DF2-2 · 330 H)", "color": "#92400E"},
-                    {"x": 250, "y": 285, "text": "Bottom Drawer Front L (DF1-1 · 370 H)", "color": "#92400E"},
-                    {"x": 750, "y": 285, "text": "Bottom Drawer Front R (DF1-2 · 370 H)", "color": "#92400E"},
+                    {"x": 250, "y": 638, "text": "Top Drawer Front L (DF2-1 · 330 H)", "color": "#92400E"},
+                    {"x": 750, "y": 638, "text": "Top Drawer Front R (DF2-2 · 330 H)", "color": "#92400E"},
+                    {"x": 250, "y": 285, "text": "Bot Drawer Front L (DF1-1 · 370 H)", "color": "#92400E"},
+                    {"x": 750, "y": 285, "text": "Bot Drawer Front R (DF1-2 · 370 H)", "color": "#92400E"},
                 ],
             },
             "internal_layout": {
@@ -617,10 +617,10 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                     {"x": 500, "y": 1800, "text": "Fixed Top Shelf Penthouse (C4 · 968×320)", "color": "#1E3A8A"},
                     {"x": 254, "y": 1235, "text": "2× Removable Shelves (S1 · 473×465)", "color": "#166534"},
                     {"x": 746, "y": 1235, "text": "2× Removable Shelves (S1 · 473×465)", "color": "#166534"},
-                    {"x": 254, "y": 848, "text": "Mid Wall Nailer (N2 · 476×70)", "color": "#B91C1C"},
-                    {"x": 746, "y": 848, "text": "Mid Wall Nailer (N2 · 476×70)", "color": "#B91C1C"},
-                    {"x": 254, "y": 276, "text": "Bottom Drawer Box 449×280 (50.4 L)", "color": "#92400E"},
-                    {"x": 746, "y": 276, "text": "Bottom Drawer Box 449×280 (50.4 L)", "color": "#92400E"},
+                    {"x": 254, "y": 848, "text": "Wall Nailer (N2 · 476×70)", "color": "#B91C1C"},
+                    {"x": 746, "y": 848, "text": "Wall Nailer (N2 · 476×70)", "color": "#B91C1C"},
+                    {"x": 254, "y": 276, "text": "Bot Drawer Box 449×280 (50.4 L)", "color": "#92400E"},
+                    {"x": 746, "y": 276, "text": "Bot Drawer Box 449×280 (50.4 L)", "color": "#92400E"},
                 ],
             },
             "side_section": {
@@ -730,7 +730,7 @@ def build_project_data(p: CabinetParams) -> Dict[str, Any]:
                 "title": "CUT LAST Drawer Parts, 500 mm Slides & Overlay Fronts",
                 "summary": "Measure each anchored bay, cut DB1/DB2/DM1 to exact running clearance, fit 500 mm slides (lower tier first), and attach DF1/DF2 with Ø4×25 screws.",
                 "steps": [
-                    "MEASURE & CUT LAST: Measure each drawer bay (front & back, both slide heights) and real ply t. Cut DB1/DB2 & DM1 width = W_bay_min − 26.5 − 2×t_measured (417.5 mm @ 16.0; 418.5 mm @ 15.6) and DM1 length = DS − 2×t_measured (~458 mm). On Sheet 3's 3D strips (92.8×43.8 & 150.6×43.8 cm), crosscut 4× 45.8 cm (DM1) & 2× 28.0 cm (DB1-3/4) FIRST, then short-trim each piece to measured width — ZERO long rips!",
+                    "MEASURE & CUT LAST: Measure each drawer bay (front & back, both slide heights) and real ply t. Cut DB1/DB2 & DM1 width = W_bay_min − 26.5 − 2×t_measured (417.5 mm @ 16.0; 418.5 mm @ 15.6) and DM1 length = DS − 2×t_measured (~458 mm). On Sheet 3's 3D strips (92.8×43.8 & 150.6×43.8 cm), crosscut 4× 45.8 cm (DM1) & 2× 28.0 cm (DB1-1/2) FIRST, then short-trim each piece to measured width — ZERO long rips!",
                     "Mount stationary 500 mm outer slide rails (lower tier first! use 150–300 mm bit extension) at z=0–1 mm front setback with Ø4×13–14 mm MAX screws, obeying your verified >=10 mm real-hole stagger on D1.",
                     "Assemble all 4 drawer boxes (glue + Ø4×35–40 screws w/ 2.5–2.8 mm pilots, keeping DS–DB screws OUTSIDE the slide band CL ± 25 mm!) with flush inset 16 mm DM1 bottoms. Mount inner drawer rails flush with box front using a rear hole <=475 mm from front. Test-fit ONE drawer first for crisp soft-close engagement!",
                     "Attach DF1 (370 H, flush at y=100) and DF2 (330 H, 3 mm shim above DF1) directly against DB sub-fronts using 4× Ø4×25 mm MAX washer-head screws/front (Ø2.5 mm pilot + depth stop — NEVER 30 mm!). Mount the 4 rounded wood pulls in the UPPER DF overhang above DB (DF1 center y=440, DF2 center y=773) w/ standard M4×22–25 mm bolts through 16 mm DF alone (alt: through DF+DB at y<=390/715 w/ M4×40–45). NO stick-on bumpers on toddler drawers!"

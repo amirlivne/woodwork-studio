@@ -2,8 +2,8 @@
 
 > **Synced to Locked v4 Specification (`birch-cabinet-plan-v4/` — v1, v2 & v3 preserved untouched):**
 > - **Sheet Stock:** Actual **`2440 × 1220 mm`** birch plywood (**4 × `16 mm`** sheets + **1 × `4 mm`** back sheet = **5 sheets total**, **`48 wooden parts`** [`46 × 16 mm` + `2 × 4 mm` split back `B1a`/`B1b`], `968 ₪` incl. 18% VAT; budgeted at **`6.0 mm` per cut** [`3 mm` blade + `3 mm` safety] + **`5 mm` factory-edge trim** on all 4 edges). Note: real "16 mm" birch ply typically measures **`15.5–15.8 mm`** — all critical hardware clearances below account for this!
-> - **Carcass:** Full **`2000 mm H × 1000 mm W × 524 mm D`** (`520 mm` clear internal depth `D_int` + `4 mm` surface-mounted 2-piece plywood back **`B1a = 711 × 996 mm`** [`y = 102..813`] + **`B1b = 1185 × 996 mm`** [`y = 813..1998`], seam on top face of `C3` at `y = 813`; `542 mm` overall footprint excluding pulls, which project `~22–26 mm` forward).
-> - **Layout (v4):** Lower toddler zone (`y = 100..803 mm`) = **4 split drawers** (2 columns × 2 deep tiers inside two `476 mm` nominal bays, `449 × 490 mm` nominal outer boxes [`DB*` & `DM1` width = **`417 mm` nominal — CUT LAST after measuring assembled bays!**], `280 / 250 mm` heights, tailored for your existing **`500 mm × 13.0 mm/side`** rails); Upper household zone (`y = 807..1998 mm`) = **2 full-overlay matched-grain doors** (`DR1`, `1191 × 496 mm`) over **4 removable shelves** (`S1`, **`473 × 465 mm` nominal — CUT LAST after buying pins & measuring bays!** — 2 per bay at default **`y = 1091, 1379 mm`** on the 32 mm grid) + **1 fixed upper-top shelf** (`C4`, preserving the `968 × 320 mm` full-width penthouse bay above).
+> - **Carcass:** Full **`2000 mm H × 1000 mm W × 524 mm D`** (`520 mm` clear internal depth `D_int` + surface-mounted 2-piece back **`Lower Back (4 mm)` `B1a = 711 × 996 mm`** [`y = 102..813`] + **`Upper Back (4 mm)` `B1b = 1185 × 996 mm`** [`y = 813..1998`], seam on top face of `Fixed Mid Shelf` `C3` at `y = 813`; `542 mm` overall footprint excluding pulls, which project `~22–26 mm` forward).
+> - **Layout (v4):** Lower toddler zone (`y = 100..803 mm`) = **4 split drawers** (2 columns × 2 deep tiers inside two `476 mm` nominal bays, `449 × 490 mm` nominal outer boxes [`Bot/Top Drawer End` `DB1`/`DB2` & `Drawer Bottom` `DM1` width = **`417 mm` nominal — CUT LAST after measuring assembled bays!**], `280 / 250 mm` heights, tailored for your existing **`500 mm × 13.0 mm/side`** rails); Upper household zone (`y = 807..1998 mm`) = **2 full-overlay matched-grain `Upper Door` panels** (`DR1`, `1191 × 496 mm`) over **4 `Removable Shelf` panels** (`S1`, **`473 × 465 mm` nominal — CUT LAST after buying pins & measuring bays!** — 2 per bay at default **`y = 1091, 1379 mm`** on the 32 mm grid) + **1 `Fixed Top Shelf`** (`C4`, preserving the `968 × 320 mm` full-width penthouse bay above).
 
 ---
 
@@ -55,8 +55,8 @@ Your confirmed existing rails are **4 pairs of `500 mm` long, `13.0 mm` thick pe
 
 | Tier | Box Outer (`W × L × H`) | Inner Clear (`W × L × H`) | Inner Volume | Empty Weight incl. `16 mm` Front (`680 / 700 kg/m³`) | Remaining Payload on 40 kg Slides |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **Tier 1 — Bottom (`DF1`/`DS1`)** ×2 | `449 × 490 × 280 mm` | `417 × 458 × 264 mm` | `50.4 L` | **`9.60–9.88 kg`** (`0.882 m²`; `7.82 kg` box alone) | ~30 kg *(Duplo, wooden trains, bulky blocks)* |
-| **Tier 2 — Upper Kid (`DF2`/`DS2`)** ×2 | `449 × 490 × 250 mm` | `417 × 458 × 234 mm` | `44.7 L` | **`8.79–9.05 kg`** (`0.808 m²`; `7.22 kg` box alone) | ~31 kg *(board games up to 400 mm flat, puzzles, art)* |
+| **Tier 1 — Bot Drawer (`DF1` / `DS1` / `DB1`)** ×2 | `449 × 490 × 280 mm` | `417 × 458 × 264 mm` | `50.4 L` | **`9.60–9.88 kg`** (`0.882 m²`; `7.82 kg` box alone) | ~30 kg *(Duplo, wooden trains, bulky blocks)* |
+| **Tier 2 — Top Drawer (`DF2` / `DS2` / `DB2`)** ×2 | `449 × 490 × 250 mm` | `417 × 458 × 234 mm` | `44.7 L` | **`8.79–9.05 kg`** (`0.808 m²`; `7.22 kg` box alone) | ~31 kg *(board games up to 400 mm flat, puzzles, art)* |
 
 ### 1.3 Quick Verification on Your Existing `500 mm × 13 mm` Rails (Before Cutting `DB*` / `DM1`)
 
@@ -93,8 +93,8 @@ All 45 mm side-mount slides mount **vertically centered on each drawer box side*
 
 | Drawer Tier | Front `y` Span (`H`) | Box `y` Span (`H`) | Floor Slide CL `y` | **Mark on `D1` from `D1` Bottom (`C2` Top)** *(Slide Bot Edge)* | **Mark on `C1` from `C1` Bottom Edge (`+t`)** *(Slide Bot Edge)* | Front Vertical Overhang (Bot / Top) | Clearance Below `C3` / Next Box |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- |
-| **Tier 1 — Bottom (`DF1`/`DS1`)** ×2 | `100..470 mm` (`370`) | `136..416 mm` (`280`) | **`276 mm`** | **`160 mm`** *(bot edge `137.5 mm`)* | **`176 mm`** *(at `t=15.6`: `175.6`; bot `153.5`)* | `36 mm` bot / `54 mm` top | `77 mm` below `DS2` (`57` below `DF2`) |
-| **Tier 2 — Upper Kid (`DF2`/`DS2`)** ×2 | `473..803 mm` (`330`) | `493..743 mm` (`250`) | **`618 mm`** | **`502 mm`** *(bot edge `479.5 mm`)* | **`518 mm`** *(at `t=15.6`: `517.6`; bot `495.5`)* | `20 mm` bot / `60 mm` top | **`54 mm`** below `C3` (`797`) |
+| **Tier 1 — Bot Drawer (`DF1` / `DS1`)** ×2 | `100..470 mm` (`370`) | `136..416 mm` (`280`) | **`276 mm`** | **`160 mm`** *(bot edge `137.5 mm`)* | **`176 mm`** *(at `t=15.6`: `175.6`; bot `153.5`)* | `36 mm` bot / `54 mm` top | `77 mm` below `DS2` (`57` below `DF2`) |
+| **Tier 2 — Top Drawer (`DF2` / `DS2`)** ×2 | `473..803 mm` (`330`) | `493..743 mm` (`250`) | **`618 mm`** | **`502 mm`** *(bot edge `479.5 mm`)* | **`518 mm`** *(at `t=15.6`: `517.6`; bot `495.5`)* | `20 mm` bot / `60 mm` top | **`54 mm`** below `C3` (`797`) |
 
 *(Both `20 mm` bottom clearance and `54–77 mm` top clearance comfortably exceed requirements for side-mount, concealed undermount, AND Euro roller tilt-in slides!)*
 
@@ -106,12 +106,12 @@ All 45 mm side-mount slides mount **vertically centered on each drawer box side*
    - **Test-fit one drawer first** to verify a crisp, positive soft-close pull-in before screwing the remaining 3 drawers!
    - Keep `DS–DB` box-corner assembly screws **outside the slide band** (slide centerline `±25 mm`) so box screws never block slide screws!
    - Drive the rearmost drawer-side slide screw into a hole **`≤475 mm` from the front** (`≥15 mm` from the rear end of `DS*`).
-2. **CRITICAL — Center Divider (`D1`) Screw-Collision Prevention (Check Real Rail Punch Pattern!):**
-   - Both left and right drawer columns mount onto opposite faces of the same **`15.5–16.0 mm` thick `D1` divider** (`681 × 520 mm`). Two `14 mm` screws (`~12.8 mm` wood bite each) driven face-to-face into the same `(y, z)` hole **collide inside `D1`**.
+2. **CRITICAL — `Lower Divider` (`D1`) Screw-Collision Prevention (Check Real Rail Punch Pattern!):**
+   - Both left and right drawer columns mount onto opposite faces of the same **`15.5–16.0 mm` thick `Lower Divider` (`D1`)** (`681 × 520 mm`). Two `14 mm` screws (`~12.8 mm` wood bite each) driven face-to-face into the same `(y, z)` hole **collide inside `D1`**.
    - **Max screw length:** **`Ø4 × 13–14 mm`** pan-head wood screws (or `Ø6.3 × 13 mm` Euro screws in `Ø5 × 13 mm` holes) — leaves `~2.7 mm` safe cover in `15.5 mm` ply! Never use `16 mm` screws!
    - **Mandatory real-rail hole check:** Lay both actual rails on `D1` and mark their **real punched holes**. Pick `5` screw holes per rail so every left-bay screw and right-bay screw is staggered **`≥10 mm` apart center-to-center**. *(If your rail's punch pattern makes `≥10 mm` stagger impossible at the same height, simply raise **both** right-bay slide members — cabinet rail AND drawer rail — by **`10 mm`**!)*
-3. **Asymmetric Horizontal Overhang of Drawer Fronts (`DF1`, `DF2`):**
-   - Each `496 mm` wide drawer front overlays the `16 mm` outer side `C1` by **`14 mm`** (`2 mm` reveal; `~1.6 mm` at `t = 15.6 mm`) and the `16 mm` center divider `D1` by **`6 mm`** (`4 mm` center gap).
+3. **Asymmetric Horizontal Overhang of `Bot/Top Drawer Front` (`DF1`, `DF2`):**
+   - Each `496 mm` wide drawer front overlays the `16 mm` `Outer Side` `C1` by **`14 mm`** (`2 mm` reveal; `~1.6 mm` at `t = 15.6 mm`) and the `16 mm` `Lower Divider` `D1` by **`6 mm`** (`4 mm` center gap).
    - Because the `449 mm` nominal box is centered in the `476 mm` bay (`13.5 mm` gap/side), **DO NOT center `DF*` on the drawer box!**
    - Exact nominal horizontal overhang of `DF*` past the `449 mm` drawer box sides:
      - **Outer edge (toward `C1`):** `13.5 + 14 =` **`27.5 mm`** *(`27 mm` at `450 mm` box)*
@@ -119,7 +119,7 @@ All 45 mm side-mount slides mount **vertically centered on each drawer box side*
      - *Check:* `27.5 + 449 + 19.5 = 496 mm` ✓ *(Always align fronts visually on the assembled cabinet using `3 mm` horizontal / `4 mm` center spacers before locking screws!)*
 4. **CRITICAL — Drawer-Front Screws (`Ø4 × 25 mm`, NOT `28–30 mm`!) & Pull Bolts:**
    - In real `15.5 mm` birch ply, a `30 mm` screw through `15.5 mm` `DB*` drives `14.5 mm` into a `15.5 mm` `DF*` — leaving only `1.0 mm` under the show face (will dimple or poke through!).
-   - **Mandatory screw:** Drill **4× `Ø6 mm` oversized adjustment holes** in `DB1`/`DB2`, pre-drill `Ø2.5 mm` pilots into `DF1`/`DF2` using a **depth stop**, and fasten with **4× `Ø4 × 25 mm` washer-head screws** (`~9 mm` bite into `DF*`, safe `≥6 mm` cover under show face!).
+   - **Mandatory screw:** Drill **4× `Ø6 mm` oversized adjustment holes** in each `Bot/Top Drawer End` (Sub-Front) (`DB1`/`DB2`), pre-drill `Ø2.5 mm` pilots into `DF1`/`DF2` using a **depth stop**, and fasten with **4× `Ø4 × 25 mm` washer-head screws** (`~9 mm` bite into `DF*`, safe `≥6 mm` cover under show face!).
    - **Drawer Pull Mounting Height & Bolts:** Mount drawer pulls cleanly in the **upper `DF` overhang ABOVE `DB`** — **`DF1` pull center at `y = 440 mm`** (`24 mm` above `DB1` top `416`, `30 mm` below `DF1` top `470`) and **`DF2` pull center at `y = 773 mm`** (`30 mm` above `DB2` top `743`, `30 mm` below `DF2` top `803`) — using standard **`M4 × 22–25 mm` bolts** through `16 mm` `DF` alone! *(Alternative: if you prefer through-bolting `DF + DB` together, mount at **`y ≤ 390 mm`** on `DF1` and **`y ≤ 715 mm`** on `DF2` [`≥25 mm` below `DB` top edge] with **`M4 × 40–45 mm` bolts**.)*
 
 ---
@@ -172,8 +172,8 @@ All 45 mm side-mount slides mount **vertically centered on each drawer box side*
 | Hinge Position | Distance from `DR1` Bottom Edge | Floor `y` | **Mark on `C1` from `C1` Bottom (`y = 100`)** | Clearance Check |
 | :--- | :---: | :---: | :---: | :--- |
 | **Bottom Hinge** | `100 mm` | **`907 mm`** | **`807 mm`** | `94 mm` above `C3` (`813`), `56 mm` below first shelf pin (`963`), `z = 37 mm` far clear of rear `N2` (`z = 504..520`) |
-| **Middle Hinge** *(anti-clash below `C4`)* | `773 mm` | **`1580 mm`** | **`1480 mm`** | Plate spans `y = 1554..1606 mm` → **`42 mm` below fixed `C4` (`1648`)**; leaves entire `963..1507 mm` shelf-pin grid 100% hinge-free! *(Spans `673 / 318 mm`.)* |
-| **Top Hinge** | `1091 mm` (`100 mm` from top) | **`1898 mm`** | **`1798 mm`** | `86 mm` below `C2` top (`1984`), sits in penthouse bay; far clear of rear `N1` (`z = 504..520`) |
+| **Middle Hinge** *(anti-clash below `C4`)* | `773 mm` | **`1580 mm`** | **`1480 mm`** | Plate spans `y = 1554..1606 mm` → **`42 mm` below `Fixed Top Shelf` `C4` (`1648`)**; leaves entire `963..1507 mm` shelf-pin grid 100% hinge-free! *(Spans `673 / 318 mm`.)* |
+| **Top Hinge** | `1091 mm` (`100 mm` from top) | **`1898 mm`** | **`1798 mm`** | `86 mm` below `Top/Bot Panel` `C2` top (`1984`), sits in penthouse bay; far clear of rear `Top Wall Nailer` `N1` (`z = 504..520`) |
 
 ```text
 DR1 Outer Edge (x = 2 mm / 998 mm)           Carcass Side C1 (Inner Face)
@@ -190,15 +190,15 @@ DR1 Outer Edge (x = 2 mm / 998 mm)           Carcass Side C1 (Inner Face)
 
 ## 4. Removable Shelf Pins, Child Safety & Anti-Tip Wall Anchoring (v4)
 
-### 4.1 4 Removable Upper Shelves (`S1`) & Anti-Tip Locking Pins (`D2 = 835 mm` Clear)
+### 4.1 4 `Removable Shelf` Panels (`S1`) & Anti-Tip Locking Pins (`Upper Divider` `D2 = 835 mm` Clear)
 
 - **Buy Pins FIRST, Cut `S1` LAST!**
-  - Nominal shelf size: **`S1 = 473 × 465 mm`** (`W_bay − 3 mm` → `1.5 mm` drop-in clearance per side; `z = 20..485 mm` → `20 mm` front setback, `19 mm` clear of `N2` at `z = 504..520 mm`).
+  - Nominal shelf size: **`S1 = 473 × 465 mm`** (`W_bay − 3 mm` → `1.5 mm` drop-in clearance per side; `z = 20..485 mm` → `20 mm` front setback, `19 mm` clear of `Wall Nailer` `N2` at `z = 504..520 mm`).
   - **Pin-type clearance check (CRITICAL):**
     - For **underside-peg locking pins** or **anti-tip spoon pins** (pin sits *under* the shelf): cut **`S1 = W_bay_measured − 3 mm`** (`≈ 473 mm`).
     - For **wrap-around spring-clip locking pins** (plastic clip wraps *between* the shelf end and the cabinet wall, adding `2–3 mm` thickness per side!): measure the bought clips first and cut **`S1 = W_bay_measured − 4 to 6 mm`** per the clip's datasheet so shelves never bind!
 - **Hardware:** **`16× Ø5 mm` anti-tip locking shelf pins** for `16 mm` ply (**`20-pack`**) — prevents a 3-year-old from tipping a shelf loose when pulling a game box while staying tool-free for adults.
-- **CRITICAL — `16 mm` Upper Center Divider (`D2`) Blow-Through & `C1` Show-Face Protection:**
+- **CRITICAL — `16 mm` `Upper Divider` (`D2`) Blow-Through & `Outer Side` (`C1`) Show-Face Protection:**
   - **Hole depth limit:** Set drill depth collar so **total depth INCLUDING the brad-point spur (`+1–1.5 mm`) is `≤10 mm`** (`~8.5 mm` flute + `1.5 mm` spur = `10 mm`) — protects `C1`'s exterior show face from dimpling! Test on scrap first.
   - **Staggered `z` Columns on Left vs. Right Bay (zero blow-through in `D2`, leaves `≥15 mm` wood between opposing holes):**
     - **Left Bay (`C1` left + `D2` left face):** **`z = 60 mm`** and **`z = 430 mm`** (`370 mm` support span under `S1`).
@@ -214,7 +214,7 @@ DR1 Outer Edge (x = 2 mm / 998 mm)           Carcass Side C1 (Inner Face)
 
 1. **REQUIRED — Hidden Magnetic Child Safety Locks on Upper Doors (`DR1`):**
    - **Why REQUIRED (not optional):** Even with door pulls mounted high at `y = 1250–1378 mm`, the bottom edge of `DR1` sits at **`y = 807 mm`** (chest height for a 3-year-old!). A toddler can easily pull the door open by its bottom edge and use the open door + shelves as a ladder.
-   - **Spec:** Install **2× hidden magnetic cabinet safety locks** (1 per door, e.g., Dreambaby / Safety 1st / Munchkin) catching high near **`y ≈ 1600 mm` or on the underside of fixed `C4`**, completely invisible from outside. Store small items and spare shelf pins behind these locked doors; keep the magnetic key on top of the `2000 mm` cabinet.
+   - **Spec:** Install **2× hidden magnetic cabinet safety locks** (1 per `Upper Door`, e.g., Dreambaby / Safety 1st / Munchkin) catching high near **`y ≈ 1600 mm` or on the underside of `Fixed Top Shelf` `C4`**, completely invisible from outside. Store small items and spare shelf pins behind these locked doors; keep the magnetic key on top of the `2000 mm` cabinet.
 2. **NO Stick-On Bumpers on Toddler Drawer Fronts (Choking Hazard!):**
    - Self-adhesive `Ø8–10 × 2 mm` silicone pads on lower drawer fronts sit at toddler height and can be peeled off into a **choking hazard** — and `6 mm` center overlays on `D1`/`D2`/`C3` are too narrow to seat `Ø8–10 mm` pads anyway!
    - **Fix:** **Leave bumpers OFF the drawers** (your soft-close slides cushion closing — or use press-in bumpers in drilled `Ø8 mm` holes if non-soft-close). On the upper doors (`DR1`), place press-in bumpers strictly on the **latch corners** (NEVER on hinge stile `C1`, where a bumper fights hinge adjustment and doesn't cushion the latch edge!): **2× `Ø6–8 × 2 mm` press-in bumpers at top-latch corners on `C2`** (`x = 480 / 520, y = 1988`) + **2× `Ø5 × 2 mm` press-in bumpers at bottom-latch corners on `C3` front edge** (`x = 480 / 520, y = 809`, `4 mm` below `C3` top catching `DR1` at `y = 807..811` — or omit the bottom pair since soft-close handles it).
@@ -230,8 +230,8 @@ DR1 Outer Edge (x = 2 mm / 998 mm)           Carcass Side C1 (Inner Face)
 > **SAFETY CRITICAL — ANCHOR BEFORE FITTING DRAWERS OR DOORS:**
 > The empty carcass weighs `~60 kg`, stands `2000 mm` tall on a `524 mm` depth with a `50 mm` recessed plinth, and WILL tip if full-extension drawers are pulled while unanchored. **Anchor the carcass to the wall in Phase 4 immediately after setting it onto the leveled plinth — BEFORE installing any slides, drawers, or doors!**
 > **A `4 mm` plywood back (`B1a`/`B1b`) CANNOT carry anti-tip wall screws alone** — all tension/pullout loads transfer through the three **`16 mm` birch plywood wall-anchoring nailers** covered by `B1b`:
-> - **Top Nailer (`N1`):** `968 × 80 × 16 mm` at `y = 1904..1984 mm`, `z = 504..520 mm` (tight under `C2` top). Place the 2 primary `N1` wall anchors **within `~100 mm` of each outer side `C1`** so pullout force transfers directly into `C1` without bending `N1`.
-> - **Mid Nailers (`N2` × 2):** `476 × 70 × 16 mm` at `y = 813..883 mm`, `z = 504..520 mm` (tight on top of fixed `C3`, also providing solid screw backing for the bottom edge of `B1b` at `y ≈ 845 mm`!).
+> - **`Top Wall Nailer` (`N1`):** `968 × 80 × 16 mm` at `y = 1904..1984 mm`, `z = 504..520 mm` (tight under `Top/Bot Panel` `C2` top). Place the 2 primary `N1` wall anchors **within `~100 mm` of each `Outer Side` `C1`** so pullout force transfers directly into `C1` without bending `N1`.
+> - **`Wall Nailer` (`N2` × 2):** `476 × 70 × 16 mm` at `y = 813..883 mm`, `z = 504..520 mm` (tight on top of `Fixed Mid Shelf` `C3`, also providing solid screw backing for the bottom edge of `Upper Back (4 mm)` `B1b` at `y ≈ 845 mm`!).
 
 **Fastener Specification by Wall Construction (Minimum 4 Primary Anchors: 2 in `N1` within `~100 mm` of `C1` + 2 in `N2`):**
 
@@ -241,13 +241,13 @@ DR1 Outer Edge (x = 2 mm / 998 mm)           Carcass Side C1 (Inner Face)
 | **Timber Stud Framing** | **4× `Ø6 × 80–90 mm` structural washer-head wood screws** (e.g., Spax / GRK Cabinet Screws) into studs | `16` nailer + `4` back + `12.5` drywall = `32.5 mm` → **`47.5–57.5 mm` into solid stud** (use `100 mm` if baseboard spacer added) | Same 2× top steel L-brackets into studs |
 | **Hollow Drywall / Metal Stud** *(last resort if no studs align)* | **4× `1/4"-20` Snaptoggle (Toggler)** heavy-duty hollow-wall anchors + `65–75 mm` machine bolts + `M6 × 25 mm` fender washers | **Tip-over loads anchors in TENSION (pullout)**, not just shear! Verify tension rating (`~25–30 kg` working / `~100 kg` ultimate in `12.5 mm` drywall); hit at least 1–2 solid studs whenever possible! | Locate at least 1 stud above `C2` for steel anti-tip L-bracket |
 
-- **Baseboard / Skirting Board Note:** If the room has a rear baseboard (`12–18 mm` thick × `70–100 mm` tall), either **notch the rear bottom corners of plinth stretchers `P2`, shorten `P2` (`438 mm`) by the baseboard thickness, shift the rear plinth rail `P1` (`z = 504..520 mm`) forward to match, AND shift the rear `C2`→`P1` screw line forward to match** so the carcass sits flush against the wall above the baseboard (matching `01-design-and-ergonomics.md`), **OR** place solid plywood spacer strips of exact baseboard thickness behind `N1`/`N2` between `B1b` and the wall (stepping masonry screws up to **`Ø6 × 110–120 mm`**!) so tightening anchors never bows the back or tilts the cabinet backward.
+- **Baseboard / Skirting Board Note:** If the room has a rear baseboard (`12–18 mm` thick × `70–100 mm` tall), either **notch the rear bottom corners of `Plinth Brace` `P2`, shorten `P2` (`438 mm`) by the baseboard thickness, shift the rear `Plinth Rail` `P1` (`z = 504..520 mm`) forward to match, AND shift the rear `C2`→`P1` screw line forward to match** so the carcass sits flush against the wall above the baseboard (matching `01-design-and-ergonomics.md`), **OR** place solid plywood spacer strips of exact baseboard thickness behind `N1`/`N2` between `B1b` and the wall (stepping masonry screws up to **`Ø6 × 110–120 mm`**!) so tightening anchors never bows the back or tilts the cabinet backward.
 
 ---
 
 ## 5. Complete Hardware & Fastener Bill of Materials (BOM — v4)
 
-Aligned 100% to the locked v4 **4-drawer (`500 mm × 13 mm` rails), 2-door (`1191 × 496 mm`), 4-removable-shelf (`S1 = 473 × 465`), fixed-`C4`-penthouse, 2-piece `4 mm` back (`B1a`/`B1b`)** design (`48 wooden parts`) and split cleanly into **To Buy** vs. **Already Owned / Skipped**:
+Aligned 100% to the locked v4 **4-drawer (`500 mm × 13 mm` rails), 2× `Upper Door` (`1191 × 496 mm`), 4× `Removable Shelf` (`S1 = 473 × 465`), `Fixed Top Shelf` (`C4`) penthouse, 2-piece `Lower Back (4 mm)` `B1a` / `Upper Back (4 mm)` `B1b`** design (`48 wooden parts`) and split cleanly into **To Buy** vs. **Already Owned / Skipped**:
 
 ### 5.1 Required Hardware — To Buy
 

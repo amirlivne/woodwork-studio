@@ -13,7 +13,7 @@
 
 Built around the user's **existing `500 mm` × `13 mm/side` side-mount drawer rails** (4 pairs), version 4 delivers the **full `200 × 100 cm` cabinet footprint** on **4 sheets of `16 mm` birch plywood + 1 sheet of `4 mm` back plywood (5 sheets total)** with generous `6.0 mm` kerf+safety cut allowance and a **Unified Carcass-First, Zero-`244 cm` Sequential 8-Cut Layout** (`8 cuts/sheet` × 4 @ Egoz Wood + `100 ₪` delivery) that delivers **15 critical panels 100% finished** and leaves **zero `244 cm` strips** (`max non-C1 strip ≤ 150.6 cm`):
 
-1. **Full `2000 × 1000 mm` Size on 4 Sheets of `16 mm` Ply:** At `D_int = 520 mm`, **two `520 mm` carcass strips fit side-by-side** on `2440 × 1220 mm` sheets with `5 mm` factory-edge trim on all 4 edges (`520 + 6 + 520 = 1046 mm ≤ 1210 mm` usable, leaving a companion strip for wall nailers and plinth stretchers). Net 16 mm wood area is **`10.696 m²`** (`89.8%` gross / `90.9%` usable across 4 sheets).
+1. **Full `2000 × 1000 mm` Size on 4 Sheets of `16 mm` Ply:** At `D_int = 520 mm`, **two `520 mm` carcass strips fit side-by-side** on `2440 × 1220 mm` sheets with `5 mm` factory-edge trim on all 4 edges (`520 + 6 + 520 = 1046 mm ≤ 1210 mm` usable, leaving a companion strip for wall nailers and plinth rails/braces). Net 16 mm wood area is **`10.696 m²`** (`89.8%` gross / `90.9%` usable across 4 sheets).
 2. **Classic Kids'-Room / Living-Room Depth (`54.2 cm` excl. pulls):** Projects **10 cm less** into the room than 60 cm-rail versions, keeps upper shelves bright and accessible (`465 mm` deep), and trims drawer empty weight to **`9.05–9.88 kg`**.
 3. **Generous 500 mm Rail Margin (`30–32 mm` behind `490 mm` box):** `D_int = 520 mm` fits standard `500 mm` side-mount rails (`505–515 mm`), concealed undermount (`Blum Tandem/Movento 500 mm = 503–513 mm`, `NL − 10 = 490 mm`), and Euro roller (`505 mm`). *(Because `490 mm` boxes are `10 mm` shorter than `500 mm` side-mount rails, verify the rail's hole pattern before cutting `DS` so rear screws sit `≥15 mm` from the rear box edge.)*
 4. **Matched 1-Strip Doors (`1191 × 496 mm`) + 4 Removable Shelves + Full-Width Penthouse (`C4`):** Keeps the ergonomic toddler drawer zone (`y = 100..803 mm`), `1191 mm` matched-grain doors (`2 × 1191 + 6 = 2388 mm ≤ 2430 mm`), **4 removable upper shelves (`S1 = 473 × 465 mm` nominal, cut last to measured bay)** on the 32 mm pin grid (`y = 1091, 1379 mm`), and the full-width `968 × 320 mm` top penthouse.
@@ -58,20 +58,20 @@ HEIGHT CHECK — CARCASS STRUCTURE (y = 0..2000 mm):
   Plinth (P1/P2):              y =    0 ..  100  (100 mm)
   Bottom panel (C2):           y =  100 ..  116  ( 16 mm)
   Lower drawer zone (D1):      y =  116 ..  797  (681 mm clear)
-  Fixed mid-shelf (C3):        y =  797 ..  813  ( 16 mm)  ← B1a/B1b back seam at top face y = 813!
+  Fixed Mid Shelf (C3):        y =  797 ..  813  ( 16 mm)  ← B1a/B1b back seam at top face y = 813!
   Upper split shelving (D2):   y =  813 .. 1648  (835 mm clear, 4 removable S1 shelves)
-  Fixed upper-top shelf (C4):  y = 1648 .. 1664  ( 16 mm)
+  Fixed Top Shelf (C4):        y = 1648 .. 1664  ( 16 mm)
   Top penthouse bay:           y = 1664 .. 1984  (320 mm clear, full 968 mm wide)
-  Top panel (C2):              y = 1984 .. 2000  ( 16 mm)
+  Top/Bot Panel — Top (C2):    y = 1984 .. 2000  ( 16 mm)
   Sum: 100 + 16 + 681 + 16 + 835 + 16 + 320 + 16 = 2000 mm ✓
 
 HEIGHT CHECK — FRONT ELEVATION (y = 0..2000 mm):
   Recessed plinth toe-kick:    y =    0 ..  100  (100 mm)
-  Tier 1 drawer fronts (DF1):  y =  100 ..  470  (370 mm)
+  Bot Drawer Front (DF1):      y =  100 ..  470  (370 mm)
   Horizontal reveal:           y =  470 ..  473  (  3 mm)
-  Tier 2 drawer fronts (DF2):  y =  473 ..  803  (330 mm; overlays 6 mm onto C3)
+  Top Drawer Front (DF2):      y =  473 ..  803  (330 mm; overlays 6 mm onto C3)
   Drawer-to-door reveal:       y =  803 ..  807  (  4 mm)
-  Upper doors (DR1):           y =  807 .. 1998  (1191 mm; overlays 6 mm on C3, 14 mm on C2)
+  Upper Door (DR1):            y =  807 .. 1998  (1191 mm; overlays 6 mm on C3, 14 mm on C2)
   Top reveal:                  y = 1998 .. 2000  (  2 mm)
   Sum: 100 + 370 + 3 + 330 + 4 + 1191 + 2 = 2000 mm ✓
 
@@ -112,10 +112,10 @@ An average 3-year-old is **95–100 cm tall** with comfortable eye level around 
 With multi-ply Baltic/Finnish birch plywood (`t = 16 mm`, $E \approx 8{,}500\text{ MPa}$, density `700 kg/m³`):
 
 - **Fixed Structural Shelves (4 panels):**
-  1. **`C2` Bottom (`y = 100..116`)** & **`C2` Top (`y = 1984..2000`)** — primary box diaphragms.
-  2. **`C3` Fixed Mid-Shelf (`y = 797..813`)** — separates lower drawer zone from upper doors, supported at midpoint (`x = 492..508 mm`) by lower center divider `D1`.
-  3. **`C4` Fixed Upper-Top Shelf (`y = 1648..1664`)** — rests continuously on upper center divider `D2`, turning the `968 mm` span into two continuous `476 mm` spans (**zero sag**) while creating the full-width `968 × 320 mm` penthouse bay above.
-- **4 Removable Upper Shelves (`S1 = 473 × 465 mm` nominal):**
+  1. **`C2` Top/Bot Panel (`y = 100..116` & `y = 1984..2000`)** — primary box diaphragms.
+  2. **`C3` Fixed Mid Shelf (`y = 797..813`)** — separates lower drawer zone from upper doors, supported at midpoint (`x = 492..508 mm`) by Lower Divider `D1`.
+  3. **`C4` Fixed Top Shelf (`y = 1648..1664`)** — rests continuously on Upper Divider `D2`, turning the `968 mm` span into two continuous `476 mm` spans (**zero sag**) while creating the full-width `968 × 320 mm` penthouse bay above.
+- **4 Removable Shelves (`S1 = 473 × 465 mm` nominal):**
   - Deflection at `15 kg` load: **`0.15 mm`** immediate (`~0.26 mm` creep).
   - Deflection even under a heavy **`30 kg`** single-bay load of hardcover books: **`0.30 mm`** immediate (**`~0.51 mm`** long-term creep — well below `L/360 = 1.31 mm`!). Zero front cleats required.
   - Supported on **`16× Ø5 mm` anti-tip locking shelf pins** (spoon/underside-peg locking pins preferred, or wrap-around spring-clip supports — buy pins FIRST before cutting `S1`!).
@@ -127,10 +127,10 @@ Every structural joint is a **square 90° butt joint** buildable with wood glue 
 | Joint | Connection Method | Fastener, Pilot & Spacing | Notes |
 |---|---|---|---|
 | **Outer Carcass (`C1` to `C2`, `C3`, `C4`)** | PVA wood glue (D3) + **`7 × 50 mm` Confirmat screws** (with stepped Confirmat bit) OR **`Ø4.5 × 50 mm` wood screws** (`5 mm` clearance hole in `C1` + centered `3 mm × 45 mm` pilot into ply edge, clamped) | 4–5 screws per 520 mm joint (~115 mm spacing, ≥50 mm from edges) | Verify carcass diagonals equal within ≤1 mm (`2147.1 mm` nominal) before driving screws. |
-| **Center Dividers (`D1`, `D2`)** | **Two-step sequence (avoids blocked screw path at `C3`!):**<br>1. Screw `D1` bottom up through `C2` and **`D1` top DOWN through `C3` FIRST** (4 screws per end, before `D2` is placed).<br>2. Attach **`D2` bottom to `C3` using 3–4 pocket screws into `D2`'s side faces near the rear (below `y = 963` pin holes), Ø8 mm dowels, or 2 small steel angle brackets at the rear** (plus `N2` locks it at the back).<br>3. Screw `D2` top down through `C4` (4 screws). | 4 screws per screw-through end (~120 mm spacing); `3 mm` centered edge pilot | Keep `D1` and `D2` strictly coplanar at `x = 492..508 mm` directly over center plinth stretcher `P2`. |
+| **Center Dividers (`D1`, `D2`)** | **Two-step sequence (avoids blocked screw path at `C3`!):**<br>1. Screw `D1` bottom up through `C2` and **`D1` top DOWN through `C3` FIRST** (4 screws per end, before `D2` is placed).<br>2. Attach **`D2` bottom to `C3` using 3–4 pocket screws into `D2`'s side faces near the rear (below `y = 963` pin holes), Ø8 mm dowels, or 2 small steel angle brackets at the rear** (plus `N2` locks it at the back).<br>3. Screw `D2` top down through `C4` (4 screws). | 4 screws per screw-through end (~120 mm spacing); `3 mm` centered edge pilot | Keep `D1` and `D2` strictly coplanar at `x = 492..508 mm` directly over center Plinth Brace `P2`. |
 | **Wall Nailers (`N1`, `N2`)** | - `N1`: glue + screws through `C1` (2/end) and down through `C2` (3 along top).<br>- `N2` (×2): fasten **both `N2`s up through `C3` (3 screws each, from the open back before `B1a`/`B1b`) + through outer `C1` (2 screws each) + glue** (do NOT drive screws through `D2`!). | `3 mm` centered edge pilot | Mount **strictly flush** with rear face (`z = 504..520 mm`) so `B1b` lies flat across them. |
-| **4 mm Split Back Panel (`B1a`, `B1b`)** | PVA glue + **Ø3.5×20 mm washer-head/pan-head screws** (or 18-gauge narrow-crown staples + glue) into rear face of `C1`, `C2`, `C3`, `C4`, `D1`, `D2`, `N1`, `N2` | Every 120–150 mm along perimeter and every 150 mm along `C3`, `C4`, `D1`, `D2`, `N1`, `N2` | Horizontal seam sits at **`C3` top face (`y = 813 mm`)**: **`B1a = 711 × 996 mm`** (`y = 102..813`, cut to measured `C3_top − 102`) screws cleanly along `C3`'s center (`y ≈ 805 mm`, full 16 mm bearing!); **`B1b = 1185 × 996 mm`** (`y = 813..1998`) screws directly into **`N2` (`y ≈ 845 mm`, 70 mm bearing!)** and `D2`. Check diagonals square before fastening! *(Optional hidden-edge rabbet: cut a `4 × 8 mm` rear rabbet on inside rear edges of `C1`/`C2`, grow **only outer panels `C1`/`C2`** to `524 mm` while keeping internal `C3`/`C4`/`D1`/`D2` at `520 mm` and `N1`/`N2` at `z = 504..520`, and cut `B1a = 704 × 982 mm` [`y = 109..813`] + `B1b = 1178 × 982 mm` [`y = 813..1991`], sum `1882 mm`.)* |
-| **Plinth Box (`P1`, `P2`)** | Glue + Ø4.5×50 mm screws through `P1` front/back (`1000 mm`) into ends of the 3 `P2` stretchers (`438 mm`: L `x=0..16`, R `x=984..1000`, Center `x=492..508`) | 2–3 screws per corner/T-joint | Level plinth on floor first, then set carcass on top and screw down through `C2` (`x = 16..984`) into **front `P1` (`z = 58 mm`) and rear `P1` (`z = 512 mm`) ONLY** (`3–4× Ø4.5×35 mm` per rail, avoiding `x = 492..508` under `D1`; left/right `P2` sit under `C1` and center `P2` sits under `D1` — add optional internal brackets/pocket screws from inside the plinth into `C1` if desired). |
+| **4 mm Split Back (`B1a`, `B1b`)** | PVA glue + **Ø3.5×20 mm washer-head/pan-head screws** (or 18-gauge narrow-crown staples + glue) into rear face of `C1`, `C2`, `C3`, `C4`, `D1`, `D2`, `N1`, `N2` | Every 120–150 mm along perimeter and every 150 mm along `C3`, `C4`, `D1`, `D2`, `N1`, `N2` | Horizontal seam sits at **`C3` top face (`y = 813 mm`)**: **`B1a = 711 × 996 mm`** (`y = 102..813`, cut to measured `C3_top − 102`) screws cleanly along `C3`'s center (`y ≈ 805 mm`, full 16 mm bearing!); **`B1b = 1185 × 996 mm`** (`y = 813..1998`) screws directly into **`N2` (`y ≈ 845 mm`, 70 mm bearing!)** and `D2`. Check diagonals square before fastening! *(Optional hidden-edge rabbet: cut a `4 × 8 mm` rear rabbet on inside rear edges of `C1`/`C2`, grow **only outer panels `C1`/`C2`** to `524 mm` while keeping internal `C3`/`C4`/`D1`/`D2` at `520 mm` and `N1`/`N2` at `z = 504..520`, and cut `B1a = 704 × 982 mm` [`y = 109..813`] + `B1b = 1178 × 982 mm` [`y = 813..1991`], sum `1882 mm`.)* |
+| **Plinth Box (`P1`, `P2`)** | Glue + Ø4.5×50 mm screws through `P1` front/back (`1000 mm`) into ends of the 3 `P2` Plinth Braces (`438 mm`: L `x=0..16`, R `x=984..1000`, Center `x=492..508`) | 2–3 screws per corner/T-joint | Level plinth on floor first, then set carcass on top and screw down through `C2` (`x = 16..984`) into **front `P1` (`z = 58 mm`) and rear `P1` (`z = 512 mm`) ONLY** (`3–4× Ø4.5×35 mm` per rail, avoiding `x = 492..508` under `D1`; left/right `P2` sit under `C1` and center `P2` sits under `D1` — add optional internal brackets/pocket screws from inside the plinth into `C1` if desired). |
 | **Drawer Boxes (`DS`, `DB`, `DM1`)** | 1. **Cut `DB` and `DM1` LAST** after carcass is assembled, squared & anchored (see Section 6 formula).<br>2. Butt-joint `DS` (`490 mm`) overlapping ends of `DB` (`417 mm` nominal) with glue + Ø4×40 mm countersunk screws (`2.5–2.8 mm` pilot; **keep corner screws OUTSIDE the slide band `centerline ±25 mm`**!).<br>3. Inset `DM1` (`458 × 417 mm` nominal) between all 4 walls, **flush with bottom edge**, glue + Ø4×40 mm screws horizontally through all 4 walls (`2.5–2.8 mm` pilot, 3/side, 2/end). | Countersink all screw heads 0.5 mm below outer `DS` face so they never foul slides! | *If real ply `t = 15.6 mm`:* `DM1` length = `DS − 2t` (`~458.8 mm`, or `458 mm` with `0.8 mm` harmless clearance). *If concealed undermount:* recess `DM1` **13 mm up** (Section 7). |
 | **Drawer Fronts (`DF1`, `DF2`) to Boxes** | Attached from inside `DB` sub-front with **4 × `Ø4 × 25 mm` washer-head screws** through oversized 6 mm adjustment holes (aligned with double-sided tape + 3 mm spacers) | **`Ø4 × 25 mm` ONLY** (`9 mm` bite into `15.5–16 mm` `DF`, `≥6 mm` safe cover; `2.5 mm` pilot + depth stop — **never 28–30 mm!**) | Allows ±2 mm fine alignment in all directions before tightening. |
 
@@ -198,57 +198,57 @@ Each `496 mm` drawer front overhangs its `449 mm` nominal drawer box (`417 + 32`
 
 ### A. Main Carcass, Dividers, Removable Shelves & Wall Nailers — 16 mm Birch Plywood (15 Parts)
 
-| Code | Part Name | Qty | Thick (mm) | Length `L` (mm, grain) | Width `W` (mm) | Location / Functional Notes | Visible Edges |
+| Code | Part Name *(Canonical Print PDF Name)* | Qty | Thick (mm) | Length `L` (mm, grain) | Width `W` (mm) | Location / Functional Notes | Visible Edges |
 |---|---|---:|---:|---:|---:|---|---|
-| `C1` | Outer Side Panels (L & R) | 2 | 16 | 1900 | 520 | `x = 0..16`, `984..1000`; `y = 100..2000`; `z = 0..520` | 1× Long (front) |
-| `C2` | Top & Bottom Panels | 2 | 16 | 968 | 520 | `x = 16..984`; `y = 100..116` & `1984..2000`; `z = 0..520` | 1× Long (front) |
-| `C3` | Fixed Horizontal Mid-Shelf | 1 | 16 | 968 | 520 | `x = 16..984`; `y = 797..813`; `z = 0..520` | 1× Long (front) |
-| `C4` | Fixed Upper-Top Shelf | 1 | 16 | 968 | 520 | `x = 16..984`; `y = 1648..1664`; supported at center by `D2` | 1× Long (front) |
-| `D1` | Lower Center Vertical Divider | 1 | 16 | 681 | 520 | `x = 492..508`; `y = 116..797`; splits drawer zone into 2×476 mm bays | 1× Long (front) |
-| `D2` | Upper Center Vertical Divider | 1 | 16 | 835 | 520 | `x = 492..508`; `y = 813..1648`; supports `C4` at midpoint | 1× Long (front) |
-| `S1` | Removable Upper Shelves *(CUT LAST)* | 4 | 16 | 473 | 465 | **2/bay (4 total)** on `16× Ø5 mm` locking pins (`z = 20..485`, default `y = 1091, 1379`); cut to `W_bay − 3` (or clip spec) | 1× Long (front) |
-| `N1` | Top Wall-Anchoring Nailer | 1 | 16 | 968 | 80 | `x = 16..984`; `y = 1904..1984`; `z = 504..520` (flush at rear) | None (interior rear) |
-| `N2` | Mid Wall-Anchoring Nailers | 2 | 16 | 476 | 70 | Left & right upper bays; `y = 813..883`; `z = 504..520` | None (interior rear) |
+| `C1` | Outer Side | 2 | 16 | 1900 | 520 | `x = 0..16`, `984..1000`; `y = 100..2000`; `z = 0..520` (Sh 1: `C1-1/2`) | 1× Long (front) |
+| `C2` | Top/Bot Panel | 2 | 16 | 968 | 520 | `x = 16..984`; `y = 100..116` & `1984..2000`; `z = 0..520` (Sh 2: `C2-1/2`) | 1× Long (front) |
+| `C3` | Fixed Mid Shelf | 1 | 16 | 968 | 520 | `x = 16..984`; `y = 797..813`; `z = 0..520` (Sh 2: `C3`) | 1× Long (front) |
+| `C4` | Fixed Top Shelf | 1 | 16 | 968 | 520 | `x = 16..984`; `y = 1648..1664`; supported at center by `D2` (Sh 2: `C4`) | 1× Long (front) |
+| `D1` | Lower Divider | 1 | 16 | 681 | 520 | `x = 492..508`; `y = 116..797`; splits drawer zone into 2×476 mm bays (Sh 3: `D1`) | 1× Long (front) |
+| `D2` | Upper Divider | 1 | 16 | 835 | 520 | `x = 492..508`; `y = 813..1648`; supports `C4` at midpoint (Sh 3: `D2`) | 1× Long (front) |
+| `S1` | Removable Shelf *(CUT LAST)* | 4 | 16 | 473 | 465 | **2/bay (4 total)** on `16× Ø5 mm` locking pins (`z = 20..485`, default `y = 1091, 1379`); cut to `W_bay − 3` or clip spec (Sh 1: `S1-1/2`, Sh 2: `S1-3/4`) | 1× Long (front) |
+| `N1` | Top Wall Nailer | 1 | 16 | 968 | 80 | `x = 16..984`; `y = 1904..1984`; `z = 504..520` (flush at rear; Sh 2: `N1`) | None (interior rear) |
+| `N2` | Wall Nailer | 2 | 16 | 476 | 70 | Left & right upper bays; `y = 813..883`; `z = 504..520` (Sh 2: `N2-1/2`) | None (interior rear) |
 
 ### B. Separate Recessed Plinth / Toe-Kick Base — 16 mm Birch Plywood (5 Parts)
 
-| Code | Part Name | Qty | Thick (mm) | Length `L` (mm, grain) | Width `W` (mm) | Location / Functional Notes | Visible Edges |
+| Code | Part Name *(Canonical Print PDF Name)* | Qty | Thick (mm) | Length `L` (mm, grain) | Width `W` (mm) | Location / Functional Notes | Visible Edges |
 |---|---|---:|---:|---:|---:|---|---|
-| `P1` | Plinth Front & Back Rails | 2 | 16 | 1000 | 100 | `y = 0..100`; front at `z = 50..66`, back at `z = 504..520` | None (front face visible) |
-| `P2` | Plinth Side & Center Stretchers | 3 | 16 | 438 | 100 | `y = 0..100`; `z = 66..504`; L (`x=0..16`), R (`x=984..1000`), Center (`x=492..508` under `D1`) | None (captured between `P1`) |
+| `P1` | Plinth Rail | 2 | 16 | 1000 | 100 | `y = 0..100`; front at `z = 50..66`, back at `z = 504..520` (Sh 1: `P1-1/2`) | None (front face visible) |
+| `P2` | Plinth Brace | 3 | 16 | 438 | 100 | `y = 0..100`; `z = 66..504`; L (`x=0..16`), R (`x=984..1000`), Center (`x=492..508` under `D1`; Sh 2: `P2-1`, Sh 3: `P2-2/3`) | None (captured between `P1`) |
 
 ### C. Full-Overlay Doors & Drawer Fronts — 16 mm Birch Plywood (6 Parts)
 
-| Code | Part Name | Qty | Thick (mm) | Length `L` (mm, grain) | Width `W` (mm) | Location / Functional Notes | Visible Edges |
+| Code | Part Name *(Canonical Print PDF Name)* | Qty | Thick (mm) | Length `L` (mm, grain) | Width `W` (mm) | Location / Functional Notes | Visible Edges |
 |---|---|---:|---:|---:|---:|---|---|
-| `DR1` | Upper Full-Overlay Doors (L & R) | 2 | 16 | 1191 | 496 | `y = 807..1998`; `x = 2..498` & `502..998` (**vertical grain**, 1-strip matched pair; ~`6.62 kg` each) | All 4 edges |
-| `DF1` | Tier 1 (Bottom) Drawer Fronts | 2 | 16 | 496 | 370 | `y = 100..470`; **horizontal grain** across pair | All 4 edges |
-| `DF2` | Tier 2 (Upper Kid) Drawer Fronts | 2 | 16 | 496 | 330 | `y = 473..803`; **horizontal grain** across pair | All 4 edges |
+| `DR1` | Upper Door | 2 | 16 | 1191 | 496 | `y = 807..1998`; `x = 2..498` & `502..998` (**vertical grain**, 1-strip matched pair; ~`6.62 kg` each; Sh 4: `DR1-1/2`) | All 4 edges |
+| `DF1` | Bot Drawer Front | 2 | 16 | 496 | 370 | `y = 100..470`; **horizontal grain** across pair (Sh 4: `DF1-1/2`) | All 4 edges |
+| `DF2` | Top Drawer Front | 2 | 16 | 496 | 330 | `y = 473..803`; **horizontal grain** across pair (Sh 4: `DF2-1/2`) | All 4 edges |
 
 ### D. Drawer Boxes (4 Split Drawers, `449 × 490 mm` Nominal Outer) — 16 mm Birch Plywood (20 Parts)
 
-| Code | Part Name | Qty | Thick (mm) | Length `L` (mm, grain) | Width `W` (mm) | Location / Functional Notes | Visible Edges |
+| Code | Part Name *(Canonical Print PDF Name)* | Qty | Thick (mm) | Length `L` (mm, grain) | Width `W` (mm) | Location / Functional Notes | Visible Edges |
 |---|---|---:|---:|---:|---:|---|---|
-| `DS1` | Tier 1 (Bottom) Drawer Sides | 4 | 16 | 490 | 280 | 2 drawers × 2 sides; verify 500 mm rail hole pattern (`≤475 mm` rear hole) | 1× Long (top rim) |
-| `DB1` | Tier 1 Sub-Fronts & Backs *(CUT LAST)* | 4 | 16 | 417 | 280 | Nominal (`W_bay(min) − 26.5 − 2t`); captured between `DS1` | 1× Long (top rim) |
-| `DS2` | Tier 2 (Upper Kid) Drawer Sides | 4 | 16 | 490 | 250 | 2 drawers × 2 sides; verify 500 mm rail hole pattern (`≤475 mm` rear hole) | 1× Long (top rim) |
-| `DB2` | Tier 2 Sub-Fronts & Backs *(CUT LAST)* | 4 | 16 | 417 | 250 | Nominal (`W_bay(min) − 26.5 − 2t`); captured between `DS2` | 1× Long (top rim) |
-| `DM1` | Drawer Bottoms *(CUT LAST)* | 4 | 16 | 458 | 417 | 1/drawer; inset flush between `DS` & `DB` (`L = DS − 2t`, `W = DB`) | None |
+| `DS1` | Bot Drawer Side | 4 | 16 | 490 | 280 | 2 bottom drawers × 2 sides; verify 500 mm rail hole pattern (`≤475 mm` rear hole; Sh 4: `DS1-1..4`) | 1× Long (top rim) |
+| `DB1` | Bot Drawer End *(Sub-Front / Back — CUT LAST)* | 4 | 16 | 417 | 280 | Nominal (`W_bay(min) − 26.5 − 2t`); captured between `DS1` (**Sh 3: `DB1-1/2` rot**, **Sh 4: `DB1-3/4`**) | 1× Long (top rim) |
+| `DS2` | Top Drawer Side | 4 | 16 | 490 | 250 | 2 upper kid drawers × 2 sides; verify 500 mm rail hole pattern (`≤475 mm` rear hole; Sh 3: `DS2-1..4`) | 1× Long (top rim) |
+| `DB2` | Top Drawer End *(Sub-Front / Back — CUT LAST)* | 4 | 16 | 417 | 250 | Nominal (`W_bay(min) − 26.5 − 2t`); captured between `DS2` (Sh 3: `DB2-1..4`) | 1× Long (top rim) |
+| `DM1` | Drawer Bottom *(CUT LAST)* | 4 | 16 | 458 | 417 | 1/drawer; inset flush between `DS` & `DB` (`L = DS − 2t`, `W = DB`; Sh 3: `DM1-1..4`) | None |
 
 ### E. 2-Piece Split Back Panel — 4 mm Birch Plywood (2 Parts)
 
-| Code | Part Name | Qty | Thick (mm) | Length `L` (mm, grain) | Width `W` (mm) | Location / Functional Notes | Visible Edges |
+| Code | Part Name *(Canonical Print PDF Name)* | Qty | Thick (mm) | Length `L` (mm, grain) | Width `W` (mm) | Location / Functional Notes | Visible Edges |
 |---|---|---:|---:|---:|---:|---|---|
-| `B1a` | Lower Back Panel (4 mm Split) *(CUT LAST)* | 1 | 4 | 711 | 996 | `x = 2..998`; `y = 102..813`; `z = 520..524` (top edge flush with `C3` top `y = 813`, screws into `C3` center `y ≈ 805`; cut to measured `C3_top − 102`) | None |
-| `B1b` | Upper Back Panel (4 mm Split) | 1 | 4 | 1185 | 996 | `x = 2..998`; `y = 813..1998`; `z = 520..524` (`711 + 1185 = 1896 mm`; bottom screws into `N2` at `y ≈ 845 mm` + `D2`) | None |
+| `B1a` | Lower Back (4 mm) *(CUT LAST)* | 1 | 4 | 711 | 996 | `x = 2..998`; `y = 102..813`; `z = 520..524` (top edge flush with `C3` top `y = 813`, screws into `C3` center `y ≈ 805`; cut to measured `C3_top − 102`; Sh 5) | None |
+| `B1b` | Upper Back (4 mm) | 1 | 4 | 1185 | 996 | `x = 2..998`; `y = 813..1998`; `z = 520..524` (`711 + 1185 = 1896 mm`; bottom screws into `N2` at `y ≈ 845 mm` + `D2`; Sh 5) | None |
 
 **Part Count Audit (v4):** `15 (A) + 5 (B) + 6 (C) + 20 (D)` = **46 parts in 16 mm birch ply** (`10.696 m²`) + `2 (E)` = **48 total wooden parts** (`21` unique part codes).
 
 ### 6.1 Unified Carcass-First Zero-`244 cm` Sequential 8-Cut Summary (`8 Cuts/Sheet` × 4 + `100 ₪` Delivery)
 With Egoz Wood's **`80 ₪ / sheet` cutting service (up to 8 sequential straight panel-saw cuts `1..8` per sheet)** and **`100 ₪` flat delivery**, the v4 nesting cleanly separates carcass/plinth/nailers/shelves (Sheets 1–2) from dividers/upper drawers (Sheet 3) and doors/fronts/bottom drawers (Sheet 4) at strict **`6.0 mm` kerf** (`Y spare ≥ +21 mm` on every sheet; kerf-independent `52.0 cm` direct rips on Sheets 1 & 2):
-- **15 / 46 `16 mm` parts arrive 100% FINISHED off the truck:** **ALL 8 structural carcass panels** (`C1-1/2`, `C2-1/2`, `C3`, `C4`, `D1`, `D2`, dead-on `520 mm` depth), **BOTH matched-grain doors** (`DR1-1/2`), **BOTH bottom drawer fronts** (`DF1-1/2`), plinth rails (`P1-1/2`), and top wall nailer (`N1`).
+- **15 / 46 `16 mm` parts arrive 100% FINISHED off the truck:** **ALL 8 structural carcass panels** (`C1-1/2`, `C2-1/2`, `C3`, `C4`, `D1`, `D2`, dead-on `520 mm` depth), **BOTH matched-grain Upper Doors** (`DR1-1/2`), **BOTH Bot Drawer Fronts** (`DF1-1/2`), Plinth Rails (`P1-1/2`), and Top Wall Nailer (`N1`).
 - **ZERO `244 cm` strips left over (`max non-C1 strip ≤ 150.6 cm`):** Every remaining blank is broken down to manageable length (`100.0 cm` Sh 1, `146.6 cm` Sh 2, `150.6 cm` Sh 3, `143.6 cm` Sh 4) for short home finish cuts and Cut-Last parts (`DB1/2`, `DM1`, `S1`) — exact numbered `1..8` cut sequences and cost tables in `03-cutlist-and-nesting.md` and `sheet-layouts.svg`.
-- **Optional DIY-from-0 Sheet 3 Workflow (Saves `80 ₪`):** Every piece on Sheet 3 (`D1`, `D2`, `P2-2/3`, `DS2×4`, `DB2×4`, `DM1×4`, `DB1-3/4`) is **`≤ 83.5 cm` long** — a single `122 cm` home crosscut at `152.0 cm` splits Sheet 3 cleanly with **zero `244 cm` rips at home**, letting you cut `D1`, `D2`, `P2-2/3`, and `DS2×4` right away while dropping yard cutting+wood+delivery from `1,140 ₪` → **`1,060 ₪` ex-VAT**!
+- **Optional DIY-from-0 Sheet 3 Workflow (Saves `80 ₪`):** Every piece on Sheet 3 (`D1`, `D2`, `P2-2/3`, `DS2×4`, `DB2×4`, `DM1×4`, `DB1-1/2` rot) is **`≤ 83.5 cm` long** — a single `122 cm` home crosscut at `152.0 cm` splits Sheet 3 cleanly with **zero `244 cm` rips at home**, letting you cut `D1`, `D2`, `P2-2/3`, and `DS2×4` right away while dropping yard cutting+wood+delivery from `1,140 ₪` → **`1,060 ₪` ex-VAT**!
 - **`4 mm` Back Sheet (Sheet 5):** Keeps our verified 2-piece `B1a (711 × 996)` + `B1b (1185 × 996)` (2 sequential cuts — or optionally kept as a single `1896 × 996 mm` piece since delivery eliminates trunk limits).
 
 ---

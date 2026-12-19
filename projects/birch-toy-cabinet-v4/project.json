@@ -167,7 +167,7 @@
     {
       "id": "B1a",
       "code": "B1a",
-      "name": "Lower Back Panel (4 mm, y=102–813)",
+      "name": "Lower Back (4 mm) (y=102–813)",
       "category": "back",
       "material": "birch_4mm",
       "isHardware": false,
@@ -201,7 +201,7 @@
     {
       "id": "B1b",
       "code": "B1b",
-      "name": "Upper Back Panel (4 mm, y=813–1998)",
+      "name": "Upper Back (4 mm) (y=813–1998)",
       "category": "back",
       "material": "birch_4mm",
       "isHardware": false,
@@ -235,7 +235,7 @@
     {
       "id": "P1-1",
       "code": "P1",
-      "name": "Plinth Back Rail",
+      "name": "Plinth Rail (Back)",
       "category": "plinth",
       "material": "birch_16mm",
       "isHardware": false,
@@ -269,7 +269,7 @@
     {
       "id": "P1-2",
       "code": "P1",
-      "name": "Plinth Front Toe-Kick Rail",
+      "name": "Plinth Rail (Front Toe-Kick)",
       "category": "plinth",
       "material": "birch_16mm",
       "isHardware": false,
@@ -303,7 +303,7 @@
     {
       "id": "P2-1",
       "code": "P2",
-      "name": "Plinth Side Brace (Left)",
+      "name": "Plinth Brace (Left)",
       "category": "plinth",
       "material": "birch_16mm",
       "isHardware": false,
@@ -337,7 +337,7 @@
     {
       "id": "P2-2",
       "code": "P2",
-      "name": "Plinth Center Brace",
+      "name": "Plinth Brace (Center)",
       "category": "plinth",
       "material": "birch_16mm",
       "isHardware": false,
@@ -371,7 +371,7 @@
     {
       "id": "P2-3",
       "code": "P2",
-      "name": "Plinth Side Brace (Right)",
+      "name": "Plinth Brace (Right)",
       "category": "plinth",
       "material": "birch_16mm",
       "isHardware": false,
@@ -405,7 +405,7 @@
     {
       "id": "C1-1",
       "code": "C1",
-      "name": "Outer Side Panel (Left)",
+      "name": "Outer Side (Left)",
       "category": "carcass",
       "material": "birch_16mm",
       "isHardware": false,
@@ -439,7 +439,7 @@
     {
       "id": "C1-2",
       "code": "C1",
-      "name": "Outer Side Panel (Right)",
+      "name": "Outer Side (Right)",
       "category": "carcass",
       "material": "birch_16mm",
       "isHardware": false,
@@ -473,7 +473,7 @@
     {
       "id": "C2-1",
       "code": "C2",
-      "name": "Bottom Carcass Panel (Fixed)",
+      "name": "Top/Bot Panel (Bottom)",
       "category": "carcass",
       "material": "birch_16mm",
       "isHardware": false,
@@ -507,7 +507,7 @@
     {
       "id": "C2-2",
       "code": "C2",
-      "name": "Top Carcass Panel (Fixed)",
+      "name": "Top/Bot Panel (Top)",
       "category": "carcass",
       "material": "birch_16mm",
       "isHardware": false,
@@ -609,7 +609,7 @@
     {
       "id": "D1",
       "code": "D1",
-      "name": "Lower Center Divider",
+      "name": "Lower Divider",
       "category": "divider",
       "material": "birch_16mm",
       "isHardware": false,
@@ -643,7 +643,7 @@
     {
       "id": "D2",
       "code": "D2",
-      "name": "Upper Center Divider",
+      "name": "Upper Divider",
       "category": "divider",
       "material": "birch_16mm",
       "isHardware": false,
@@ -711,7 +711,7 @@
     {
       "id": "N2-1",
       "code": "N2",
-      "name": "Mid Wall Nailer (Left)",
+      "name": "Wall Nailer (Mid Left)",
       "category": "nailer",
       "material": "birch_16mm",
       "isHardware": false,
@@ -745,7 +745,7 @@
     {
       "id": "N2-2",
       "code": "N2",
-      "name": "Mid Wall Nailer (Right)",
+      "name": "Wall Nailer (Mid Right)",
       "category": "nailer",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1343,7 +1343,7 @@
     {
       "id": "DF1-1",
       "code": "DF1",
-      "name": "Bottom Drawer Front (Left)",
+      "name": "Bot Drawer Front (Left)",
       "category": "drawer_front",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1372,12 +1372,12 @@
         -0.2,
         1.5
       ],
-      "notes": "Horizontal grain matched across L/R pair (y=100..470); attach w/ Ø4×25 mm screws"
+      "notes": "Horizontal grain matched across L/R pair (370 mm H, y=100..470); attach w/ Ø4×25 mm screws"
     },
     {
       "id": "DS1-1",
       "code": "DS1",
-      "name": "Bottom Drawer Side (Left — Left)",
+      "name": "Bot Drawer Side (Left — Left)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1406,12 +1406,12 @@
         -0.2,
         0.8
       ],
-      "notes": "490 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
+      "notes": "490×280 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
     },
     {
       "id": "DS1-2",
       "code": "DS1",
-      "name": "Bottom Drawer Side (Left — Right)",
+      "name": "Bot Drawer Side (Left — Right)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1440,12 +1440,12 @@
         -0.2,
         0.8
       ],
-      "notes": "490 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
+      "notes": "490×280 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
     },
     {
       "id": "DB1-1",
       "code": "DB1",
-      "name": "Bottom Drawer Back (Left)",
+      "name": "Bot Drawer End (Left — Back)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1474,12 +1474,12 @@
         -0.2,
         0.45
       ],
-      "notes": "CUT LAST after carcass assembly: W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
+      "notes": "CUT LAST after carcass assembly (280 mm H, Sub-Front / Back): W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
     },
     {
       "id": "DB1-2",
       "code": "DB1",
-      "name": "Bottom Drawer Sub-Front (Left)",
+      "name": "Bot Drawer End (Left — Sub-Front)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1508,12 +1508,12 @@
         -0.2,
         1.15
       ],
-      "notes": "CUT LAST after carcass assembly: W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
+      "notes": "CUT LAST after carcass assembly (280 mm H, Sub-Front / Back): W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
     },
     {
       "id": "DM1-1",
       "code": "DM1",
-      "name": "Drawer Bottom (Left Bottom)",
+      "name": "Drawer Bottom (Left Bot)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1542,7 +1542,7 @@
         -0.45,
         0.8
       ],
-      "notes": "CUT LAST to match measured DB width (~417 mm) & DS - 2*t_measured (~458 mm); glued + screwed flush inset"
+      "notes": "CUT LAST to match measured DB width (~417 mm) & DS - 2*t_measured (~458 mm); 16 mm glued + screwed flush inset"
     },
     {
       "id": "HW-PULL-L1",
@@ -1757,7 +1757,7 @@
     {
       "id": "DF1-2",
       "code": "DF1",
-      "name": "Bottom Drawer Front (Right)",
+      "name": "Bot Drawer Front (Right)",
       "category": "drawer_front",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1786,12 +1786,12 @@
         -0.2,
         1.5
       ],
-      "notes": "Horizontal grain matched across L/R pair (y=100..470); attach w/ Ø4×25 mm screws"
+      "notes": "Horizontal grain matched across L/R pair (370 mm H, y=100..470); attach w/ Ø4×25 mm screws"
     },
     {
       "id": "DS1-3",
       "code": "DS1",
-      "name": "Bottom Drawer Side (Right — Left)",
+      "name": "Bot Drawer Side (Right — Left)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1820,12 +1820,12 @@
         -0.2,
         0.8
       ],
-      "notes": "490 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
+      "notes": "490×280 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
     },
     {
       "id": "DS1-4",
       "code": "DS1",
-      "name": "Bottom Drawer Side (Right — Right)",
+      "name": "Bot Drawer Side (Right — Right)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1854,12 +1854,12 @@
         -0.2,
         0.8
       ],
-      "notes": "490 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
+      "notes": "490×280 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
     },
     {
       "id": "DB1-3",
       "code": "DB1",
-      "name": "Bottom Drawer Back (Right)",
+      "name": "Bot Drawer End (Right — Back)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1888,12 +1888,12 @@
         -0.2,
         0.45
       ],
-      "notes": "CUT LAST after carcass assembly: W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
+      "notes": "CUT LAST after carcass assembly (280 mm H, Sub-Front / Back): W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
     },
     {
       "id": "DB1-4",
       "code": "DB1",
-      "name": "Bottom Drawer Sub-Front (Right)",
+      "name": "Bot Drawer End (Right — Sub-Front)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1922,12 +1922,12 @@
         -0.2,
         1.15
       ],
-      "notes": "CUT LAST after carcass assembly: W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
+      "notes": "CUT LAST after carcass assembly (280 mm H, Sub-Front / Back): W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
     },
     {
       "id": "DM1-2",
       "code": "DM1",
-      "name": "Drawer Bottom (Right Bottom)",
+      "name": "Drawer Bottom (Right Bot)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -1956,7 +1956,7 @@
         -0.45,
         0.8
       ],
-      "notes": "CUT LAST to match measured DB width (~417 mm) & DS - 2*t_measured (~458 mm); glued + screwed flush inset"
+      "notes": "CUT LAST to match measured DB width (~417 mm) & DS - 2*t_measured (~458 mm); 16 mm glued + screwed flush inset"
     },
     {
       "id": "HW-PULL-R1",
@@ -2171,7 +2171,7 @@
     {
       "id": "DF2-1",
       "code": "DF2",
-      "name": "Upper Drawer Front (Left)",
+      "name": "Top Drawer Front (Left)",
       "category": "drawer_front",
       "material": "birch_16mm",
       "isHardware": false,
@@ -2200,12 +2200,12 @@
         0.15,
         1.5
       ],
-      "notes": "Horizontal grain matched across L/R pair (y=473..803); attach w/ Ø4×25 mm screws"
+      "notes": "Horizontal grain matched across L/R pair (330 mm H, y=473..803); attach w/ Ø4×25 mm screws"
     },
     {
       "id": "DS2-1",
       "code": "DS2",
-      "name": "Upper Drawer Side (Left — Left)",
+      "name": "Top Drawer Side (Left — Left)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -2234,12 +2234,12 @@
         0.15,
         0.8
       ],
-      "notes": "490 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
+      "notes": "490×250 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
     },
     {
       "id": "DS2-2",
       "code": "DS2",
-      "name": "Upper Drawer Side (Left — Right)",
+      "name": "Top Drawer Side (Left — Right)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -2268,12 +2268,12 @@
         0.15,
         0.8
       ],
-      "notes": "490 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
+      "notes": "490×250 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
     },
     {
       "id": "DB2-1",
       "code": "DB2",
-      "name": "Upper Drawer Back (Left)",
+      "name": "Top Drawer End (Left — Back)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -2302,12 +2302,12 @@
         0.15,
         0.45
       ],
-      "notes": "CUT LAST after carcass assembly: W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
+      "notes": "CUT LAST after carcass assembly (250 mm H, Sub-Front / Back): W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
     },
     {
       "id": "DB2-2",
       "code": "DB2",
-      "name": "Upper Drawer Sub-Front (Left)",
+      "name": "Top Drawer End (Left — Sub-Front)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -2336,12 +2336,12 @@
         0.15,
         1.15
       ],
-      "notes": "CUT LAST after carcass assembly: W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
+      "notes": "CUT LAST after carcass assembly (250 mm H, Sub-Front / Back): W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
     },
     {
       "id": "DM1-3",
       "code": "DM1",
-      "name": "Drawer Bottom (Left Upper)",
+      "name": "Drawer Bottom (Left Top)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -2370,7 +2370,7 @@
         -0.1,
         0.8
       ],
-      "notes": "CUT LAST to match measured DB width (~417 mm) & DS - 2*t_measured (~458 mm); glued + screwed flush inset"
+      "notes": "CUT LAST to match measured DB width (~417 mm) & DS - 2*t_measured (~458 mm); 16 mm glued + screwed flush inset"
     },
     {
       "id": "HW-PULL-L2",
@@ -2585,7 +2585,7 @@
     {
       "id": "DF2-2",
       "code": "DF2",
-      "name": "Upper Drawer Front (Right)",
+      "name": "Top Drawer Front (Right)",
       "category": "drawer_front",
       "material": "birch_16mm",
       "isHardware": false,
@@ -2614,12 +2614,12 @@
         0.15,
         1.5
       ],
-      "notes": "Horizontal grain matched across L/R pair (y=473..803); attach w/ Ø4×25 mm screws"
+      "notes": "Horizontal grain matched across L/R pair (330 mm H, y=473..803); attach w/ Ø4×25 mm screws"
     },
     {
       "id": "DS2-3",
       "code": "DS2",
-      "name": "Upper Drawer Side (Right — Left)",
+      "name": "Top Drawer Side (Right — Left)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -2648,12 +2648,12 @@
         0.15,
         0.8
       ],
-      "notes": "490 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
+      "notes": "490×250 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
     },
     {
       "id": "DS2-4",
       "code": "DS2",
-      "name": "Upper Drawer Side (Right — Right)",
+      "name": "Top Drawer Side (Right — Right)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -2682,12 +2682,12 @@
         0.15,
         0.8
       ],
-      "notes": "490 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
+      "notes": "490×250 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"
     },
     {
       "id": "DB2-3",
       "code": "DB2",
-      "name": "Upper Drawer Back (Right)",
+      "name": "Top Drawer End (Right — Back)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -2716,12 +2716,12 @@
         0.15,
         0.45
       ],
-      "notes": "CUT LAST after carcass assembly: W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
+      "notes": "CUT LAST after carcass assembly (250 mm H, Sub-Front / Back): W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
     },
     {
       "id": "DB2-4",
       "code": "DB2",
-      "name": "Upper Drawer Sub-Front (Right)",
+      "name": "Top Drawer End (Right — Sub-Front)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -2750,12 +2750,12 @@
         0.15,
         1.15
       ],
-      "notes": "CUT LAST after carcass assembly: W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
+      "notes": "CUT LAST after carcass assembly (250 mm H, Sub-Front / Back): W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"
     },
     {
       "id": "DM1-4",
       "code": "DM1",
-      "name": "Drawer Bottom (Right Upper)",
+      "name": "Drawer Bottom (Right Top)",
       "category": "drawer_box",
       "material": "birch_16mm",
       "isHardware": false,
@@ -2784,7 +2784,7 @@
         -0.1,
         0.8
       ],
-      "notes": "CUT LAST to match measured DB width (~417 mm) & DS - 2*t_measured (~458 mm); glued + screwed flush inset"
+      "notes": "CUT LAST to match measured DB width (~417 mm) & DS - 2*t_measured (~458 mm); 16 mm glued + screwed flush inset"
     },
     {
       "id": "HW-PULL-R2",
@@ -3277,25 +3277,25 @@
           {
             "x": 250,
             "y": 638,
-            "text": "Upper Drawer Front L (DF2-1 · 330 H)",
+            "text": "Top Drawer Front L (DF2-1 · 330 H)",
             "color": "#92400E"
           },
           {
             "x": 750,
             "y": 638,
-            "text": "Upper Drawer Front R (DF2-2 · 330 H)",
+            "text": "Top Drawer Front R (DF2-2 · 330 H)",
             "color": "#92400E"
           },
           {
             "x": 250,
             "y": 285,
-            "text": "Bottom Drawer Front L (DF1-1 · 370 H)",
+            "text": "Bot Drawer Front L (DF1-1 · 370 H)",
             "color": "#92400E"
           },
           {
             "x": 750,
             "y": 285,
-            "text": "Bottom Drawer Front R (DF1-2 · 370 H)",
+            "text": "Bot Drawer Front R (DF1-2 · 370 H)",
             "color": "#92400E"
           }
         ]
@@ -3418,25 +3418,25 @@
           {
             "x": 254,
             "y": 848,
-            "text": "Mid Wall Nailer (N2 · 476×70)",
+            "text": "Wall Nailer (N2 · 476×70)",
             "color": "#B91C1C"
           },
           {
             "x": 746,
             "y": 848,
-            "text": "Mid Wall Nailer (N2 · 476×70)",
+            "text": "Wall Nailer (N2 · 476×70)",
             "color": "#B91C1C"
           },
           {
             "x": 254,
             "y": 276,
-            "text": "Bottom Drawer Box 449×280 (50.4 L)",
+            "text": "Bot Drawer Box 449×280 (50.4 L)",
             "color": "#92400E"
           },
           {
             "x": 746,
             "y": 276,
-            "text": "Bottom Drawer Box 449×280 (50.4 L)",
+            "text": "Bot Drawer Box 449×280 (50.4 L)",
             "color": "#92400E"
           }
         ]
@@ -3665,7 +3665,7 @@
           "id": "C1-1",
           "code": "C1",
           "label": "C1-1",
-          "name": "Outer Side Panel",
+          "name": "Outer Side",
           "category": "carcass",
           "x": 0,
           "y": 0,
@@ -3691,7 +3691,7 @@
           "id": "C1-2",
           "code": "C1",
           "label": "C1-2",
-          "name": "Outer Side Panel",
+          "name": "Outer Side",
           "category": "carcass",
           "x": 0,
           "y": 526,
@@ -3717,7 +3717,7 @@
           "id": "P1-1",
           "code": "P1",
           "label": "P1-1",
-          "name": "Plinth Front / Back Rail",
+          "name": "Plinth Rail",
           "category": "plinth",
           "x": 0,
           "y": 1052,
@@ -3730,7 +3730,7 @@
           "id": "P1-2",
           "code": "P1",
           "label": "P1-2",
-          "name": "Plinth Front / Back Rail",
+          "name": "Plinth Rail",
           "category": "plinth",
           "x": 1006,
           "y": 1052,
@@ -3959,7 +3959,7 @@
           "id": "2A",
           "sizeCm": "96.8 × 52.0 cm (×2)",
           "fit": "finished",
-          "contents": "Top & Bottom Carcass Panels (C2-1, C2-2) — ready for assembly"
+          "contents": "Top/Bot Panels (C2-1, C2-2) — ready for assembly"
         },
         {
           "id": "2B",
@@ -3977,7 +3977,7 @@
           "id": "2D",
           "sizeCm": "146.6 × 16.8 cm",
           "fit": "strip",
-          "contents": "Mid Wall Nailers (N2-1/2) & Plinth Brace (P2-1) — short <=47.6 cm cuts"
+          "contents": "Wall Nailers (N2-1/2) & Plinth Brace (P2-1) — short <=47.6 cm cuts"
         },
         {
           "id": "2E",
@@ -3991,7 +3991,7 @@
           "id": "C2-1",
           "code": "C2",
           "label": "C2-1",
-          "name": "Top / Bottom Panel",
+          "name": "Top/Bot Panel",
           "category": "carcass",
           "x": 0,
           "y": 0,
@@ -4004,7 +4004,7 @@
           "id": "C2-2",
           "code": "C2",
           "label": "C2-2",
-          "name": "Top / Bottom Panel",
+          "name": "Top/Bot Panel",
           "category": "carcass",
           "x": 974,
           "y": 0,
@@ -4082,7 +4082,7 @@
           "id": "N2-1",
           "code": "N2",
           "label": "N2-1",
-          "name": "Mid Wall Nailer",
+          "name": "Wall Nailer",
           "category": "nailer",
           "x": 974,
           "y": 1052,
@@ -4095,7 +4095,7 @@
           "id": "N2-2",
           "code": "N2",
           "label": "N2-2",
-          "name": "Mid Wall Nailer",
+          "name": "Wall Nailer",
           "category": "nailer",
           "x": 1456,
           "y": 1052,
@@ -4108,7 +4108,7 @@
           "id": "P2-1",
           "code": "P2",
           "label": "P2-1",
-          "name": "Plinth Side / Center Brace",
+          "name": "Plinth Brace",
           "category": "plinth",
           "x": 1938,
           "y": 1052,
@@ -4369,31 +4369,31 @@
           "id": "3A",
           "sizeCm": "68.1×52.0 & 83.5×52.0 cm",
           "fit": "finished",
-          "contents": "Lower & Upper Center Dividers (D1, D2) — ready for assembly"
+          "contents": "Lower Divider (D1) & Upper Divider (D2) — ready for assembly"
         },
         {
           "id": "3B",
           "sizeCm": "43.8×26.4 & 91.2×25.0 cm",
           "fit": "strip",
-          "contents": "Plinth Braces (P2-2/3: 2 short 43.8 cm cuts) + DB2-1/2 (CUT LAST)"
+          "contents": "Plinth Braces (P2-2/3: 2 short 43.8 cm cuts) + Top Drawer Ends DB2-1/2 (CUT LAST)"
         },
         {
           "id": "3C",
           "sizeCm": "92.8×25.0 & 150.6×25.0 cm",
           "fit": "strip",
-          "contents": "4× Upper Drawer Sides (DS2) + DB2-4 (CUT LAST) — short 25 cm cuts"
+          "contents": "4× Top Drawer Sides (DS2) + Top Drawer End DB2-4 (CUT LAST) — short 25 cm cuts"
         },
         {
           "id": "3D",
           "sizeCm": "92.8×43.8 & 150.6×43.8 cm",
           "fit": "strip",
-          "contents": "4× Bottoms (DM1) + DB1-3/4 (CUT LAST) — crosscut first, then 41.7 cm trims"
+          "contents": "4× Drawer Bottoms (DM1) + Bot Drawer Ends DB1-1/2 (CUT LAST) — crosscut first, then 41.7 cm trims"
         },
         {
           "id": "3E",
           "sizeCm": "46.8 × 26.4 cm",
           "fit": "strip",
-          "contents": "Upper Drawer End (DB2-3 — CUT LAST: short 25 cm trim + crosscut)"
+          "contents": "Top Drawer End (DB2-3 — CUT LAST: short 25 cm trim + crosscut)"
         }
       ],
       "placements": [
@@ -4401,7 +4401,7 @@
           "id": "D1",
           "code": "D1",
           "label": "D1",
-          "name": "Lower Center Divider",
+          "name": "Lower Divider",
           "category": "divider",
           "x": 0,
           "y": 0,
@@ -4414,7 +4414,7 @@
           "id": "D2",
           "code": "D2",
           "label": "D2",
-          "name": "Upper Center Divider",
+          "name": "Upper Divider",
           "category": "divider",
           "x": 687,
           "y": 0,
@@ -4427,7 +4427,7 @@
           "id": "DB2-1",
           "code": "DB2",
           "label": "DB2-1",
-          "name": "Upper Drawer End (250 mm)",
+          "name": "Top Drawer End",
           "category": "drawer_box",
           "x": 1528,
           "y": 0,
@@ -4440,7 +4440,7 @@
           "id": "DB2-2",
           "code": "DB2",
           "label": "DB2-2",
-          "name": "Upper Drawer End (250 mm)",
+          "name": "Top Drawer End",
           "category": "drawer_box",
           "x": 1951,
           "y": 0,
@@ -4453,7 +4453,7 @@
           "id": "P2-2",
           "code": "P2",
           "label": "P2-2",
-          "name": "Plinth Side / Center Brace",
+          "name": "Plinth Brace",
           "category": "plinth",
           "x": 1528,
           "y": 256,
@@ -4466,7 +4466,7 @@
           "id": "P2-3",
           "code": "P2",
           "label": "P2-3",
-          "name": "Plinth Side / Center Brace",
+          "name": "Plinth Brace",
           "category": "plinth",
           "x": 1528,
           "y": 362,
@@ -4479,7 +4479,7 @@
           "id": "DB2-3",
           "code": "DB2",
           "label": "DB2-3",
-          "name": "Upper Drawer End (250 mm)",
+          "name": "Top Drawer End",
           "category": "drawer_box",
           "x": 1972,
           "y": 256,
@@ -4492,7 +4492,7 @@
           "id": "DS2-1",
           "code": "DS2",
           "label": "DS2-1",
-          "name": "Upper Drawer Side (250 mm)",
+          "name": "Top Drawer Side",
           "category": "drawer_box",
           "x": 0,
           "y": 526,
@@ -4505,7 +4505,7 @@
           "id": "DB2-4",
           "code": "DB2",
           "label": "DB2-4",
-          "name": "Upper Drawer End (250 mm)",
+          "name": "Top Drawer End",
           "category": "drawer_box",
           "x": 496,
           "y": 526,
@@ -4518,7 +4518,7 @@
           "id": "DM1-1",
           "code": "DM1",
           "label": "DM1-1",
-          "name": "Drawer Bottom (16 mm Inset)",
+          "name": "Drawer Bottom",
           "category": "drawer_box",
           "x": 0,
           "y": 782,
@@ -4531,7 +4531,7 @@
           "id": "DM1-2",
           "code": "DM1",
           "label": "DM1-2",
-          "name": "Drawer Bottom (16 mm Inset)",
+          "name": "Drawer Bottom",
           "category": "drawer_box",
           "x": 464,
           "y": 782,
@@ -4544,7 +4544,7 @@
           "id": "DS2-2",
           "code": "DS2",
           "label": "DS2-2",
-          "name": "Upper Drawer Side (250 mm)",
+          "name": "Top Drawer Side",
           "category": "drawer_box",
           "x": 934,
           "y": 526,
@@ -4557,7 +4557,7 @@
           "id": "DS2-3",
           "code": "DS2",
           "label": "DS2-3",
-          "name": "Upper Drawer Side (250 mm)",
+          "name": "Top Drawer Side",
           "category": "drawer_box",
           "x": 1430,
           "y": 526,
@@ -4570,7 +4570,7 @@
           "id": "DS2-4",
           "code": "DS2",
           "label": "DS2-4",
-          "name": "Upper Drawer Side (250 mm)",
+          "name": "Top Drawer Side",
           "category": "drawer_box",
           "x": 1926,
           "y": 526,
@@ -4583,7 +4583,7 @@
           "id": "DM1-3",
           "code": "DM1",
           "label": "DM1-3",
-          "name": "Drawer Bottom (16 mm Inset)",
+          "name": "Drawer Bottom",
           "category": "drawer_box",
           "x": 934,
           "y": 782,
@@ -4596,7 +4596,7 @@
           "id": "DM1-4",
           "code": "DM1",
           "label": "DM1-4",
-          "name": "Drawer Bottom (16 mm Inset)",
+          "name": "Drawer Bottom",
           "category": "drawer_box",
           "x": 1398,
           "y": 782,
@@ -4609,7 +4609,7 @@
           "id": "DB1-1",
           "code": "DB1",
           "label": "DB1-1",
-          "name": "Bottom Drawer End (280 mm)",
+          "name": "Bot Drawer End",
           "category": "drawer_box",
           "x": 1862,
           "y": 782,
@@ -4622,7 +4622,7 @@
           "id": "DB1-2",
           "code": "DB1",
           "label": "DB1-2",
-          "name": "Bottom Drawer End (280 mm)",
+          "name": "Bot Drawer End",
           "category": "drawer_box",
           "x": 2148,
           "y": 782,
@@ -4911,7 +4911,7 @@
           "id": "4B",
           "sizeCm": "49.6 × 37.0 cm (×2)",
           "fit": "finished",
-          "contents": "Bottom Drawer Fronts (DF1-1, DF1-2) — matched horizontal grain & finished"
+          "contents": "Bot Drawer Fronts (DF1-1, DF1-2) — matched horizontal grain & finished"
         },
         {
           "id": "4C",
@@ -4923,13 +4923,13 @@
           "id": "4D",
           "sizeCm": "143.6 × 28.0 cm",
           "fit": "strip",
-          "contents": "Bot Sides (DS1-3, DS1-4) + DB1-1 (CUT LAST) — short 28 cm crosscuts"
+          "contents": "Bot Drawer Sides (DS1-3, DS1-4) + Bot Drawer End DB1-3 (CUT LAST) — short 28 cm crosscuts"
         },
         {
           "id": "4E",
           "sizeCm": "143.6 × 43.2 cm",
           "fit": "strip",
-          "contents": "Upper Fronts (DF2-1/2, matched grain) + DB1-2 (CUT LAST) — short <=49.6 cm cuts"
+          "contents": "Top Drawer Fronts (DF2-1/2, matched grain) + Bot Drawer End DB1-4 (CUT LAST) — short <=49.6 cm cuts"
         }
       ],
       "placements": [
@@ -4937,7 +4937,7 @@
           "id": "DR1-1",
           "code": "DR1",
           "label": "DR1-1",
-          "name": "Upper Door (Full Overlay)",
+          "name": "Upper Door",
           "category": "door",
           "x": 0,
           "y": 0,
@@ -4950,7 +4950,7 @@
           "id": "DR1-2",
           "code": "DR1",
           "label": "DR1-2",
-          "name": "Upper Door (Full Overlay)",
+          "name": "Upper Door",
           "category": "door",
           "x": 1197,
           "y": 0,
@@ -4963,7 +4963,7 @@
           "id": "DS1-1",
           "code": "DS1",
           "label": "DS1-1",
-          "name": "Bottom Drawer Side (280 mm)",
+          "name": "Bot Drawer Side",
           "category": "drawer_box",
           "x": 0,
           "y": 502,
@@ -4976,7 +4976,7 @@
           "id": "DS1-2",
           "code": "DS1",
           "label": "DS1-2",
-          "name": "Bottom Drawer Side (280 mm)",
+          "name": "Bot Drawer Side",
           "category": "drawer_box",
           "x": 496,
           "y": 502,
@@ -4989,7 +4989,7 @@
           "id": "DF1-1",
           "code": "DF1",
           "label": "DF1-1",
-          "name": "Bottom Drawer Front (370 mm)",
+          "name": "Bot Drawer Front",
           "category": "drawer_front",
           "x": 0,
           "y": 788,
@@ -5002,7 +5002,7 @@
           "id": "DF1-2",
           "code": "DF1",
           "label": "DF1-2",
-          "name": "Bottom Drawer Front (370 mm)",
+          "name": "Bot Drawer Front",
           "category": "drawer_front",
           "x": 502,
           "y": 788,
@@ -5015,7 +5015,7 @@
           "id": "DS1-3",
           "code": "DS1",
           "label": "DS1-3",
-          "name": "Bottom Drawer Side (280 mm)",
+          "name": "Bot Drawer Side",
           "category": "drawer_box",
           "x": 1004,
           "y": 502,
@@ -5028,7 +5028,7 @@
           "id": "DS1-4",
           "code": "DS1",
           "label": "DS1-4",
-          "name": "Bottom Drawer Side (280 mm)",
+          "name": "Bot Drawer Side",
           "category": "drawer_box",
           "x": 1500,
           "y": 502,
@@ -5041,7 +5041,7 @@
           "id": "DB1-3",
           "code": "DB1",
           "label": "DB1-3",
-          "name": "Bottom Drawer End (280 mm)",
+          "name": "Bot Drawer End",
           "category": "drawer_box",
           "x": 1996,
           "y": 502,
@@ -5054,7 +5054,7 @@
           "id": "DF2-1",
           "code": "DF2",
           "label": "DF2-1",
-          "name": "Upper Drawer Front (330 mm)",
+          "name": "Top Drawer Front",
           "category": "drawer_front",
           "x": 1004,
           "y": 788,
@@ -5067,7 +5067,7 @@
           "id": "DF2-2",
           "code": "DF2",
           "label": "DF2-2",
-          "name": "Upper Drawer Front (330 mm)",
+          "name": "Top Drawer Front",
           "category": "drawer_front",
           "x": 1506,
           "y": 788,
@@ -5080,7 +5080,7 @@
           "id": "DB1-4",
           "code": "DB1",
           "label": "DB1-4",
-          "name": "Bottom Drawer End (280 mm)",
+          "name": "Bot Drawer End",
           "category": "drawer_box",
           "x": 2008,
           "y": 788,
@@ -5239,8 +5239,8 @@
         }
       ],
       "shopSteps": [
-        "**Sequential Panel-Saw Cuts (1 → 8, ZERO `244 cm` strips!):** (1) Rip `49.6 cm` door strip; (2–3) Crosscut `119.1 cm` twice → **`DR1-1` & `DR1-2` FINISHED** (matched vertical grain!); (4) Crosscut upper `71.8 cm` half at `99.8 cm` → `99.8×71.8` & `143.6×71.8` (eliminates `244 cm` strip!); (5) Rip left half at `28.0 cm` → `DS1-1/2`; (6) Rip remaining left block to `37.0 cm`; (7) Split at `49.6 cm` → **`DF1-1` & `DF1-2` FINISHED** (matched horizontal grain!); (8) Rip right `143.6 cm` half at `28.0 cm` → `DS1-3/4 + DB1-1` (`28.0 cm`) & `DF2-1/2 + DB1-2` (`43.2 cm`).",
-        "**Home Cuts (zero long rips!):** **`4C` & `4D`** (`28.0 cm` exact width): 4 short 28 cm crosscuts (`DS1-1..4`), hold `4D` tail for **CUT LAST `DB1-1`**. **`4E`** (`143.6 × 43.2 cm`): crosscut 2× `496 mm` (`DF2-1/2` grain-matched) & trim to `330 mm` (`≤ 49.6 cm` cuts!), hold tail for **CUT LAST `DB1-2`** (`~417×280`)."
+        "**Sequential Panel-Saw Cuts (1 → 8, ZERO `244 cm` strips!):** (1) Rip `49.6 cm` door strip; (2–3) Crosscut `119.1 cm` twice → **`DR1-1` & `DR1-2` FINISHED** (matched vertical grain!); (4) Crosscut upper `71.8 cm` half at `99.8 cm` → `99.8×71.8` & `143.6×71.8` (eliminates `244 cm` strip!); (5) Rip left half at `28.0 cm` → `DS1-1/2`; (6) Rip remaining left block to `37.0 cm`; (7) Split at `49.6 cm` → **`DF1-1` & `DF1-2` FINISHED** (matched horizontal grain!); (8) Rip right `143.6 cm` half at `28.0 cm` → `DS1-3/4 + DB1-3` (`28.0 cm`) & `DF2-1/2 + DB1-4` (`43.2 cm`).",
+        "**Home Cuts (zero long rips!):** **`4C` & `4D`** (`28.0 cm` exact width): 4 short 28 cm crosscuts (`DS1-1..4`), hold `4D` tail for **CUT LAST `DB1-3`**. **`4E`** (`143.6 × 43.2 cm`): crosscut 2× `496 mm` (`DF2-1/2` grain-matched) & trim to `330 mm` (`≤ 49.6 cm` cuts!), hold tail for **CUT LAST `DB1-4`** (`~417×280`)."
       ]
     },
     {
@@ -5281,13 +5281,13 @@
           "id": "5A",
           "sizeCm": "118.5 × 99.6 cm",
           "fit": "finished",
-          "contents": "Upper Back Panel (B1b, y=813–1998, screws into N2 & D2) — finished"
+          "contents": "Upper Back (4 mm) (B1b, y=813–1998, screws into N2 & D2) — finished"
         },
         {
           "id": "5B",
           "sizeCm": "124.9 × 99.6 cm",
           "fit": "strip",
-          "contents": "Lower Back Panel (B1a ~711×996 mm — CUT LAST to C3 top − 102)"
+          "contents": "Lower Back (4 mm) (B1a ~711×996 mm — CUT LAST to C3 top − 102)"
         }
       ],
       "placements": [
@@ -5295,7 +5295,7 @@
           "id": "B1b",
           "code": "B1b",
           "label": "B1b",
-          "name": "Upper Back Panel (4 mm)",
+          "name": "Upper Back (4 mm)",
           "category": "back",
           "x": 0,
           "y": 0,
@@ -5308,7 +5308,7 @@
           "id": "B1a",
           "code": "B1a",
           "label": "B1a",
-          "name": "Lower Back Panel (4 mm)",
+          "name": "Lower Back (4 mm)",
           "category": "back",
           "x": 1191,
           "y": 0,
@@ -5585,7 +5585,7 @@
         "title": "CUT LAST Drawer Parts, 500 mm Slides & Overlay Fronts",
         "summary": "Measure each anchored bay, cut DB1/DB2/DM1 to exact running clearance, fit 500 mm slides (lower tier first), and attach DF1/DF2 with Ø4×25 screws.",
         "steps": [
-          "MEASURE & CUT LAST: Measure each drawer bay (front & back, both slide heights) and real ply t. Cut DB1/DB2 & DM1 width = W_bay_min − 26.5 − 2×t_measured (417.5 mm @ 16.0; 418.5 mm @ 15.6) and DM1 length = DS − 2×t_measured (~458 mm). On Sheet 3's 3D strips (92.8×43.8 & 150.6×43.8 cm), crosscut 4× 45.8 cm (DM1) & 2× 28.0 cm (DB1-3/4) FIRST, then short-trim each piece to measured width — ZERO long rips!",
+          "MEASURE & CUT LAST: Measure each drawer bay (front & back, both slide heights) and real ply t. Cut DB1/DB2 & DM1 width = W_bay_min − 26.5 − 2×t_measured (417.5 mm @ 16.0; 418.5 mm @ 15.6) and DM1 length = DS − 2×t_measured (~458 mm). On Sheet 3's 3D strips (92.8×43.8 & 150.6×43.8 cm), crosscut 4× 45.8 cm (DM1) & 2× 28.0 cm (DB1-1/2) FIRST, then short-trim each piece to measured width — ZERO long rips!",
           "Mount stationary 500 mm outer slide rails (lower tier first! use 150–300 mm bit extension) at z=0–1 mm front setback with Ø4×13–14 mm MAX screws, obeying your verified >=10 mm real-hole stagger on D1.",
           "Assemble all 4 drawer boxes (glue + Ø4×35–40 screws w/ 2.5–2.8 mm pilots, keeping DS–DB screws OUTSIDE the slide band CL ± 25 mm!) with flush inset 16 mm DM1 bottoms. Mount inner drawer rails flush with box front using a rear hole <=475 mm from front. Test-fit ONE drawer first for crisp soft-close engagement!",
           "Attach DF1 (370 H, flush at y=100) and DF2 (330 H, 3 mm shim above DF1) directly against DB sub-fronts using 4× Ø4×25 mm MAX washer-head screws/front (Ø2.5 mm pilot + depth stop — NEVER 30 mm!). Mount the 4 rounded wood pulls in the UPPER DF overhang above DB (DF1 center y=440, DF2 center y=773) w/ standard M4×22–25 mm bolts through 16 mm DF alone (alt: through DF+DB at y<=390/715 w/ M4×40–45). NO stick-on bumpers on toddler drawers!"

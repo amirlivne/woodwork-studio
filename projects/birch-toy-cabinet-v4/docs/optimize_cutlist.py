@@ -10,7 +10,7 @@ Locked Cabinet Specification (v4 — 500 mm Rails, Full 2000 x 1000 x 524 mm on 
   - Factory edge trim        : 0 mm (Egoz Wood panel saw cuts directly off square 2440 x 1220 edges; every sheet retains >= +12 mm X and >= +21 mm Y spare so even a free 5 mm squaring shave on x=0/y=0 fits!)
   - Unified Carcass-First Plan: 32 sequential guillotine cuts on 16 mm (8 cuts/sheet x 4) + 2 on 4 mm back = 34 cuts total;
     15/46 16 mm parts (16/48 incl. B1b) arrive 100% FINISHED; ZERO 244 cm strips left over (every non-C1 piece <= 150.6 cm!);
-    Sheet 3 (D1/D2/P2-2/3/DS2/DB2/DM1/DB1-3/4, max piece 83.5 cm) is also an ideal optional DIY-from-0 sheet (saves 80 NIS)!
+    Sheet 3 (D1/D2/P2-2/3/DS2/DB2/DM1/DB1-1/2, max piece 83.5 cm) is also an ideal optional DIY-from-0 sheet (saves 80 NIS)!
 
 Outputs generated when run directly:
   - Verified 4-sheet (16 mm) + 1-sheet (4 mm) guillotine nesting report & sensitivity study
@@ -255,17 +255,17 @@ def generate_locked_parts(p: CabinetParams) -> Tuple[List[Part], List[Part]]:
     ds1_h, ds2_h = p.drawer_box_heights
 
     parts_16mm: List[Part] = [
-        Part("C1", "Outer Side Panel", p.carcass_height, p.side_depth, 2, 16, True, "carcass",
+        Part("C1", "Outer Side", p.carcass_height, p.side_depth, 2, 16, True, "carcass",
              edge_band_long=1, notes="Vertical grain; 520 mm depth (both arrive 100% FINISHED off Sheet 1 via kerf-independent 52.0 cm direct rips!)"),
-        Part("C2", "Top / Bottom Panel", W_int, p.side_depth, 2, 16, True, "carcass",
+        Part("C2", "Top/Bot Panel", W_int, p.side_depth, 2, 16, True, "carcass",
              edge_band_long=1, notes="Horizontal grain; fixed top/bottom diaphragms"),
         Part("C3", "Fixed Mid Shelf", W_int, p.side_depth, 1, 16, True, "carcass",
              edge_band_long=1, notes="Fixed shelf separating kid drawers & upper doors (y=797..813)"),
         Part("C4", "Fixed Top Shelf", W_int, p.side_depth, 1, 16, True, "carcass",
              edge_band_long=1, notes="Fixed shelf center-supported by D2; forms 968×320 mm full-width penthouse"),
-        Part("D1", "Lower Center Divider", p.lower_clear_h, p.side_depth, 1, 16, True, "divider",
+        Part("D1", "Lower Divider", p.lower_clear_h, p.side_depth, 1, 16, True, "divider",
              edge_band_long=1, notes="Splits lower zone into two 476 mm drawer bays (y=116..797)"),
-        Part("D2", "Upper Center Divider", p.upper_div_height, p.side_depth, 1, 16, True, "divider",
+        Part("D2", "Upper Divider", p.upper_div_height, p.side_depth, 1, 16, True, "divider",
              edge_band_long=1, notes="Splits upper shelving zone (y=813..1648); supports C4 & prevents shelf sag"),
 
         Part("S1", "Removable Shelf", shelf_w, p.adj_shelf_depth, 2 * p.adj_shelves_per_bay, 16, True, "shelf",
@@ -273,40 +273,40 @@ def generate_locked_parts(p: CabinetParams) -> Tuple[List[Part], List[Part]]:
 
         Part("N1", "Top Wall Nailer", W_int, p.top_nailer_h, 1, 16, True, "nailer",
              notes="Flush rear under top panel (y=1904..1984); carries anti-tip wall anchors within ~100 mm of sides"),
-        Part("N2", "Mid Wall Nailer", bay_w, p.mid_nailer_h, 2, 16, True, "nailer",
+        Part("N2", "Wall Nailer", bay_w, p.mid_nailer_h, 2, 16, True, "nailer",
              notes="Flush rear above C3 in each upper bay (y=813..883); also carries lower edge of B1b upper back!"),
 
-        Part("P1", "Plinth Front / Back Rail", p.width, p.plinth_height, 2, 16, True, "plinth",
+        Part("P1", "Plinth Rail", p.width, p.plinth_height, 2, 16, True, "plinth",
              notes="100 mm tall plinth; front recessed 50 mm under carcass"),
-        Part("P2", "Plinth Side / Center Brace", plinth_brace_l, p.plinth_height, 3, 16, False, "plinth",
+        Part("P2", "Plinth Brace", plinth_brace_l, p.plinth_height, 3, 16, False, "plinth",
              notes="Flush with C1 outer sides & centered under D1 (470 - 32 = 438 mm)"),
 
-        Part("DR1", "Upper Door (Full Overlay)", dh, fw, 2, 16, True, "door",
+        Part("DR1", "Upper Door", dh, fw, 2, 16, True, "door",
              edge_band_long=2, edge_band_short=2, notes="1191×496 mm matched vertical grain pair; 3 hinges/door + mandatory magnetic child locks"),
-        Part("DF1", f"Bottom Drawer Front ({df1_h} mm)", fw, df1_h, 2, 16, True, "drawer_front",
-             edge_band_long=2, edge_band_short=2, notes="Horizontal grain matched across L/R pair (y=100..470); attach w/ Ø4×25 mm screws"),
-        Part("DF2", f"Upper Drawer Front ({df2_h} mm)", fw, df2_h, 2, 16, True, "drawer_front",
-             edge_band_long=2, edge_band_short=2, notes="Horizontal grain matched across L/R pair (y=473..803); attach w/ Ø4×25 mm screws"),
+        Part("DF1", "Bot Drawer Front", fw, df1_h, 2, 16, True, "drawer_front",
+             edge_band_long=2, edge_band_short=2, notes="Horizontal grain matched across L/R pair (370 mm H, y=100..470); attach w/ Ø4×25 mm screws"),
+        Part("DF2", "Top Drawer Front", fw, df2_h, 2, 16, True, "drawer_front",
+             edge_band_long=2, edge_band_short=2, notes="Horizontal grain matched across L/R pair (330 mm H, y=473..803); attach w/ Ø4×25 mm screws"),
 
-        Part("DS1", f"Bottom Drawer Side ({ds1_h} mm)", p.drawer_box_length, ds1_h, 4, 16, True, "drawer_box",
-             edge_band_long=1, edge_band_optional=True, notes="490 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"),
-        Part("DB1", f"Bottom Drawer End ({ds1_h} mm)", drw_in_w, ds1_h, 4, 16, False, "drawer_box",
-             edge_band_long=1, edge_band_optional=True, notes="CUT LAST after carcass assembly: W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"),
-        Part("DS2", f"Upper Drawer Side ({ds2_h} mm)", p.drawer_box_length, ds2_h, 4, 16, True, "drawer_box",
-             edge_band_long=1, edge_band_optional=True, notes="490 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"),
-        Part("DB2", f"Upper Drawer End ({ds2_h} mm)", drw_in_w, ds2_h, 4, 16, False, "drawer_box",
-             edge_band_long=1, edge_band_optional=True, notes="CUT LAST after carcass assembly: W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"),
-        Part("DM1", "Drawer Bottom (16 mm Inset)", drw_in_l, drw_in_w, 4, 16, False, "drawer_box",
-             notes="CUT LAST to match measured DB width (~417 mm) & DS - 2*t_measured (~458 mm); glued + screwed flush inset"),
+        Part("DS1", "Bot Drawer Side", p.drawer_box_length, ds1_h, 4, 16, True, "drawer_box",
+             edge_band_long=1, edge_band_optional=True, notes="490×280 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"),
+        Part("DB1", "Bot Drawer End", drw_in_w, ds1_h, 4, 16, False, "drawer_box",
+             edge_band_long=1, edge_band_optional=True, notes="CUT LAST after carcass assembly (280 mm H, Sub-Front / Back): W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"),
+        Part("DS2", "Top Drawer Side", p.drawer_box_length, ds2_h, 4, 16, True, "drawer_box",
+             edge_band_long=1, edge_band_optional=True, notes="490×250 mm box length for 500 mm rails (use rail hole <=475 mm from front!)"),
+        Part("DB2", "Top Drawer End", drw_in_w, ds2_h, 4, 16, False, "drawer_box",
+             edge_band_long=1, edge_band_optional=True, notes="CUT LAST after carcass assembly (250 mm H, Sub-Front / Back): W_bay_min - 26.5 - 2*t_measured (~417 mm nominal)"),
+        Part("DM1", "Drawer Bottom", drw_in_l, drw_in_w, 4, 16, False, "drawer_box",
+             notes="CUT LAST to match measured DB width (~417 mm) & DS - 2*t_measured (~458 mm); 16 mm glued + screwed flush inset"),
     ]
 
     y_c3_top = p.plinth_height + t + p.lower_clear_h + t       # 813 mm (fixed mid-shelf C3 top face!)
     b1a_h = y_c3_top - (p.plinth_height + 2)                   # 711 mm (y=102..813; cut to measured C3 top - 102!)
     b1b_h = (p.height - 2) - y_c3_top                          # 1185 mm (y=813..1998; fastens into N2 at y~845 & D2!)
     parts_4mm: List[Part] = [
-        Part("B1a", "Lower Back Panel (4 mm)", b1a_h, p.width - 4, 1, 4, True, "back",
+        Part("B1a", "Lower Back (4 mm)", b1a_h, p.width - 4, 1, 4, True, "back",
              notes="Lower half of 2-pc 4 mm back (y=102..813, cut to measured C3 top - 102); screws cleanly into C3 center y~805"),
-        Part("B1b", "Upper Back Panel (4 mm)", b1b_h, p.width - 4, 1, 4, True, "back",
+        Part("B1b", "Upper Back (4 mm)", b1b_h, p.width - 4, 1, 4, True, "back",
              notes="Upper half of 2-pc 4 mm back (y=813..1998); meets B1a at C3 top face & screws into N2 (y~845) + D2"),
     ]
 
@@ -335,7 +335,7 @@ def build_uniform_rip_plan(
       - 15 / 46 16 mm parts (16 / 48 incl. B1b) arrive 100% FINISHED: all 8 carcass/divider panels
         (C1x2, C2x2, C3, C4, D1, D2), both matched doors (DR1x2), both bottom fronts (DF1x2), P1x2, N1, B1b.
       - Sheets 1 & 2 BOTH use kerf-independent direct 52.0 cm rips!
-      - Sheet 3 (D1, D2, P2-2/3, DS2x4, DB2x4, DM1x4, DB1-3/4) has max piece 83.5 cm and serves as an
+      - Sheet 3 (D1, D2, P2-2/3, DS2x4, DB2x4, DM1x4, DB1-1/2) has max piece 83.5 cm and serves as an
         ideal optional DIY-from-0 home sheet (1 crosscut @ 152.0 cm -> zero 244 cm rips at home, saves 80 NIS!).
     """
     K = p.kerf
@@ -475,10 +475,10 @@ def build_uniform_rip_plan(
     ]
     s2.transport_summary = "5/10 finished (C2-1/2, C3, C4, N1); kerf-independent 52.0 cm rips; ZERO 244 cm strips (max strip = 146.6 cm; +68 mm Y spare)!"
     s2.transport_chunks = [
-        TransportChunk("2A", f"{c2_l/10:.1f} × {D/10:.1f} cm (×2)", "finished", "Top & Bottom Carcass Panels (C2-1, C2-2) — ready for assembly"),
+        TransportChunk("2A", f"{c2_l/10:.1f} × {D/10:.1f} cm (×2)", "finished", "Top/Bot Panels (C2-1, C2-2) — ready for assembly"),
         TransportChunk("2B", f"{c2_l/10:.1f} × {D/10:.1f} cm (×2)", "finished", "Fixed Mid & Top Shelves (C3, C4) — ready for assembly"),
         TransportChunk("2C", f"{n1_l/10:.1f} × {n1_h/10:.1f} cm", "finished", "Top Wall Nailer (N1) — ready for wall anchoring"),
-        TransportChunk("2D", f"{(L - x2_1 - K)/10:.1f} × {(W - y2_top0)/10:.1f} cm", "strip", "Mid Wall Nailers (N2-1/2) & Plinth Brace (P2-1) — short <=47.6 cm cuts"),
+        TransportChunk("2D", f"{(L - x2_1 - K)/10:.1f} × {(W - y2_top0)/10:.1f} cm", "strip", "Wall Nailers (N2-1/2) & Plinth Brace (P2-1) — short <=47.6 cm cuts"),
         TransportChunk("2E", f"{(L - x2_2 - K)/10:.1f} × {D/10:.1f} cm (×2)", "strip", "Removable Shelves (S1-3, S1-4 — CUT LAST: short 49.2 cm rip + crosscut)"),
     ]
     for rc in s2.rough_cuts:
@@ -521,7 +521,7 @@ def build_uniform_rip_plan(
     #   Finished (2): D1 (681x520), D2 (835x520)
     #   Strips (max = 150.6 cm): DB2-1/2 (91.2x25), P2-2/3 (43.8x26.4), DB2-3 (46.8x26.4),
     #                            DS2-1+DB2-4 (92.8x25), DM1-1/2 (92.8x43.8),
-    #                            DS2-2..4 (150.6x25), DM1-3/4+DB1-3/4 (150.6x43.8)
+    #                            DS2-2..4 (150.6x25), DM1-3/4+DB1-1/2 (150.6x43.8)
     # -------------------------------------------------------------------------
     s3 = make_sheet(
         2,
@@ -549,11 +549,11 @@ def build_uniform_rip_plan(
     ]
     s3.transport_summary = "2/18 finished (D1, D2); ZERO 244 cm strips (max strip 150.6 cm; +21 mm Y spare). Ideal optional DIY-from-0 sheet (max piece 83.5 cm; 1 crosscut @ 152.0 cm = 0 long rips, saves 80 ₪)!"
     s3.transport_chunks = [
-        TransportChunk("3A", f"{d1_l/10:.1f}×{D/10:.1f} & {d2_l/10:.1f}×{D/10:.1f} cm", "finished", "Lower & Upper Center Dividers (D1, D2) — ready for assembly"),
-        TransportChunk("3B", f"{p2_l/10:.1f}×{(y3_1 - y3_5 - K)/10:.1f} & {(L - x3_blk)/10:.1f}×{db2_h/10:.1f} cm", "strip", "Plinth Braces (P2-2/3: 2 short 43.8 cm cuts) + DB2-1/2 (CUT LAST)"),
-        TransportChunk("3C", f"{x3_mid/10:.1f}×{ds2_h/10:.1f} & {(L - x3_mid - K)/10:.1f}×{ds2_h/10:.1f} cm", "strip", "4× Upper Drawer Sides (DS2) + DB2-4 (CUT LAST) — short 25 cm cuts"),
-        TransportChunk("3D", f"{x3_mid/10:.1f}×{(W - y3_ds2 - K)/10:.1f} & {(L - x3_mid - K)/10:.1f}×{(W - y3_ds2 - K)/10:.1f} cm", "strip", "4× Bottoms (DM1) + DB1-3/4 (CUT LAST) — crosscut first, then 41.7 cm trims"),
-        TransportChunk("3E", f"{(L - x3_6 - K)/10:.1f} × {(y3_1 - y3_5 - K)/10:.1f} cm", "strip", "Upper Drawer End (DB2-3 — CUT LAST: short 25 cm trim + crosscut)"),
+        TransportChunk("3A", f"{d1_l/10:.1f}×{D/10:.1f} & {d2_l/10:.1f}×{D/10:.1f} cm", "finished", "Lower Divider (D1) & Upper Divider (D2) — ready for assembly"),
+        TransportChunk("3B", f"{p2_l/10:.1f}×{(y3_1 - y3_5 - K)/10:.1f} & {(L - x3_blk)/10:.1f}×{db2_h/10:.1f} cm", "strip", "Plinth Braces (P2-2/3: 2 short 43.8 cm cuts) + Top Drawer Ends DB2-1/2 (CUT LAST)"),
+        TransportChunk("3C", f"{x3_mid/10:.1f}×{ds2_h/10:.1f} & {(L - x3_mid - K)/10:.1f}×{ds2_h/10:.1f} cm", "strip", "4× Top Drawer Sides (DS2) + Top Drawer End DB2-4 (CUT LAST) — short 25 cm cuts"),
+        TransportChunk("3D", f"{x3_mid/10:.1f}×{(W - y3_ds2 - K)/10:.1f} & {(L - x3_mid - K)/10:.1f}×{(W - y3_ds2 - K)/10:.1f} cm", "strip", "4× Drawer Bottoms (DM1) + Bot Drawer Ends DB1-1/2 (CUT LAST) — crosscut first, then 41.7 cm trims"),
+        TransportChunk("3E", f"{(L - x3_6 - K)/10:.1f} × {(y3_1 - y3_5 - K)/10:.1f} cm", "strip", "Top Drawer End (DB2-3 — CUT LAST: short 25 cm trim + crosscut)"),
     ]
     for rc in s3.rough_cuts:
         add_cut_abs(s3, "H" if rc.axis == "y" else "V", rc.pos_mm, rc.from_mm, rc.to_mm, 1, rc.label)
@@ -583,7 +583,7 @@ def build_uniform_rip_plan(
     place_abs(s3, "DM1", T, y_dm)
     add_cut_abs(s3, "V", T + dm_l, y_dm, W - T, 3)
     place_abs(s3, "DM1", T + dm_l + K, y_dm)
-    # Strip B Right (x3_mid+K..L = 1506 mm): DS2-2/3/4 (250 mm) and DM1-3/4 + DB1-3/4 rot (438 mm)
+    # Strip B Right (x3_mid+K..L = 1506 mm): DS2-2/3/4 (250 mm) and DM1-3/4 + DB1-1/2 rot (438 mm)
     x3_r = x3_mid + K
     for i in range(3):
         xp = x3_r + i * (ds2_l + K)
@@ -606,7 +606,7 @@ def build_uniform_rip_plan(
     # -------------------------------------------------------------------------
     # SHEET 4 (16 mm): 8 Sequential Cuts (ZERO 244 cm strips!)
     #   Finished (4): DR1-1, DR1-2 (1191x496), DF1-1, DF1-2 (496x370)
-    #   Strips (max = 143.6 cm): DS1-1/2 (99.8x28.0), DS1-3/4+DB1-1 (143.6x28.0), DF2-1/2+DB1-2 (143.6x43.2)
+    #   Strips (max = 143.6 cm): DS1-1/2 (99.8x28.0), DS1-3/4+DB1-3 (143.6x28.0), DF2-1/2+DB1-4 (143.6x43.2)
     # -------------------------------------------------------------------------
     s4 = make_sheet(
         3,
@@ -634,10 +634,10 @@ def build_uniform_rip_plan(
     s4.transport_summary = "4/12 finished (matched doors DR1-1/2 & bottom fronts DF1-1/2); ZERO 244 cm strips (max strip 143.6 cm; +62 mm Y spare)!"
     s4.transport_chunks = [
         TransportChunk("4A", f"{dr_l/10:.1f} × {dr_w/10:.1f} cm (×2)", "finished", "Upper Doors (DR1-1, DR1-2) — matched vertical grain & finished"),
-        TransportChunk("4B", f"{df1_l/10:.1f} × {df1_h/10:.1f} cm (×2)", "finished", "Bottom Drawer Fronts (DF1-1, DF1-2) — matched horizontal grain & finished"),
+        TransportChunk("4B", f"{df1_l/10:.1f} × {df1_h/10:.1f} cm (×2)", "finished", "Bot Drawer Fronts (DF1-1, DF1-2) — matched horizontal grain & finished"),
         TransportChunk("4C", f"{x4_mid/10:.1f} × {ds1_h/10:.1f} cm", "strip", "Bot Drawer Sides (DS1-1, DS1-2) — 2 short 28 cm crosscuts"),
-        TransportChunk("4D", f"{(L - x4_mid - K)/10:.1f} × {ds1_h/10:.1f} cm", "strip", "Bot Sides (DS1-3, DS1-4) + DB1-1 (CUT LAST) — short 28 cm crosscuts"),
-        TransportChunk("4E", f"{(L - x4_mid - K)/10:.1f} × {(W - y4_ds1 - K)/10:.1f} cm", "strip", "Upper Fronts (DF2-1/2, matched grain) + DB1-2 (CUT LAST) — short <=49.6 cm cuts"),
+        TransportChunk("4D", f"{(L - x4_mid - K)/10:.1f} × {ds1_h/10:.1f} cm", "strip", "Bot Drawer Sides (DS1-3, DS1-4) + Bot Drawer End DB1-3 (CUT LAST) — short 28 cm crosscuts"),
+        TransportChunk("4E", f"{(L - x4_mid - K)/10:.1f} × {(W - y4_ds1 - K)/10:.1f} cm", "strip", "Top Drawer Fronts (DF2-1/2, matched grain) + Bot Drawer End DB1-4 (CUT LAST) — short <=49.6 cm cuts"),
     ]
     for rc in s4.rough_cuts:
         add_cut_abs(s4, "H" if rc.axis == "y" else "V", rc.pos_mm, rc.from_mm, rc.to_mm, 1, rc.label)
@@ -653,7 +653,7 @@ def build_uniform_rip_plan(
     place_abs(s4, "DF1", T, y_df)
     place_abs(s4, "DF1", x4_df1 + K, y_df)
     add_offcut_abs(s4, T, y4_df1 + K, x4_mid - T, (W - T) - (y4_df1 + K))
-    # Strip B Right (1004..2440 = 1436 mm): DS1-3/4 + DB1-1 (280 mm), DF2-1/2 + DB1-2 (in 432 mm block!)
+    # Strip B Right (1004..2440 = 1436 mm): DS1-3/4 + DB1-3 (280 mm), DF2-1/2 + DB1-4 (in 432 mm block!)
     x4_r = x4_mid + K
     place_abs(s4, "DS1", x4_r, y4_b0)
     add_cut_abs(s4, "V", x4_r + ds1_l, y4_b0, y4_ds1, 3)
@@ -672,8 +672,8 @@ def build_uniform_rip_plan(
     add_cut_abs(s4, "H", y_df + db1_h, x_db12, L - T, 4)
     add_offcut_abs(s4, x_db12, y_df + db1_h + K, (L - T) - x_db12, (W - T) - (y_df + db1_h + K))
     s4.shop_steps = [
-        f"**Sequential Panel-Saw Cuts (1 → 8, ZERO `244 cm` strips!):** (1) Rip `{dr_w/10:.1f} cm` door strip; (2–3) Crosscut `{dr_l/10:.1f} cm` twice → **`DR1-1` & `DR1-2` FINISHED** (matched vertical grain!); (4) Crosscut upper `71.8 cm` half at `{x4_mid/10:.1f} cm` → `99.8×71.8` & `143.6×71.8` (eliminates `244 cm` strip!); (5) Rip left half at `{ds1_h/10:.1f} cm` → `DS1-1/2`; (6) Rip remaining left block to `{df1_h/10:.1f} cm`; (7) Split at `{df1_l/10:.1f} cm` → **`DF1-1` & `DF1-2` FINISHED** (matched horizontal grain!); (8) Rip right `143.6 cm` half at `{ds1_h/10:.1f} cm` → `DS1-3/4 + DB1-1` (`28.0 cm`) & `DF2-1/2 + DB1-2` (`43.2 cm`).",
-        f"**Home Cuts (zero long rips!):** **`4C` & `4D`** (`28.0 cm` exact width): 4 short 28 cm crosscuts (`DS1-1..4`), hold `4D` tail for **CUT LAST `DB1-1`**. **`4E`** (`143.6 × 43.2 cm`): crosscut 2× `{df2_l} mm` (`DF2-1/2` grain-matched) & trim to `{df2_h} mm` (`≤ 49.6 cm` cuts!), hold tail for **CUT LAST `DB1-2`** (`~{db1_l}×{db1_h}`).",
+        f"**Sequential Panel-Saw Cuts (1 → 8, ZERO `244 cm` strips!):** (1) Rip `{dr_w/10:.1f} cm` door strip; (2–3) Crosscut `{dr_l/10:.1f} cm` twice → **`DR1-1` & `DR1-2` FINISHED** (matched vertical grain!); (4) Crosscut upper `71.8 cm` half at `{x4_mid/10:.1f} cm` → `99.8×71.8` & `143.6×71.8` (eliminates `244 cm` strip!); (5) Rip left half at `{ds1_h/10:.1f} cm` → `DS1-1/2`; (6) Rip remaining left block to `{df1_h/10:.1f} cm`; (7) Split at `{df1_l/10:.1f} cm` → **`DF1-1` & `DF1-2` FINISHED** (matched horizontal grain!); (8) Rip right `143.6 cm` half at `{ds1_h/10:.1f} cm` → `DS1-3/4 + DB1-3` (`28.0 cm`) & `DF2-1/2 + DB1-4` (`43.2 cm`).",
+        f"**Home Cuts (zero long rips!):** **`4C` & `4D`** (`28.0 cm` exact width): 4 short 28 cm crosscuts (`DS1-1..4`), hold `4D` tail for **CUT LAST `DB1-3`**. **`4E`** (`143.6 × 43.2 cm`): crosscut 2× `{df2_l} mm` (`DF2-1/2` grain-matched) & trim to `{df2_h} mm` (`≤ 49.6 cm` cuts!), hold tail for **CUT LAST `DB1-4`** (`~{db1_l}×{db1_h}`).",
     ]
 
     # -------------------------------------------------------------------------
@@ -697,8 +697,8 @@ def build_uniform_rip_plan(
     ]
     s5.transport_summary = "B1b (118.5×99.6 cm) FINISHED; B1a arrives as 124.9×99.6 cm Cut-Last blank (ZERO 244 cm strips; optional 1-piece 189.6×99.6 cm w/ delivery!)."
     s5.transport_chunks = [
-        TransportChunk("5A", f"{b1b.length/10:.1f} × {b1b.width/10:.1f} cm", "finished", f"Upper Back Panel (B1b, y=813–1998, screws into N2 & D2) — finished"),
-        TransportChunk("5B", f"{(L - x5_cut - K)/10:.1f} × {b1a.width/10:.1f} cm", "strip", f"Lower Back Panel (B1a ~{b1a.length}×{b1a.width} mm — CUT LAST to C3 top − 102)"),
+        TransportChunk("5A", f"{b1b.length/10:.1f} × {b1b.width/10:.1f} cm", "finished", f"Upper Back (4 mm) (B1b, y=813–1998, screws into N2 & D2) — finished"),
+        TransportChunk("5B", f"{(L - x5_cut - K)/10:.1f} × {b1a.width/10:.1f} cm", "strip", f"Lower Back (4 mm) (B1a ~{b1a.length}×{b1a.width} mm — CUT LAST to C3 top − 102)"),
     ]
     for rc in s5.rough_cuts:
         add_cut_abs(s5, "H" if rc.axis == "y" else "V", rc.pos_mm, rc.from_mm, rc.to_mm, 1, rc.label)
@@ -1151,7 +1151,7 @@ def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
     nailer_x = carc_rear_x - 16 * S
     parts.append(f'  <rect x="{nailer_x:.1f}" y="{sy(1984):.1f}" width="{16*S:.1f}" height="{80*S:.1f}" class="nailer"/>')
     parts.append(f'  <rect x="{nailer_x:.1f}" y="{sy(883):.1f}" width="{16*S:.1f}" height="{70*S:.1f}" class="nailer"/>')
-    for ay_mm, albl in [(1944, "Top Nailer (N1)"), (848, "Mid Nailer (N2)")]:
+    for ay_mm, albl in [(1944, "Top Wall Nailer (N1)"), (848, "Wall Nailer (N2)")]:
         parts.append(f'  <line x1="{nailer_x - 4:.1f}" y1="{sy(ay_mm):.1f}" x2="{wall_x + 18:.1f}" y2="{sy(ay_mm):.1f}" stroke="#B91C1C" stroke-width="2" marker-end="url(#arr-red)"/>')
         parts.append(f'  <text x="{carc_front_x + 225*S:.1f}" y="{sy(ay_mm) + 3:.1f}" text-anchor="middle" class="lbl-sm" style="fill:#B91C1C;font-weight:700;">{albl}</text>')
 

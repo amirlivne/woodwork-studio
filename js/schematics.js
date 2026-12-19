@@ -4,7 +4,7 @@
  */
 
 import * as THREE from 'three';
-import { shortPartLabel } from './part-labels.js';
+import { buildPartLabelMap, resolvePartShortName } from './part-labels.js';
 
 const CYAN = '#38bdf8';
 const AMBER = '#eab36b';
@@ -438,6 +438,7 @@ export class SchematicsOverlayManager {
     this.rootGroup.add(this.levelsGroup);
 
     // 4. Build pooled HTML pills for Shelf Levels + Wooden Pieces (measured once -> 0 per-frame reflow!)
+    const labelMap = buildPartLabelMap(project);
     if (this.overlayDom) {
       this.overlayDom.innerHTML = '';
       this.overlayDom.style.opacity = String(this.opacity);
@@ -445,7 +446,7 @@ export class SchematicsOverlayManager {
       for (const lv of levels) {
         const el = document.createElement('div');
         el.className = `level-tag-pill ${lv.isShelf ? '' : 'is-fixed'}`;
-        const lvLabel = shortPartLabel(lv.name || lv.code);
+        const lvLabel = resolvePartShortName({ name: lv.name, code: lv.code }, labelMap);
         el.innerHTML = `
           <span class="lt-code">${escapeHtml(lvLabel)}</span>
           <span class="lt-y">y=${lv.y}</span>
@@ -466,8 +467,9 @@ export class SchematicsOverlayManager {
           const p = rec.part;
           if (p.isHardware) continue;
           const anchor = computePartAnchor(p, this.dims);
-          const dimText = formatPieceDimText(p, mainThickness);
-          const explicitName = shortPartLabel(p.name || p.code);
+          const explicitName = resolvePartShortName(p, labelMap);
+          const hasThickInName = p.thickness && explicitName.toLowerCase().includes(`${p.thickness} mm`);
+          const dimText = formatPieceDimText(p, hasThickInName ? p.thickness : mainThickness);
           const isInternal = !['front', 'outer_side', 'outer_top', 'plinth_front', 'back'].includes(anchor.kind);
 
           const el = document.createElement('div');
