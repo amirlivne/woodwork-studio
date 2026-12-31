@@ -944,7 +944,7 @@ def compute_edge_banding(parts_16mm: List[Part]) -> Dict[str, float]:
 
 def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
     S = 0.25
-    W_svg, H_svg = 1280, 780
+    W_svg, H_svg = 1280, 836
     floor_y = 655.0
 
     def sy(mm_from_floor: float) -> float:
@@ -979,6 +979,11 @@ def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
       .kid-zone {{ fill: #FEF3C7; fill-opacity: 0.35; }}
       .adult-zone {{ fill: #DBEAFE; fill-opacity: 0.30; }}
       .slide {{ fill: #4B5563; stroke: #1F2937; stroke-width: 0.8; }}
+      .slide-cl {{ stroke: #DC2626; stroke-width: 1.15; stroke-dasharray: 4,2.5; fill: none; }}
+      .slide-cl-w {{ stroke: #FDE047; stroke-width: 1.3; stroke-dasharray: 4,2; fill: none; }}
+      .slide-txt {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9.0px; font-weight: 700; fill: #B91C1C; }}
+      .slide-box-txt {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 8.8px; font-weight: 700; fill: #9A3412; }}
+      .slide-dim {{ stroke: #C2410C; stroke-width: 1.05; fill: none; }}
       .floor {{ stroke: #374151; stroke-width: 2; }}
     </style>
     <marker id="arr-s" viewBox="0 0 8 8" refX="0" refY="4" markerWidth="6" markerHeight="6" orient="auto">
@@ -986,6 +991,12 @@ def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
     </marker>
     <marker id="arr-e" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0,1 L8,4 L0,7 Z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-org-s" viewBox="0 0 8 8" refX="0" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M8,1 L0,4 L8,7 Z" fill="#C2410C"/>
+    </marker>
+    <marker id="arr-org-e" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L8,4 L0,7 Z" fill="#C2410C"/>
     </marker>
     <marker id="arr-red" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0,1 L8,4 L0,7 Z" fill="#B91C1C"/>
@@ -1111,8 +1122,19 @@ def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
             parts.append(f'  <rect x="{x_cut + (bx_mm + 13.5)*S:.1f}" y="{sy(y0 + bh):.1f}" width="{449*S:.1f}" height="{bh*S:.1f}" class="drawer-box"/>')
             parts.append(f'  <rect x="{x_cut + (bx_mm + 2)*S:.1f}" y="{sy(y0 + bh/2 + 22):.1f}" width="{10*S:.1f}" height="{44*S:.1f}" class="slide"/>')
             parts.append(f'  <rect x="{x_cut + (bx_mm + 464)*S:.1f}" y="{sy(y0 + bh/2 + 22):.1f}" width="{10*S:.1f}" height="{44*S:.1f}" class="slide"/>')
-            parts.append(f'  <text x="{x_cut + (bx_mm + 238)*S:.1f}" y="{sy(y0 + bh/2 + 12):.1f}" text-anchor="middle" class="lbl-sm" style="font-weight:700;">{blbl1}</text>')
-            parts.append(f'  <text x="{x_cut + (bx_mm + 238)*S:.1f}" y="{sy(y0 + bh/2 - 36):.1f}" text-anchor="middle" class="lbl-sm">{blbl2}</text>')
+            parts.append(f'  <text x="{x_cut + (bx_mm + 238)*S:.1f}" y="{sy(y0 + bh/2 + 34):.1f}" text-anchor="middle" class="lbl-sm" style="font-weight:700;">{blbl1}</text>')
+            parts.append(f'  <text x="{x_cut + (bx_mm + 238)*S:.1f}" y="{sy(y0 + bh/2 - 56):.1f}" text-anchor="middle" class="lbl-sm">{blbl2}</text>')
+
+    # View 2: Dashed horizontal Drawer Slide Centerlines (CL) + clean left callouts (Cabinet C1 & D1 heights!)
+    for y_cl, lbl_top, lbl_c1, lbl_d1 in [
+        (618, "Top Slide CL (y=618)", "C1: 518 (51.8 cm)", "D1: 502 (50.2 cm)"),
+        (276, "Bot Slide CL (y=276)", "C1: 176 (17.6 cm)", "D1: 160 (16.0 cm)"),
+    ]:
+        ycl_px = sy(y_cl)
+        parts.append(f'  <line x1="{x_cut - 10:.1f}" y1="{ycl_px:.1f}" x2="{x_cut + fw_px:.1f}" y2="{ycl_px:.1f}" class="slide-cl"/>')
+        parts.append(f'  <text x="{x_cut - 14:.1f}" y="{ycl_px - 9:.1f}" text-anchor="end" class="slide-txt">{lbl_top}</text>')
+        parts.append(f'  <text x="{x_cut - 14:.1f}" y="{ycl_px + 2:.1f}" text-anchor="end" class="lbl-sm" style="fill:#991B1B;font-weight:600;">{lbl_c1}</text>')
+        parts.append(f'  <text x="{x_cut - 14:.1f}" y="{ycl_px + 13:.1f}" text-anchor="end" class="lbl-sm" style="fill:#991B1B;font-weight:600;">{lbl_d1}</text>')
 
     dim_v(x_cut + fw_px + 28, 116, 797, "681 (Lower)", offset_x=11, ext_to_x=x_cut + fw_px)
     dim_v(x_cut + fw_px + 28, 813, 1648, "835 (Remov. Shelves)", offset_x=11, ext_to_x=x_cut + fw_px)
@@ -1163,9 +1185,36 @@ def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
         parts.append(f'  <rect x="{carc_front_x:.1f}" y="{sy(y0 + bh):.1f}" width="{490*S:.1f}" height="{bh*S:.1f}" class="drawer-box"/>')
         parts.append(f'  <rect x="{carc_front_x + 16*S:.1f}" y="{sy(y0 + 16):.1f}" width="{458*S:.1f}" height="{16*S:.1f}" fill="#D4A574" stroke="#92400E" stroke-width="0.7"/>')
         parts.append(f'  <rect x="{carc_front_x:.1f}" y="{sy(y0 + bh/2 + 22):.1f}" width="{500*S:.1f}" height="{44*S:.1f}" class="slide" fill-opacity="0.75"/>')
-    parts.append(f'  <text x="{carc_front_x + 245*S:.1f}" y="{sy(614):.1f}" text-anchor="middle" class="lbl-sm" style="fill:#FFFFFF;font-weight:700;">500 Slide / 490 Box</text>')
+        parts.append(f'  <line x1="{carc_front_x:.1f}" y1="{sy(y0 + bh/2):.1f}" x2="{carc_front_x + 500*S:.1f}" y2="{sy(y0 + bh/2):.1f}" class="slide-cl-w"/>')
+    parts.append(f'  <text x="{carc_front_x + 245*S:.1f}" y="{sy(692):.1f}" text-anchor="middle" class="lbl-sm" style="fill:#78350F;font-weight:700;">500 Slide / 490 Box</text>')
     parts.append(f'  <rect x="{carc_front_x + 490*S:.1f}" y="{sy(793):.1f}" width="{30*S:.1f}" height="{673*S:.1f}" fill="#10B981" fill-opacity="0.22"/>')
-    parts.append(f'  <text x="{carc_front_x + 505*S:.1f}" y="{sy(360):.1f}" transform="rotate(-90 {carc_front_x + 505*S:.1f} {sy(360):.1f})" text-anchor="middle" class="lbl-sm" style="fill:#047857;font-weight:700;">30–32 mm</text>')
+    parts.append(f'  <text x="{carc_front_x + 505*S:.1f}" y="{sy(455):.1f}" transform="rotate(-90 {carc_front_x + 505*S:.1f} {sy(455):.1f})" text-anchor="middle" class="lbl-sm" style="fill:#047857;font-weight:700;">30–32 mm</text>')
+
+    # View 3 LEFT: On-Drawer-Box slide height ticks (from DS1/DS2 box bottom to Slide CL!)
+    x_box_dim = x_side - 14.0
+    for y_bot, y_cl, h_box_mm, ds_code in [
+        (493, 618, 125, "DS2"),
+        (136, 276, 140, "DS1"),
+    ]:
+        yb_px, yc_px = sy(y_bot), sy(y_cl)
+        ym_px = (yb_px + yc_px) / 2.0
+        parts.append(f'  <line x1="{x_box_dim - 2:.1f}" y1="{yb_px:.1f}" x2="{carc_front_x:.1f}" y2="{yb_px:.1f}" stroke="#FDBA74" stroke-width="0.9" stroke-dasharray="2,2"/>')
+        parts.append(f'  <line x1="{x_box_dim - 2:.1f}" y1="{yc_px:.1f}" x2="{carc_front_x:.1f}" y2="{yc_px:.1f}" stroke="#FDBA74" stroke-width="0.9" stroke-dasharray="2,2"/>')
+        parts.append(f'  <line x1="{x_box_dim:.1f}" y1="{yb_px:.1f}" x2="{x_box_dim:.1f}" y2="{yc_px:.1f}" class="slide-dim" marker-start="url(#arr-org-s)" marker-end="url(#arr-org-e)"/>')
+        parts.append(f'  <text x="{x_box_dim - 6:.1f}" y="{ym_px - 2:.1f}" text-anchor="end" class="slide-box-txt">{h_box_mm} mm ({h_box_mm/10:.1f} cm)</text>')
+        parts.append(f'  <text x="{x_box_dim - 6:.1f}" y="{ym_px + 9:.1f}" text-anchor="end" class="lbl-sm" style="fill:#9A3412;">from {ds_code} box bot</text>')
+
+    # View 3 RIGHT: On-Cabinet slide height callouts (C1 outer side & D1 divider CL!)
+    x_cab_lbl = wall_x + 32.0
+    for y_cl, hdr_txt, c1_txt, d1_txt in [
+        (618, "Top Slide CL (y=618)", "C1: 518 mm (51.8 cm)", "D1: 502 mm (50.2 cm)"),
+        (276, "Bot Slide CL (y=276)", "C1: 176 mm (17.6 cm)", "D1: 160 mm (16.0 cm)"),
+    ]:
+        yc_px = sy(y_cl)
+        parts.append(f'  <line x1="{carc_front_x + 500*S:.1f}" y1="{yc_px:.1f}" x2="{x_cab_lbl - 4:.1f}" y2="{yc_px:.1f}" class="slide-cl"/>')
+        parts.append(f'  <text x="{x_cab_lbl:.1f}" y="{yc_px - 9:.1f}" text-anchor="start" class="slide-txt">{hdr_txt}</text>')
+        parts.append(f'  <text x="{x_cab_lbl:.1f}" y="{yc_px + 2:.1f}" text-anchor="start" class="lbl-sm" style="fill:#991B1B;font-weight:600;">{c1_txt}</text>')
+        parts.append(f'  <text x="{x_cab_lbl:.1f}" y="{yc_px + 13:.1f}" text-anchor="start" class="lbl-sm" style="fill:#991B1B;font-weight:600;">{d1_txt}</text>')
 
     dim_h(x_side, wall_x, sy(2000) - 42, "542 mm OVERALL (excl. pulls)", text_dy=-5, ext_to_y=sy(2000))
     dim_h(carc_front_x, wall_x, sy(2000) - 20, "524 (520+4 back)", text_dy=-5, ext_to_y=sy(2000))
@@ -1173,7 +1222,14 @@ def generate_cabinet_elevation_svg(p: CabinetParams, out_path: str) -> None:
     dim_h(carc_front_x, plinth_x, floor_y + 46, "50", text_dy=12, ext_to_y=floor_y)
     parts.append(f'  <text x="{x_side + p.overall_depth*S/2:.1f}" y="{floor_y + 72:.1f}" text-anchor="middle" class="lbl-sm">4 mm Back Split @ C3 Top y=813 (B1a 711 + B1b 1185)</text>')
 
-    ly = 744
+    # Compact Drawer Slide Height Reference Box (Cabinet C1/D1 + Drawer Box DS1/DS2 Centerlines!)
+    parts.append('  <rect x="36" y="738" width="1208" height="58" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1"/>')
+    parts.append('  <text x="48" y="754" class="lbl-bold" style="fill:#92400E;">DRAWER SLIDE CENTERLINES (CL · 500×13 mm Side-Mount Rails — Cabinet &amp; Drawer Box Heights):</text>')
+    parts.append('  <text x="1232" y="754" text-anchor="end" class="lbl-sm" style="fill:#78350F;">Note: 16 mm C1–D1 offset = C2 bottom panel thickness</text>')
+    parts.append('  <text x="48" y="771" class="lbl-sm" style="fill:#1F2937;"><tspan style="font-weight:700;fill:#B91C1C;">• Bot Drawer (DS1 · 280 H, y=136..416):</tspan>  Cabinet C1 = <tspan style="font-weight:700;">176 mm (17.6 cm)</tspan> from C1 bot  |  D1 = <tspan style="font-weight:700;">160 mm (16.0 cm)</tspan> from D1 bot (C2 top)  |  <tspan style="font-weight:700;fill:#9A3412;">Drawer Box DS1 = 140 mm (14.0 cm)</tspan> from box bot (centered, floor y=276)</text>')
+    parts.append('  <text x="48" y="787" class="lbl-sm" style="fill:#1F2937;"><tspan style="font-weight:700;fill:#B91C1C;">• Top Drawer (DS2 · 250 H, y=493..743):</tspan>  Cabinet C1 = <tspan style="font-weight:700;">518 mm (51.8 cm)</tspan> from C1 bot  |  D1 = <tspan style="font-weight:700;">502 mm (50.2 cm)</tspan> from D1 bot (C2 top)  |  <tspan style="font-weight:700;fill:#9A3412;">Drawer Box DS2 = 125 mm (12.5 cm)</tspan> from box bot (centered, floor y=618)</text>')
+
+    ly = 818
     legend = [
         ("#FEF3C7", "#B45309", "Kid Zone (y=100–803 mm, 4 split drawers)"),
         ("#DBEAFE", "#1D4ED8", "Adult Zone (y=807–1998 mm, Doors / Top Shelf C4)"),

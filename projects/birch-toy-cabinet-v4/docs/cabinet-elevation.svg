@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 836" width="1280" height="836">
   <defs>
     <style>
       .bg { fill: #FAFAF8; }
@@ -22,6 +22,11 @@
       .kid-zone { fill: #FEF3C7; fill-opacity: 0.35; }
       .adult-zone { fill: #DBEAFE; fill-opacity: 0.30; }
       .slide { fill: #4B5563; stroke: #1F2937; stroke-width: 0.8; }
+      .slide-cl { stroke: #DC2626; stroke-width: 1.15; stroke-dasharray: 4,2.5; fill: none; }
+      .slide-cl-w { stroke: #FDE047; stroke-width: 1.3; stroke-dasharray: 4,2; fill: none; }
+      .slide-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9.0px; font-weight: 700; fill: #B91C1C; }
+      .slide-box-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 8.8px; font-weight: 700; fill: #9A3412; }
+      .slide-dim { stroke: #C2410C; stroke-width: 1.05; fill: none; }
       .floor { stroke: #374151; stroke-width: 2; }
     </style>
     <marker id="arr-s" viewBox="0 0 8 8" refX="0" refY="4" markerWidth="6" markerHeight="6" orient="auto">
@@ -29,6 +34,12 @@
     </marker>
     <marker id="arr-e" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0,1 L8,4 L0,7 Z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-org-s" viewBox="0 0 8 8" refX="0" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M8,1 L0,4 L8,7 Z" fill="#C2410C"/>
+    </marker>
+    <marker id="arr-org-e" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L8,4 L0,7 Z" fill="#C2410C"/>
     </marker>
     <marker id="arr-red" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0,1 L8,4 L0,7 Z" fill="#B91C1C"/>
@@ -38,7 +49,7 @@
     </pattern>
   </defs>
 
-  <rect x="0" y="0" width="1280" height="780" class="bg"/>
+  <rect x="0" y="0" width="1280" height="836" class="bg"/>
   <text x="36" y="36" class="title">Birch Toy Cabinet v4 — Technical Elevation &amp; Section (500 mm Rails · 4-Sheet Full 200×100 cm)</text>
   <text x="36" y="55" class="subtitle">Locked v4: 2000×1000×524 mm Carcass (542 Overall) | 4×16 mm + 1×4 mm (2440×1220, Egoz Wood 32+2 Cuts) | 4 Drawers (500 mm Rails) | 4 Shelves (S1) + Fixed C4</text>
 
@@ -152,23 +163,31 @@
   <rect x="532.4" y="551.0" width="112.2" height="70.0" class="drawer-box"/>
   <rect x="529.5" y="580.5" width="2.5" height="11.0" class="slide"/>
   <rect x="645.0" y="580.5" width="2.5" height="11.0" class="slide"/>
-  <text x="588.5" y="583.0" text-anchor="middle" class="lbl-sm" style="font-weight:700;">Bot Drawer Box</text>
-  <text x="588.5" y="595.0" text-anchor="middle" class="lbl-sm">449×280 (DS1/DB1)</text>
+  <text x="588.5" y="577.5" text-anchor="middle" class="lbl-sm" style="font-weight:700;">Bot Drawer Box</text>
+  <text x="588.5" y="600.0" text-anchor="middle" class="lbl-sm">449×280 (DS1/DB1)</text>
   <rect x="532.4" y="469.2" width="112.2" height="62.5" class="drawer-box"/>
   <rect x="529.5" y="495.0" width="2.5" height="11.0" class="slide"/>
   <rect x="645.0" y="495.0" width="2.5" height="11.0" class="slide"/>
-  <text x="588.5" y="497.5" text-anchor="middle" class="lbl-sm" style="font-weight:700;">Top Drawer Box</text>
-  <text x="588.5" y="509.5" text-anchor="middle" class="lbl-sm">449×250 (DS2/DB2)</text>
+  <text x="588.5" y="492.0" text-anchor="middle" class="lbl-sm" style="font-weight:700;">Top Drawer Box</text>
+  <text x="588.5" y="514.5" text-anchor="middle" class="lbl-sm">449×250 (DS2/DB2)</text>
   <rect x="655.4" y="551.0" width="112.2" height="70.0" class="drawer-box"/>
   <rect x="652.5" y="580.5" width="2.5" height="11.0" class="slide"/>
   <rect x="768.0" y="580.5" width="2.5" height="11.0" class="slide"/>
-  <text x="711.5" y="583.0" text-anchor="middle" class="lbl-sm" style="font-weight:700;">Bot Drawer Box</text>
-  <text x="711.5" y="595.0" text-anchor="middle" class="lbl-sm">449×280 (DS1/DB1)</text>
+  <text x="711.5" y="577.5" text-anchor="middle" class="lbl-sm" style="font-weight:700;">Bot Drawer Box</text>
+  <text x="711.5" y="600.0" text-anchor="middle" class="lbl-sm">449×280 (DS1/DB1)</text>
   <rect x="655.4" y="469.2" width="112.2" height="62.5" class="drawer-box"/>
   <rect x="652.5" y="495.0" width="2.5" height="11.0" class="slide"/>
   <rect x="768.0" y="495.0" width="2.5" height="11.0" class="slide"/>
-  <text x="711.5" y="497.5" text-anchor="middle" class="lbl-sm" style="font-weight:700;">Top Drawer Box</text>
-  <text x="711.5" y="509.5" text-anchor="middle" class="lbl-sm">449×250 (DS2/DB2)</text>
+  <text x="711.5" y="492.0" text-anchor="middle" class="lbl-sm" style="font-weight:700;">Top Drawer Box</text>
+  <text x="711.5" y="514.5" text-anchor="middle" class="lbl-sm">449×250 (DS2/DB2)</text>
+  <line x1="515.0" y1="500.5" x2="775.0" y2="500.5" class="slide-cl"/>
+  <text x="511.0" y="491.5" text-anchor="end" class="slide-txt">Top Slide CL (y=618)</text>
+  <text x="511.0" y="502.5" text-anchor="end" class="lbl-sm" style="fill:#991B1B;font-weight:600;">C1: 518 (51.8 cm)</text>
+  <text x="511.0" y="513.5" text-anchor="end" class="lbl-sm" style="fill:#991B1B;font-weight:600;">D1: 502 (50.2 cm)</text>
+  <line x1="515.0" y1="586.0" x2="775.0" y2="586.0" class="slide-cl"/>
+  <text x="511.0" y="577.0" text-anchor="end" class="slide-txt">Bot Slide CL (y=276)</text>
+  <text x="511.0" y="588.0" text-anchor="end" class="lbl-sm" style="fill:#991B1B;font-weight:600;">C1: 176 (17.6 cm)</text>
+  <text x="511.0" y="599.0" text-anchor="end" class="lbl-sm" style="fill:#991B1B;font-weight:600;">D1: 160 (16.0 cm)</text>
   <line x1="775.0" y1="626.0" x2="803.0" y2="626.0" class="ext-line"/>
   <line x1="775.0" y1="455.8" x2="803.0" y2="455.8" class="ext-line"/>
   <line x1="803.0" y1="626.0" x2="803.0" y2="455.8" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
@@ -221,12 +240,32 @@
   <rect x="959.5" y="551.0" width="122.5" height="70.0" class="drawer-box"/>
   <rect x="963.5" y="617.0" width="114.5" height="4.0" fill="#D4A574" stroke="#92400E" stroke-width="0.7"/>
   <rect x="959.5" y="580.5" width="125.0" height="11.0" class="slide" fill-opacity="0.75"/>
+  <line x1="959.5" y1="586.0" x2="1084.5" y2="586.0" class="slide-cl-w"/>
   <rect x="959.5" y="469.2" width="122.5" height="62.5" class="drawer-box"/>
   <rect x="963.5" y="527.8" width="114.5" height="4.0" fill="#D4A574" stroke="#92400E" stroke-width="0.7"/>
   <rect x="959.5" y="495.0" width="125.0" height="11.0" class="slide" fill-opacity="0.75"/>
-  <text x="1020.8" y="501.5" text-anchor="middle" class="lbl-sm" style="fill:#FFFFFF;font-weight:700;">500 Slide / 490 Box</text>
+  <line x1="959.5" y1="500.5" x2="1084.5" y2="500.5" class="slide-cl-w"/>
+  <text x="1020.8" y="482.0" text-anchor="middle" class="lbl-sm" style="fill:#78350F;font-weight:700;">500 Slide / 490 Box</text>
   <rect x="1082.0" y="456.8" width="7.5" height="168.2" fill="#10B981" fill-opacity="0.22"/>
-  <text x="1085.8" y="565.0" transform="rotate(-90 1085.8 565.0)" text-anchor="middle" class="lbl-sm" style="fill:#047857;font-weight:700;">30–32 mm</text>
+  <text x="1085.8" y="541.2" transform="rotate(-90 1085.8 541.2)" text-anchor="middle" class="lbl-sm" style="fill:#047857;font-weight:700;">30–32 mm</text>
+  <line x1="939.0" y1="531.8" x2="959.5" y2="531.8" stroke="#FDBA74" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <line x1="939.0" y1="500.5" x2="959.5" y2="500.5" stroke="#FDBA74" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <line x1="941.0" y1="531.8" x2="941.0" y2="500.5" class="slide-dim" marker-start="url(#arr-org-s)" marker-end="url(#arr-org-e)"/>
+  <text x="935.0" y="514.1" text-anchor="end" class="slide-box-txt">125 mm (12.5 cm)</text>
+  <text x="935.0" y="525.1" text-anchor="end" class="lbl-sm" style="fill:#9A3412;">from DS2 box bot</text>
+  <line x1="939.0" y1="621.0" x2="959.5" y2="621.0" stroke="#FDBA74" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <line x1="939.0" y1="586.0" x2="959.5" y2="586.0" stroke="#FDBA74" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <line x1="941.0" y1="621.0" x2="941.0" y2="586.0" class="slide-dim" marker-start="url(#arr-org-s)" marker-end="url(#arr-org-e)"/>
+  <text x="935.0" y="601.5" text-anchor="end" class="slide-box-txt">140 mm (14.0 cm)</text>
+  <text x="935.0" y="612.5" text-anchor="end" class="lbl-sm" style="fill:#9A3412;">from DS1 box bot</text>
+  <line x1="1084.5" y1="500.5" x2="1118.5" y2="500.5" class="slide-cl"/>
+  <text x="1122.5" y="491.5" text-anchor="start" class="slide-txt">Top Slide CL (y=618)</text>
+  <text x="1122.5" y="502.5" text-anchor="start" class="lbl-sm" style="fill:#991B1B;font-weight:600;">C1: 518 mm (51.8 cm)</text>
+  <text x="1122.5" y="513.5" text-anchor="start" class="lbl-sm" style="fill:#991B1B;font-weight:600;">D1: 502 mm (50.2 cm)</text>
+  <line x1="1084.5" y1="586.0" x2="1118.5" y2="586.0" class="slide-cl"/>
+  <text x="1122.5" y="577.0" text-anchor="start" class="slide-txt">Bot Slide CL (y=276)</text>
+  <text x="1122.5" y="588.0" text-anchor="start" class="lbl-sm" style="fill:#991B1B;font-weight:600;">C1: 176 mm (17.6 cm)</text>
+  <text x="1122.5" y="599.0" text-anchor="start" class="lbl-sm" style="fill:#991B1B;font-weight:600;">D1: 160 mm (16.0 cm)</text>
   <line x1="955.0" y1="155.0" x2="955.0" y2="113.0" class="ext-line"/>
   <line x1="1090.5" y1="155.0" x2="1090.5" y2="113.0" class="ext-line"/>
   <line x1="955.0" y1="113.0" x2="1090.5" y2="113.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
@@ -244,14 +283,19 @@
   <line x1="959.5" y1="701.0" x2="972.0" y2="701.0" class="dim-line" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
   <text x="965.8" y="713.0" text-anchor="middle" class="dim-txt">50</text>
   <text x="1022.8" y="727.0" text-anchor="middle" class="lbl-sm">4 mm Back Split @ C3 Top y=813 (B1a 711 + B1b 1185)</text>
-  <rect x="36.0" y="734.0" width="13" height="11" rx="2" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
-  <text x="53.0" y="743.0" class="lbl-sm">Kid Zone (y=100–803 mm, 4 split drawers)</text>
-  <rect x="271.0" y="734.0" width="13" height="11" rx="2" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1"/>
-  <text x="288.0" y="743.0" class="lbl-sm">Adult Zone (y=807–1998 mm, Doors / Top Shelf C4)</text>
-  <rect x="546.0" y="734.0" width="13" height="11" rx="2" fill="#CFE3C8" stroke="#2E6B3E" stroke-width="1"/>
-  <text x="563.0" y="743.0" class="lbl-sm">4× Removable Shelves (S1)</text>
-  <rect x="706.0" y="734.0" width="13" height="11" rx="2" fill="#FCA5A5" stroke="#B91C1C" stroke-width="1"/>
-  <text x="723.0" y="743.0" class="lbl-sm">16 mm Wall Nailers (N1/N2)</text>
-  <rect x="871.0" y="734.0" width="13" height="11" rx="2" fill="#9CA3AF" stroke="#4B5563" stroke-width="1"/>
-  <text x="888.0" y="743.0" class="lbl-sm">4 mm Back (B1a/B1b)</text>
+  <rect x="36" y="738" width="1208" height="58" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1"/>
+  <text x="48" y="754" class="lbl-bold" style="fill:#92400E;">DRAWER SLIDE CENTERLINES (CL · 500×13 mm Side-Mount Rails — Cabinet &amp; Drawer Box Heights):</text>
+  <text x="1232" y="754" text-anchor="end" class="lbl-sm" style="fill:#78350F;">Note: 16 mm C1–D1 offset = C2 bottom panel thickness</text>
+  <text x="48" y="771" class="lbl-sm" style="fill:#1F2937;"><tspan style="font-weight:700;fill:#B91C1C;">• Bot Drawer (DS1 · 280 H, y=136..416):</tspan>  Cabinet C1 = <tspan style="font-weight:700;">176 mm (17.6 cm)</tspan> from C1 bot  |  D1 = <tspan style="font-weight:700;">160 mm (16.0 cm)</tspan> from D1 bot (C2 top)  |  <tspan style="font-weight:700;fill:#9A3412;">Drawer Box DS1 = 140 mm (14.0 cm)</tspan> from box bot (centered, floor y=276)</text>
+  <text x="48" y="787" class="lbl-sm" style="fill:#1F2937;"><tspan style="font-weight:700;fill:#B91C1C;">• Top Drawer (DS2 · 250 H, y=493..743):</tspan>  Cabinet C1 = <tspan style="font-weight:700;">518 mm (51.8 cm)</tspan> from C1 bot  |  D1 = <tspan style="font-weight:700;">502 mm (50.2 cm)</tspan> from D1 bot (C2 top)  |  <tspan style="font-weight:700;fill:#9A3412;">Drawer Box DS2 = 125 mm (12.5 cm)</tspan> from box bot (centered, floor y=618)</text>
+  <rect x="36.0" y="808.0" width="13" height="11" rx="2" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
+  <text x="53.0" y="817.0" class="lbl-sm">Kid Zone (y=100–803 mm, 4 split drawers)</text>
+  <rect x="271.0" y="808.0" width="13" height="11" rx="2" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="288.0" y="817.0" class="lbl-sm">Adult Zone (y=807–1998 mm, Doors / Top Shelf C4)</text>
+  <rect x="546.0" y="808.0" width="13" height="11" rx="2" fill="#CFE3C8" stroke="#2E6B3E" stroke-width="1"/>
+  <text x="563.0" y="817.0" class="lbl-sm">4× Removable Shelves (S1)</text>
+  <rect x="706.0" y="808.0" width="13" height="11" rx="2" fill="#FCA5A5" stroke="#B91C1C" stroke-width="1"/>
+  <text x="723.0" y="817.0" class="lbl-sm">16 mm Wall Nailers (N1/N2)</text>
+  <rect x="871.0" y="808.0" width="13" height="11" rx="2" fill="#9CA3AF" stroke="#4B5563" stroke-width="1"/>
+  <text x="888.0" y="817.0" class="lbl-sm">4 mm Back (B1a/B1b)</text>
 </svg>
